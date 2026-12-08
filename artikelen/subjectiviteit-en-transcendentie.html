@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Subjectiviteit en transcendentie — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a class="actief" aria-current="page" href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Subjectiviteit en transcendentie<span class="ondertitel">De springveren van de menselijke existentie</span></h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p>Transcendentie en de menselijke natuur</p>
+
+<p>Hoe moeten wij ons de verhouding denken tussen existentie en transcendentie, het omvattende (‘Umgreifende’), dat wijzelf zijn en het omvattende, dat wij niet zelf zijn? De menselijke mogelijkheid van de transcendentie van zijn biologische natuur is in wezen een religieus verschijnsel en is de bron van de individuele religiositeit. De transcendentie van de menselijke biologische natuur is een universeel verschijnsel, mogelijk gemaakt door de aard van de individuatie, van de persoonsvorming in de samenleving. Vandaar dat iemand als <span class="naam">Thomas Luckmann</span> de sociale processen welke leiden tot de vorming van het zelf (de persoonsvorming in de samenleving en door de samenleving) als fundamenteel religieus bestempelt. Hiermee heeft hij de eerste stap gedaan in de richting van een sociologische theorie van de religie, waarbij hij de universele en toch specifieke antropologische konditie van de religie heeft geïdentificeerd in de sociale interaktieprocessen, die leiden tot de individuatie van bewustzijn en geweten. Het is deze antropologische grondslag, die gezien kan worden als de sociale protovorm van de religie, waarop de historisch-specifieke sociale vormen van de religie zijn gebaseerd. Nu Luckmann de universele antropologische konditie van de religie heeft vastgesteld, kan de vraag gesteld worden hoe de religie sociaal wordt geobjektiveerd, tot te onderscheiden deel van de sociale werkelijkheid wordt. Hij stapt hiermee van het algemene antropologische niveau over op het meer specifiek sociaal-historische niveau.</p>
+
+<p>Immers de mens konstrueert niet zomaar betekenisuniversa, maar internaliseert een historisch gegeven betekenisuniversum door middel van konkrete socialisatieprocessen. Dit betekent, dat we het socialisatieproces als het konkrete proces van de vorming van het zelf, de individuatie, eveneens als fundamenteel religieus kunnen beschouwen. Het socialisatieproces is gebaseerd op de universele antropologische konditie van de religie, de individuatie van het bewustzijn en het geweten in sociale processen, en wordt geactualiseerd in de internalisatie van de betekenisstruktuur of -konfiguratie, die ten grondslag ligt aan een historische sociale orde. Deze betekeniskonfiguratie of -struktuur noemt Luckmann een ‘world view’ (wereldbeeld/Weltanschauung). Zij is een transcendent, moreel universum door opeenvolgende generaties gekonstrueerd, met een vanzelfsprekend en verplichtend karakter. Dit wereldbeeld transcendeert het individu; het is een objectieve en historische en tevens een subjektieve werkelijkheid voor het individu. Daar de sociale orde (wereldbeeld) begrepen kan worden als losstaand van individu, plaats en situatie, kan zij opgevat worden als een uitdrukking van een transcendente en universele orde(-ning), als "a cosmion reflecting a Cosmos". Deze "world view", die via internalisatie tot vanzelfsprekendheid (taken-for-granted) wordt, is een objectief-sociaal-historische realiteit, welke een essentieel religieuze functie vervult. Deze ‘world view’ kan volgens Luckmann gedefinieerd worden als een elementaire sociale vorm van religie. Hij acht deze sociale vorm universeel in de menselijke samenleving; zij functioneert universeel in het verlenen van betekenis (zin) aan de individuele existentie.</p>
+
+<p>Begrensd en ontgrensd</p>
+
+<p>Alleen homo sapiens, aldus de reeds genoemde <span class="naam">Beerling</span><a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> ,wordt door het absolute of transcendente gebiologeerd, hetgeen van zijn biologische constitutie niet los te denken is. Hij is enige met de ervaring of het gegevene onvergenoegde en de grenzen daarvan verzettende. Wat hij God noemt is zijn uiterste verschiet, waar de lijnen van zijn gezichtsveld in elkaar vloeien. Gezichtseinder is in het vrijere taalgebruik hetzelfde als horizon, de verzelfstandiging van een werkwoord voor afgrenzen of scheiden (blz. 84). De mens is binnen een hem begrenzende horizon opgenomen of geplaatst maar zet ook horizonnen uit; het eerste is zijn positie en het tweede zijn potentie. Insluiting en ontsluiting, beperking en ontperking, afbakening en verschuiving zitten als betekenisingrediënten aan het begrip vast. Het is een dynamisch-perspectivistisch grensbegrip voor de verbanden waarbinnen iets zich voordoet en thematisch wordt (blz. 84). Alle ervaring is “horizontaal”, namelijk volgens horizonnen als “vorgezeichnete Potentialitäten” (<span class="naam">Husserl</span>) gestructureerd (blz. 85). De grens is tegelijk scheidend en verbindend omdat zij alleen tussen aanrakingsvlakken kan worden getrokken. In de woorden van <span class="naam">Meister Eckhart</span>: “Diu sêle ist geschaffen als in eime orte zwischent zît und êwigkeit, die si beide rüerende ist” (blz. 85).</p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> zie: ‘<em>Niet te geloven. Wijsgerig schaatsen op godgeleerd ijs’</em>,1974.</aside>
+<p>Het horizonbegrip dient beurtelings of tegelijkertijd om de positie van de mens vanuit het geheel en om zijn eigen plaatsbepaling aan te geven en aldus zijn dubbelrol als bepaalde en bepaler, horizon “zijn” en horizon “hebben” te laten uitkomen (blz. 85). Het maakt tevens duidelijk hoezeer <span class="naam">Kant</span> het begrip in een pluralistisch-perspectivistische zin toepast en daarmee eigenlijk al de weg baant naar een meer sociologische benadering (<span class="naam">Mannheims</span> ‘verwachtingshorizon’, het begrip (blz. 85). Zo stelt hij als regel dat men zijn horizon evenmin te ver moet uitbreiden als te zeer inkrimpen (blz. 86).</p>
+
+<p>Horizonnen zijn bespreek- en vergelijkbaar, snijden elkaar op bepaalde punten, sommige sectoren overlappen elkaar en een zekere reciprociteit der perspectieven of wederzijdse spiegeling der monaden (<span class="naam">Leibniz</span>) moet als mogelijkheidsvoorwaarde voor welke gesprekssituatie ook worden ondersteld (blz. 86). Extra-horizontaal bestaan is voor de mens zomin als voor welk bewegelijk wezen ook weggelegd. Buiten enig gezichtspunt valt er niets te ontwaren, ook niet voor het geestesoog. Het treden buiten elke horizon houdt tegenspraak in. Het menselijke lichaam is er het nulpunt van en blijft zich ook in rust van zijn horizontaliteit bewust. De horizon is bepalend en tegelijk openend en verruimend; hij perkt het kader af waarbinnen wij ervaringen opdoen en oogmerken nastreven (blz. 87). God, voor de gelovige het uiterste verschiet en verste deel van zijn gezichtsveld is aldus de “horizon van alle horizonnen” die alle bijzondere perspectieven verenigend overschrijdt. De gelovige leeft daaruit maar niet als zijn eigen ontwerp of projectie. De transcendente God zelf doemt “als” en niet “aan” de horizon op, niet als afsluiter (‘laatste’) maar als ontsluiter (‘eerste’). Hij is de oorspronkelijke encadreur en het uiteindelijke plechtanker, dat de zijnden doet zijn zoals zij zijn. Om zich binnen zijn horizon(nen) letterlijk of overdrachtelijk te bewegen heeft de mens tijd nodig, maar genoeg daarvan om met alle mogelijk vertrouwd te raken heeft hij niet.Dat noemen wij zijn eindigheid onder toevoeging dat die alleen tot hem doordringt, - een problematisch prerogatief waarop de godsdienst als een schuiven van grond onder zijn afgrondelijkheid een der mogelijke antwoorden oplevert (blz. 87). God is het produkt van menselijke barensweeën die zich diep onder de oppervlakte van het rationele argumenteren afspelen (blz. 87). Dergelijke doorbraakervaringen spelen zich aan gene zijde van vrijheid en onvrijheid af of, anders geformuleerd, daar waar zij elkaar dialectisch raken (blz. 88). De gelovige en de ongelovige moeten geduldig naast elkaar zien te leven. De eerste van de mens op als de vernemer en de tweede beschouwt hem als de verzinner van het heilige verhaal als centraal gegeven van welke godsdienst dan ook (blz. 88).</p>
+
+<p>Het transcenderen, aldus Beerling, is de specifieke beweging, waarin en waardoor een menselijk subject zich actualiseert. Het is noch een drijven op het immanente worden, noch de uitdrijving van dit worden op de transcendente hoogte van een in zichzelf rustend Zijn. Het is geen ontstijging maar overschrijding, geen bereiking maar verwijzing. Het transcenderen is niets anders dan de wijze, waarop de mens als tijdelijkheid tot zichzelf komt. De tijd verhindert, dat hij met zichzelf overeenstemt, maar nergens anders dan in de tijd kan hij die overeenstemming als finale mogelijkheid projecteren.</p>
+
+<p>Voor de mens is alles in zeker zin tegenwoordig en het ontegenwoordige buiten de wijze waarop het "vertegenwoordigd" wordt niets. Anderzijds tast het tegenwoordigheids-bewustzijn zichzelf onophoudelijk aan en moet het het ‘niet’, als het andere waarvan het zich stelde, in zichzelf toelaten. Het tegenwoordige is het werkelijke tegenover verleden en toekomst als onwerkelijkheid, blijkt zelf een irrealiteit, een efemerisch verschieten zonder ontologische houdbaarheid. Vertegenwoordiging van het on-tegenwoordige (verleden, toekomst), ont-vertegenwoordiging van het tegenwoordige (heden). Het ontwerpende transcenderen vertrekt noodzakelijk van wat gegeven is in het individuele of in het groepsbestaan. Het werkt ontbindend op wat door het verleden is geconsolideerd. De gerichtheid is er één op nadere, hogere, vollere integratie. Het vóór-zwevende ontwerp geeft directieven af. Dit betekent niet, dat de transcenderende beweging de doorbraak van ‘het’ absolute in de immanente sfeer bewerkstelligt. ‘Het’ absolute is voor de immanentie gevaarlijk omdat het, als entiteit gehypostaseerd, metahistorisch is. Het kan zich in de geschiedenis niet vestigen. Wel werkt het daarop als aandrift voorzover het door de mens wordt beoogd. Het absolute, zo begrepen, is niet het trancendente ten overstaan van alle bepaaldheden, maar het elk bepaaldheid overschrijdende. Het absolute heeft tijd nodig om de mens te raken. Deze aanraking wordt niet duidelijker of vollediger naarmate er, historisch gesproken, meer tijd verstreken is. Beslissend in deze zin, dat verdere manifestaties achterwege kunnen blijven, wordt zij nooit. De functie van het absolute met betrekking tot de geschiedenis blijft een wenken en verwijzen. De tijdelijkheid houdt de gaping open. De zin der geschiedenis is het menselijke vragen daarnaar. Dit vragen ontstaat, omdat de mens zowel in de tijd bevangen is als daaraan ontsnapt. Het feitelijk gegevene als bepaaldheid en het tijdloos-absolute als volstrektheid drukken de menselijke positie niet uit, maar de transcenderende beweging, die daartussen gaande blijft. Zij is het, die elk datum plastisch maakt door het zijn harde soliditeit te ontnemen en, blootgesteld aan de trekkracht van het absolutum, zich daardoor toch niet laat opzuigen</p>
+
+<p>Ultieme rechtvaardiging</p>
+
+<p>Harald<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Knudsen heeft een poging gedaan om, uitgaande van <span class="naam">Schleiermacher</span>, <span class="naam">Barth</span>, <span class="naam">Dilthey</span> <span class="naam">Freud</span> en Jung, de vooronderstellingen en de implicaties van het denken in termen van subjectiviteit en transsendentie op het spoor te komen. Hij is, om zo te zeggen, uit op de ‘transzendentale Struktur der Subjktivität’(p. 18). Daarbij onderscheidt hij twee transcendentie-dimensies: ‘Es ist die Transzendenz in Gott und die, die wir in der Totalität der Welt wie in deren Teilbereichen, der Natur und der Geschichte begreifen’. Voor de subjectiviteitstheorieën komt het erop aan, de verschillende gebieden betreffende transcendentie met elkaar in verbinding te brengen. Immanuel Kant heeft zich hiermee niet ingelaten: ‘Kant konzentriert sich auf die dem Subjekt eigentümlichen Denkfunktionen und der Gesetze ihrer empirischen Anwendung. Die Frage, was das Ich an sich selbst sei und woher es seinem Wesen und seinem Existenz nach stamme, hat er für die Kritik der reinen Vernunft als überschwenglich zurückgewiesen und den Abgründen einer die Vernunft überschreiten-den Metaphysik überlassen’ (p. 21).</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> H. Knudsen, <em>Subjektivität und Transscendenz. Theologische Überlegungen zu einer Theorie der Letztbegründung des Ichs,</em> Peter Lang, Frankfurt am Main, 1987, ISBN-3-8204-8407-8.</aside>
+<p>Zelfbewustzijn is gegrond op de vaardigheid van het subject tot zelfreflectie. Het was Kant die in dit verband oog had voor wat Knudsen noemt een ‘Reflexionszirkel’(p. 24): ‘Denn in der Denkfigur der Selbstrelexion kommt der Begriff des Selbstbewuszseins nich über jene Einheit hinaus, der sich das Bewuszsein im Innewerden seiner synthetischen Funktion reflexif zuwendet’. De subjectiviteit bereikt met betrekking tot zichzelf niet die identiteit, waarin ze de zekerheid vindt, dat, wat ze door handelingen als zelf-toeschrijving resp. zelf-identificatie met betrekking tot zichzelf denkt, tegelijkertijd dat is, wat zich op dat moment met haar transcendentale eenheid ook als zelf-bewustzijn voltrekt. Kant wil met het ‘Ich denke’ niet een basis leggen voor een subjectiviteitstheorie, maar een grondslag leggen voor ‘das Prinzip der Erkenntnis und aus ihren Bedingungen die Möglichkeit der Gegenstandskonstitution’(p. 25).</p>
+
+<p><span class="naam">Fichte</span> heeft bij Kants theorie van het Ich en bij de cirkel van de zelfreflectie aangeknoopt. In zijn – Fichte’s—visie<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a> is het ik ‘im Sich-setzen eine auf sich selbst zurückgehende Tätigkeit’(p. 25): Dadurch also, indem ich auf mich selbst handle, mich selbst setze, dasz meine Tätigkeit in mich selbst zurückgeht, kommt das Ich hervor, denke ich mein Ich; und beides Ich bin Ich und setze mich als Ich, erschöpft sich gegenseitig’. In ieder geval gaat Fichte ervan uit, dat de eenheid van het ik in aanschouwing en begrip absolute identiteit is, die alle denken en daarmee ook het denken van de zelfreflectie mogelijk maakt. Duidelijk is, dat met de oneindig zich herhalende zelfreflectie verschijnt een structuur, die niet meer tot een andere structuur herleidbaar is. Opgemerkt zij, dat in de ‘Selbstreflexion’het perspectief opduikt van de ‘Selbstermöglichung’: ‘das Ich kann Ich nur durch die eigene setzende Tätigkeit sein’.</p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Fichte, <em>Wissenschaftslehre</em>, 1798.</aside>
+<p>Knudsen kiest er vervolgens voor het oeuvre van Schleiermacher te onderzoeken op de ‘Letztbegründung der Subjektivität’. Deze laatste gaat ervan uit, dat ‘Gefühl und Selbstbewusztsein als gleigeltend nebeneinander gestellt’kunnen worden gesteld. In de visie van Schleiermacher is het zo, dat het ‘Gesamtselbstbewusztsein im Selbstbewuszsein die aktiv-passive Relativität in den Wechselwirkungen der Welt reproduziert’(p. 39). Inzoverre is het zelfbewustzijn reeds altijd bewustzijn van de wereld en reflecteert het zich als haar afhankelijk-actieve moment. Als zodanig is het gegeven en zich gegeven. ‘Seine Vorfindlichkeit verweist es auf das der Welt immanente Andere’.Wat Fichte betreft moet opgemerkt worden, dat <span class="naam">Helmuth Plessner</span> niet weinig schatplichtig is aan deze denker. Jan Beaufort<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a> stelt zelfs (p. 181) dat Plessner concept van de positionaliteit voor een deel afkomstig is van Fichte’s ‘Setzen’, voor een ander deel van Husserl. Zoals bekend, verstaat Plessner onder positionaliteit ‘ein Grundzug seines Wesens...., welcher einen Körper in seinem Sein zu einem gezetzten macht'. Ook het begrip ‘Grenze’knoopt aan bij Fichte’s ‘Grundlage der gesamten Wissenschaftlehre’. ‘Dabei übernimmt er (Plessner) sowohl Fichtesche Differenzierungen dieses Begriff (wir werden bei Fichte die Aspektgrenze zwischen Substanz und Aksidenz, die Grenze als virtuelles Zwischen zwischen zwei Objekten und die Grenze als Begrenzung eines belebten Körpers vorgebildet finden, weiter auch das berüchtigte ”Über ihm hinaus”und “Ihm entgegen”) als auch einen wichtigen Teil des konzeptuellen Hintergrundes, vor dem der Grenzbegriff bei Fichte erörtet wird’. Deze affiniteit tussen Plessner en Fichte wordt in het vervolg verder uitgediept.</p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> <em>Die gesellschaftliche Konstitution der Natur. Helmuth Plessners kritisch-phänomenologische Grundlegung einer hermeneutischen Naturphilosophie in Die Stufen des Organischen und der Mensch,</em> Königshausen &amp; Neumann, 2000. ISBN 3-8260-1937-7.</aside>
+<p>De mens, in tegenstelling tot het dier, kan tegenover zijn werkelijkheid een positie innemen waarin hij zijn werkelijkheid transcendeert. En dat dit geldt voor zowel de uitwendige als de inwendige werkelijkheid van de mens. De mens is als natuurwezen een boven zichzelf uit reikend levend wezen. Hij is een natuurwezen en tegelijk gaat hij boven dit zijn als wezen in de natuur uit, steekt hij, om zo te zeggen, door het dak van de natuur heen<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a>.</p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> G. Oosterwegel, <em>Christelijk geloof en moderne wereld</em>, (2012).</aside>
+<p>Plessner beschouwde zijn antropologie als een volledige herziening van <span class="naam">Descartes'</span> onderscheid tussen 'res cogitans' en 'res extensa'. Zijn antropologie maakt gebruik van Kant's transcendentale methode: zijn positionaliteit is een modaal en een modaal is een transcendentale grootheid in de kantiaanse zin. De mens, aldus <span class="naam">Oosterwegel</span>, als trancenderend wezen is voor Kant de persoon die op grond van zijn vrije wil en zijn moraliteit zichzelf ertoe kan brengen zich te verplaatsen vanuit de wereld van begeerten in het domein van zinnelijkheid naar de positie van lidmaat van de wereld van de rede. En wel doordat het besef zo onafhankelijk te worden van de determinerende oorzaken in de zintuigelijke wereld, hem daartoe noodt. Plessner's antropologie is een apriorische theorie van onderscheidende kenmerken van het levende zijn. Hierin beduidt apriorisch dat die kenmerken nog niet kunnen dienen als begrip waarmee werkelijkheid in meer directe zin te beschrijven is en dat zij hoogstens nog slechts ervaarbaar zijn in de wijze waarop zij zich in hun consequenties manifesteren, zoals in verschijnselen van het leven, ervaring, groei, ontwikkeling, etc. Positionaliteit noemt Plessner een organische modaal. De ervaring uit de voor ons toegankelijke werkelijkheid onderstelt dat modalen de aan ons verschijnende wereld constitueren en dat modalen ook een wezenskenmerk van het levende zijn. Maar op voorhand kan onze ervaring niet aangeven of iets een modaal is dan wel niet is, wat de realiteit van een modaal is en of een modaal zijn modale status zal behouden dan wel verliezen aan het empirische.</p>
+
+<p>Schleiermacher</p>
+
+<p>Na dit intermezzo over Plessner terug naar de subjectiviteitstheorie van Schleiermacher. In de visie van Schleiermacher is de subjectiviteit gelocaliseerd tussen god en wereld. ‘Gott und Welt, die als Abhängigkeitsmodi in der Subjektivität fokussiert sind, können nicht voneinader getrennt werden. Sie sind gleichsam als Analogieen der Subjektivität zu begreifen’(Knudsen, p. 41). Knudsen stelt (p. 79) dat de subjectiviteit in de ogen van Schleiermacher ‘in sich selbst als transzendierende Bewegung vorgestellt ist, freilich als eine, die an ihrem eigenen Sein die Grenze ihres Überschreitens hat’. Hij – Knudsen—komt tot de gevolgtrekking, dat er vijf modi zijn waarop of waarlangs het transcendentie-begrip zichtbaar wordt (p. 88):</p>
+
+<ol type="1">
+<li><p>‘Das unmittelbare Selbstbewuszsein steht als Existentialverhältnis im Modus der bloszen Selbsthabe.</p></li>
+<li><p>Das Selbstbewusztsein als Gefühl kommt dem Begriff des unmittelbare Selbstbewuszsein nahe, enthält aber schon den religiösen Aspekt eines auf Gott zurückgehenden transzendenten Woher.</p></li>
+<li><p>Die sich reflektierende Subjektivität kommt zum Selbstbewusztsein durch Vergegenständlichung iher Selbst.</p></li>
+<li><p>Als ermöglichende Voraussetzung objektiver Erkenntnis ist die Subjektivität transzendental.In dieser Eigenschaft konstituiert sich die Subjuektivität nicht als Selbstbewusztsein; sie konstituiert das des objektiv Gültigen in möglichen Erkenntnissen.</p></li>
+<li><p>Die transzendentale Subjektivität ist nicht voraussetzungslos. Ihre strukturelle Voraussetzung ist der transzendente Grund als einigende Einheit von Denken und Sein’.</p></li>
+</ol>
+
+<p>Zelftranscendentie bij <span class="naam">Wolfhart Pannenberg</span></p>
+
+<p>Robert Potter<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> stelt, dat zelftranscendentie een basaal kenmerk is van alle leven. Deze fundamentele claim vormt de basis van Pannenberg’s begrip van de menselijke natuur én van de relatie tussen de menselijke geest en de heilige Geest. Zelftranscendentie wort door Pannenberg gedefinieerd als het vermogen van het menselijk organisme om haar grenzen te overstijgen. Deze capaciteit is aanwezig in alle leven, maar in menselijke zijnden wordt dit kenmerk geïntensiveerd als het unieke vermogen om zich bewust te zijn van zichzelf en anderen, en van het verstrijken van de tijd. De karakteristieken van het menselijk gedrag zijn gebaseerd op dit unieke vermogen tot zelftranscendentie.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Carol Rausch Albright en Joel Hagen ‘<em>Beginning with the End. God, Science and Wolfhart Pannenberg</em>’, Carus Publishing Company, 1997.</aside>
+<p>Omdat zelftranscendentie niet een autonome functie van het leven is, noch bij dieren noch bij mensen, plaatst hij de oorsprong van de zelf-transcendentie in het goddelijk veld, die de bron is van alle leven. Volgens Pannenberg vereist het antropologisch concept zelf-transcendentie het theologisch perspectief voor een complete interpretatie. Om op het concept zelftranscendentie nader in te gaan onderscheidt Robert Potter vijf invalshoeken. Eerst wordt extatische zelftranscendentie als een kenmerk, dat gemeenschappelijk is aan alle leven, beschreven. Als tweede stap wordt zelftranscendentie bij dieren onderscheiden van haar kenmerken bij de menselijke soort. In de derde plaats wordt ‘exocentricity’(excentriciteit) als het unieke kenmerk van menselijke wezens verklaard. In de vierde plaats wordt de persoonsontwikkeling als een directe functie van zelftranscendentie in relatie tot de gedeelde wereld van maatschappij en cultuur beschreven. In de vijfde plaats, tenslotte, wordt Pannenberg’s theologische claim, dat de menselijke zelftranscendentie haar bron en bestemming in de goddelijke transcendentie vindt, onderzocht.</p>
+
+<p>Extatische zelftranscendentie wordt manifest in de relatie tussen organisme en haar omgeving. Het organisme, als een open systeem, demonstreert extatische zelftranscendentie door haar omgeving, om zo te zeggen, binnen te gaan. Deze interpenetrerende polariteit van organisme en omgeving is de centrale analytische structuur voor het concept van de extatische zelftranscendentie. Gebaseerd op de evidentie voor de afhankelijkheid van een organisme van een energetische uitwisseling met haar omgeving, oppert Pannenberg de claim, dat ieder organisme bestaat in een beweging voorbij zichzelf (1977, 33). Deze ‘movement beyond itself’ is de betekenis van ‘ecstatic selftranscendence’. In de woorden van Pannenberg: ‘Again we see that life is essentially ecstatic; it takes place in an interaction of the creature and its milieu, not only within the confines of the organism in terms of itself’ (1977, 33). De kern van deze positie is strijdig met de positie, die stelt dat de levende cel of het organisme een zelfgenoegzaam complex is. Het gaat in de richting van een concept van leven als een open systeem, dat slechts bestaat door de energetische uitwisseling met de omgeving, die het organisme onderhoudt. Pannenberg van de ‘sustaining environment’ op als meer dan het natuurlijk milieu. Hij onderscheidt twee subtypen van extatische zelftranscendentie, te weten ecologische en temporeel.</p>
+
+<p>Ecologische zelftranscendentie van het leven</p>
+
+<p>Pannenberg beschrijft de organisme-omgeving polariteit op een manier, die de omgeving boven het organisme stelt, echter zonder de reciproke polariteit uit te schakelen. Pannenberg interpreteert de zgn. levenswetenschappen als wetenschappen, die de pool van het organisme een te zwaar gewicht geven. ‘Modern biology thinks of life as a function of the living, self-reproductive cell’ (1977, 32). Zonder verdere uitwerking van de complexe biologische wetenschap van de organisatorische integriteit van de levende cel, gaat hij naar de ecologische dimensie met een indringende analyse van het belang van de omgeving voor ieder open, levend systeem. Hij stelt, dat de moderne biologie, in haar analyse van het fenomeen leven, niet eenvoudigweg alles uitsluit, dat niet kan worden afgeleid uit de levende cel. Hoewel het leven wordt opgevat als de activiteit van een levende cel of een hoger organisme, wordt die activiteit toch geconditioneerd en wel speciaal door de eis van een omgeving, die aangepast is aan het organisme: een milieu dat een voorwaarde is voor de voortgang van het leven. Losgemaakt van zo’n omgeving, kan geen organisme voortleven. In die zin hangt ieder organisme af van de specifieke condities om te leven; en die condities zijn niet louter extern aan het leven van een organisme, maar ze maken leven mogelijk en zijn er karakteristiek voor. Een organisme leeft ‘in’ haar omgeving. Het organisme vereist niet alleen een leefruimte, een territorium dat het bezit, maar dat transformeert die omgeving in de richting van een middel tot zelfrealisatie. Het organisme wordt gevoed door haar omgeving in de letterlijke en metaforische betekenis van het woord. In die zin existeert ieder organisme in een beweging boven zichzelf uit (1977, 32).</p>
+
+<p>De ecologische zelftranscendentie van het leven verwijst naar het feit, dat alle organismen extatisch leven door de hen omgevende realiteit binnen te gaan. Waarneming, beweging, grijpen, ademhaling etc. zijn voorbeelden van een rudimentaire actie van het organisme, die het binnengaan in de omgevende realiteit vergt (1977, 34). Meer complexe voorbeelden van organisme-omgeving interactie variëren van de effecten van de straling van de omgeving op het genetisch materiaal van het organisme tot de relationele grenzen, die individuen invoegen in sociale netwerken. De gehele ondersteunende context van het leven wordt door Pannenberg als de omgevende realiteit, waarin het organisme binnengaat krachtens de ecologische zelftranscendentie. Door de omgevingskant van de organisme-omgeving polariteit een zo groot gewicht te geven, is Pannenberg in staat te claimen dat de sleutel tot begrip gevonden moet worden in de afhankelijkheid van organisme en omgeving. Daaruit resulteert dat voor Pannenberg er een logische prioriteit van de omgeving zal terugkeren in zijn analyse van de relatie van menselijke wezens tot hun cultuur en tot de goddelijk-contextuele veld als de bron van het leven.</p>
+
+<p>Temporele zelftranscendentie van het leven</p>
+
+<p>Pannenberg gebruikt niet specifiek de uitdrukking temporele zelftranscendentie van het leven, maar het concept wordt duidelijk ontwikkeld als deel van zijn denken. De creatuur staat in verbinding met zijn eigen toekomst, of, meer precies geformuleerd, met de toekomst van zijn eigen transformatie. Dat krijgt z’n beslag in iedere daad van zelfproductie, zelfvoeding, regeneratie en reproductie van zijn eigen leven. Door haar driften/beweegredenen, is iedere levende creatuur georiënteerd (niet altijd bewust) op de individuele toekomst en op de toekomst van de soort. Dat is óók deel van de extatische aard van de zelftranscendentie van het leven (1977, 33).</p>
+
+<p>Pannenberg hecht veel waarde aan de tijd, en specifiek aan de analyse van het concept toekomst; de achtergrond daarvan ligt in zijn pogen theologie en geschiedenis binnen een hermeneutische methode te relateren. Als basis voor zijn bezinning op geschiedenis, bevat Pannenberg’s beschrijving van de dynamica van het leven noodzakelijkerwijze het concept tijd. Hij stelt, dat een bijzonder aspect van het extatische karakter van het leven gevonden moet worden in haar relatie tot de tijd: ieder organisme relateert zichzelf aan de toekomst, die haar huidige of momentane condities zal veranderen (1970b, 18). Boven het tegenwoordige uitreiken als anticipatie op de toekomst is de onderscheidende activiteit van levende wezens, die temporele zelftranscendentie laten zien.</p>
+
+<p>Pannenberg is er op uit, de uniciteit van de humaniteit op het spoor te komen. Daarom wil hij de basis van het gedrag van dieren bloot leggen. Dieren zijn gebonden aan een omgeving, aldus de ethologie. <span class="naam">Konrad Lorenz</span>, op wie Pannenberg zich beroept, neemt een gemodificeerde Kantiaanse positie in, in zoverre hij stelt, dat de ervaring van alle levende dingen wordt gepreformeerd door hun organen. Dit betekent, dat ieder dier zijn aangeboren gedragspatroon heeft (1985, 31; 32). Ieder dier ervaart haar omgeving op een specifieke, gepredetermineerde manier. Pannenberg verwijst in dit verband ook naar <span class="naam">Jacob von Uexkull</span>. De ‘Umwelt’ is niet louter de ‘Umgebung’, maar het subjectieve perspectief, de subjectieve sector van de wereld, die gedefinieerd wordt door een verzameling kenmerken waarop het dier reageert overeenkomstig de soort, dat wil zeggen volgens het aangeboren gedragsschema van die soort (1985, 34). Dieren zijn totaal afhankelijk van de omgeving. Zelfs de instinctieve gedragspatronen moeten gestimuleerd worden door deblokkeringsmechanismen uit de omgeving. Ingebed in een omgeving leiden alle dieren (ook de hogere vormen en soorten) een gespecialiseerd en gefixeerd bestaan.</p>
+
+<p>Er is dus bij dieren sprake van een begrensde zelftranscendentie. De hogere dieren zijn zich bewust van andere dieren. Dat is een stap in de richting van zelfbewustzijn. Volgens Pannenberg zijn dieren echter niet in staat andere dieren als anders dan zichzelf te herkennen (1985, 61). ‘Andersheid’ schittert door afwezigheid bij dieren. Pannenberg plaatst duidelijke grenzen als het gaat om de capaciteit van zelftranscendentie bij dieren, in termen van reflectieve gedachten, taal, creativiteit, spel en gevoel voor tijd (1985, 62). Een zichzelf bewust geest kent Pannenberg niet aan dieren toe. Hij ontzegt dieren ook authentieke talige vaardigheden. Intentionaliteit is in Pannenberg’s visie geen kenmerk van het dierlijk leven.</p>
+
+<p>Pannenberg aarzelt als het gaat om spel bij dieren. Dat komt veel voor en spel is een uiting van zelftranscendentie. Het lijkt alsof dieren een gevoel van objectiviteit hebben, voor verwijlen bij de ander als ander. Pannenberg interpreteert, net als <span class="naam">Johan Huizinga</span>, spel als de basis van de cultuur. Voor Pannenberg vormt spel ook de biologische basis van alle vrije en creatieve activiteit van individuen. De vraag, of niet óók dieren de capaciteit tot vrije en creatieve activiteit hebben, beantwoordt Pannenberg negatief. De openheid en plasticiteit van het gedrag van jonge dieren verdwijnen spoedig als ze opgroeien, aldus Pannenberg (1985, 323). ‘This element of self-transcendence is not yet achieved in the life of higher animals, at least not as a way of life, even if there is a hint of it in the play of young animals’ (1985, 62).</p>
+
+<p>Dieren zijn zich niet bewust van temporele zelftranscendentie. Ze hebben geen tijdszin, kennen geen toekomst en geen verleden (1985, 61).</p>
+
+<p>De uniciteit van de menselijke zelftranscendentie</p>
+
+<p>Teneinde de unieke kenmerken, die mensen van dieren onderscheiden, doet Pannenberg een beroep op het gedachtegoed van <span class="naam">Max Scheler</span>. De uniciteit van de humaniteit ligt in de openheid tot of naar de wereld, aldus Scheler, 1985, 34). Openheid tot de wereld is de metafoor om de unieke kwaliteiten van menselijk gedrag te verklaren. Openheid tot de wereld herdefinieert op een radicale manier de gesloten organisme-omgeving relatie. Lagere levensvormen staan nauwelijks open voor een (vooraf bepaald) gedeelte van de werkelijkheid. De menselijke vorm van leven staat wijd open en is in staat tot het overstijgen van de omgevingscondities in zó’n mate, dat het repertoire aan mogelijkheden voor gedrag zeer groot is. , Man is not bound to an environment, but is open to the world’, aldus Pannenberg. Dat betekent, dat de mens altijd in staat is nieuwe ervaringen (verschillend in soort) op te doen en dat zijn mogelijkheden om te reageren op de werkelijkheid bijna onbeperkt kunnen variëren (1970a, 5). Dit impliceert een brede adaptabiliteit voor alle omgevingen en de capaciteit om nieuwe omgevingen te creëren. Omgeving moet in dit verband verstaan worden in haar sociaal-relationele, culturele en fysieke aspecten.</p>
+
+<p>Wat is de bron van de bovengenoemde openheid als anthropinon (onderscheidend kenmerk) van de mens ? <span class="naam">Arnold Gehlen</span> concludeerde, dat, gegeven (a) instinctreductie, (b) het niet-0gespecialiseerde karakter van de humane organen, (c) de plasticiteit van organen en (d) de lange enculturatie vóór de volwassenwording, gezien moet worden als een ‘Mängelwesen’(deficient being, Pannenberg, 1985, 39). Gehlen stelde, dat menselijk gedrag in het teken staat van het compenseren van deze tekorten krachtens de vormende kracht van taal en cultuur. Deze korten van de mens zijn geen barriére, maar vormen juist de voorwaarden voor survival. Pannenberg vermeldt, dat Gehlen's visie niet door iedereen gedeeld wordt. <span class="naam">Adolf Portmann</span> bijvoorbeeld wijst de de cerebralisatie als distinctief kenmerk van de mens. Er is dus ten aanzien van de oorsprong, omvang en betekenis van het concept ‘openheid’ geen consensus. Ook Helmuth Plessner zet vraagtekens bij dit concept: ‘An unlimited openness to the world cannot be ascribed to human beings’. Pannenberg is het met Plessner eens, als deze stelt: ‘our openness to reality is a halting openness because of the limited and partial ways in which we grasp the real’ (1985, 41). Ook mensen hebben aangeboren gedragsdisposities (huilen, glimlachen, sabbelen, 1985, 41). Pannenberg benadrukt met Gehlen, dat mensen van nature culturele wezens zijn. Zelfstranscendentie is synoniem met intentionele vrijheid. Aangeboren gedragsdisposities ‘desinate the place that is the abiding point of departure for the human adventure of self-transcendence and historicity’(1985, 41).</p>
+
+<p>Helmuth Plessner spitste de vraag naar de zelftranscendentie toe middels het beeld of het concept ‘exocentricity’. Exocentriciteit is het onderscheidende kenmerk van de menselijke ‘ex-sistentie’(uitstaan naar), dat wil zeggen de ervaring van zichzelf als geplaatst buiten het zelf. Dit impliceert afstand nemen van en objectivatie van het zelf. Pannenberg onderschrijft Plessner’s concept en stelt ‘in the essential structure of the human form of life exocentricity is the most generalized and to that extent fundamental characteristic of the properly human’. Pannenberg koppelt exocentriciteit aan openheid tot de wereld. De vaardigheid tot distantie-nemen of tot via de verbeelding een ‘ec-stasis’ scheppen (standing alongside) is de centrale functie, die een zichzelf transcenderend organisme in staat moert zijn uit te voeren (1985, 71). Plessner voert de transitie van het centralisme van het dierlijk leven naar de exocentriciteit van menselijk leven door en wel door het opwerpen van de vraag naar de condities, die vereist zijn als een levend ding zijn centrum buiten zichzelf gegeven wordt; de basisconditie is, dat het zelf in staat is zich te distanciëren van zichzelf (1985, 63). ‘Distancing from, or objectifying oneself is the function made possible by the human capacity for exocentricity’.</p>
+
+<p>Exocentriciteit als zelfgerelateerdheid</p>
+
+<p>Als consequentie van de distanciëring, wordt een cruciaal paar interrelaties verkregen. De eerste is de capaciteit voor zelf-gerelateerdheid. Pannenberg benadrukt, dat bewustzijn fundamenteel is voor zelftranscendentie. Zelfbewustzijn is volgens Pannenberg de geïntensifeerde vorm van zelftranscendentie (1970b, 19). Dit noemen we geest (‘mind’). De geest maakt abstractie, informatieverwerking, tijdszin, keuze en intentionele handeling mogelijk.</p>
+
+<p>Exocentriciteit als relatie tot de ander</p>
+
+<p>De tweede van het paar van interrelaties is de capaciteit aanwezig te zijn bij het andere van het zelf. De uniciteit van de mens ligt in de vaardigheid de ander als verschillend van het zelf te objectiveren. ‘Human beings are present toe hat is other as other, conscious of its differentness/otherness’. Het organisme is zich bewust van de ander, en, op hetzelfde moment, zich bewust van dat bewustzijn. Zoals een zich-bewuste derde toeschouwer is het zelf in zijn zelfbewustzijn in staat de relatie tussen zelf en ander te overstijgen, en zich bewust te zijn van zichzelf en de ander in de relatie. De openheid tot de wereld als temporele zelftranscendentie, tenslotte, omvat drie aspecten, te weten (a) zich bewust zijn van tijd, (b) anticipatie op de toekomst en (c) de culturele pool van het sociale proces.</p>
+
+<p>Intermezzo</p>
+
+<p>1. Subjectiviteit: het ‘ik’ als vertrekpunt</p>
+
+<p>In alledaagse taal noemen we iets <em>subjectief</em> wanneer het afhankelijk is van iemands ervaring, perspectief of oordeel (gevoel, smaak, opinie, stemming). Filosofisch wordt subjectiviteit dan ook vaak opgevat als datgene wat van de zijde van een bewustzijn komt, in tegenstelling tot objectiviteit, die juist onafhankelijk van individuele geesten pretendeert te zijn. Vanaf Descartes krijgt subjectiviteit een nieuwe, fundamentele status. De <em>res cogitans</em> is datgene wat, zelfs in radicale twijfel, niet kan worden ontkend: <em>cogito, ergo sum</em> – ‘ik denk, dus ik ben’. Het subject verschijnt hier als een <em>zekerheid vóór</em> alle ervaring van de wereld: een innerlijk zelf dat zichzelf aantreft als denkend, twijfelend, oordelend.</p>
+
+<p>In de moderne filosofie krijgt subjectiviteit daardoor vooral drie basale kenmerken:</p>
+
+<ol type="1">
+<li><p>Zelfbewustzijn – het subject weet van zichzelf als ‘ik’.</p></li>
+<li><p>Intentionaliteit – het subject is steeds <em>gericht op</em> iets anders: op een object, een ander, een waarde (dit wordt in de fenomenologie uitgewerkt).</p></li>
+<li><p>Vrijheid / verantwoordelijkheid – vooral in de existentiële traditie wordt subjectiviteit verbonden met keuze, project en verantwoordelijkheid voor het eigen bestaan. Subjectiviteit is daarmee geen louter innerlijke sfeer van gevoel, maar de manier waarop menselijk bestaan zich verhoudt tot wereld, anderen en het absolute.</p></li>
+</ol>
+
+<p>2. Transcendentie: het voorbij-gaan aan het gegevene</p>
+
+<p>Het woord <em>transcendentie</em> betekent letterlijk ‘overstijging’ (van het Latijn <em>transcendere</em>, overstappen, overstijgen). In de filosofie wordt het op verschillende niveaus gebruikt:</p>
+
+<ol type="a">
+<li><p>Algemeen-filosofisch: transcendentie verwijst naar datgene wat de grenzen van een bepaald domein overstijgt – bijvoorbeeld wat buiten het bereik van ervaring ligt.</p></li>
+<li><p>Kantiaans onderscheid: transcendent / transcendentaal. <em>Transcendent</em> noemt Kant wat <em>buiten</em> de grenzen van mogelijke ervaring ligt (bijvoorbeeld ‘het ding op zichzelf’, God als object van theoretische kennis). <em>Transcendentaal</em> daarentegen betreft de <em>voorwaarden van mogelijkheid</em> van ervaring en kennis – niet wat voorbij de ervaring ligt, maar wat haar structureert.</p></li>
+<li><p>Religieus-theologisch: transcendentie verwijst daar naar een God of het absoluut dat de wereld radicaal overstijgt, in tegenstelling tot immanentie (God <em>in</em> de wereld).</p></li>
+<li><p>Fenomenologisch / existentieel: transcendentie wordt hier verstaan als de fundamentele gerichtheid van het bewustzijn op het andere – op objecten, op de wereld, op de Ander. Cruciaal is dat subjectiviteit en transcendentie elkaar hier raken: <em>subject</em> zijn betekent niet opgesloten zijn in een innerlijk ‘binnen’, maar juist voortdurend <em>over zichzelf heen gaan</em> naar iets anders. De vraag wordt dan: hoe is een subject mogelijk dat zichzelf alleen vindt door zich te verliezen in wat het overstijgt – wereld, ander, God?</p></li>
+</ol>
+
+<p>3. Filosofische stemmen over subjectiviteit en transcendentie</p>
+
+<p>3.1 René Descartes: de zekere subjectiviteit en de transcendente God</p>
+
+<p>Voor René Descartes (1596–1650) is het <em>cogito</em> het onbetwijfelbare fundament van alle kennis. In de <em>Meditationes de prima philosophia</em> (1641) ontdekt hij dat alles betwijfeld kan worden – zintuigen, wiskunde, zelfs de wereld –, maar niet dat <em>ik denk</em>. Daaruit volgt: “ik ben, ik besta, zo dikwijls als ik denk. Toch is de cartesiaanse subjectiviteit niet gesloten. Ze is georiënteerd op transcendentie in twee betekenissen:</p>
+
+<ol type="a">
+<li><p>De zekerheid van het <em>cogito</em> vraagt om een garantie: een perfecte, niet-bedrieglijke God. In de derde meditatie leidt Descartes uit het idee van een volmaakt wezen de noodzakelijke werkelijkheid van God af.</p></li>
+<li><p>De ‘innerlijke’ zekerheid wordt zo ingebed in een metafysische orde die de subjectiviteit transcendeert: God als hoogste zijnde waarborgt de waarheid van de heldere en onderscheiden ideeën.Bij Descartes ontstaat dus het moderne subject, maar steeds in relatie tot een theologisch-metakosmische transcendentie.</p></li>
+</ol>
+
+<p>3.2 Immanuel Kant: de transcendentaal-subjectieve voorwaarden en het transcendente</p>
+
+<p>Immanuel Kant (1724–1804) verplaatst de nadruk van het <em>metafysisch</em> subject naar het transcendentaal subject: niet zozeer <em>wat</em> het subject is, maar <em>hoe</em> het mogelijk is dat ervaring en kennis überhaupt plaatsvinden. In de <em>Kritik der reinen Vernunft</em> (1781/1787) onderzoekt hij de ‘vermogens van de rede in het algemeen, in zoverre zij naar kennis streeft onafhankelijk van ervaring’. Belangrijk zijn hier twee onderscheidingen:</p>
+
+<ol type="a">
+<li><p>Transcendentaal subject<br>
+Het ‘ik denk’ (de transcendentale eenheid van apperceptie) is de formele voorwaarde waaronder alle ervaringen samengehouden worden. Het gaat niet om een psychologisch ego, maar om een structuurfunctie: dat <em>alle</em> representaties aan één en hetzelfde bewustzijn kunnen worden toegeschreven.</p></li>
+<li><p>Transcendentaal vs. Transcendent.Transcendentaal: de voorwaarden van mogelijkheid van ervaring en kennis (ruimte, tijd, categorieën, eenheid van apperceptie).Transcendent: datgene wat <em>buiten</em> de grenzen van mogelijke ervaring valt (God, vrijheid, onsterfelijkheid als theoretische objecten). Subjectiviteit verschijnt bij Kant dus als structurerende voorwaarde, maar daarmee wordt transcendentie niet opgeheven: ze verschijnt in het theoretische domein als grens (het Ding an sich) en in het praktische domein als <em>idee van de rede</em> (God, vrijheid) die moreel handelen oriënteert.</p></li>
+</ol>
+
+<p>3.3 <span class="naam">Søren Kierkegaard</span>: “subjectiviteit is waarheid”</p>
+
+<p>Søren Kierkegaard (1813–1855) polemiseert tegen het hegelse systeemdenken door de existentiële enkeling centraal te stellen. In de <em>Afsluttende uvidenskabelige Efterskrift</em> (<em>Concluding Unscientific Postscript</em>, 1846) introduceert hij het beroemde dictum dat “subjectiviteit waarheid is”. Daarmee bedoelt hij niet dat <em>alles</em> relatief is, maar dat de waarheid waar het in het leven wezenlijk om gaat (bijvoorbeeld de waarheid van het christelijk geloof) niet als objectieve, neutrale kennis kan worden bezeten. Ze vergt een passionele toe-eigening: de enkeling staat in een existentieel, innerlijk betrokken <em>relatie tot het Absolute</em>. Subjectiviteit is bij Kierkegaard dus <em>transcendentieel</em>: het subject vindt zichzelf niet in reflectie op zichzelf, maar in de sprong van geloof, in de verhouding tot een God die het oneindig overstijgt. Transcendentie is hier primair existentieel-religieus.</p>
+
+<p>3.4 Edmund Husserl: intentionaliteit en het transcendentale ego</p>
+
+<p>Edmund Husserl (1859–1938) ontwikkelt in zijn fenomenologie een uiterst invloedrijke analyse van subjectiviteit als intentionaliteit: elk bewustzijn <em>is</em> bewustzijn-van-iets. In <em>Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie</em>, met name boek I (1913), introduceert hij de fenomenologische reductie en het transcendentale ego. Voor Husserl is datgene wat wij transcendent noemen – de wereld, andere mensen, waarden – altijd gegeven in en voor het bewustzijn, in horizonnen van zin. Transcendentie betekent hier niet een absoluut ‘buiten’, maar de wijze waarop het bedoelde object altijd meer is dan wat op dit moment gegeven is:</p>
+
+<ol type="a">
+<li><p>De ‘dingen’ zijn transcendent <em>ten opzichte van</em> de opeenvolgende perspectieven waarin ik ze ervaar;</p></li>
+<li><p>De ander is transcendent als een bewustzijn dat ik nooit volledig kan “zien”, maar dat zich in gedragingen en uitdrukkingen toont. De fenomenologische subjectiviteit is daarom <em>open</em>: ze transcendeert zichzelf voortdurend naar objecten en anderen, maar doet dat binnen een transcendentale structuur van zinconstitutie.</p></li>
+</ol>
+
+<p>3.5 <span class="naam">Martin Heidegger</span>: Dasein als transcenderend zijn-in-de-wereld</p>
+
+<p>Martin Heidegger (1889–1976), leerling van Husserl, radicaliseert de fenomenologie in <em>Sein und Zeit</em> (1927). Daar vervangt hij het traditionele subject door <em>Dasein</em> – de mens als dat zijnde dat zich tot zijn eigen zijn verhoudt. Dasein is niet eerst een innerlijk bewustzijn dat daarna naar buiten gaat, maar altijd al zijn-in-de-wereld:</p>
+
+<ol type="a">
+<li><p>Het is betrokken op een betekenisvolle wereld van “gereedschappen”, gebruiken en anderen;</p></li>
+<li><p>Het verstaat zichzelf door zijn mogelijkheden – project, zorg, toekomst.</p>
+<p>Heidegger spreekt daarom van de transcendentie van Dasein: Dasein gaat altijd reeds ‘vooruit’ op zichzelf, staat open voor mogelijkheden en voor de wereld als geheel. Transcendentie is hier geen sprong uit de wereld, maar de <em>ontwerpende openheid</em> waardoor een wereld überhaupt als wereld kan verschijnen. Subjectiviteit wordt zo hervertaald tot <em>existentieel verstaan</em>; transcendentie is geen metafysisch ‘boven’, maar de <em>tijdelijke, projectmatige structuur</em> van menselijk bestaan.</p></li>
+</ol>
+
+<p>3.6 <span class="naam">Karl Jaspers</span>: Existenz en Transzendenz</p>
+
+<p>Karl Jaspers (1883–1969) behoort met Heidegger tot de grondleggers van de existentiefilosofie. In werken als <em>Philosophie</em>(1932) en <em>Philosophie der Existenz</em> (samenvattend verwoord in <em>Philosophy of Existence</em>, 1938) onderscheidt hij tussen:</p>
+
+<ol type="a">
+<li><p>Dasein (in Jaspers’ eigen zin): het objectief beschrijfbare bestaan;</p></li>
+<li><p>Existenz: de eigen, niet-objectiveerbare wijze van zijn, waarin de mens zich tot zichzelf en tot anderen verhoudt; Transzendenz / das Umgreifende: datgene wat al onze objectiveringen omvat en overstijgt – een soort omvattende horizon of “umgreifende” waarin mens en wereld plaatshebben. Subjectiviteit in de zin van <em>Existenz</em> is bij Jaspers altijd betrokken op Transzendenz: de mens wordt pas werkelijk zichzelf in de confrontatie met “grenssituaties” (schuld, lijden, strijd, dood), waarin alle zekerheden breken en een existentieel appèl van het transcendente hoorbaar wordt. Transcendentie is hier niet een object, maar een <em>aanwijzing, een verwijzing</em>, die de subjectiviteit tot zichzelf en tot het oneindige roept.</p></li>
+</ol>
+
+<p>3.7 <span class="naam">Gabriel Marcel</span>: participatie, mysterie en de ‘Gij’</p>
+
+<p>Gabriel Marcel (1889–1973) ontwikkelt een “christelijk-existentialistische” filosofie die hij zelf liever <em>concrete filosofie</em> of <em>neo-socratism</em> noemt. In werken als <em>Être et avoir</em> (1935) onderzoekt hij de manier waarop menselijk bestaan niet adequaat kan worden begrepen in termen van louter objectief bezit (<em>avoir</em>), maar vraagt om een categorie van zijn en participatie (<em>être</em>). Subjectiviteit is bij Marcel niet primair de solitaire ik-bewustheid, maar het <em>ik dat zich in relatie weet</em> – met de ander en met God. Transcendentie verschijnt:</p>
+
+<ol type="a">
+<li><p>In de ervaring van het mysterie (bijvoorbeeld liefde, trouw), die zich niet laat reduceren tot louter probleem of object; In de ontmoeting met de ‘Gij’, waarin het subject zichzelf terugvindt als aangesproken en verantwoordelijk;</p></li>
+<li><p>In de religieuze dimensie, waar de mens zich als deelnemer ervaart aan een zijn dat hem voorafgaat. Marcel bewaart zo een sterk personalistische en relationele opvatting van transcendentie.</p></li>
+</ol>
+
+<p>3.8 <span class="naam">Jean-Paul Sartre</span>: vrijheid als transcenderen</p>
+
+<p>Jean-Paul Sartre (1905–1980) verbindt fenomenologie en existentialisme in <em>L’Être et le Néant</em> (1943), een “proeve van fenomenologische ontologie”. Daarin onderscheidt hij het <em>en-soi</em> (het in-zich, het massieve, objectieve zijn) en het <em>pour-soi</em> (het voor-zich, de bewustzijnsmodus van de mens).</p>
+
+<p>Het <em>pour-soi</em> wordt gekenmerkt door:</p>
+
+<ol type="a">
+<li><p>Nihilering: het kan zich distantiëren van zichzelf en de wereld (bijvoorbeeld in twijfel, verbeelding);</p></li>
+<li><p>Project: de mens is niet wat hij is, en is wat hij niet is – hij definieert zich door zijn mogelijkheden;</p></li>
+<li><p>Vrijheid: er is geen vooraf gegeven essentie, slechts de verantwoordelijkheid om zichzelf te maken. Sartre spreekt expliciet over subjectiviteit als transcenderende beweging: bewustzijn is altijd buiten zichzelf, gericht op het object, op de ander, op de toekomst. Transcendentie en subjectiviteit vallen hier vrijwel samen: subject zijn <em>is</em> transcenderen – zij het zonder metafysische of theologische garantie.</p></li>
+</ol>
+
+<p>3.9 <span class="naam">Maurice Merleau-Ponty</span>: belichaamde subjectiviteit en de primordiale wereld</p>
+
+<p>Maurice Merleau-Ponty (1908–1961) bekritiseert zowel het zuiver bewustzijn als het zuiver objectieve lichaam. In <em>Phénoménologie de la perception</em> (1945) ontwikkelt hij de beroemde these van de ‘primauteit van de waarneming’. Subjectiviteit is hier <em>belichaamd</em>: ik ben niet een geest die een lichaam heeft, maar een lichaam-subject dat de wereld vanuit een situatieve, zintuiglijke betrokkenheid ervaart:</p>
+
+<ol type="a">
+<li><p>De wereld is niet eerst een verzameling objecten, maar een levend veld van betekenissen waarin ik reeds handel;</p></li>
+<li><p>Transcendentie betekent hier dat de dingen, de anderen en zelfs mijn eigen lichaam altijd méér zijn dan wat ik op dit moment expliciet thematiseer.</p></li>
+</ol>
+
+<p>Merleau-Ponty verlegt het probleem van subjectiviteit en transcendentie naar de chiasmatische verstrengeling van lichaam en wereld: ik ervaar mezelf als zowel subject als object, zowel ziend als gezien, en precies daarin opent zich een ruimte van wederzijdse transcendentie.</p>
+
+<p>3.10 <span class="naam">Emmanuel Levinas</span>: de Ander als absolute transcendentie</p>
+
+<p>Emmanuel Levinas (1906–1995) maakt van de ethiek het eerste filosofische thema. In <em>Totalité et Infini: essai sur l’extériorité</em> (1961) stelt hij dat ware transcendentie niet te vinden is in een object of in een metafysisch geheel, maar in de Ander. Het gezicht van de Ander brengt een ethische aanspraak met zich mee: “gij zult niet doden”. Deze aanspraak is niet af te leiden uit mijn eigen zelfbehoud of uit een neutrale rationaliteit, maar toont een infinite verantwoordelijkheid die mij altijd al te boven gaat. Subjectiviteit is bij Levinas:</p>
+
+<ol type="a">
+<li><p>Niet zelf-constitutie, maar <em>verantwoordelijkheid voor de Ander</em>;</p></li>
+<li><p>Geen autonomie, maar heteronomie: ik ben mijzelf pas in zoverre ik antwoord geef op de roep van de Ander.Transcendentie is dan niet een ‘bovenwereld’, maar de oneindigheid die zich in de nabijheid van de concrete Ander toont – een inbreuk op elke poging tot totalisering.</p></li>
+</ol>
+
+<p>4. Samenvattend: subjectiviteit als openheid op transcendentie</p>
+
+<p>Over de besproken traditie heen tekenen zich enkele lijnen af:</p>
+
+<ol type="a">
+<li><p>Van innerlijkheid naar relationaliteit. Descartes en Kant benadrukken de zekerheids- en structuurfunctie van het subject.</p></li>
+<li><p>Fenomenologie en existentialisme (Husserl, Heidegger, Merleau-Ponty, Sartre) laten zien dat subjectiviteit <em>altijd al</em> gericht is op wereld en anderen. Bij Marcel, Jaspers en Levinas wordt subjectiviteit radicaal relationeel en responsief.</p></li>
+<li><p>Transcendentie verschuift van metafysisch object naar existentiële en ethische dimensie. Bij Descartes en (ten dele) Kant gaat het vooral om God, ziel en wereld als metafysische of grensbegrippen. Bij Kierkegaard en Jaspers wordt transcendentie existentieel: het Absolute of de Transzendenz verschijnt in de innerlijke spanning van het bestaan. Bij Marcel en Levinas wordt transcendentie vooral persoonlijk en ethisch: de rol van de Ander en van de religieuze dimensie van verantwoordelijkheid.</p></li>
+<li><p>Subjectiviteit en transcendentie zijn wederzijds afhankelijk. Zonder enige vorm van transcendentie zou subjectiviteit opgesloten raken in zichzelf (solipsisme, relativisme).</p></li>
+</ol>
+
+<p>Zonder subjectiviteit wordt transcendentie onervaarbaar: het “buiten” wordt slechts denkbaar in de spanning van een bewustzijn dat zich op iets anders richt.We zouden daarom kunnen zeggen: subjectiviteit is de vorm waarin transcendentie zich laat gelden, en transcendentie is datgene waardoor subjectiviteit niet tot zichzelf gereduceerd kan worden. In de moderne en hedendaagse filosofie wordt dit spel van nabijheid en afstand, van immanentie en overstijging, steeds opnieuw doordacht – en vormt het een kernprobleem voor wie wil begrijpen wat het betekent mens te zijn.</p>
+
+<p>Literatuur</p>
+
+<p>Immanuel Kant, <em>Kritik der reinen Vernunft</em> (Riga: Johann Friedrich Hartknoch, 1781/1787).</p>
+
+<p>Edmund Husserl, <em>Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie. Erstes Buch</em> (Halle a.d.S.: Max Niemeyer, 1913).</p>
+
+<p>René Descartes, <em>Meditationes de prima philosophia</em> (1641), in moderne edities vaak opgenomen met de tekst “<em>cogito, ergo sum</em>” als eerste principe van zijn filosofie.</p>
+
+<p>Søren Kierkegaard, <em>Afsluttende uvidenskabelige Efterskrift</em> (<em>Concluding Unscientific Postscript</em>, 1846), waar het motto “subjectiviteit is waarheid” een centrale rol speelt.</p>
+
+<p>Martin Heidegger, <em>Sein und Zeit</em> (Tübingen: Niemeyer, 1927).</p>
+
+<p>Karl Jaspers, <em>Existenzphilosophie</em> (1938) / <em>Philosophy of Existence</em>, trans. R.F. Grabau (Philadelphia: University of Pennsylvania Press, 1971).</p>
+
+<p>Gabriel Marcel, <em>Être et avoir</em> (Paris: Aubier, 1935) en latere essays over “concrete filosofie” en christelijk existentialisme.</p>
+
+<p>Jean-Paul Sartre, <em>L’Être et le Néant. Essai d’ontologie phénoménologique</em> (Paris: Gallimard, 1943).</p>
+
+<p>Maurice Merleau-Ponty, <em>Phénoménologie de la perception</em> (Paris: Gallimard, 1945).</p>
+
+<p>Emmanuel Levinas, <em>Totalité et Infini. Essai sur l’extériorité</em> (’s-Gravenhage: Martinus Nijhoff, 1961).</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a> · <a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 7 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

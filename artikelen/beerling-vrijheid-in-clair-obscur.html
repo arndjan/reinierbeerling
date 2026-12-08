@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vrijheid in clair-obscur — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a class="actief" aria-current="page" href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Vrijheid in clair-obscur<span class="ondertitel">R.F. Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</span></h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 18 secties</summary><ol><li><a href="#s1">Samenvatting</a></li><li><a href="#s2">1. Inleiding: vrijheid als onoplosbaar probleem</a></li><li><a href="#s3">2. Het clair-obscur als methode: taal, tegenstelling en dialectiek</a></li><li><a href="#s4">3. Voor-moderne vrijheid: orde, zelfbeheersing en bestemming</a></li><li><a href="#s5">4. Rousseau: van 'vrij geboren' naar 'tot vrijheid geboren'</a></li><li><a href="#s6">5. Lichamelijkheid: de onderste grens van de vrijheid</a></li><li><a href="#s7">6. Cultuur en samenleving: de bovenste grens van de vrijheid</a></li><li><a href="#s8">7. Wil, causaliteit en verantwoordelijkheid: van Hobbes en Spinoza tot Kant</a></li><li><a href="#s9">8. Nietzsche, Freud en de onttroning van het autonome subject</a></li><li><a href="#s10">9. Existentialisme: van radicale keuze naar gesitueerde vrijheid</a></li><li><a href="#s11">10. Vrijheid en de behoefte aan leiding: Fromm en de sociale psychologie</a></li><li><a href="#s12">11. Politieke vrijheid: Berlin, Arendt en vrijheid als niet-dominantie</a></li><li><a href="#s13">12. Adorno, Marcuse en de kritiek op geadministreerde vrijheid</a></li><li><a href="#s14">13. Handelen, dwang en de paradox van het moeten beslissen</a></li><li><a href="#s15">14. Beerlings eigen positie: conditionele vrijheid zonder metafysische garantie</a></li><li><a href="#s16">15. Kritische beoordeling</a></li><li><a href="#s17">16. Conclusie: vrijheid als riskante praktijk</a></li><li><a href="#s18">Bibliografie</a></li></ol></details>
+
+<p><em>Een wijsgerig-sociologische confrontatie met klassieke, moderne en twintigste-eeuwse vrijheidsbegrippen</em></p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Samenvatting</h2>
+<p>Dit hoofdstuk reconstrueert en beoordeelt het vrijheidsdenken van de wijsgerig socioloog <span class="naam">R.F. Beerling</span> aan de hand van zijn tekst 'Vrijheid in clair obscur'. Beerlings uitgangspunt is dat vrijheid niet als een helder, onmiddellijk gegeven kan worden behandeld. Zij verschijnt steeds in een veld van tegenkrachten: lichamelijkheid en cultuur, noodzakelijkheid en keuze, oorzaak en reden, individuele zelfbepaling en sociale dwang. Juist deze dubbelzinnigheid verklaart het beeld van het clair-obscur. De mens is volgens Beerling niet eenvoudig vrij geboren, maar hoogstens tot vrijheid geboren; hij treft zichzelf lichamelijk, historisch en maatschappelijk reeds bepaald aan en moet binnen die gegevenheden handelingsruimte veroveren. Het artikel plaatst deze positie in een lange traditie, van <span class="naam">Plato</span>, <span class="naam">Aristoteles</span> en <span class="naam">Augustinus</span> via <span class="naam">Hobbes</span>, <span class="naam">Spinoza</span>, <span class="naam">Rousseau</span>, <span class="naam">Kant</span> en <span class="naam">Hegel</span> tot <span class="naam">Kierkegaard</span>, <span class="naam">Nietzsche</span>, <span class="naam">Freud</span>, <span class="naam">Sartre</span>, <span class="naam">Merleau-Ponty</span>, <span class="naam">Fromm</span>, <span class="naam">Arendt</span>, Berlin, <span class="naam">Adorno</span>, <span class="naam">Marcuse</span> en latere theorieen van vrijheid als niet-dominantie. Bijzondere aandacht gaat uit naar Beerlings verschuiving van zijn vroege kritiek op Sartres radicale keuzevrijheid naar een sterk aan Merleau-Ponty verwante opvatting van gesitueerde, belichaamde en sociaal ingekaderde vrijheid. De centrale these luidt dat Beerling een vorm van conditionele of dialectische vrijheid verdedigt: vrijheid is geen absoluut vermogen naast de causale wereld, maar een normatief en praktisch verschijnsel dat slechts bestaat binnen voorwaarden die haar tegelijk mogelijk maken en begrenzen. De kracht van deze visie ligt in haar weerstand tegen zowel voluntaristisch illusionisme als reductionistisch determinisme; haar zwakte is dat zij de positieve institutionele voorwaarden van vrijheid minder systematisch uitwerkt dan bijvoorbeeld Hegel, Arendt en de republikeinse traditie.</p>
+
+<p><em>Trefwoorden: R.F. Beerling; vrijheid; vrije wil; wijsgerige sociologie; Merleau-Ponty; Rousseau; Kant; Hegel; Sartre; Adorno; politieke vrijheid</em></p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">1. Inleiding: vrijheid als onoplosbaar probleem</h2>
+<p>R.F. Beerling opent 'Vrijheid in clair obscur' met een programmatische uitspraak: filosofie is een vraag-en-antwoordspel zonder vaste regels, en het probleem van de vrijheid behoort tot de kwesties die nooit definitief 'genezen' uit de filosofie kunnen worden ontslagen.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> Die formulering is meer dan een stilistische inleiding. Zij bevat de methode van het gehele essay. Beerling wil de vrijheid niet definiëren alsof men een object met vaste eigenschappen voor zich heeft. Hij onderzoekt veeleer de begripsvelden waarin vrijheid verschijnt, de grenzen waarop zij stuit en de paradoxen die ontstaan zodra men haar verabsoluteert. De titel is daarom precies gekozen. Vrijheid staat niet in het volle licht, maar evenmin in totale duisternis. Zij wordt zichtbaar in een wisselwerking van licht en schaduw, mogelijkheid en onmogelijkheid, activiteit en passiviteit.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> R.F. Beerling, 'Vrijheid in clair obscur', door de gebruiker verstrekte tekst, p. 1. Beerling stelt daar dat het vrijheidsprobleem nooit tot definitief aanvaardbare resultaten heeft geleid en daarom steeds opnieuw moet worden doordacht.</aside>
+<p>De hier gebruikte tekst bevat geen volledige bibliografische herkomstvermelding. Daarom wordt in de noten naar de paginering van de aangeleverde versie verwezen. Een interne verwijzing naar Jonathan Millers <em>The Body in Question</em> uit 1978 maakt in elk geval duidelijk dat de tekst niet vóór dat jaar kan zijn geschreven.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> Dat plaatst het essay vermoedelijk in de laatste fase van Beerlings oeuvre. Beerling was sinds 1958 hoogleraar wijsgerige sociologie in Leiden en werd in 1973 emeritus; zijn werk bewoog zich voortdurend op de grens van filosofische antropologie, sociologie, cultuurkritiek en geschiedenisfilosofie.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Beerling, 'Vrijheid in clair obscur', p. 3, met verwijzing naar Jonathan Miller, The Body in Question (1978). De aangeleverde tekst vermeldt zelf geen tijdschrift, bundel, jaar of paginering van een oorspronkelijke publicatie.</aside>
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Zie de auteursgegevens bij de Digitale Bibliotheek voor de Nederlandse Letteren (DBNL), lemma R.F. Beerling; daarnaast R.F. Beerling, Wijsgerig-sociologische verkenningen, 2 dln. (Zeist/Arnhem: De Haan/Van Loghum Slaterus, 1964-1965).</aside>
+<p>Het late vrijheidsessay krijgt extra reliëf wanneer men het naast eerdere publicaties legt. In 1947 bekritiseerde Beerling Sartres existentialisme omdat diens vrijheid te absoluut en te weinig maatschappelijk bepaald zou zijn. Sartre, zo stelde hij toen, opereerde met een vrijheidsbegrip dat vreemd was aan de maatschappelijke realiteit.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a> In zijn uitvoerige Merleau-Ponty-studie van 1963 formuleerde Beerling daarentegen een opvatting die opvallend dicht bij 'Vrijheid in clair obscur' ligt: er bestaat geen vrijheid in abstracto; vrijheid veronderstelt een wereld, een medemens en een situatie, en is veeleer risico, uitdaging en doen dan een bezit.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a> Het late essay kan daarom worden gelezen als de rijpe uitwerking van een probleem dat Beerling meer dan dertig jaar heeft begeleid.</p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> R.F. Beerling, 'Existentialisme en humanisme', De Nieuwe Stem 2 (1947), 102-110, vooral 109-110, waar hij Sartres vrijheid 'vreemd aan de maatschappelijke realiteit' noemt.</aside>
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> R.F. Beerling, 'Maurice Merleau-Ponty', De Gids 126 (1963), 391-407, vooral 401-405. Beerling karakteriseert vrijheid daar als gesitueerd, wereldgebonden, riskant en onvoltooibaar.</aside>
+<p>De centrale vraag van dit artikel luidt: welke conceptie van vrijheid ligt in 'Vrijheid in clair obscur' besloten, hoe verhoudt zij zich tot de grote posities uit de geschiedenis van het vrijheidsdenken, en wat is haar betekenis voor Beerlings wijsgerige sociologie? De te verdedigen these is dat Beerling een <em>conditionele vrijheid</em> denkt. De mens is nooit absoluut vrij, maar evenmin volledig tot object gereduceerd. Vrijheid ontstaat in het spanningsveld tussen gegeven voorwaarden en de mogelijkheid om zich handelend tot die voorwaarden te verhouden. Daarmee staat Beerling dichter bij Merleau-Ponty, Hegel en Adorno dan bij Sartres vroege radicale vrijheidsontologie, maar hij deelt met Kant de overtuiging dat moreel handelen zonder een praktisch vrijheidsmoment ondenkbaar wordt. Zijn positie is daardoor tegelijk fenomenologisch, antropologisch, sociologisch en ethisch.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">2. Het clair-obscur als methode: taal, tegenstelling en dialectiek</h2>
+<p>Beerling begint niet bij een metafysische theorie van de wil, maar bij de taal. Hij inventariseert samenstellingen met 'vrij' en wijst erop dat sommige woorden maatschappelijke instituties betreffen - vrijhandel, vrijgeleide, vrijwaring - terwijl andere personen kwalificeren - vrijdenker, vrijmetselaar, vrijbuiter.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> Deze taalkundige omweg is filosofisch relevant. Zij maakt zichtbaar dat vrijheid zowel een eigenschap van handelingsruimten als een predicaat van personen kan zijn. De moderne neiging om vrijheid uitsluitend in het innerlijk van een autonoom subject te lokaliseren, is daarmee bij voorbaat verdacht. Vrijheid is in het gewone taalgebruik al relationeel en institutioneel.</p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Beerling, 'Vrijheid in clair obscur', p. 1.</aside>
+<p>Vervolgens benadert Beerling vrijheid via haar tegendelen: noodzakelijkheid, dwang, afhankelijkheid, bepaaldheid, horigheid, knechtschap en vervreemding. Maar juist daar ontstaat een eerste probleem. Deze begrippen zijn niet synoniem. Noodzakelijkheid is niet hetzelfde als fysieke dwang, afhankelijkheid niet hetzelfde als slavernij, en sociale bepaaldheid niet hetzelfde als volledige onvrijheid. Vrijheid kan dus niet eenvoudig worden gedefinieerd als de negatie van één homogene klasse van onvrijheden. In hedendaagse termen: zij is een 'clusterbegrip' waarvan de betekenis verandert met het type belemmering, het type handelingssubject en het doel waarop handelen is gericht.</p>
+
+<p>Deze gedachte kan worden verbonden met Gerald MacCallums bekende analyse van vrijheid als een triadische relatie: een actor X is vrij van beperking Y om handeling of toestand Z te realiseren.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> MacCallums formule verscheen in 1967 en biedt een analytische precisering van een probleem dat Beerling op zijn eigen essayistische wijze onderzoekt. De vraag 'is de mens vrij?' is te grof. Men moet telkens vragen: wie is vrij, waarvan, waartoe, binnen welke lichamelijke, juridische, sociale en culturele voorwaarden? Op dit punt is Beerlings taalanalyse verrassend modern.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Gerald C. MacCallum Jr., 'Negative and Positive Freedom', Philosophical Review 76, nr. 3 (1967): 312-334.</aside>
+<p>Toch blijft zijn methode niet analytisch in enge zin. De titel 'clair-obscur' verwijst naar een dialectische manier van denken. Beerling wantrouwt alternatieven die elkaar uitsluiten: vrijheid óf noodzakelijkheid, subject óf wereld, innerlijkheid óf uitwendigheid. Zijn eerdere interpretatie van Merleau-Ponty laat zien hoe fundamenteel dit motief voor hem was. Tegenover filosofieën die het Absolute, de Idee of een transcendentaal subject als Archimedisch punt zoeken, waardeert Beerling een denken dat in de 'tussensferen' blijft en tegenstellingen in een gemeenschappelijk veld opneemt.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> Vrijheid is daarom niet de opheffing van alle bepaaldheid, maar een bepaalde verhouding tot bepaaldheid.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Beerling, 'Maurice Merleau-Ponty', 395-407. De term 'clair-obscur' functioneert daar reeds als aanduiding van tussensferen, ambiguïteit en niet-ophefbare perspectiviteit.</aside>
+<p>Dat verklaart ook de aforistische slotstellingen van het essay. 'Vrijheid is het risico der vrijheid'; 'vrijheid is altijd sociaal ingekaderd'; 'keuzevrijheid hebben is niet hetzelfde als vrij kunnen kiezen'.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a> Deze formuleringen zijn geen losse paradoxen. Zij vatten een consequente grondgedachte samen: vrijheid kan niet bestaan zonder grenzen, alternatieven, anderen en omstandigheden. Een vrijheid die niets tegenover zich vindt, zou leeg zijn; een volledig door dwang beheerste situatie laat daarentegen geen vrijheid over. Het verschijnsel bestaat precies tussen die twee uitersten.</p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Beerling, 'Vrijheid in clair obscur', p. 8, stellingen aan het slot.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">3. Voor-moderne vrijheid: orde, zelfbeheersing en bestemming</h2>
+<p>Beerling benadrukt dat de moderne antropologische vernauwing van het vrijheidsbegrip historisch niet vanzelfsprekend is. In klassieke, religieuze en metafysische tradities werd vrijheid verstaan binnen een natuur- of wereldorde. De mens gold niet als absoluut oorsprongspunt, maar als wezen dat zich vrij kon verhouden tot iets wat hem voorafging: het goede, de logos, de natuur, het goddelijke of de zedewet.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a> Deze historische observatie is belangrijk, omdat zij de moderne gelijkstelling van vrijheid met onbelemmerde keuze relativeert.</p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Beerling, 'Vrijheid in clair obscur', pp. 1-2.</aside>
+<p>Bij Plato heeft vrijheid vooral de vorm van zelfbeheersing. De rechtvaardige ziel is niet degene die iedere begeerte volgt, maar degene waarin rede, moed en verlangen in een juiste orde staan. Wie door zijn passies wordt geregeerd, is in een pregnante zin slaaf van zichzelf.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a> Vrijheid is hier dus niet 'doen wat men wil', maar het vermogen om te willen overeenkomstig een normatieve orde van het goede. Beerlings verwijzing naar vrijwillige onderschikking sluit bij dit klassieke schema aan: het paradoxale element is dat onderwerping aan het goede juist als bevrijding kan gelden.</p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Plato, Republiek, boek IV; zie voor de klassieke relatie tussen vrijheid en zelfbeheersing ook de moderne reconstructie in de literatuur over antieke theorieën van vrijheid.</aside>
+<p>Aristoteles verschuift het accent van de metafysische orde naar handelen, deliberatie en verantwoordelijkheid. In boek III van de <em>Nicomachische Ethiek</em> onderscheidt hij vrijwillige en onvrijwillige handelingen. Vrijwillig is een handeling wanneer haar oorsprong in de actor ligt en de actor kennis heeft van de relevante omstandigheden. Deliberatie heeft betrekking op wat 'in onze macht' ligt; men beraadslaagt niet over het onmogelijke.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a> Beerlings latere voorbeelden - wandelen, de Mont Blanc beklimmen, een drenkeling redden - staan duidelijk in deze aristotelische traditie. Vrijheid veronderstelt een reëel veld van uitvoerbare mogelijkheden.</p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Aristoteles, Nicomachische Ethiek III.1-5, met name 1109b30-1113b14.</aside>
+<p>In het christelijke denken krijgt de wil een nieuwe zelfstandigheid. Vooral Augustinus maakt de wil tot locus van verantwoordelijkheid. De mens kan uiterlijk worden verhinderd, maar zijn instemming, zijn <em>voluntas</em>, blijft voor de morele beoordeling beslissend. Tegelijk wordt de wil door zonde en gewoonte innerlijk verdeeld; ware vrijheid vereist een bevrijding van de wil tot het goede.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> Daarmee verschijnt een spanning die bij Beerling in geseculariseerde vorm terugkeert: vrijheid is enerzijds de voorwaarde van verantwoordelijkheid, anderzijds nooit eenvoudig identiek met spontane begeerte. De vraag is niet alleen of iemand kan kiezen, maar ook of het zelf dat kiest over zichzelf beschikt.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Augustinus, De libero arbitrio, vooral boek II-III; zie ook De civitate Dei V.9-10 voor de relatie tussen goddelijke voorkennis en menselijke wil.</aside>
+<p>Deze klassieke en christelijke tradities maken duidelijk waarom Beerling zich verzet tegen de gedachte dat vrijheid een zuiver negatieve leegte is. Zij koppelen vrijheid aan vorming, rede, deugd, genade of bestemming. Voor de moderne lezer ligt daarin het gevaar van heteronomie: wie bepaalt wat het 'ware' goede is? Maar Beerling ziet ook het omgekeerde gevaar. Wanneer iedere objectieve norm wordt losgelaten, dreigt vrijheid te verschralen tot willekeur. Zijn essay blijft daarom voortdurend zoeken naar een positie tussen normatieve overbelasting en voluntaristische leegte.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">4. Rousseau: van 'vrij geboren' naar 'tot vrijheid geboren'</h2>
+<p>De scherpste historische interventie in Beerlings essay betreft Rousseau. De openingszin van <em>Du contrat social</em> - de mens wordt vrij geboren en ligt overal in ketenen - is voor Beerling geen evidente antropologische waarheid. Het eerste wat over de geboorte kan worden gezegd, is juist dat niemand vrij is om niet geboren te worden.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a> De overgang van het biologische feit van de geboorte naar een normatief recht op vrijheid is daarom geen logische gevolgtrekking. Er springt, zoals Beerling schrijft, een normatieve 'vonk' over van feit naar waarde.</p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Beerling, 'Vrijheid in clair obscur', p. 2.</aside>
+<p>Daarmee ontkent Beerling Rousseau niet eenvoudig. Hij herinterpreteert hem. De redelijke betekenis van 'vrij geboren' is volgens hem dat de mens <em>tot vrijheid</em> geboren wordt. Vrijheid is niet een compleet bezit dat bij de geboorte aanwezig is, maar een bestemming, opgave of norm die pas in de ontwikkeling van het leven betekenis krijgt.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a> Deze correctie is filosofisch vruchtbaar. Zij voorkomt zowel een biologiserend naturalisme - alsof vrijheid genetisch als eigenschap aanwezig zou zijn - als een naïef natuurrechtelijk essentialisme.</p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Ibid., pp. 2-3.</aside>
+<p>Rousseau zelf is complexer dan de beroemde openingszin suggereert. In het <em>Sociaal contract</em> onderscheidt hij natuurlijke, burgerlijke en morele vrijheid. De natuurlijke vrijheid is de onbeperkte aanspraak van het individu in de natuurtoestand; de burgerlijke vrijheid ontstaat onder de wet; morele vrijheid bestaat in gehoorzaamheid aan een wet die men zichzelf voorschrijft.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a> Juist deze laatste formule heeft een beslissende invloed op Kant. Bovendien is Rousseaus vrijheid sociaal-paradoxaal: de burger is vrij wanneer hij participeert in de algemene wil, maar kan daarom ook, in de beruchte formulering, 'gedwongen worden vrij te zijn'. Dezelfde dialectiek die Beerling interesseert - vrijheid die organisatie, wet en beperking nodig heeft - ligt dus reeds in Rousseaus politieke theorie.</p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Jean-Jacques Rousseau, Du contrat social I.1, I.7 en I.8. Zie voor het onderscheid natuurlijke, burgerlijke en morele vrijheid ook Frederick Neuhouser, Foundations of Hegel's Social Theory (Cambridge, MA: Harvard University Press, 2000), in de bespreking van Rousseaus invloed op de Duitse idealisten.</aside>
+<p>Toch verschilt Beerling van Rousseau in historische toon. Rousseau reconstrueert de maatschappelijke vervreemding van een oorspronkelijke onafhankelijkheid en zoekt een politieke vorm waarin vrijheid opnieuw kan worden verwerkelijkt. Beerling wantrouwt juist het verhaal van oorsprong en herstel. Voor hem is de mens nooit in een transparante vrijheidsstaat begonnen. Lichamelijkheid, afhankelijkheid, taal en cultuur zijn geen latere ketenen om een oorspronkelijk vrij subject, maar voorwaarden van elk menselijk bestaan. In die zin vervangt Beerling het rousseauistische verliesmodel door een model van voortdurende conditionering en gedeeltelijke verwerving.</p>
+
+<p>Deze verschuiving sluit aan bij Beerlings eerdere belangstelling voor vervreemding. In 1961 beschreef hij vervreemding als een normatief relatiebegrip dat steeds verwijst naar een veronderstelde toestand van herwinning, verzoening of vrijheid.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a> Het vrijheidsessay radicaliseert de scepsis tegenover zo'n herstelverhaal. Er is geen 'ware' oorspronkelijke vrijheid waarnaar de mens eenvoudig kan terugkeren. Vrijheid is een toekomstgerichte eis binnen een bestaan dat van meet af aan door niet-gekozen voorwaarden wordt gevormd.</p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> R.F. Beerling, 'Vervreemding', De Gids 124 (1961), vanaf p. 2, waar vervreemding als normatief relatiebegrip wordt verbonden met zelfbepaling, verzoening en vrijheid.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">5. Lichamelijkheid: de onderste grens van de vrijheid</h2>
+<p>Het meest eigenzinnige gedeelte van 'Vrijheid in clair obscur' is Beerlings analyse van lichamelijkheid. Hij noemt het belichaamd-zijn de fundamenteelste gegevenheid waarmee vrijheid rekening moet houden. De mens heeft zijn lichaam niet ontworpen, kiest zijn genetische constitutie niet en heeft slechts beperkte controle over organische processen. Vrijheid kan daarom alleen worden gepostuleerd tegen een bodem van 'onvoorwaardelijke voorwaardelijkheid'.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a> De formulering is paradoxaal maar helder: wat wij ook kiezen, het kiezen zelf rust op een lichamelijk leven dat niet gekozen is.</p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Beerling, 'Vrijheid in clair obscur', p. 3.</aside>
+<p>Beerling citeert <span class="naam">Paul Ricoeur</span>, die in <em>Le volontaire et l'involontaire</em> het lichaam analyseert als het eerste, niet-voortgebrachte en onvrijwillige gegeven van het bestaan.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a> Ricoeurs project is juist gericht op de wederkerigheid van vrijwilligheid en onvrijwilligheid. Willen is nooit zuivere soevereiniteit; het grijpt in op motieven, vermogens en een lichamelijkheid die het niet zelf heeft voortgebracht. Beerlings these dat hij het lichaam niet simpelweg 'heeft' maar ook 'is', past in dezelfde fenomenologische traditie.</p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Paul Ricoeur, Le volontaire et l'involontaire (Parijs: Aubier, 1950); Engelse vertaling: Freedom and Nature: The Voluntary and the Involuntary, vert. Erazim V. Kohák (Evanston: Northwestern University Press, 1966). Beerling verwijst in de aangeleverde tekst naar een editie uit 1960.</aside>
+<p>Nog sterker is de verwantschap met Merleau-Ponty. In de <em>Phénoménologie de la perception</em> wordt het lichaam niet behandeld als een object tussen objecten, maar als ons primaire vermogen om een wereld te bewonen. Vrijheid is daarom nooit ongesitueerd. De mogelijkheden die een persoon ervaart, zijn reeds gevormd door lichaam, gewoonten, geschiedenis en sociale wereld. Toch zijn zij niet volledig gesloten: juist binnen de situatie kan een nieuwe betekenis of richting worden ingezet.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a> Beerling had deze gedachte in 1963 expliciet overgenomen. Hij schreef toen dat vrijheid geen absoluut fundament heeft, maar alleen in een 'veld' bestaat; zij is een overschrijding van het gegeven die nooit onvoorwaardelijk wordt.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Maurice Merleau-Ponty, Phénoménologie de la perception (Parijs: Gallimard, 1945), slothoofdstuk 'La liberté'; Engelse vertaling: Phenomenology of Perception, vert. Donald A. Landes (Londen/New York: Routledge, 2012).</aside>
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Beerling, 'Maurice Merleau-Ponty', 401-405; Beerling verwijst onder meer naar Phénoménologie de la perception, p. 501.</aside>
+<p>Ook <span class="naam">Helmuth Plessners</span> filosofische antropologie helpt Beerlings positie te verhelderen. Plessner onderscheidt de mens als lichaam dat hij is en lichaam dat hij heeft. Door zijn 'excentrische positionaliteit' kan de mens zich tot zijn eigen lichamelijkheid verhouden zonder haar ooit achter zich te laten.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a> Vrijheid betekent vanuit dit perspectief geen ontsnapping uit het lichaam, maar het vermogen afstand te nemen binnen een onophefbare belichaming. Hoewel Beerling in het aangeleverde essay Plessner niet noemt, past de gedachte goed bij zijn bredere antropologische oriëntatie en bij zijn langdurige waardering voor Plessner.</p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Helmuth Plessner, Die Stufen des Organischen und der Mensch (Berlijn/Leipzig: De Gruyter, 1928), in het bijzonder de analyse van excentrische positionaliteit en de dubbele verhouding van de mens tot zijn lichaam.</aside>
+<p>De vergelijking met Hobbes maakt het verschil tussen lichamelijke beperking en politieke onvrijheid zichtbaar. Hobbes definieert vrijheid in <em>Leviathan</em> als afwezigheid van uiterlijke belemmeringen. Wanneer iemand door ziekte niet kan lopen, ontbreekt volgens Hobbes niet zijn vrijheid maar zijn vermogen; onvrijheid ontstaat wanneer muren, ketenen of andere externe obstakels hem verhinderen te doen wat hij wil.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a> Beerling is minder terminologisch scherp in deze negatieve zin. Voor hem is lichamelijkheid wél een grens van vrijheid, ook wanneer geen andere actor dwang uitoefent. Daarmee gebruikt hij 'vrijheid' ruimer dan Hobbes en later Berlin: niet alleen als sociale niet-inmenging, maar als de werkelijke speelruimte van belichaamd handelen.</p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Thomas Hobbes, Leviathan, hfdst. XXI, 'Of the Liberty of Subjects'. Hobbes definieert vrijheid als afwezigheid van externe belemmeringen en onderscheidt gebrek aan vrijheid van gebrek aan vermogen.</aside>
+<p>Dat ruimere begrip heeft een belangrijk gevolg. Vrijheid wordt gradueel. Wie door ziekte, ouderdom of handicap bepaalde mogelijkheden verliest, is niet daarom politiek onderdrukt, maar zijn concrete handelingsruimte verandert wel. Een adequate theorie moet dus onderscheid maken tussen <em>vrijheid</em>, <em>vermogen</em> en <em>macht</em> zonder ze volledig van elkaar los te koppelen. Beerlings lichamelijke analyse anticipeert op latere benaderingen waarin niet alleen formele rechten, maar ook feitelijke handelingsbekwaamheden of 'capabilities' van belang zijn.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Vergelijk Amartya Sen, Development as Freedom (New York: Knopf, 1999), waar reële vermogens en kansen centraal staan in de beoordeling van vrijheid.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">6. Cultuur en samenleving: de bovenste grens van de vrijheid</h2>
+<p>Tegenover de lichamelijkheid als 'ondergrens' plaatst Beerling de cultuur als 'bovengrens'. De mens is van nature een cultuurwezen: hij leeft in taal, normen, instituties, gewoonten en symbolische ordeningen die hem voorafgaan. Geen individu kiest de taal waarin het leert denken, de familie waarin het opgroeit, de historische periode waarin het leeft of de basisstructuur van de maatschappij waarin het wordt gesocialiseerd. Toch zijn precies die structuren ook de middelen waarmee vrijheid kan worden uitgeoefend. Dit is de sociologische kern van Beerlings vrijheidsbegrip.</p>
+
+<p>Hier raakt Beerling aan Hegel. In de <em>Grundlinien der Philosophie des Rechts</em> is vrijheid geen private innerlijkheid, maar iets dat objectief moet worden in recht, eigendom, moraliteit en vooral <em>Sittlichkeit</em>: familie, burgerlijke maatschappij en staat. Hegels 'vrije wil die de vrije wil wil' wordt pas werkelijk in sociale instituties.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a> De wet is dus niet noodzakelijk de vijand van vrijheid; zij kan de vorm zijn waarin individuele vrijheid duurzaam en wederkerig wordt. Beerlings stelling dat vrijheid moet worden georganiseerd om gegarandeerd te worden, klinkt hier uitgesproken hegeliaans.</p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> G.W.F. Hegel, Elements of the Philosophy of Right, §§ 4-7, 27 en 29; zie ook Frederick Neuhouser, Foundations of Hegel's Social Theory: Actualizing Freedom (Cambridge, MA: Harvard University Press, 2000).</aside>
+<p>Maar Beerling wantrouwt Hegels verzoenende tendens. In zijn essay verwijst hij juist naar het hoofdstuk over 'absolute vrijheid en terreur' uit de <em>Phänomenologie des Geistes</em>.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a> Hegels analyse van de Franse Revolutie laat zien dat een abstracte vrijheid die alle bestaande instituties als verdacht beschouwt kan omslaan in vernietiging. Wanneer alleen de zuivere algemene wil telt, verschijnt elke concrete bepaaldheid als verraad en wordt de guillotine de paradoxale uitkomst van absolute emancipatie. Beerling gebruikt dit als waarschuwing tegen elke poging vrijheid zonder institutionele en historische bemiddeling te denken.</p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> G.W.F. Hegel, Phenomenology of Spirit, sectie VI.B.III, 'Absolute Freedom and Terror'. Beerling verwijst expliciet naar dit hoofdstuk in 'Vrijheid in clair obscur', p. 4.</aside>
+<p><span class="naam">Marx</span> neemt Hegels inzicht in objectieve vrijheid over, maar verplaatst het naar de materiële maatschappelijke verhoudingen. Juridische vrijheid kan formeel bestaan terwijl economische afhankelijkheid de feitelijke handelingsruimte beperkt. In <em>Das Kapital</em> onderscheidt Marx het rijk van de noodzakelijkheid, waarin arbeid door materiële behoeften wordt bepaald, van een rijk van vrijheid dat pas daar begint waar die noodzaak wordt teruggedrongen.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a> Beerling deelt het vermoeden dat vrijheid ongelijk 'gerantsoeneerd' is over groepen en individuen. Hij is echter sceptischer over de verwachting dat de maatschappelijke ontwikkeling een kwalitatieve sprong naar een vrij rijk kan garanderen.</p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Karl Marx, Capital, vol. III, hfdst. 48, waar het 'rijk van de vrijheid' wordt onderscheiden van het rijk van de materiële noodzakelijkheid.</aside>
+<p>Adorno levert de meest directe twintigste-eeuwse parallel. Beerling citeert hem met de gedachte dat hele tijdperken en samenlevingen zowel het begrip als de zaak van vrijheid ontbeerden.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a> In <em>Negative Dialektik</em> bekritiseert Adorno de kantiaanse voorstelling van een zuiver autonome wil omdat het individu maatschappelijk en psychologisch is gemedieerd. Vrijheid en onvrijheid zijn volgens hem geen geïsoleerde eigenschappen van het subject, maar afgeleiden van een maatschappelijke totaliteit die macht over individuen uitoefent.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a> Beerlings uitspraak dat vrijheid 'altijd sociaal ingekaderd' en ongelijk verdeeld is, staat zeer dicht bij deze diagnose.</p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Beerling, 'Vrijheid in clair obscur', p. 4, met een citaat uit Adorno over historische perioden waarin zowel begrip als zaak van vrijheid ontbraken.</aside>
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Theodor W. Adorno, Negative Dialectics, vert. E.B. Ashton (New York: Continuum, 1973), deel III, model 'Freedom'; idem, History and Freedom: Lectures 1964-1965, vert. Rodney Livingstone (Cambridge: Polity, 2006).</aside>
+<p>Toch is er ook verschil. Adorno verbindt onvrijheid systematisch met kapitalistische ruilverhoudingen, arbeidsdeling en maatschappelijke totalisering. Beerling formuleert algemener en antropologischer. Voor hem is sociale dwang niet uitsluitend een historisch defect dat in een andere productiewijze kan verdwijnen; samenleving als zodanig brengt verplichting, rolverwachting en begrenzing mee. Juist daarom kan hij stellen dat de samenleving tegelijk de enige plaats en de enige belemmering van vrijheid is.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a> Deze stelling is sterk omdat zij institutionele bemiddeling serieus neemt, maar zij dreigt historisch specifieke vormen van overheersing te nivelleren wanneer 'sociale dwang' te algemeen wordt opgevat.</p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Beerling, 'Vrijheid in clair obscur', p. 8.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">7. Wil, causaliteit en verantwoordelijkheid: van Hobbes en Spinoza tot Kant</h2>
+<p>Na lichamelijkheid en cultuur komt Beerling bij de klassieke vraag van de vrije wil. Hij begint sceptisch. Iemand zegt: ik deed dit omdat ik het wilde. Maar waarom wilde hij dit? Zijn karakter, aanleg, voorkeuren en motieven zijn niet door hemzelf uit het niets gemaakt. Wie de verklaring terugvolgt, belandt in een regressie van oorzaken en omstandigheden die aan het actuele besluit voorafgaan.<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a> Het subjectieve gevoel van vrijheid kan die regressie niet eenvoudig stoppen.</p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> Ibid., p. 5.</aside>
+<p>Hobbes biedt een vroeg compatibilistisch antwoord. Voor hem is vrijheid niet het ontbreken van causaliteit, maar het ontbreken van externe belemmering. Een handeling kan volledig veroorzaakt zijn door verlangens en toch vrij heten zolang de actor kan doen wat hij wil. De uitdrukking 'vrije wil' is voor Hobbes misleidend; vrij is de persoon die niet wordt tegengehouden.<a class="ref" href="#noot-32" id="ref-32" aria-label="noot 32"><sup>32</sup></a> Beerlings praktische analyse van dwang sluit hier gedeeltelijk bij aan. De gevangene of ter dood veroordeelde kan nog bewegen en handelen, maar niet overeenkomstig een werkelijk alternatief dat hij zelf kan kiezen.</p>
+
+<aside class="kant" id="noot-32"><a class="nr" href="#ref-32" aria-label="terug naar de tekst">32</a> Hobbes, Leviathan, hfdst. XXI; zie ook zijn debat met Bramhall over liberty and necessity.</aside>
+<p>Spinoza gaat verder. In zijn metafysica bestaat niets contingent: alles volgt noodzakelijk uit de goddelijke of natuurlijke orde. De traditionele vrije wil is daarom een illusie die voortkomt uit bewustzijn van onze verlangens en onwetendheid van hun oorzaken. Toch verdwijnt vrijheid niet geheel. Vrijer is degene die vanuit adequate kennis en uit de noodzaak van zijn eigen rationele natuur handelt in plaats van passief door inadequate affecten te worden meegesleept.<a class="ref" href="#noot-33" id="ref-33" aria-label="noot 33"><sup>33</sup></a> Vrijheid wordt zo begrip van noodzakelijkheid en vergroting van actieve zelfbepaling binnen die noodzakelijkheid.</p>
+
+<aside class="kant" id="noot-33"><a class="nr" href="#ref-33" aria-label="terug naar de tekst">33</a> Baruch Spinoza, Ethica I, prop. 29 en 33; IV, Appendix; V, prop. 42. Voor Spinoza is de traditionele vrije wil een illusie, terwijl vrijheid als actieve redelijkheid en adequate kennis gradueel mogelijk blijft.</aside>
+<p>Beerling is geen spinozist. Hij wil het onderscheid tussen oorzaak en reden behouden. Oorzaken behoren tot een waarnemers- en onderzoekerstaal; redenen, doeleinden en middelen tot de taal van deelnemers die elkaar om rechtvaardigingen kunnen vragen.<a class="ref" href="#noot-34" id="ref-34" aria-label="noot 34"><sup>34</sup></a> Een natuurverschijnsel 'geeft' geen reden en kan niet worden overtuigd. Een actor kan redenen aanvoeren, verbergen, herzien of verwerpen. Daarmee verdedigt Beerling een eigen niveau van handelingsverklaring dat niet zonder meer in natuurcausaliteit opgaat.</p>
+
+<aside class="kant" id="noot-34"><a class="nr" href="#ref-34" aria-label="terug naar de tekst">34</a> Beerling, 'Vrijheid in clair obscur', pp. 5-6.</aside>
+<p>Die onderscheiding heeft een bekende parallel in de moderne handelingstheorie. <span class="naam">Donald Davidson</span> verdedigde in 1963 weliswaar dat redenen ook oorzaken van handelingen kunnen zijn, maar hield tegelijk vast aan het verschil tussen een handeling begrijpen vanuit overtuigingen en verlangens en een louter fysische beschrijving ervan.<a class="ref" href="#noot-35" id="ref-35" aria-label="noot 35"><sup>35</sup></a> Beerlings tegenstelling is scherper: hij scheidt deelnemerstaal en onderzoekerstaal. Toch is zijn diepste punt vergelijkbaar: verklaren waarom iemand handelt is niet hetzelfde als het meten van een fysisch proces, omdat handelingen een intentionele structuur hebben.</p>
+
+<aside class="kant" id="noot-35"><a class="nr" href="#ref-35" aria-label="terug naar de tekst">35</a> Donald Davidson, 'Actions, Reasons, and Causes', Journal of Philosophy 60, nr. 23 (1963): 685-700.</aside>
+<p>Kant formuleert het probleem op een andere laag. In de wereld van verschijnselen moet elke gebeurtenis, ook menselijk gedrag, causaal worden gedacht. Maar in de praktische rede moet de actor zichzelf tegelijk onder de idee van vrijheid begrijpen. Anders zouden verplichting, toerekening en morele verantwoordelijkheid hun zin verliezen.<a class="ref" href="#noot-36" id="ref-36" aria-label="noot 36"><sup>36</sup></a> Vrijheid is bij Kant bovendien autonomie: niet wetteloosheid, maar zelfwetgeving van de rationele wil. De positieve vrijheid bestaat juist in gebondenheid aan een wet die de rede zichzelf geeft.<a class="ref" href="#noot-37" id="ref-37" aria-label="noot 37"><sup>37</sup></a></p>
+
+<aside class="kant" id="noot-36"><a class="nr" href="#ref-36" aria-label="terug naar de tekst">36</a> Immanuel Kant, Kritik der praktischen Vernunft, Ak. 5:29-33; in Practical Philosophy, vert. en red. Mary J. Gregor (Cambridge: Cambridge University Press, 1996).</aside>
+<aside class="kant" id="noot-37"><a class="nr" href="#ref-37" aria-label="terug naar de tekst">37</a> Immanuel Kant, Grundlegung zur Metaphysik der Sitten, Ak. 4:440 en 4:446-448. Autonomie is bij Kant de eigenschap van de wil zichzelf de universele morele wet te geven.</aside>
+<p>Beerlings positie vertoont hier een opmerkelijke verwantschap. Aan het eind van zijn essay stelt hij dat de ethische vrijheidswil moet handelen alsof het metafysische determinisme haar niet aanging; anders zou moreel protest tegen Auschwitz, Hiroshima en Vietnam zijn grond verliezen.<a class="ref" href="#noot-38" id="ref-38" aria-label="noot 38"><sup>38</sup></a> Dat 'alsof' heeft een kantiaanse structuur. Beerling pretendeert niet theoretisch te bewijzen dat de wil buiten de causale orde staat. Hij stelt dat de praktijk van verantwoordelijkheid een vrijheidsperspectief vereist. Anders dan Kant fundeert hij dat perspectief echter niet in een transcendentaal onderscheid tussen fenomenale en noumenale werkelijkheid. Het blijft een riskante praktische inzet binnen dezelfde wereld.</p>
+
+<aside class="kant" id="noot-38"><a class="nr" href="#ref-38" aria-label="terug naar de tekst">38</a> Beerling, 'Vrijheid in clair obscur', p. 8. De verwijzingen naar Auschwitz, Hiroshima en Vietnam markeren de ethisch-politieke inzet van zijn praktische vrijheidsbegrip.</aside>
+<p>Juist hier ligt ook een zwakte. Beerling zegt dat causaliteit geen lacunes toelaat en zich over vrijheid uitstrekt zonder haar teniet te doen, omdat het feit dat alles veroorzaakt is niet betekent dat vooraf vaststaat <em>hoe</em> het veroorzaakt wordt.<a class="ref" href="#noot-39" id="ref-39" aria-label="noot 39"><sup>39</sup></a> Dat argument is niet geheel overtuigend. Indeterminisme is op zichzelf nog geen vrijheid: een toevallige gebeurtenis is niet daarom een vrije handeling. Om vrijheid te redden is een theorie nodig van actor-zijn, redengevoeligheid of zelfbepaling, niet slechts de ontkenning dat causale processen volledig voorspelbaar zijn. Beerlings sterkste argument ligt daarom minder in de metafysica dan in zijn analyse van redenen, alternatieven en verantwoordelijkheid.</p>
+
+<aside class="kant" id="noot-39"><a class="nr" href="#ref-39" aria-label="terug naar de tekst">39</a> Ibid., p. 7.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">8. Nietzsche, Freud en de onttroning van het autonome subject</h2>
+<p>De moderne kritiek op de vrije wil wordt radicaler bij Nietzsche en Freud. Nietzsche beschouwt de traditionele vrije wil vaak als een uitvinding die schuld en straf mogelijk maakt. Het subject wordt achteraf als soevereine oorzaak van zijn daden geconstrueerd, terwijl handelen voortkomt uit een veelheid van driften, affecten en machtsverhoudingen.<a class="ref" href="#noot-40" id="ref-40" aria-label="noot 40"><sup>40</sup></a> Zijn kritiek richt zich vooral op de behoefte aan een causa sui: het idee dat de actor zichzelf als eerste oorzaak zou kunnen voortbrengen. Dat is precies het punt waarop Beerling eveneens drukt wanneer hij zegt dat hij zichzelf niet uit zichzelf heeft.</p>
+
+<aside class="kant" id="noot-40"><a class="nr" href="#ref-40" aria-label="terug naar de tekst">40</a> Friedrich Nietzsche, Beyond Good and Evil, §§ 19 en 21; On the Genealogy of Morality II, vooral de analyse van verantwoordelijkheid, belofte en schuld.</aside>
+<p>Toch laat Nietzsche niet eenvoudig een fatalisme achter. Zelfvorming, belofte, discipline en het vermogen een stijl aan het eigen karakter te geven spelen in zijn werk een belangrijke rol. Vrijheid is minder een metafysisch vermogen tot onverklaarbare keuze dan een verworven kracht van zelfordening. Daarmee ontstaat opnieuw de gedachte dat vrijheid gradueel en historisch gevormd is, niet een identiek bezit van elk subject vanaf de geboorte.</p>
+
+<p>Freud ondermijnt de transparantie van de wil vanuit de psychoanalyse. Handelingen kunnen mede worden gemotiveerd door onbewuste wensen, afweer en verdrongen conflicten. Het ego is, in zijn beroemde formulering, geen heer in eigen huis. In <em>Das Unbehagen in der Kultur</em> beschrijft Freud bovendien beschaving als tegelijk noodzakelijk en vrijheidsbeperkend: individuele vrijheid is geen geschenk van de beschaving; de culturele orde ontstaat juist door beteugeling en regulering van driften.<a class="ref" href="#noot-41" id="ref-41" aria-label="noot 41"><sup>41</sup></a> Dat lijkt sterk op Beerlings idee van cultuur als bovengrens én voorwaarde van vrijheid.</p>
+
+<aside class="kant" id="noot-41"><a class="nr" href="#ref-41" aria-label="terug naar de tekst">41</a> Sigmund Freud, Civilization and Its Discontents, Standard Edition XXI (Londen: Hogarth Press, 1961), vooral hfdst. III, over de spanning tussen individuele vrijheid en culturele orde.</aside>
+<p>Het verschil is dat Beerling het begrip verantwoordelijkheid niet psychologisch laat oplossen. Dat motieven, karakter en aanleg oorzaken hebben, betekent voor hem niet dat het onderscheid tussen handelen en ondergaan verdwijnt. De actor wordt gevormd, maar is ook degene die redenen kan wegen en zich tot zijn situatie kan verhouden. Zijn vrijheid is dus geen transparante soevereiniteit, maar evenmin een fictie die door psychologie of sociologie volledig ontmaskerd kan worden.</p>
+
+<p>In dit opzicht kan Beerlings vrijheidsbegrip worden opgevat als een antwoord op de 'meesters van het wantrouwen'. De ontdekking van sociale, economische, lichamelijke en onbewuste bepaaldheid vernietigt de vrijheid niet, maar ontneemt haar de status van absoluut beginpunt. Vrijheid verhuist van de oorsprong van het handelen naar de wijze waarop een reeds gevormde actor met zijn motieven, redenen en omstandigheden omgaat. Het zelf is, zoals Beerling in een van zijn slotstellingen zegt, niet eenvoudig 'maar wordt'.<a class="ref" href="#noot-42" id="ref-42" aria-label="noot 42"><sup>42</sup></a></p>
+
+<aside class="kant" id="noot-42"><a class="nr" href="#ref-42" aria-label="terug naar de tekst">42</a> Beerling, 'Vrijheid in clair obscur', p. 8.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">9. Existentialisme: van radicale keuze naar gesitueerde vrijheid</h2>
+<p>Geen vergelijking is voor Beerling zo belangrijk als die met het existentialisme. Sartres vroege filosofie radicaliseert de vrijheid. Omdat het bewustzijn geen ding met vaste essentie is, overschrijdt het voortdurend wat het feitelijk is. De mens is 'veroordeeld tot vrijheid': zelfs weigeren te kiezen is een wijze van kiezen, en geen gegeven natuur kan volledig bepalen wat iemand van zichzelf maakt.<a class="ref" href="#noot-43" id="ref-43" aria-label="noot 43"><sup>43</sup></a> In deze ontologische zin gaat vrijheid aan concrete morele of politieke rechten vooraf.</p>
+
+<aside class="kant" id="noot-43"><a class="nr" href="#ref-43" aria-label="terug naar de tekst">43</a> Jean-Paul Sartre, Being and Nothingness, vert. Hazel E. Barnes (New York: Washington Square Press, 1956), deel IV; idem, Existentialism Is a Humanism, vert. Carol Macomber (New Haven: Yale University Press, 2007 [1946]).</aside>
+<p>Beerling reageerde hier al in 1947 kritisch op. Hij zag de existentiële nadruk op verantwoordelijkheid als indrukwekkend, maar vond Sartres vrijheid maatschappelijk onwerkelijk. Mensen bestaan niet in een leegte; hun projecten zijn door tijdperk, cultuur, klasse, lichaam en concrete mogelijkheden gevormd. Bovendien zag Beerling een spanning tussen Sartres afwijzing van objectieve normen en diens humanistische aanspraken.<a class="ref" href="#noot-44" id="ref-44" aria-label="noot 44"><sup>44</sup></a> De vroege kritiek voorspelt de latere positie: vrijheid zonder veld en zonder normatieve weerstand wordt abstract.</p>
+
+<aside class="kant" id="noot-44"><a class="nr" href="#ref-44" aria-label="terug naar de tekst">44</a> Beerling, 'Existentialisme en humanisme', 102-110, vooral 108-110.</aside>
+<p>Kierkegaard, de gezamenlijke voorganger van veel existentialisten, biedt een ander accent. In <em>Begrebet Angest</em> is angst de duizeling van de vrijheid: de mens ervaart niet slechts één bepaald gevaar, maar de mogelijkheid om te kunnen. Vrijheid verschijnt als mogelijkheid die het individu tegelijk aantrekt en beangstigt.<a class="ref" href="#noot-45" id="ref-45" aria-label="noot 45"><sup>45</sup></a> Beerlings beeld van afgrond en duizeling vertoont hiermee duidelijke resonanties. Ook bij hem is vrijheid geen comfortabel bezit, maar een riskante verhouding tot mogelijkheden waarvan de uitkomst niet vooraf verzekerd is.</p>
+
+<aside class="kant" id="noot-45"><a class="nr" href="#ref-45" aria-label="terug naar de tekst">45</a> Søren Kierkegaard, The Concept of Anxiety, vert. Reidar Thomte en Albert B. Anderson (Princeton: Princeton University Press, 1980), over angst als 'duizeling' van de vrijheid.</aside>
+<p><span class="naam">Simone de Beauvoir</span> corrigeert de abstractie van radicale keuze vanuit de ambiguïteit van het menselijke bestaan. Vrijheid is niet alleen spontane transcendentie, maar moet zich realiseren in een wereld die door andere vrijheden en door materiële beperkingen wordt gevormd. Een vrijheid die de vrijheid van anderen ontkent, ondermijnt haar eigen betekenis.<a class="ref" href="#noot-46" id="ref-46" aria-label="noot 46"><sup>46</sup></a> De Beauvoir brengt daardoor ethiek en situatie dichter bij elkaar dan Sartres vroege ontologie.</p>
+
+<aside class="kant" id="noot-46"><a class="nr" href="#ref-46" aria-label="terug naar de tekst">46</a> Simone de Beauvoir, The Ethics of Ambiguity, vert. Bernard Frechtman (New York: Citadel Press, 1948).</aside>
+<p>Merleau-Ponty is echter de beslissende verwant. Zijn laatste hoofdstuk van de <em>Phénoménologie de la perception</em> verwerpt zowel absoluut determinisme als absolute vrijheid. De mens kiest niet vanuit nergens. Sociale positie, verleden, lichaam en gewoonten geven een stijl en waarschijnlijkheidsveld aan zijn mogelijkheden; tegelijk krijgt dat verleden slechts betekenis doordat de actor het opneemt, bevestigt of transformeert.<a class="ref" href="#noot-47" id="ref-47" aria-label="noot 47"><sup>47</sup></a> Vrijheid is een 'reprise', een hervatting en herneming van het gegeven.</p>
+
+<aside class="kant" id="noot-47"><a class="nr" href="#ref-47" aria-label="terug naar de tekst">47</a> Merleau-Ponty, Phenomenology of Perception, slothoofdstuk 'Freedom'.</aside>
+<p>Beerling had deze positie in 1963 bijna programmatisch samengevat: een absolute gronding van vrijheid verandert haar in een chimère of terreur; er is geen vrijheid zonder veld; vrijheid is risico, uitdaging en doen.<a class="ref" href="#noot-48" id="ref-48" aria-label="noot 48"><sup>48</sup></a> De titel 'Vrijheid in clair obscur' kan daarom worden gelezen als een late variatie op zijn Merleau-Ponty-interpretatie. Het clair-obscur is precies het halflicht van een bestaan waarin feitelijkheid en ontwerp, lichaam en bewustzijn, verleden en toekomst, ik en wereld niet tot één pool kunnen worden gereduceerd.</p>
+
+<aside class="kant" id="noot-48"><a class="nr" href="#ref-48" aria-label="terug naar de tekst">48</a> Beerling, 'Maurice Merleau-Ponty', 401-405.</aside>
+<p>Ook Sartre zelf schoof later in deze richting. Onder invloed van marxisme en zijn reflectie op sociale omstandigheden sprak hij steeds nadrukkelijker over 'vrijheid-in-situatie': de mens is een geconditioneerd sociaal wezen dat zijn conditionering niet simpelweg herhaalt.<a class="ref" href="#noot-49" id="ref-49" aria-label="noot 49"><sup>49</sup></a> De afstand tussen de latere Sartre en Beerling is daarom kleiner dan hun tegenstelling in 1947 doet vermoeden. Maar Beerling blijft sceptischer over elke ontologische verheffing van vrijheid tot het wezen van het bewustzijn. Voor hem is vrijheid niet de definitie van mens-zijn, maar een fragiele mogelijkheid binnen mens-zijn.</p>
+
+<aside class="kant" id="noot-49"><a class="nr" href="#ref-49" aria-label="terug naar de tekst">49</a> Zie Sartres latere verschuiving naar sociaal-historisch gesitueerde vrijheid, onder meer in Search for a Method en latere interviews; vergelijk ook de algemene literatuur over existentialisme en situatie.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">10. Vrijheid en de behoefte aan leiding: Fromm en de sociale psychologie</h2>
+<p>Een van de meest prikkelende vragen in Beerlings essay luidt of mensen werkelijk zo sterk naar vrijheid verlangen als moderne ideologieën veronderstellen. Misschien, suggereert hij, is de behoefte aan gehoorzaamheid, leiding en geborgenheid minstens zo elementair. Historisch gezien is vrijheid uiterst breekbaar; samenlevingen hebben veel vaker hiërarchie, afhankelijkheid en onderwerping gekend dan institutioneel beschermde individuele autonomie.<a class="ref" href="#noot-50" id="ref-50" aria-label="noot 50"><sup>50</sup></a></p>
+
+<aside class="kant" id="noot-50"><a class="nr" href="#ref-50" aria-label="terug naar de tekst">50</a> Beerling, 'Vrijheid in clair obscur', p. 4.</aside>
+<p>Hier dringt de vergelijking met Erich Fromms <em>Escape from Freedom</em> zich op. Fromm analyseert de ambivalentie van de moderne bevrijding uit traditionele banden. De moderne mens wint negatieve vrijheid - losmaking van vaste standen, religieuze autoriteiten en traditionele gemeenschappen - maar kan tegelijk eenzaamheid, machteloosheid en angst ervaren. Autoritarisme, destructiviteit en conformisme functioneren dan als mechanismen om aan de last van zelfstandigheid te ontsnappen.<a class="ref" href="#noot-51" id="ref-51" aria-label="noot 51"><sup>51</sup></a> Beerlings vraag 'welke behoefte zetelt dieper, die aan vrijheid of die aan leiding?' ligt opvallend dicht bij Fromms sociaal-psychologische probleemstelling.</p>
+
+<aside class="kant" id="noot-51"><a class="nr" href="#ref-51" aria-label="terug naar de tekst">51</a> Erich Fromm, Escape from Freedom (New York: Farrar &amp; Rinehart, 1941), vooral hfdst. I-III en V.</aside>
+<p>Het verschil zit in de verklaring. Fromm verbindt de vlucht uit de vrijheid met specifieke sociaal-economische en psychologische processen in de moderniteit, waaronder de ontwikkeling van het kapitalistische individu en de aantrekkingskracht van autoritaire bewegingen. Beerling formuleert algemener en sceptischer. Hij vraagt zich af of de moderne vrijheidscultus wellicht de menselijke behoefte aan ordening structureel onderschat. Zijn formulering kan daardoor conservatiever lijken, maar zij is vooral bedoeld als kritiek op antropologisch zelfbedrog.</p>
+
+<p><span class="naam">Arnold Gehlens</span> institutietheorie biedt een aanvullend perspectief. Instituties ontlasten de mens doordat zij handelingspatronen stabiliseren en niet iedere situatie opnieuw tot een open keuzeprobleem maken.<a class="ref" href="#noot-52" id="ref-52" aria-label="noot 52"><sup>52</sup></a> Een wereld waarin werkelijk alles voortdurend gekozen moest worden, zou ondraaglijk zijn. Deze gedachte ondersteunt Beerlings paradox dat vrijheid niet samenvalt met 'alles voor het kiezen hebben'. Een stabiele achtergrond van vanzelfsprekendheden en verplichtingen kan juist de voorwaarde zijn voor betekenisvolle keuze op de punten waar iets werkelijk op het spel staat.</p>
+
+<aside class="kant" id="noot-52"><a class="nr" href="#ref-52" aria-label="terug naar de tekst">52</a> Arnold Gehlen, Der Mensch: Seine Natur und seine Stellung in der Welt (Berlijn: Junker und Dünnhaupt, 1940); zijn latere institutietheorie werkt de ontlastende functie van gestabiliseerde handelingspatronen verder uit.</aside>
+<p>Daarmee krijgt Beerlings sociologische intuïtie een dubbele richting. Sociale ordening kan onderdrukken, maar ook ontlasten; vrijheid kan bevrijden, maar ook belasten. Een theorie die slechts één zijde ziet, wordt ideologisch. Het clair-obscur is hier niet alleen metaforiek, maar een sociologische these over moderniteit: emancipatie en afhankelijkheid, individualisering en conformisme, keuzeruimte en keuzedwang kunnen tegelijk toenemen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">11. Politieke vrijheid: Berlin, Arendt en vrijheid als niet-dominantie</h2>
+<p>Beerlings essay is primair filosofisch-antropologisch, maar zijn stelling dat vrijheid sociaal wordt georganiseerd roept onmiddellijk politieke vragen op. <span class="naam">Isaiah Berlins</span> klassieke onderscheid tussen negatieve en positieve vrijheid biedt een eerste ordening. Negatieve vrijheid vraagt naar het gebied waarin iemand zonder inmenging van anderen kan handelen; positieve vrijheid naar zelfbestuur, autonomie of de macht daadwerkelijk meester van het eigen leven te zijn.<a class="ref" href="#noot-53" id="ref-53" aria-label="noot 53"><sup>53</sup></a></p>
+
+<aside class="kant" id="noot-53"><a class="nr" href="#ref-53" aria-label="terug naar de tekst">53</a> Isaiah Berlin, 'Two Concepts of Liberty', in Liberty, red. Henry Hardy (Oxford: Oxford University Press, 2002 [1958]), 166-217 in deze editie; paginering verschilt per uitgave.</aside>
+<p>Beerling past niet netjes in een van beide categorieën. Zijn analyse van dwang en de ter dood veroordeelde sluit aan bij negatieve vrijheid: fysieke en sociale belemmeringen kunnen de handelingsruimte feitelijk sluiten. Maar zijn aandacht voor zelfvorming, lichamelijke mogelijkheid, normatieve verantwoordelijkheid en de vraag of iemand <em>vrij kan kiezen</em> gaat verder dan niet-inmenging. Tegelijk deelt hij Berlins wantrouwen tegenover verabsolutering van positieve vrijheid. Zodra een staat of beweging beweert te weten wat iemands 'ware' vrijheid is, kan dwang als bevrijding worden gelegitimeerd.</p>
+
+<p>MacCallums triadische model maakt zichtbaar waarom Beerlings positie rijker is dan de tweedeling. Men moet telkens specificeren welke actor van welke beperking vrij is om wat te doen of te worden.<a class="ref" href="#noot-54" id="ref-54" aria-label="noot 54"><sup>54</sup></a> Beerlings voorbeelden laten bovendien zien dat er verschillende soorten beperkingen bestaan: fysieke onmogelijkheid, institutionele dwang, morele verplichting, culturele conditionering en psychische dispositie. Een volwassen vrijheidstheorie moet die niveaus onderscheiden zonder ze te isoleren.</p>
+
+<aside class="kant" id="noot-54"><a class="nr" href="#ref-54" aria-label="terug naar de tekst">54</a> MacCallum, 'Negative and Positive Freedom', 312-334.</aside>
+<p>Hannah Arendt verschuift het accent van keuze naar handelen. Voor haar is politieke vrijheid niet primair een innerlijke wil of een beschermd privédomein, maar het vermogen in een publieke ruimte iets nieuws te beginnen samen met anderen. Vrijheid verschijnt in <em>action</em>, in initiatief, pluraliteit en nataliteit.<a class="ref" href="#noot-55" id="ref-55" aria-label="noot 55"><sup>55</sup></a> Dit sluit sterk aan bij Beerlings opvatting dat vrijheid geen roerloze idee is maar in beweging wordt gezet wanneer mensen ernaar handelen. Het verschil is dat Arendt veel positiever is over het publieke verschijnen van vrijheid. Beerling benadrukt de zeldzaamheid en kwetsbaarheid ervan; Arendt zoekt de institutionele en politieke ruimte waarin vrijheid juist kan verschijnen.</p>
+
+<aside class="kant" id="noot-55"><a class="nr" href="#ref-55" aria-label="terug naar de tekst">55</a> Hannah Arendt, 'What Is Freedom?', in Between Past and Future (New York: Penguin, 2006 [1961]); idem, The Human Condition, 2e ed. (Chicago: University of Chicago Press, 1998 [1958]), vooral het deel over action.</aside>
+<p>De republikeinse theorie van vrijheid als <em>non-domination</em>, vooral uitgewerkt door <span class="naam">Philip Pettit</span>, biedt nog een relevante aanvulling. Iemand kan formeel niet gehinderd worden en toch onvrij zijn wanneer hij afhankelijk is van een ander die willekeurig kan ingrijpen. De slaaf met een welwillende meester blijft onvrij, ook als die meester feitelijk weinig interfereert.<a class="ref" href="#noot-56" id="ref-56" aria-label="noot 56"><sup>56</sup></a> Beerlings nadruk op horigheid, afhankelijkheid en sociaal ongelijk gerantsoeneerde vrijheid wijst in dezelfde richting. Zijn sociale vrijheid is niet alleen de afwezigheid van actuele dwang, maar vereist ook een structuur waarin handelingsruimte niet van willekeurige macht afhankelijk is.</p>
+
+<aside class="kant" id="noot-56"><a class="nr" href="#ref-56" aria-label="terug naar de tekst">56</a> Philip Pettit, Republicanism: A Theory of Freedom and Government (Oxford: Oxford University Press, 1997), hfdst. 1-2.</aside>
+<p>Vanuit dit perspectief kan Beerlings bewering dat de samenleving zowel de enige plaats als de enige belemmering van vrijheid is worden aangescherpt. Niet 'de samenleving' als zodanig is de tegenpool van vrijheid. Sommige instituties produceren afhankelijkheid, andere beperken juist willekeurige macht; sommige regels sluiten mogelijkheden, andere maken duurzame wederkerige vrijheid mogelijk. De sociologische vraag moet daarom luiden welke institutionele vormen vrijheid beschermen, verdelen of frustreren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">12. Adorno, Marcuse en de kritiek op geadministreerde vrijheid</h2>
+<p>Beerlings verwijzing naar Adorno is niet toevallig. De Frankfurter Schule problematiseert juist de moderne situatie waarin formele vrijheid kan samengaan met sterke maatschappelijke integratie. Individuen beschikken over juridische rechten en consumptiekeuzes, maar hun behoeften, voorkeuren en levensvormen worden mede geproduceerd door economische en culturele systemen. De vraag verschuift dan van 'mag ik kiezen?' naar 'hoe is het veld van mijn keuzes gevormd?'</p>
+
+<p>In <em>Negative Dialectics</em> stelt Adorno dat het abstract autonome subject de werkelijke sociale bemiddeling miskent. Het individu is geen transcendentale kern die eerst bestaat en daarna de samenleving betreedt; het wordt door sociale verhoudingen gevormd. Toch is kritiek op onvrijheid alleen mogelijk wanneer het bestaande niet als volledig noodzakelijk wordt aanvaard. Adorno houdt daarom aan vrijheid vast als een nog niet gerealiseerde mogelijkheid die zich negatief aftekent tegen lijden en dwang.<a class="ref" href="#noot-57" id="ref-57" aria-label="noot 57"><sup>57</sup></a> Dat lijkt sterk op Beerlings beeld van vrijheid als licht waartegen feiten donker afsteken.</p>
+
+<aside class="kant" id="noot-57"><a class="nr" href="#ref-57" aria-label="terug naar de tekst">57</a> Adorno, Negative Dialectics, deel III, model 'Freedom'; Fabian Freyenhagen, Adorno's Practical Philosophy: Living Less Wrongly (Cambridge: Cambridge University Press, 2013).</aside>
+<p>Marcuse radicaliseert deze diagnose in <em>One-Dimensional Man</em>. Geavanceerde industriële samenlevingen kunnen oppositie absorberen door behoeften, genoegens en taal te integreren in een systeem van productie en consumptie. De burger ervaart keuze, maar de maatschappelijke horizon waarbinnen gekozen wordt is versmald.<a class="ref" href="#noot-58" id="ref-58" aria-label="noot 58"><sup>58</sup></a> Beerlings onderscheid tussen keuzevrijheid en vrij kunnen kiezen krijgt hier een concreet maatschappijkritisch karakter. Veel opties hebben is niet hetzelfde als beschikken over alternatieven die werkelijk een andere levensrichting openen.</p>
+
+<aside class="kant" id="noot-58"><a class="nr" href="#ref-58" aria-label="terug naar de tekst">58</a> Herbert Marcuse, One-Dimensional Man (Boston: Beacon Press, 1964), vooral hfdst. 1 en de analyse van 'false needs' en geïntegreerde oppositie.</aside>
+<p>Toch blijft Beerling afstand houden tot revolutionaire of utopische bevrijdingsfilosofieën. In zijn werk over macht en vervreemding had hij herhaaldelijk gewaarschuwd voor lineaire vooruitgangsideologieën en voor de gedachte dat maatschappelijke tegenstellingen definitief kunnen worden opgeheven.<a class="ref" href="#noot-59" id="ref-59" aria-label="noot 59"><sup>59</sup></a> Vrijheid is voor hem geen eindtoestand na de afschaffing van vervreemding, macht of dwang. Zij blijft een marge, een risico en een taak. Daarin is zijn denken minder emancipatietheoretisch dan Marcuse, maar tegelijk minder kwetsbaar voor de teleologische verwachting van een finale bevrijding.</p>
+
+<aside class="kant" id="noot-59"><a class="nr" href="#ref-59" aria-label="terug naar de tekst">59</a> Zie R.F. Beerling, 'Macht als werkelijkheid', De Nieuwe Stem 10 (1955), en 'Vervreemding', De Gids 124 (1961), voor zijn kritiek op lineaire vooruitgang, totale verzoening en de onderschatting van macht.</aside>
+<p>De donkere keerzijde van dat realisme is een zekere deflatie van politieke hoop. Wanneer vrijheid slechts een 'uitgespaarde strook' in een overwegend dwingende geschiedenis is, dreigt sociale verandering bij voorbaat als tijdelijk en uitzonderlijk te worden gezien. Adorno's negativiteit bevat ondanks alles een concreet-utopische impuls: omdat lijden maatschappelijk geproduceerd wordt, kan het ook maatschappelijk verminderd worden. Beerling bewaart die normatieve impuls wel - vooral in zijn verwijzing naar Auschwitz, Hiroshima en Vietnam - maar werkt haar institutionele consequenties minder ver uit.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">13. Handelen, dwang en de paradox van het moeten beslissen</h2>
+<p>De meest concrete passages van Beerlings essay analyseren handelen. Ademhalen, zweten of uitglijden zijn geen handelingen in dezelfde zin als opstaan, naar de kant zwemmen of iemand proberen te redden. Handelen is doelgericht, intentioneel en aan een actor toerekenbaar.<a class="ref" href="#noot-60" id="ref-60" aria-label="noot 60"><sup>60</sup></a> Tegelijk is elk handelen belichaamd en situationeel. Men kan niet kiezen wat fysiek onmogelijk is; vrijheid beweegt binnen een veld van reële mogelijkheden.</p>
+
+<aside class="kant" id="noot-60"><a class="nr" href="#ref-60" aria-label="terug naar de tekst">60</a> Beerling, 'Vrijheid in clair obscur', pp. 6-7.</aside>
+<p>Beerlings voorbeeld van de drenkeling maakt het verschil tussen situatiedwang en dwanghandelen duidelijk. Dat een situatie mij <em>dwingt</em> mij te verhouden tot wat gebeurt, betekent nog niet dat slechts één handeling mogelijk is. Ik kan springen, hulp halen, een reddingsmiddel gebruiken of niets doen. De situatie is niet gekozen, maar de wijze waarop ik erop antwoord kan een keuze bevatten.<a class="ref" href="#noot-61" id="ref-61" aria-label="noot 61"><sup>61</sup></a> Vrijheid ligt daarmee niet vóór de situatie, maar in de respons erop.</p>
+
+<aside class="kant" id="noot-61"><a class="nr" href="#ref-61" aria-label="terug naar de tekst">61</a> Ibid., p. 7.</aside>
+<p>Dat mondt uit in de formule: 'ik moet beslissen en dat staat mij, binnen de gegeven mogelijkheden, vrij'.<a class="ref" href="#noot-62" id="ref-62" aria-label="noot 62"><sup>62</sup></a> Hier bereikt Beerlings dialectiek haar kern. Dat ik moet kiezen, heb ik vaak niet gekozen. Vrijheid verschijnt als verplichting tot bepaling wanneer meerdere reële handelingsmogelijkheden openstaan. Zodra geen alternatief overblijft - absolute fysieke dwang - krijgt vrijheid volgens Beerling 'congé'. Maar wanneer alternatieven bestaan, kan ook niet-handelen een praktisch betekenisvolle keuze worden.</p>
+
+<aside class="kant" id="noot-62"><a class="nr" href="#ref-62" aria-label="terug naar de tekst">62</a> Ibid., p. 7.</aside>
+<p>Arendt zou deze analyse aanvullen door te benadrukken dat handelen niet alleen kiezen tussen reeds gegeven opties is. Handelen kan ook nieuwe mogelijkheden openen die tevoren niet als alternatieven klaar lagen. Vrijheid is bij haar het vermogen een begin te maken.<a class="ref" href="#noot-63" id="ref-63" aria-label="noot 63"><sup>63</sup></a> Beerlings voorbeeldensfeer is defensiever: de actor treft situaties aan en antwoordt. Toch spreekt ook hij over vrijheid als 'in beweging zetten', als ontwerp en als overschrijding. Zijn theorie bevat dus een impliciete creativiteit die sterker uitgewerkt had kunnen worden.</p>
+
+<aside class="kant" id="noot-63"><a class="nr" href="#ref-63" aria-label="terug naar de tekst">63</a> Arendt, The Human Condition, vooral 175-247; vrijheid verschijnt in action als het vermogen een nieuw begin te maken.</aside>
+<p>Hetzelfde geldt voor verantwoordelijkheid. Als vrijheid alleen daar bestaat waar meerdere mogelijkheden gegeven zijn, rijst de vraag hoe wij situaties beoordelen waarin sociale omstandigheden iemands opties drastisch vernauwen zonder ze letterlijk tot één te reduceren. Armoede, intimidatie, afhankelijkheid of structurele discriminatie laten vaak formele alternatieven over, maar maken sommige daarvan praktisch bijna onbereikbaar. Hier heeft Beerlings graduele en relationele vrijheidsbegrip potentieel, maar zijn essay werkt geen systematische maatstaf uit voor zulke tussenliggende vormen van onvrijheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">14. Beerlings eigen positie: conditionele vrijheid zonder metafysische garantie</h2>
+<p>Uit de voorgaande vergelijking ontstaat een vrij scherp profiel. Beerling is geen libertariër in metafysische zin. Hij verdedigt geen wil die als onoorzakelijke eerste oorzaak buiten natuur en geschiedenis staat. Hij is evenmin een hard determinist, omdat hij de praktische werkelijkheid van redenen, alternatieven, beslissing en verantwoordelijkheid niet reduceert tot een taal van oorzaken. Zijn positie kan het best worden omschreven als <em>conditioneel compatibilisme</em> of, filosofisch rijker, als een dialectische theorie van gesitueerde vrijheid.</p>
+
+<p>Met Hobbes deelt hij het inzicht dat dwang en vrijheid op het niveau van handelen moeten worden onderscheiden; met Spinoza de afwijzing van een causa sui; met Rousseau de normatieve centraliteit van vrijheid; met Kant de gedachte dat verantwoordelijkheid een praktisch vrijheidsperspectief vereist; met Hegel de sociale en institutionele bemiddeling; met Nietzsche en Freud de kritiek op het transparante soevereine zelf; met Fromm de ambivalentie van het verlangen naar vrijheid; met Sartre de ernst van keuze en verantwoordelijkheid; met Merleau-Ponty het primaat van belichaamde situatie; met Arendt de koppeling van vrijheid aan handelen; met Berlin de waarschuwing tegen verabsolutering; en met Adorno de nadruk op sociale conditionering en de noodzaak om vrijheid tegen haar eigen ideologische zelfbeeld te keren.</p>
+
+<p>Toch valt Beerling met geen van deze auteurs samen. Kenmerkend is zijn hardnekkige weigering een enkel principe beslissend te maken. Hij wantrouwt zowel de metafysische vrijheid als het metafysische determinisme. Hij wantrouwt zowel de romantiek van de bevrijding als de berusting in gegeven macht. Hij wantrouwt zowel de verheerlijking van individuele keuze als een sociologisme dat het individu volledig tot product van structuren maakt. Het woord 'clair-obscur' benoemt daarom een methodische discipline: geen van de polen mag het hele beeld overbelichten.</p>
+
+<p>Zijn beroemdste slotstelling in het aangeleverde essay is wellicht dat vrijheid altijd sociaal is ingekaderd en ongelijk over individuen en groepen wordt gerantsoeneerd.<a class="ref" href="#noot-64" id="ref-64" aria-label="noot 64"><sup>64</sup></a> Daarmee wordt vrijheid een kernbegrip van de wijsgerige sociologie. De socioloog kan immers onderzoeken wie welke handelingsruimte bezit, hoe instituties afhankelijkheden produceren, hoe normen worden geïnternaliseerd en hoe macht alternatieven structureert. De filosoof vraagt vervolgens welke van die beperkingen als legitiem, noodzakelijk of veranderbaar moeten gelden. Vrijheid is precies het scharnier tussen descriptieve sociologie en normatieve filosofie.</p>
+
+<aside class="kant" id="noot-64"><a class="nr" href="#ref-64" aria-label="terug naar de tekst">64</a> Beerling, 'Vrijheid in clair obscur', p. 8.</aside>
+<p>Beerlings positie kan ook worden omschreven als een filosofie van de <em>marge</em>. De mens beheerst het leven niet als geheel. Geboorte, lichaam, tijd, sterfelijkheid, taal, geschiedenis en samenleving zijn grotendeels niet gekozen. Maar juist binnen die niet-gekozen wereld ontstaan marges waarin men kan antwoorden, weigeren, instemmen, hervormen, beloven, handelen en verantwoordelijkheid dragen. Het geringe van die marge maakt haar niet irrelevant. Integendeel: wanneer vrijheid schaars en breekbaar is, krijgt de bescherming ervan juist gewicht.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">15. Kritische beoordeling</h2>
+<p>De eerste grote verdienste van Beerlings essay is de kritiek op absolutisme. Zowel een volstrekt vrije wil als een volledig gesloten determinisme abstraheert van de gelaagdheid van menselijk handelen. Het lichaam is causaal en biologisch, maar wordt beleefd als mogelijkheid en grens; cultuur vormt het subject, maar wordt ook door handelende subjecten veranderd; redenen zijn ingebed in motieven en geschiedenis, maar functioneren in een normatieve ruimte waarin men elkaar om verantwoording vraagt. Beerling bewaart deze verschillende beschrijvingsniveaus zonder ze tot één taal te reduceren.</p>
+
+<p>Een tweede verdienste is de sociologisering van vrijheid zonder haar te ontmaskeren. Vrijheid is geen louter innerlijk gevoel, maar heeft te maken met objectieve verhoudingen. Een burger en een gevangene bevinden zich niet in dezelfde vrijheidssituatie, ook al kunnen beiden innerlijk besluiten nemen. Daarmee voorkomt Beerling de stoïcijnse of existentialistische verleiding om uiterlijke omstandigheden te minimaliseren. Tegelijk weigert hij de actor op te lossen in structuur. Dat evenwicht is voor een wijsgerige sociologie bijzonder vruchtbaar.</p>
+
+<p>Een derde kracht is zijn historische zelfkritiek. Vrijheid is volgens Beerling een sterk modern, cultureel geladen begrip. Dat betekent niet dat oudere samenlevingen geen enkele handelingsruimte kenden, maar wel dat de moderne norm van individuele autonomie historisch is gevormd.<a class="ref" href="#noot-65" id="ref-65" aria-label="noot 65"><sup>65</sup></a> Deze genealogische blik beschermt tegen de projectie van hedendaagse categorieën op alle tijden en culturen. Tegelijk kan zij de moderne vrijheid juist scherper zichtbaar maken als institutionele verworvenheid en niet als natuurfeit.</p>
+
+<aside class="kant" id="noot-65"><a class="nr" href="#ref-65" aria-label="terug naar de tekst">65</a> Ibid., p. 4.</aside>
+<p>Daartegenover staan minstens drie problemen. Ten eerste is Beerlings argument uit de historische zeldzaamheid van vrijheid naar de mogelijk diepere menselijke behoefte aan gehoorzaamheid te snel. Dat mensen lange tijd onder hiërarchische structuren leefden, bewijst niet dat zij die structuren prefereerden. Machtsverschillen, geweld, economische afhankelijkheid en gebrek aan alternatieven kunnen de historische prevalentie van onvrijheid minstens zo goed verklaren. Fromms analyse is hier sterker omdat zij de psychologische aantrekkingskracht van autoriteit met maatschappelijke mechanismen verbindt in plaats van haar als quasi-antropologisch gegeven te suggereren.</p>
+
+<p>Ten tweede blijft de relatie tussen causaliteit en vrijheid filosofisch onderbepaald. Beerlings onderscheid tussen oorzaken en redenen is vruchtbaar, maar de stelling dat causale bepaaldheid ruimte laat omdat niet vooraf vaststaat <em>hoe</em> iets veroorzaakt zal worden, is onvoldoende. Moderne compatibilistische theorieën zouden eerder vragen of het handelen voortkomt uit de eigen redenen en waarden van de actor, of hij gevoelig is voor redenen, en of zijn besluitvorming vrij is van bepaalde vormen van dwang en manipulatie.<a class="ref" href="#noot-66" id="ref-66" aria-label="noot 66"><sup>66</sup></a> Daarmee kan Beerlings intuïtie preciezer worden geformuleerd zonder een causale 'opening' te hoeven postuleren.</p>
+
+<aside class="kant" id="noot-66"><a class="nr" href="#ref-66" aria-label="terug naar de tekst">66</a> Vergelijk John Christman, The Politics of Persons: Individual Autonomy and Socio-historical Selves (Cambridge: Cambridge University Press, 2009), en J. David Velleman, The Possibility of Practical Reason (Oxford: Clarendon Press, 2000), voor hedendaagse analyses van autonomie en redenen.</aside>
+<p>Ten derde is Beerlings institutionele theorie van vrijheid minder ontwikkeld dan zijn diagnose van begrenzing. Hegel, Arendt, Berlin en de republikeinse traditie bieden concretere taal om verschillende institutionele vormen te beoordelen. Niet iedere begrenzing vermindert vrijheid: rechtsregels kunnen willekeur tegengaan, sociale zekerheid kan reële handelingsmogelijkheden vergroten, onderwijs kan autonomie ontwikkelen. De cruciale vraag is dus niet hoeveel regels of beperkingen bestaan, maar welke typen afhankelijkheid, macht en vermogen zij voortbrengen.</p>
+
+<p>Deze bezwaren verminderen de betekenis van het essay niet. Zij wijzen juist naar de plaats waar Beerlings denkstijl het productiefst is: niet als afgesloten theorie, maar als generator van onderscheidingen en vragen. Zijn laatste stelling dat vrijheid het denken aan het denken zet en aan het wankelen brengt, is daarom geen ontsnapping aan argumentatie maar een programmatische conclusie.<a class="ref" href="#noot-67" id="ref-67" aria-label="noot 67"><sup>67</sup></a> Vrijheid is een begrip dat filosofische zelfkritiek afdwingt omdat iedere eenvoudige definitie een deel van het verschijnsel verduistert.</p>
+
+<aside class="kant" id="noot-67"><a class="nr" href="#ref-67" aria-label="terug naar de tekst">67</a> Beerling, 'Vrijheid in clair obscur', p. 8: 'Vrijheid zet het denken aan het denken en brengt het aan het wankelen.'</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s17">16. Conclusie: vrijheid als riskante praktijk</h2>
+<p>'Vrijheid in clair obscur' kan worden gelezen als een samenvatting van Beerlings wijsgerige houding. De mens is geen absoluut soeverein subject, maar evenmin een volledig gedetermineerd object. Hij is belichaamd, historisch, cultureel en sociaal gevormd; hij leeft in causale verbanden en in instituties die hem voorafgaan. Toch ontstaat binnen die gegevenheid een ruimte van redenen, alternatieven, beslissingen en handelingen waarin verantwoordelijkheid zinvol wordt.</p>
+
+<p>In vergelijking met de traditie neemt Beerling een middenpositie in die niet eclectisch maar dialectisch is. Tegen Rousseau benadrukt hij dat de mens niet vrij maar tot vrijheid geboren wordt. Tegen Sartre stelt hij dat vrijheid zonder situatie abstract is. Tegen een puur negatieve vrijheid laat hij zien dat werkelijke mogelijkheden ertoe doen. Tegen Hegel en revolutionaire emancipatie-ideologieën waarschuwt hij dat georganiseerde vrijheid gemakkelijk in nieuwe dwang kan omslaan. Tegen determinisme houdt hij vast aan de eigen betekenis van redenen en verantwoordelijkheid. Met Merleau-Ponty deelt hij het sterkst de gedachte dat vrijheid alleen als gesitueerde overschrijding van het gegeven kan bestaan.</p>
+
+<p>Daarom is Beerlings meest overtuigende formulering niet dat de mens <em>vrij is</em>, maar dat vrijheid een praktische verhouding is die telkens moet worden verwerkelijkt. Zij is niet het licht dat alle duisternis verdrijft, maar het vermogen in een ondoorzichtige wereld onderscheid te maken, alternatieven te openen en verantwoordelijkheid op zich te nemen. Zij kan alleen bestaan bij gratie van grenzen en is juist daarom kwetsbaar.</p>
+
+<p>Voor de wijsgerige sociologie volgt daaruit een blijvende opdracht. Zij moet onderzoeken hoe de lichamelijke, culturele en institutionele voorwaarden van handelen zijn verdeeld; welke vormen van macht mogelijkheden sluiten; welke instituties autonomie mogelijk maken; en hoe individuen binnen zulke structuren toch als actoren kunnen verschijnen. Vrijheid is dan noch een natuurfeit noch een louter ideologisch woord. Zij is een historisch bevochten, sociaal georganiseerde en existentieel riskante praktijk - zichtbaar in clair-obscur.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s18">Bibliografie</h2>
+<h3>Primaire bronnen en werken van besproken auteurs</h3>
+<p>Adorno, Theodor W. <em>Negative Dialectics</em>. Vert. E.B. Ashton. New York: Continuum, 1973.</p>
+
+<p>Adorno, Theodor W. <em>History and Freedom: Lectures 1964-1965</em>. Vert. Rodney Livingstone. Cambridge: Polity, 2006.</p>
+
+<p>Arendt, Hannah. <em>Between Past and Future</em>. New York: Penguin, 2006 [1961].</p>
+
+<p>Arendt, Hannah. <em>The Human Condition</em>. 2e ed. Chicago: University of Chicago Press, 1998 [1958].</p>
+
+<p>Aristoteles. <em>Nicomachean Ethics</em>. Vert. Roger Crisp. Cambridge: Cambridge University Press, 2000.</p>
+
+<p>Augustinus. <em>On Free Choice of the Will</em>. Vert. Thomas Williams. Indianapolis: Hackett, 1993.</p>
+
+<p>Beauvoir, Simone de. <em>The Ethics of Ambiguity</em>. Vert. Bernard Frechtman. New York: Citadel Press, 1948.</p>
+
+<p>Beerling, R.F. 'Existentialisme en humanisme.' <em>De Nieuwe Stem</em> 2 (1947): 102-110.</p>
+
+<p>Beerling, R.F. 'Macht als werkelijkheid.' <em>De Nieuwe Stem</em> 10 (1955).</p>
+
+<p>Beerling, R.F. 'Vervreemding.' <em>De Gids</em> 124 (1961).</p>
+
+<p>Beerling, R.F. 'Maurice Merleau-Ponty.' <em>De Gids</em> 126 (1963): 391-407.</p>
+
+<p>Beerling, R.F. <em>Wijsgerig-sociologische verkenningen</em>. 2 dln. Zeist/Arnhem: De Haan/Van Loghum Slaterus, 1964-1965.</p>
+
+<p>Beerling, R.F. 'Profession de non-foi.' <em>De Gids</em> 141 (1978): vanaf 573.</p>
+
+<p>Beerling, R.F. 'Vrijheid in clair obscur.' Door de gebruiker verstrekte tekst, zonder volledige publicatiegegevens.</p>
+
+<p>Berlin, Isaiah. 'Two Concepts of Liberty.' In <em>Liberty</em>, red. Henry Hardy. Oxford: Oxford University Press, 2002 [1958].</p>
+
+<p>Freud, Sigmund. <em>Civilization and Its Discontents</em>. In <em>The Standard Edition of the Complete Psychological Works of Sigmund Freud</em>, vol. XXI. Londen: Hogarth Press, 1961.</p>
+
+<p>Fromm, Erich. <em>Escape from Freedom</em>. New York: Farrar &amp; Rinehart, 1941.</p>
+
+<p>Gehlen, Arnold. <em>Der Mensch: Seine Natur und seine Stellung in der Welt</em>. Berlijn: Junker und Dünnhaupt, 1940.</p>
+
+<p>Hegel, G.W.F. <em>Elements of the Philosophy of Right</em>. Red. Allen W. Wood; vert. H.B. Nisbet. Cambridge: Cambridge University Press, 1991.</p>
+
+<p>Hegel, G.W.F. <em>Phenomenology of Spirit</em>. Vert. A.V. Miller. Oxford: Oxford University Press, 1977.</p>
+
+<p>Hobbes, Thomas. <em>Leviathan</em>. Red. Richard Tuck. Cambridge: Cambridge University Press, 1991 [1651].</p>
+
+<p>Kant, Immanuel. <em>Practical Philosophy</em>. Vert. en red. Mary J. Gregor. Cambridge: Cambridge University Press, 1996.</p>
+
+<p>Kierkegaard, Søren. <em>The Concept of Anxiety</em>. Vert. Reidar Thomte en Albert B. Anderson. Princeton: Princeton University Press, 1980.</p>
+
+<p>Marcuse, Herbert. <em>One-Dimensional Man</em>. Boston: Beacon Press, 1964.</p>
+
+<p>Marx, Karl. <em>Capital: A Critique of Political Economy</em>, vol. III. Londen: Penguin/New Left Review, 1981.</p>
+
+<p>Merleau-Ponty, Maurice. <em>Phenomenology of Perception</em>. Vert. Donald A. Landes. Londen/New York: Routledge, 2012 [1945].</p>
+
+<p>Nietzsche, Friedrich. <em>Beyond Good and Evil</em>. Vert. Judith Norman. Cambridge: Cambridge University Press, 2002.</p>
+
+<p>Nietzsche, Friedrich. <em>On the Genealogy of Morality</em>. Vert. Carol Diethe. Cambridge: Cambridge University Press, 2006.</p>
+
+<p>Plessner, Helmuth. <em>Die Stufen des Organischen und der Mensch</em>. Berlijn/Leipzig: De Gruyter, 1928.</p>
+
+<p>Ricoeur, Paul. <em>Freedom and Nature: The Voluntary and the Involuntary</em>. Vert. Erazim V. Kohák. Evanston: Northwestern University Press, 1966.</p>
+
+<p>Rousseau, Jean-Jacques. <em>The Social Contract and Other Later Political Writings</em>. Red. en vert. Victor Gourevitch. Cambridge: Cambridge University Press, 1997.</p>
+
+<p>Sartre, Jean-Paul. <em>Being and Nothingness</em>. Vert. Hazel E. Barnes. New York: Washington Square Press, 1956.</p>
+
+<p>Sartre, Jean-Paul. <em>Existentialism Is a Humanism</em>. Vert. Carol Macomber. New Haven: Yale University Press, 2007 [1946].</p>
+
+<p>Spinoza, Baruch. <em>Ethics</em>. Vert. Edwin Curley. Londen: Penguin, 1996.</p>
+
+<h3>Secundaire literatuur</h3>
+<p>Carter, Ian. <em>A Measure of Freedom</em>. Oxford: Oxford University Press, 1999.</p>
+
+<p>Christman, John. <em>The Politics of Persons: Individual Autonomy and Socio-historical Selves</em>. Cambridge: Cambridge University Press, 2009.</p>
+
+<p>Davidson, Donald. 'Actions, Reasons, and Causes.' <em>Journal of Philosophy</em> 60, nr. 23 (1963): 685-700.</p>
+
+<p>Freyenhagen, Fabian. <em>Adorno's Practical Philosophy: Living Less Wrongly</em>. Cambridge: Cambridge University Press, 2013.</p>
+
+<p>Guyer, Paul. <em>Kant on Freedom, Law, and Happiness</em>. Cambridge: Cambridge University Press, 2000.</p>
+
+<p>Honneth, Axel. <em>Freedom's Right: The Social Foundations of Democratic Life</em>. Cambridge: Polity, 2014.</p>
+
+<p>MacCallum, Gerald C. Jr. 'Negative and Positive Freedom.' <em>Philosophical Review</em> 76, nr. 3 (1967): 312-334.</p>
+
+<p>Neuhouser, Frederick. <em>Foundations of Hegel's Social Theory: Actualizing Freedom</em>. Cambridge, MA: Harvard University Press, 2000.</p>
+
+<p>O'Connor, Brian. <em>Adorno's Negative Dialectic: Philosophy and the Possibility of Critical Rationality</em>. Cambridge, MA: MIT Press, 2004.</p>
+
+<p>Pettit, Philip. <em>Republicanism: A Theory of Freedom and Government</em>. Oxford: Oxford University Press, 1997.</p>
+
+<p>Pippin, Robert B. <em>Hegel's Practical Philosophy: Rational Agency as Ethical Life</em>. Cambridge: Cambridge University Press, 2008.</p>
+
+<p>Sen, Amartya. <em>Development as Freedom</em>. New York: Knopf, 1999.</p>
+
+<p>Taylor, Charles. 'What's Wrong with Negative Liberty.' In <em>The Idea of Freedom</em>, red. Alan Ryan, 175-193. Oxford: Oxford University Press, 1979.</p>
+
+<p>Velleman, J. David. <em>The Possibility of Practical Reason</em>. Oxford: Clarendon Press, 2000.</p>
+
+<p>Westphal, Merold. <em>Becoming a Self: A Reading of Kierkegaard's Concluding Unscientific Postscript</em>. West Lafayette: Purdue University Press, 1996.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a> · <a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 67 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

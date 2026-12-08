@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crisis van de mens — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a class="actief" href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span><ul><li><a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a></li><li><a class="actief" aria-current="page" href="crisis-van-de-mens-beerling.html">Crisis van de mens</a></li><li><a href="vervreemding.html">Vervreemding</a></li><li><a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a></li><li><a href="een-russisch-denker.html">Een Russisch denker</a></li><li><a href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a></li><li><a href="tekst-en-uitleg.html">Tekst en uitleg</a></li><li><a href="aforismen.html">Aforismen</a></li></ul></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#b">Wijsgerige teksten van Beerling</a></p>
+    <h1>Crisis van de mens</h1>
+    <p class="auteur">R.F. Beerling</p>
+
+<p>Men hoeft geen profeet te zijn om vast te stellen dat, wanneer de wereldgeschiedenis later opnieuw wordt ingedeeld, de scheidslijn tussen twee wezenlijk verschillende tijdperken in de eerste helft van de twintigste eeuw zal komen te liggen. Wij, die het hebben verleerd uit een aantal voorhanden, maar nooit geheel exact kenbare historische gegevens de toekomst af te leiden, voelen en weten met een stelligheid die door geen wetenschappelijke nauwkeurigheid kan worden benaderd of ontkracht, dat er iets nieuws op komst is.</p>
+
+<p>Verknochtheid aan het vroegere leidt tot pessimisme over het lot van de cultuur, die haar ondergang heet tegemoet te gaan; afkeer van het oude tot het daadkrachtige geloof dat zij op nieuwe grondslag kan worden hersteld, en dat zij in haar vroegere toestand de kiemen van haar eigen ontbinding al in zich droeg. Een tussenpositie van twijfel, afwachten en afzijdigheid nemen zij in die beseffen dat het oude niet geheel houdbaar is en het nieuwe, dat zich als integrale vernieuwing aandient, niet zonder meer aanvaardbaar.</p>
+
+<p>Wie zich enigszins terzijde stelt van wat zich in de werkelijkheid voltrekt, mist het enthousiasme van de partijgangers, maar kan tot een zuiverder scheiding en onderscheiding komen van de krachten en elementen die voor de huidige strijd om wereldbeschouwing en gemeenschapsvorming beslissend zijn. Het zijn de intellectuelen die het ‘vrij zwevende’ denken hebben leren wantrouwen, maar die te veel intellectueel geweten overhielden om zich onder de curatele van een krachtig, maar barbaars irrationalisme te stellen, zonder inmiddels tot een vaste overtuiging te zijn gekomen omtrent de rol, de macht en de taak van de rede binnen het geheel van de werkelijkheid.</p>
+
+<p>Duidelijk is dat het om beslissingen van ongewone draagwijdte gaat. Het heeft geen zin van een ‘nieuw tijdperk’ te spreken, als daarbij het geheel van de werkelijkheid niet in ogenschouw wordt genomen. Het gaat niet om de herziening van een afzonderlijk gebied – economie of politiek bijvoorbeeld – maar om de herwaardering en de samenhang van alle levenssferen tezamen. Niet de delen, maar het verband is verstoord.</p>
+
+<p>Dat geldt ook voor de mens. De fundamentele onzekerheid waarin hij verkeert, komt niet voort uit de relaties die hij met de buitenwereld onderhoudt – al slaat zij daarop terug – maar hangt ten diepste samen met een crisis van zijn zelfbewustzijn. De voorgeschiedenis van deze crisis is nog niet geschreven en onttrekt zich wellicht nog ten dele aan onze blik. In dit artikel beperken wij ons tot enkele opmerkingen die van belang kunnen zijn voor de kennis van de huidige situatie.</p>
+
+<p>Er is zoiets als een ‘moderne wereldbeschouwing’ die zich tussen middeleeuwen en twintigste eeuw ontwikkelde, verstevigde en uiteindelijk ook weer in verval raakte, voortkomend uit een bepaalde wijze waarop de mens zich van zichzelf en van zijn plaats te midden van het Zijn bewust werd. Afgezien van de vraag of deze wereldbeschouwing als een innerlijk samenhangend en harmonisch geheel te karakteriseren is – iets wat <span class="naam">Troeltsch</span> bijvoorbeeld ontkende – moet het als uiterst hachelijk worden beschouwd om één tendens binnen dit geheel boven alle andere als beslissend aan te merken.</p>
+
+<p>Toch kunnen wij, ons bij het wijsgerige denken bepalend, zonder veel vrees voor tegenspraak als een overheersend kenmerk aanwijzen het streven de mens zichtbaar te maken en te bevestigen als het ‘constitutiecentrum’ van alle werkelijkheids- en zinssferen die vroeger onafhankelijk van hem werden gedacht. Wat er in de wereld, ideëel en reëel, wordt gedacht en gedaan, vindt in het autonome menselijke denken een zelfstandig oorsprongsgebied van zodanig scheppende kracht dat de vraag naar de zin van de werkelijkheid met behulp van door dit denken zelf geactiveerde gezichtspunten even afdoende kan worden gesteld als beantwoord.</p>
+
+<p>Het eigenlijke ‘faustische’ karakter van de moderne mens en zijn cultuur mag men wellicht hierin zien: dat hij, nadat hij de wereld zoals zij zich aan de naïeve, alledaagse blik voordoet, in twijfel heeft getrokken en ‘geledigd’, krachtens het tot zelfbewustzijn gekomen denken deze wereld als het ware opnieuw schept, vormt en vult – niet alleen met ‘dingen’, werktuigen en instellingen, maar ook met zin, waarde en betekenis.</p>
+
+<p>Het cardinale probleem dat de filosofie sinds <span class="naam">Descartes</span> bezighoudt, is de relatie tussen mens en wereld, ik en werkelijkheid, subject en object – een relatie die niet zonder meer gegeven is, maar die moet worden gezocht, en wel beginnend bij de mens die, alles weglatend ‘wat ook maar het geringste vermoeden van onzekerheid toelaat’ (Descartes), in zichzelf het onbetwijfelbare aanvangspunt ontdekt van zinvol gestelde en methodisch te beantwoorden vragen. Het moderne denken vertrekt niet van de wereld om haar zin te ontwaren in een boven de wereld tronend substantieel wezensrijk; het zoekt de grondslag van de wereld niet in een transcendent-objectieve, maar in de transcendentaal-subjectieve werkelijkheid: geen werkelijkheid van ‘dingen’, maar van ‘vormen’, ‘vermogens’ en ‘functies’.</p>
+
+<p>De mens als denkend wezen is in zekere zin het draagvlak van alle werkelijkheid. Zolang hij zich als innerlijke eenheid weet te handhaven, blijft de eenheid van de werkelijkheid bewaard. Kijken wij om ons heen, dan blijkt de in de grond religieuze behoefte aan nieuwe idealen, ideeën en zekerheden in botsing te komen met een tot nihilisme aangescherpte kritische gezindheid van de moderne mens.</p>
+
+<p>Dit conflict zou zich minder ernstig laten aanzien, als de moderne mens niet zo ver was gegaan in zijn neiging alles van zichzelf afhankelijk te stellen. Die neiging lag als aanleg in het na-middeleeuwse cultuurbeginsel besloten. De geschiedenis zoals zij zich ‘in de wereld’ voltrekt en de samenleving zoals zij zich ‘in de wereld’ vertoont, maken nog niet het geheel uit van de middeleeuwse cultuur: zij zijn fragment en zondig mensenwerk. Een centraal, samenbindend en zinverlenend beginsel is daaruit niet af te lezen; het wordt eraan toegevoegd door een macht die in een andere dimensie van het Zijn zetelt. De wereld is het uitvloeisel van een bovenzinnelijke bron: niet op en uit zichzelf, maar slechts verstaanbaar in verband met wat haar te boven gaat.</p>
+
+<p>Er is dan ook geen sprake van een geschiedenis als ‘open’ proces dat door de menselijke wil zelfstandig op bepaalde doeleinden kan worden gericht; de geschiedenis is, als goddelijk heilsplan, van de aanvang af ‘gereed’. Evenmin mag de mens worden beschouwd als ‘Zijn op zichzelf’: hij heeft deel aan het Zijn voor zover God hem daarin betrekt. Dit heilsfeit wordt niet bewerkt door een rechtstreekse, onmiddellijke boodschap van God aan de enkeling, maar is gebonden aan de bemiddeling van de kerk, toegerust met objectieve genademiddelen. Het subjectieve geloof ligt hier, de goddelijke genade ginds; die afstand kan de alleenstaande mens niet overbruggen. De kerk is de brug, en de sacramenten zijn haar pijlers, die de ene oever met de andere verbinden.</p>
+
+<p>Het cardinale onderscheid tussen katholicisme en protestantisme ligt allerminst hierin dat de geloofszekerheid bij het protestantisme uit een vrije menselijke daad zou ontstaan. Het zondenpessimisme drukt met onverminderde, zelfs versterkte kracht op <span class="naam">Luthers</span> irrationele mensbeeld. De relatie God-mens is een spanningsverhouding tussen alles en niets, die in het geloof openbaar wordt; en dit geloof komt door de goddelijke genade over de mens. Luther maakt de mens niet vrij tegenover God, maar wel van het overgeleverde kerkelijke apparaat.</p>
+
+<p>Het geloof plaatst de enkeling echter niet op zichzelf, maar in de gemeenschap der gelovigen, die door de Schrift wel een normatief-objectieve, maar geen tastbaar-zinnelijke gestalte aanneemt. Toch is de individualistische inslag van de protestantse geloofsleer onmiskenbaar: God werkt onmiddellijk in de mens; het uitverkoren zijn is een persoonlijk deelachtig worden van de genade. Al is in de relatie God-mens God de enige determinant, door het aangesproken worden komt de menselijke persoon voor een opgave te staan waartegenover al het andere onbelangrijk wordt. <span class="naam">Calvijns</span> predestinatieleer radicaliseert dit religieuze individualisme ongehoord, door de activerende uitwerking van Gods soevereine wilsdaad in de enkeling.</p>
+
+<p>In het protestantisme is veel dat onverenigbaar is met de ‘moderne’ neiging om alles van de mens afhankelijk te stellen. Integendeel: de mens wordt gedacht in even volstrekte als directe afhankelijkheid van God. In Luther huist een onuitroeibaar wantrouwen tegen de menselijke rede, die volgens Thomas – al kan zij zonder genade niets uitrichten – toch in staat is de natuurwet te herkennen.</p>
+
+<p>Al volgt Calvijn Luthers strenge afwijzing van de lex naturae-gedachte niet geheel, ook bij hem is het uitvloeisel van de persoonlijke verhouding tussen God en mens geen individualisme van vrijheid, maar een individualisme van verantwoordelijkheid. En voor de kennis van het na-middeleeuwse cultuurbewustzijn is beslissend dat deze door en in het geloof gegeven verantwoordelijkheid de wereld kiest als het veld van haar getuigenis. Het calvinisme wekt in de gelovige een mate van praktische energie en sociaal-economisch elan die het conservatieve lutheranisme vreemd is; het ontplooit de wereld voor de christen als een onafzienbaar terrein waarop nog alles, tot meerdere eer Gods, te verrichten en te verbeteren valt.</p>
+
+<p>De hervorming brengt een gezuiverd en vereenvoudigd, maar tegelijk radicaler christendom: in wezen veel minder ‘modern’ en ‘anti-middeleeuws’ dan men vroeger wel meende. Het accent komt weliswaar zwaarder op de wereld te liggen, maar die wereld staat tegelijk sterker onder de nadruk van God. De aanvaarding van de wereld als het natuurlijke arbeidsveld van de gelovigen sluit een verdiepte wereldonthouding niet uit.</p>
+
+<p>Wereld en mensenleven betekenen op zichzelf niets, maar oneindig veel onder het gezichtspunt van het ‘andere’. Noch van zichzelf, noch van de wereld uit is de mens wezenlijk te verstaan. Dit neemt niet weg dat het gereinigde geloof de mens in de wereld voor een nieuwe verantwoordelijkheid stelt en dat uit zijn religieuze gezindheid nieuwe energieën toevloeien, waaruit de ingrijpende gedaanteveranderingen van de na-middeleeuwse maatschappij mede verklaarbaar zijn.</p>
+
+<p>Wanneer men aldus van ‘Weltbejahung’ door het protestantisme spreekt, geldt dit steeds met een innerlijk voorbehoud dat geheel vreemd is aan de mentaliteit van die andere grote cultuurbeweging waaruit de ‘moderne wereld’ mede geboren is: de renaissance. Beschouwt men secularisering als een hoofdkenmerk van de moderne cultuur, dan kan men beter tot de renaissance dan tot de hervorming teruggaan.</p>
+
+<p>In de renaissanceliteratuur, -antropologie en -natuurfilosofie krijgen wereld, leven, mens en natuur waarde en betekenis in zichzelf. Waar voor de middeleeuwse opvatting het tot-zichzelf-komen van de mens een proces is dat zich als het ware buiten de natuurlijke wereld om voltrekt in het bovenzinnelijke drama van ziel en God, is voor de renaissance typeernd dat de mens zichzelf tracht te verstaan op grond van individuele levenservaring, of door zich als microkosmos te confronteren met de omringende natuurorde als macrokosmos.</p>
+
+<p>Er ontstaat een metafysisch gefundeerde antropologie die het zelfbewustzijn van de mens, door de overtuiging van zijn innerlijke voorrang, oneindig verhoogt. In de renaissance breekt de voor de verdere cultuurontwikkeling zo belangrijke gedachte zich baan dat de kennis van de wereld op zelfkennis van de mens berust. De mens is in zekere zin de quintessens van het heelal, en de quintessens van de mens is de ziel: voor de renaissancistische beschouwing bij uitstek het orgaan dat de ‘resonantie’ tussen mens en kosmos bemiddelt.</p>
+
+<p>De gedachte dat de natuur los van het psychische ik kan worden beschouwd, komt slechts langzaam op. De renaissance wordt voortgedreven door een onlesbare dorst naar concrete, empirische, zinnelijk-aanschouwelijke werkelijkheid. Maar hoe is, behalve aanraking en ervaring, ook kennis van de verschijnselen mogelijk? De naar werkelijkheid hakende mens dreigt door de veelheid van het ervaringsmateriaal te worden overstelpt en ziet in dat ware algemene begrippen niet op grond van die, in zichzelf eindeloze ervaring, kunnen worden gewonnen.</p>
+
+<p>De vraag naar de samenhang van de natuur spitst zich geleidelijk toe tot de vraag naar de samenhang van de menselijke kennis. De vragen wat de natuur naar haar ‘wezen’ is en wat de afzonderlijke dingen ‘op zichzelf’ zijn, treden op de achtergrond, evenals het concrete subject dat de verschijnselen zinnelijk ervaart. Zo wijkt de esthetische natuurervaring voor de mathematische natuurbeschrijving, die in empirische aanschouwelijkheid een gevaar ziet voor de ware objectiviteit.</p>
+
+<p>Zoals de mathematische natuur de overhand krijgt over de concrete natuur, zo begint voor het moderne besef de wereld te domineren boven God. Hoezeer voor de middeleeuwse beschouwingswijze de wereld ook van raadsel, toeval en zonde doortrokken moge zijn, zij is alleen verklaarbaar uit God. Van God is de wereld afgevallen, maar dankzij de genade niet onherstelbaar.</p>
+
+<p>Door de ontdekkingen en theorieën van de wetenschap daarentegen krijgt de (natuur-)wereld een zo dwingend, innerlijk gesloten en voldragen aanzien dat niet zij, maar God min of meer probleem wordt. Voorop staat de onaantastbaarheid van de geldigheid van de natuurwetten, die chaos, wonder en toeval onmogelijk maken. Die geldigheid is zo evident dat zelfs God er niets aan zou kunnen veranderen; en zij wordt door de in de mens van nature aanwezige kenvermogens zo duidelijk begrepen dat het beroep op een ‘bovennatuurlijk licht’ hoogstens een bevestiging achteraf, maar geen voorwaarde van ware kennis is.</p>
+
+<p>De natuurkennis en het natuurrecht zouden gelden ook wanneer God er niet was; en de mens onderneemt een grootse, in haar soort ongeëvenaarde poging om vanuit het volwaardige verstand het universum te reconstrueren. Het abstracte naturalisme bereikt zijn hoogtepunt in de leer van de gesloten natuurcausaliteit. Na het universalisme van de middeleeuwen wordt de wetenschappelijke wetsgedachte het voornaamste, ja het enige algemene ordeningsbeginsel waaraan men geldigheid over alle werkelijkheidsgebieden toekent.</p>
+
+<p>Die ontwikkeling, aanvankelijk strekkende tot bevestiging van Gods soevereiniteit en tot verhoging van het menselijke zelfbewustzijn, keert zich ten slotte tegen God én mens. De transcendentie van God is met de monistische tendensen van het negentiende-eeuwse naturalisme onverenigbaar: God staat niet ‘boven de wet’, maar fungeert als ‘eerste wetsdienaar’. Hij gaat op in de onverbreekbare natuurcausaliteit en daarmee ten onder.</p>
+
+<p>Zo vergaat het ook de mens: het wapen van de natuurwet krijgt het karakter van een gevaarlijk tweesnijdend zwaard. Wanneer het heelal een toevallig, doelloos, door ijzeren wetten beheerst mechanisme is, dan is ook de mens niets dan een zinledig atoom. Het naturalisme schakelt het wonder uit; en het wonder – naar de ‘binnenzijde’ beschouwd – is de menselijke vrijheid en spontaniteit, die voor de typisch negentiende-eeuwse opvatting met de godsdienst in strijd, voor de zedelijkheid overbodig en met de wetenschap onverenigbaar is (Opzoomer).</p>
+
+<p>Het christendom leert een bovennatuurlijke oorsprong en een verloop van de geschiedenis dat, wel door de zonde aan het natuurrijk gebonden, maar naar bestemming daar weer bovenuitrijzend is. Openbaring verbindt niet alleen de feiten, maar heft ze boven zichzelf uit; zij staat er – om met <span class="naam">Karl Jaspers</span> te spreken – ‘dwars op’.</p>
+
+<p>De na-middeleeuwse wereldbeschouwing kenmerkt zich door een geleidelijke ondergraving en verzwakking van dit geopenbaarde bovenzinnelijke verband, en door een toenemende nadruk op de betekenis van de feiten zelf. De aanvankelijk metafysische oorsprong en gerichtheid van het historische proces worden door het proceskarakter van de historie als het ware ‘opgezogen’ en verliezen hun absolute betekenis.</p>
+
+<p>De verdringing van het theologische door het wetenschappelijke wereldbeeld brengt de menselijke transcendentie als een nieuwe basis van werkelijkheidsverband en wereldeenheid aan het licht. Deze menselijke ‘Grundschicht’ is echter zelf object van onafgebroken kritisch onderzoek. Haar aanvankelijk geponeerde volstrektheid – met andere woorden: het verbindingskarakter van de in haar gefundeerde oordelen – staat aan voortdurende en toenemende twijfel bloot.</p>
+
+<p>Die twijfel plaatst de mens steeds opnieuw voor de noodzaak de grondslagen van zijn zekerheden te toetsen, en voor de mogelijkheid dat wat vroeger voor toereikend en onaantastbaar gold, moet worden herzien. De moderne mens onderwerpt zijn zelfbewustzijn, en daarmee de fundamenten van zijn werkelijkheidskennis, aan een permanente revisie. Daarbij worden de ‘laatste grondslagen’ steeds minder boven, maar steeds meer in de wereld gezocht, en wordt de baan voor grenzeloze relativering vrijgemaakt.</p>
+
+<p>Wanneer na de kritische verwerping van bovenwereldlijke autoriteiten de ervaring dreigt te overheersen, wordt de – logisch en feitelijk daarvan onafhankelijke – transcendentale subjectiviteit ontdekt als het aan de tijdelijkheid van natuur en geschiedenis onttrokken ‘oorsprongsveld’ van objectieve kennis. De kennis richt zich niet naar de dingen, maar omgekeerd: de dingen worden opgenomen en geordend in algemeen-menselijke denkvormen. Deze ‘Copernicaanse draaiing’ is de fundamentele bewustzijnsdaad van de moderne mens en zijn natuurdenken.</p>
+
+<p>Het historische denken tracht echter ook deze laatste, voor het Europese bewustzijn nog geldende zekerheidsgrondslag te vernietigen. Lukt dit, dan is de specifiek moderne vorm van menselijk zelfbewustzijn doorbroken en wordt het geloof aan een transcendentale wezenscomponent als ‘ideologie’ ontmaskerd.</p>
+
+<p>Dit zou het natuurlijke eindpunt zijn van een eeuwenlang proces dat de vroeger transcendent-objectieve maatstaven herleidt tot transcendentale subjectiviteit, om vervolgens ook deze subjectiviteit en haar vormen als toevalligheid te ontmaskeren. De mens die zich, na zich van God op zichzelf te hebben teruggetrokken, terugwerpt op het ‘Zijn zonder meer’ als determinant van het bewustzijn, verliest zichzelf. Niet alleen de verschijnselen, ook de denkvormen worden gerelativeerd.</p>
+
+<p>Volgens <span class="naam">Scheler</span> is <span class="naam">Kants</span> categorieëntafel slechts die van het Europese denken. Zo kunnen alle normen en maatstaven die men voor absoluut hield, als ideologie worden ontmaskerd – een arbeid waaraan geschiedenis, sociologie, etnologie, psychoanalyse en biologie het meest hebben bijgedragen. Zij worden, zoals een moderne onderzoeker het formuleert, ‘zu entlarvenden Wissenschaften, weil sie trotz dem formalen Zug nach Unabhängigkeit und Selbstverständlichkeit in jedem menschlichen Wert- und Weltbewusstsein bei allen Kultursystemen bestimmte Entsprechungen inhaltlicher Art zwischen ihnen und der jeweils dazu gehörigen Existenzbasis aufdecken, die sich dem Bewusstsein selber verbergen’.<sup>1</sup></p>
+
+<p>De hedendaagse cultuurconstellatie wordt enerzijds gekenmerkt door het feit dat alle universele normen – ontleend aan de religie of aan een in wezen nog religieuze mensbeschouwing – hun verbindende kracht hebben verloren en dat de mens in het besef van zijn geestelijke voorrang is gestoord. Anderzijds ziet men hoe de verzwakking van de aanvankelijk objectief-transcendente en vervolgens subjectief-transcendentaal verankerde normen gepaard gaat met een toenemend streven waarden en maatstaven te ontlenen aan het immanente, onpersoonlijke Zijn: het historische, het sociologische, het economische en ten slotte het biologische.</p>
+
+<p>Met dit laatste is het natuurlijke eindpunt bereikt van een geestelijk ‘afdalingsproces’ dat de nadruk achtereenvolgens van hemelse naar wereldse en van wereldse naar aardse krachten verplaatst, en de mens ten slotte terugvoert naar de donkere moederschoot van de bewusteloze natuur waaruit hij zich in ondenkbaar verre tijden losmaakte. Het menselijke zelfbewustzijn, in al zijn overgeleverde vormen gebonden aan een zeker dualisme van ziel of geest en natuur, steunt nu niet langer op de voorrang van specifiek menselijke functies of vermogens, maar op een kaal biologisch feit.</p>
+
+<p>De verdachtmaking van het bewustzijn en zijn objectief-bovenpersoonlijke aanspraken houdt ten slotte halt op het niveau van de biologische specificatie: verder kan niet worden teruggegaan. Vrijheid en redelijkheid als wezenskenmerken van de mens zijn van hieruit echter geheel onverstaanbaar geworden; het bestaan wordt neergedrukt in het eendimensionale vlak van naakte vitaliteit, waarin normstichtend denken plaatsmaakt voor normloze daad.</p>
+
+<p>De aantasting van de oude, bovenwereldlijke normen geschiedde in naam van de menselijke vrijheid. Deze moet zich nu opnieuw verdedigen, en wel tegen het streven de voor het mens-zijn beslissende factoren steeds verder ‘benedenwaarts’, in aan zijn beïnvloeding onttrokken werkelijkheidslagen, te lokaliseren. In de plaats van openbaring ‘uit de hemel’ treedt openbaring ‘uit de aarde’; de ‘bovenmenselijke’ bedreiging van de vrijheid wordt door een ‘ondermenselijke’ vervangen.</p>
+
+<p>Op deze grondslag is de mens niet meer als eenheid te verstaan. Dat aan de wereld een ‘zin’ eigen is die boven haar eindigheid uitwijst, is een gedachte die de na-middeleeuwse mens wel een eindweegs begeleidt, maar daarna haar kracht verliest. Dat ook aan de mens een ‘zin’ toekomt die onafhankelijk van zijn bestaan en vergaan in de tijd moet worden gedacht, komt hem aanvankelijk evenmin ongerijmd voor als later de overtuiging dat zijn wezen zonder meer kan blijken uit het totaal van de eindige relaties die hem met de wereld verbinden.</p>
+
+<p>Door dit opgaan in de wereld – opgevat als wereld van verschijnselen – heeft de mens het verband met de innerlijkheid van zijn wezen vrijwel evenzeer verloren als met de oneindigheid van het Zijn. Die wereld bleef zijn ‘thuis’ zolang hij haar als doordrongen van immanente redelijkheid kon begrijpen.</p>
+
+<p>De overtuiging dat natuur en geschiedenis aan regelende, ordenende krachten gehoorzamen, gaf tot in de twintigste eeuw nog een zekere vastheid aan het algemene bewustzijn. Zinkt ook dit vertrouwen in de continuïteit van de werkelijkheid weg, dan krijgt het bestaan een catastrofale inslag. Nihilisme bedreigt de mens die niet meer in staat is ergens in vrijheid een bindend gezag te erkennen.</p>
+
+<p>In deze situatie wordt hij aan zichzelf herinnerd: niet als ‘verschijnsel’, maar als wezen; niet als individu, maar als persoon. Het probleem van de mens in deze tijd is het probleem van zijn innerlijkheid.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a> · <a href="vervreemding.html">Vervreemding</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

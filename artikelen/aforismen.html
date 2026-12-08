@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aforismen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a class="actief" href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span><ul><li><a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a></li><li><a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a></li><li><a href="vervreemding.html">Vervreemding</a></li><li><a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a></li><li><a href="een-russisch-denker.html">Een Russisch denker</a></li><li><a href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a></li><li><a href="tekst-en-uitleg.html">Tekst en uitleg</a></li><li><a class="actief" aria-current="page" href="aforismen.html">Aforismen</a></li></ul></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#b">Wijsgerige teksten van Beerling</a></p>
+    <h1>Aforismen</h1>
+    <p class="auteur">R.F. Beerling</p>
+
+<ol type="1">
+<li><p>Een aforisme is een taalconcentraat, dat in het analysebad oplost.</p></li>
+<li><p>Het aforisme legt beslag op de waarheid onder gelijktijdige opheffing daarvan. Het grijpt haar om haar direct weer te laten lopen.</p></li>
+<li><p>Een aforisme is een stilistisch snapshot. Duurt het te lang dan ontstaat overbelichting.</p></li>
+<li><p>Het aforisme is waarheid in–het–kort, maar te kort om geheel waar te zijn.</p></li>
+<li><p>Een aforisme is een spelvorm van de taal, die een ogenblik ernstig genomen wil zijn</p></li>
+<li><p>Het aforisme knipoogt met de waarheid en onderhoudt daarmee alleen een liaison. Het verbindt zich niet voor het leven, omdat het daarvoor tegelijk te ernstig en te onernstig is.</p></li>
+<li><p>Aforismen schrijven is het beste. Je bindt in. Misschien nooit genoeg. Want in de meest eigenlijke zin valt er in het geheel niets te zeggen.</p></li>
+<li><p>Een aforisme moet staccato, niet legato worden voorgedragen.</p></li>
+<li><p>Uitweiding is zijn doodsvijand. Het moet kort aangebonden zijn.</p></li>
+<li><p>Een betoog zegt wat het bedoelt, een aforisme bedoelt wat het zegt. Nadere bedoelingen moet niet naar worden gevraagd.</p></li>
+<li><p>De filosoof is een diepteduiker. Boven gekomen moet hij laten blijken, dat zijn hoofd helder gebleven is. Dat is zijn grootste kunst.</p></li>
+<li><p>De filosoof is de onderbreker van het vanzelfsprekende en niet zijn pleitbezorger of meeloper.</p></li>
+<li><p>Als geldigmaker van voorbehoud zijn alle filosofen reservisten.</p></li>
+<li><p>Filosoferen is radicaal vragen, systematisch ondernomen.</p></li>
+<li><p>Het filosofisch denken vertoont beurtelings een tendens om de mens van de wereld te verlossen en hem begrijpend met haar te verzoenen.</p></li>
+<li><p>De dynamische essentie van het filosoferen is in de geest–drift gelegen, letterlijk bedoeld als het drijven van de geest boven in ervaring blijkende bepaaldheden uit.</p></li>
+<li><p>Maatschappijhervormingen zullen aan de filosofie geen einde maken, omdat die wat verlossing of bevrijding wordt genoemd altijd alleen nog meer blijken te hebben uitgesteld.</p></li>
+<li><p>Filosofie loopt nooit uit op totale omkering van het gezonde verstand. Zij is het gezonde verstand, tot inkeer gebracht.</p></li>
+<li><p>De filosoof is, als ieder ander, een kind van zijn tijd, maar onder het voorbehoud, dat hij zich uit die status kan ontzetten.</p></li>
+<li><p>De filosoof is de recordhouder van de vrije sprong.</p></li>
+<li><p>Filosoferen, is, zoals het kunstenaarschap, een eenmansbedrijf. Alleen wat er uit komt is interessant, niet wie drijft.</p></li>
+<li><p>Filosofie is geen middel om er exaltaties mee op te doen.</p></li>
+<li><p>Wijsheid heeft doorgaans gebloeid op de bodem van het min of meer radicale wereldonverschilligheid.</p></li>
+<li><p>De filosofie is het veld waarop de menselijke onenigheid op het hoogste niveau tot uitdrukking komt.</p></li>
+<li><p>De filosoof moet om te beginnen zeggen, dat hij het niet weet. Hij kan daar ook mee eindigen.</p></li>
+<li><p>Ook in de filosofie kan het genieën en talenten onderscheiden. Het genie is in staat om alles wat het als talent heeft geleerd weer af te leren, terwijl het talent alleen bijleert.</p></li>
+<li><p>Wijsheid, die door scepsis is heengegaan, telt het meest.</p></li>
+<li><p>De filosoof onderzoekt het bestaan zonder het te doorgronden. Anders had hij geen leven meer.</p></li>
+<li><p>De filosoof is wel een elite – of uitzonderingsmens, maar dat berust eerder op veroordeling dan op uitverkiezing.</p></li>
+<li><p>Het uiteindelijke antwoord luidt, dat het antwoord op de aanvankelijke vragen niet te geven is, dat de wereld onberedeneerbaar is, de mens daarbinnen een ongegrondheid, de kennis erover een ontoereikendheid.</p></li>
+<li><p>Aan wat het denken te boven meent zijn gaat het ook steeds weer ten onder.</p></li>
+<li><p>Onze wereldinterpretaties van religieuze en wijsgerige aard zijn vrije scheppingen, die met het kunstwerk de irrealiteit gemeen hebben en ontstaan uit eenzelfde verheven speelsheid.</p></li>
+<li><p>Praktische, dus ook politieke, filosofie is theorie omtrent het handelen en niet dat handelen zelf. De filosoof schiet niet, maar onderzoekt de constructie van het geweer.</p></li>
+<li><p>De waarheid heeft naar het woord van <span class="naam">Nietzsche</span> dit met een schone vrouw gemeen, dat zij meer verrukt wanneer zij begeerd dat wanneer zij bezeten wordt. Wij moeten op vrijersvoeten blijven, maar inzien, dat het definitieve jawoord ons, tot ons heil, niet beschoren is</p></li>
+<li><p>Tussen het boren in en het overvliegen van de ervaringsbodem speelt zich alles af wat als wijsgerig denken kan worden aangemerkt.</p></li>
+<li><p>Het filosoferen heeft dit met het dansen gemeen dat het in zijn strijd tegen de zwaarte nooit geheel het al loskomt van de grond.</p></li>
+<li><p>Het idealisme doet ons als grootspraak aan. Maar dat komt meer, omdat wij er te klein voor geworden zijn.</p></li>
+<li><p>De zin werkelijkheid is een zin over de werkelijkheid.</p></li>
+<li><p>De geest laat niets met rust en wordt door niets met rust gelaten. De filosofie behoort tot zijn onheilige uitstortingen.</p></li>
+<li><p>Tenslotte is het in de filosofie allemaal geest wat de klok slaat en die moet zijn eigen tegenstrijdigheden dulden.</p></li>
+<li><p>Het geheim van de rede is, dat zij inzet zonder zichzelf eerst zelf te hebben ingezet.</p></li>
+<li><p>De filosofie is vragen in de meest letterlijke zin van het woord vrij en van de antwoorden geldt hetzelfde.</p></li>
+<li><p>Een filosoof is iemand, die met zinnen jacht maakt op zin.</p></li>
+<li><p>Waarheid is vergelijkbaar met een massief, dat alleen van bepaalde kanten benaderbaar, maar nooit als geheel in het oog te vatten is. De filosoof onderneemt de beklemming op eigen kracht, zonder gidsen, die de weg weten.</p></li>
+<li><p>Dat alles wat als gegeven of uitgemaakt geldt op de korrel moet worden genomen kenmerkt de filosofische attitude.</p></li>
+<li><p>Wie de geschiedenis van de filosofie overziet moet daaruit concluderen, dat de problemen, die zij opgeworpen heeft, in zekere zin machtiger zijn dat de antwoorden en oplossingen, bedoeld om ermee in het reine te komen.</p></li>
+<li><p>Zonder filosofie komt geen tijd aan zichzelf toe en blijft hij, door zijn weigering zich tot rede te laten brengen, buiten zichzelf.</p></li>
+<li><p>Filosofie gaat vooruit, in de richting van het niet weten.</p></li>
+<li><p>De mens: het dier met verbeelding.</p></li>
+<li><p>Door het leven te overdenken raakt men er niet van los. Het keert tot zichzelf in.</p></li>
+<li><p>De slogan, dat de mens de cultuur moet opgeven om weer natuurlijk te worden komt er op neer, dat hij zichzelf zou proberen te villen.</p></li>
+<li><p>Het leven is te kort om erop uitgeleerd te raken. Onder het zoeken naar de woorden worden wij weggehaald. Iedereen eindigt als een beginneling en blijft in de aanvangsoefeningen steken.</p></li>
+<li><p>Al het individuele is tot verdwijning gedoemd. Alleen de mens verbeeldt zich na afloop van het spel te mogen nablijven.</p></li>
+<li><p>De strijd van de mens tegen de dood mag heroïsch en pathetisch worden genoemd, -- in het licht van het werk, dat de natuur altijd een overal verzet, is hij tegelijk grotesk. Dat komt door het individualiteitsbeginsel, dat in hem de kop opsteekt.</p></li>
+<li><p>Verzet er onttrekking, – standaardreacties van de mens op een wereld, die hem niet zint. Uiterste middelen om ervan af te komen: terreur en mystiek. Kind uit het huwelijk tussen die twee: fanatisme.</p></li>
+<li><p>Er zijn geen uiteindelijke, maar alleen voorlopige toestanden.</p></li>
+<li><p>Bij kennis gaat het, als bij bellenblazerij, die alleen om de vormen en kleuren, maar ook om het uiteenspatten.</p></li>
+<li><p>Subjectieve tijd en transcendentie zijn de voornaamste menselijke springveren.</p></li>
+<li><p>De wereld is alleen uit te houden door er een andere tegen te houden. Feiten en gebeurtenissen, op zichzelf genomen, verpletteren.</p></li>
+<li><p>Werkelijkheid wordt tot wereld door betekenis aan te nemen. Deze brengt haar tot spreken. Daarbuiten is er stilte</p></li>
+<li><p>Wanneer alles plotseling veranderde, het donkere licht en het lichte donker, het grote klein en het kleine groot, het lage hoog en het hoge laag, het goede slecht en het slechte goed werd, zou de wereld voor ons geen verandering hebben ondergaan.</p></li>
+<li><p>Voordat de taal eraan te pas komt om de zinvraag te stellen moeten de zintuigen hun conclusies al getrokken hebben.</p></li>
+<li><p>De betekenis van een woord is zijn gebruiksaanwijzing. Maar wat is gebruiksaanwijzing zonder betekenis?</p></li>
+<li><p>Voor taal is er maar één alternatief: stilte of zwijgen. Taal is geruis met ruis.</p></li>
+<li><p>Waarover men niet kan spreken daarover moet men zwijgen (<span class="naam">Wittgenstein</span>), maar dat valt alleen te zeggen.</p></li>
+</ol>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="tekst-en-uitleg.html">Tekst en uitleg</a> · <a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

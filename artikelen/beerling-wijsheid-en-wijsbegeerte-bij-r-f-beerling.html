@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wijsheid en wijsbegeerte bij R.F. Beerling — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a class="actief" aria-current="page" href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Wijsheid en wijsbegeerte bij R.F. Beerling</h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 13 secties</summary><ol><li><a href="#s1">1. Inleiding</a></li><li><a href="#s2">2. Diotima, Eros en het middengebied van de filosoof</a></li><li><a href="#s3">3. Taal: het onmisbare, weerbarstige voertuig</a></li><li><a href="#s4">4. Filosofie als nooit afgesloten zelfinterpretatie</a></li><li><a href="#s5">5. Geest, wereld en de wisselgang tussen realisme en idealisme</a></li><li><a href="#s6">6. Moderne wetenschappelijkheid en het alternatief: wijsheid of specialisme</a></li><li><a href="#s7">7. Husserl en de logisch-empiristen: kampioenen van het specialisme</a></li><li><a href="#s8">8. Herleving van wijsheid als probleem: compensatie, crisis en ontmoeting met het ‘andere’</a></li><li><a href="#s9">9. Wat heet ‘wijsheid’?</a></li><li><a href="#s10">10. Typen en idealen: van Socrates tot Spinoza en Hegel, van India tot Stoa</a></li><li><a href="#s11">11. Wijsheid onder historiciteit: Polin en Kojève, en Beerling’s tegenvraag</a></li><li><a href="#s12">12. Naar een ‘sagesse engagée’: wijsheid als betrokken onderscheidingsvermogen</a></li><li><a href="#s13">13. Slot: wijsheid als horizon, filosofie als onafsluitbare oefening</a></li></ol></details>
+
+<h2 id="s1">1. Inleiding</h2>
+<p>In <span class="naam">Beerling’s</span> oeuvre keert een hardnekkige spanning terug: filosofie wil tegelijk strenge reflectie zijn én een oefening in levensoriëntatie. In de onderstaande (herschreven) passage verkent Beerling die spanning via het oude woord ‘wijsheid’. Hij doet dat niet nostalgisch – als terugkeer naar een verloren ‘wijze’ oudheid – maar diagnostisch: wat gebeurt er met het filosoferen wanneer wetenschap, methodiek en specialisme de toon zetten, en wanneer de vraag naar zin, doel en ‘wat ter zake doet’ opnieuw opdringt? De kern is een dubbel perspectief: filosofie als onophoudelijke liefde tot wijsheid (eros), en wijsheid als een horizon die men benadert zonder haar ooit definitief te bezitten.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">2. Diotima, Eros en het middengebied van de filosoof</h2>
+<p><span class="naam">Plato</span> laat in het Symposion de zieneres Diotima zeggen dat de filosoof tussen goden en dwazen in staat. Goden zoeken geen wijsheid omdat zij haar reeds bezitten; dwazen zoeken haar niet omdat het verlangen ernaar niet in hen opkomt. De filosoof daarentegen belichaamt Eros: niet de rust van de voltooiing, maar de drang naar het goede en het schone. Deze eros is beweging, een vervoering die naar het doel reikt zonder het doel ooit als bezit veilig te stellen. Eros ‘houdt het midden’: hij is geen doelbereiking, maar een levende gestalte van zoeken – een gedachte die Beerling herkent in tradities die van Plato tot <span class="naam">Cusanus</span> reiken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">3. Taal: het onmisbare, weerbarstige voertuig</h2>
+<p>Filosofen verschillen in veel van goden en dwazen, maar met de laatsten delen zij tenminste dit: zij hanteren woorden. Woorden zijn zintuiglijk waarneembare dingen, fysieke klanken of tekens, met een opmerkelijk vermogen: zij dragen betekenissen. Zodra zij worden gezien of gehoord, beginnen zij – als het ware – te trillen: van aanwijzen naar heenwijzen en verwijzen. Sommige woorden hebben een schrale resonantie, andere een volle klankkast met boventonen en ondertonen. Wie filosofeert, werkt vaak met woorden die ‘diep’ en ‘volumineus’ zijn – en juist daarom kunnen zij voor de één de harmonie der sferen oproepen, voor de ander slechts ruis.</p>
+
+<p>Beerling tekent de filosoof als worstelaar met de engel Taal: niet zeker of taal ooit zal ‘zegenen’, en evenmin zeker welke weg naar waarheid leidt. Is het de moeitevolle, gekunstelde omslachtigheid? Of juist de puntige eenlettergrepigheid? Het antwoord hangt af van de verhouding die men tussen taal en waarheid veronderstelt. Wie taal vooral als belemmering ervaart, gebruikt haar noodgedwongen indirect: overdrachtelijk, metaforisch, altijd net naast ‘de roos’. Wie het omgekeerde denkt, reduceert taal tot een concentratiepunt: één klank die niet alleen uitdrukt, maar – zoals de heilig-magische syllabe OM in de Upanishaden – de waarheid in zekere zin ‘is’. In beide gevallen blijft het beslissende voor Beerling: er bestaat geen boventijdse instantie die voorschrijft wat filosofie ‘moet’ zijn. De maatstaf, zo die er is, moet zich binnen het filosoferen zelf uitkristalliseren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">4. Filosofie als nooit afgesloten zelfinterpretatie</h2>
+<p>Daarom is elke bepaling van filosofie een interne, ‘filosofische’ aangelegenheid. Zij wordt nooit definitief beëindigd. Filosofie maakt niets eens en voor altijd uit – ook niet omtrent zichzelf. Wat voor de leek nutteloos en ijdel lijkt, wijst voor Beerling op iets diepers: de onenigheid onder filosofen is niet louter een gebrek, maar de onontkoombare uitdrukking van de onenigheid waarin de mens omtrent zichzelf verkeert.</p>
+
+<p>Die onenigheid is niet noodzakelijk romantische ‘verscheurdheid’. Zij kan – hoe pijnlijk ook – worden gedragen door een wijsgerige beaming: het steeds opnieuw hervatten van problemen, het toelaten van strijdige uitgangspunten, en het ontbreken van één convergerend punt dat alle interpretaties dwingt samen te vallen. In philosophicis, zo suggereert Beerling, is niets de moeite van het poneren waard dat niet óók kan worden weersproken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">5. Geest, wereld en de wisselgang tussen realisme en idealisme</h2>
+<p>Wanneer Beerling het filosoferen omschrijft als ‘de bezigheid van de geest, zich rekenschap gevende van zijn doen’, zet hij een accent op reflexiviteit: geest is het bewustzijn dat zich over zichzelf heenbuigt, uit de argeloosheid ontwaakt en zijn eigen werkzaamheid opmerkt. Zelfs wie dit geestprimaat theoretisch wil ontkennen, moet het in de ontkenning impliciet bevestigen: ook ‘epifenomenaliteit’ is nog zelfgetuigenis.</p>
+
+<p>‘Wereld’ kan dan worden verstaan als de door de mens ter hand genomen werkelijkheid, doortrokken van sporen van menselijk handelen. Filosofie is in een eigen dialectiek met die wereld verwikkeld: zij staat erin én ertegenover; zij is erop aangewezen én vervreemdt zich ervan; zij is solidair én zet zich systematisch af; zij verwijlt in het gegevene én overschrijdt het. Aan deze dialectiek komt geen einde.</p>
+
+<p>Het grondigste verschil tussen filosofen, schrijft Beerling, hangt samen met de plaats van dit ‘doen’: is het een binnenplaats of een buitenplaats? Globaal kan de filosofische uitdrukking van bevangenheid in de wereld ‘realisme’ heten; de methodische onttrekking eraan ‘idealisme’. Deze termen zijn geen etiketten voor twee kampen, maar momenten in een intern-dialectisch proces dat in het filosofisch gemoed blijft branden. Standpuntswisselingen in een denkenleven verliezen dan hun schijnbare tegensprakigheid: zij zijn fasen in hetzelfde verbrandingsproces.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">6. Moderne wetenschappelijkheid en het alternatief: wijsheid of specialisme</h2>
+<p>Tegen deze achtergrond formuleert Beerling een diagnose van de moderne, na-middeleeuwse westerse beschaving: zij leeft in hoge mate uit wetenschappelijke aspiraties. De natuur – empirisch toegankelijk, in ervaring ‘als eerste’ meldend – werd het voornaamste object; de wetmatigheid het leidende ideaal; de exact formuleerbare relatie het punt van bevrediging. Wetenschap werd bovendien pragmatisch gehanteerd als instrument tot wereldverandering (prestatie-weten).</p>
+
+<p>Dat verklaart waarom de filosofie in het moderne tijdperk een eer heeft gesteld in ‘wetenschappelijkheid’ en steeds sterker de wetenschap zelf als object nam. Kennismethodiek en kennisfundering werden kernopgaven; de rechtvaardiging van objectiviteit leverde een bijzonder soort satisfactie. Beerling noteert daarbij dat zulke preoccupaties historisch samen kunnen lopen met een optimistisch Europees zelfbewustzijn – maar ook dat verschuivingen in het ‘filosofisch klimaat’ mogelijk zijn wanneer het toekomst-elan afneemt, wanneer existentieel grensbesef toeneemt en wanneer het geloof in wetenschap als plaatsvervangende heilsleer wordt getemperd.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">7. Husserl en de logisch-empiristen: kampioenen van het specialisme</h2>
+<p>Beerling kiest geen karikatuur, maar maakt het alternatief scherp door twee invloedrijke stemmen te laten klinken. Aan de ene kant staat <span class="naam">Husserl</span>, die filosofie als strenge wetenschap wilde. Husserl riep het denken tot de orde en zette zich af tegen ‘wereldbeschouwelijke’ diepzinnigheid waarin een persoonlijk, niet-objectiveerbaar cachet de overhand zou krijgen. Wetenschap, zo luidt de platoniserende pretentie, verenigt mensen van alle tijden omdat haar inzichten niet geheel verloren gaan.</p>
+
+<p>Aan de andere kant staan de neo-positivisten of logisch empiristen (Beerling denkt onder meer aan Reichenbach, Schlick en Hahn). Zij verdedigen het specialisme: filosofie als logisch rekenwerk, methodische ontleding, verheldering van begrippen en ontmaskering van schijnzinnen. Wie vragen zo stelt dat men niet eens kan aangeven hoe een mogelijk antwoord eruit zou zien, stelt – in hun ogen – vragen zonder betekenis. Metafysische systemen worden dan ‘poëzie in begrippen’, hoogstens suggestief, maar niet kennis. De winst van deze reductie erkent Beerling: helderheid kan een reële filosofische verworvenheid zijn, zelfs wanneer men de verschraling ervan betreurt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">8. Herleving van wijsheid als probleem: compensatie, crisis en ontmoeting met het ‘andere’</h2>
+<p>Toch rijst de vraag of wijsheid, boven of naast kennis, opnieuw kansen krijgt. Beerling wijst erop dat ‘wijsheid’ in het moderne Westen in betekenis is gedaald: het woord raakt verzwakt, en wordt in hedendaags taalgebruik vaak gereserveerd voor ‘de ouden’. In een strikt logisch-empirische optiek is wijsheid hoogstens een romantisch privé-ideaal of een fossiel uit de schoolfilosofie.</p>
+
+<p>Maar Beerling signaleert tegelijk aanwijzingen voor een hernieuwde problematisering. Dat blijkt niet alleen uit populariteit van oosterse mystiek (een symptoom van compensatiebehoefte in een eenzijdig verzadigde beschaving), maar ook uit serieuze filosofische discussies waarin de verhouding tussen filosofie en wijsheid opnieuw wordt geanalyseerd. Hij verwijst in dit verband onder meer naar <span class="naam">Alexandre Kojève</span>, <span class="naam">Gabriel Marcel</span> en Albert Balz, die – ieder op eigen wijze – de ‘quest for wisdom’ weer in het gezichtsveld brengen, al dan niet om haar uiteindelijk te betwisten.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">9. Wat heet ‘wijsheid’?</h2>
+<p>Wie over wijsheid spreekt, moet zeggen wat daarmee bedoeld wordt – en juist dat blijkt moeilijk. Het begrip heeft geen vaste, tijdloze betekenis die men met etymologie of alledaags spraakgebruik eenvoudig kan opdelven. Beerling volgt hier een klassieke aanwijzing: wijsheid is niet identiek aan knapheid of geleerdheid. Zelfs een stapel ‘kostelijke wijsheden’ bewijst niet dat de auteur wijs is. Als wijsheid met kennis samenhangt, dan niet als optelsom van het weetbare, maar als inzicht in de betrekkelijkheid van weten – en als nadruk op zelfkennis. Het socratische ‘ken uzelf’ is in deze zin een wijsheidsimperatief.</p>
+
+<p>Traditioneel is wijsheid opgevat als een zedelijke categorie: een deugd (soms de hoogste), met inzicht ‘beloond’. Concentratie en contemplatie gelden als middelen om een stabiel, dragend onderscheidingsvermogen te verwerven. De wijze zou niet alleen weten wat uit de gronden ontschiet, maar – in een sterke formulering – achter de gronden zelf zijn gekomen. Dat inzicht werpt vervolgens een ander licht op het ‘voorwerpelijke’ weten, zonder zich door dat weten te laten versterken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">10. Typen en idealen: van Socrates tot Spinoza en Hegel, van India tot Stoa</h2>
+<p>Beerling ordent het wijsheidsveld met voorbeelden die de reikwijdte tonen én de ambiguïteit vergroten. ‘Wat ter zake doet’ kan de zelfkennis zijn die samenvalt met het absolute Zelf (zoals in sommige brahmaanse interpretaties), maar ook het inzicht dat elk Zelf schijn is en oplost in het ongedifferentieerde absolute (zoals in boeddhistische motieven van nirvana en ‘kennis van de andere oever’). Het kan de cynische eenvoud zijn van een bestaan buiten de publieke besmetting, of de epicuristische omheining die ataraxie bewaakt, of de stoïcijnse ‘mannelijke weg’ van affectbeheersing en deugd, of de spinozistische mentis acquiescentia, of het hegelse absolute weten waarin de geest zichzelf doorloopt en de tijd, in een sterke zin, ‘opheft’.</p>
+
+<p>Uit al deze varianten distilleert Beerling geen éénvormig portret van ‘de wijze’. Wij noemen wijs: de inzichtige, de geïntegreerde, de onthechte, de gelatene, de gematigde. Wijsheid lijkt te berusten op een geordende combinatie van kwaliteiten waardoor een persoon herkenbaar wordt en voorbeeldig werkt. Zij kan een menselijk ontwerp zijn dat het gegevene overstijgt – soms met de pretentie van radicale zelfopheffing – maar zij kan ook een volheid betekenen waarin de persoon juist bevestigd wordt in een beschouwelijke, gelukzalige aanschouwing van het goddelijke.</p>
+
+<p>Als ‘typen’ noemt Beerling de rationele wijze (dwalingsvrij inzicht op grond van zelfkennis), de morele wijze (hartstochtvrije rust op grond van zelfbeheersing) en de mystiek-religieuze wijze (verlossing op grond van contemplatie). In alle gevallen wordt de ‘grote woeler’ – het onrustige geestesleven – tot bedaren gebracht.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">11. Wijsheid onder historiciteit: Polin en Kojève, en Beerling’s tegenvraag</h2>
+<p>Als wijsheid in het Westen gedevalueerd is, kan dat proces zich dan onvermijdelijk doorzetten? Beerling weigert een ‘exact’ antwoord. Een heroriëntatie is denkbaar, maar nooit louter een wilsbesluit van het denken. Zij zou samenhangen met veranderingen in de relatie tussen mens en wereld: wanneer vertrouwdheid omslaat in bevreemding, verontrusting en onbehaaglijkheid, kan het wijsheidsstreven opnieuw aansporing ontvangen. Wijsheid bloeit immers vaak op de bodem van wereldonverschilligheid – of althans van een gevoel dat de wereld niet vanzelfsprekend ‘tehuis’ is.</p>
+
+<p><span class="naam">Raymond Polin</span> betwijfelt de mogelijkheid van de wijze in de moderne, historische wereld: wijsheid veronderstelt een beschouwelijkheid die past bij een in zichzelf voltooide werkelijkheid, terwijl het moderne bewustzijn juist door oneindigheid, relativiteit en historiciteit wordt bepaald. Kojève trekt een andere conclusie: waar wijsheid de kunst zou zijn om alle vragen te beantwoorden, is filosofie de kunst om ze te stellen; de filosoof is wezenlijk ‘ontevreden’ en kan niet rusten in een zelfgenoegzame staat.</p>
+
+<p>Beerling erkent de kracht van deze ontkenningen, maar keert ze tegelijk om. De filosoferende mens kan zichzelf niet bepalen buiten situaties om; de dialectiek die hem ontevreden maakt, maakt ook zijn zelfbepaling vloeibaar. Daarmee wordt zichtbaar dat ‘wijsheid’ niet samenvalt met eudemonistische rust of met een meta-problematische onaantastbaarheid. Een rust die zich aan alle verdere vragen onttrekt, is niet het doel maar het einde van het filosoferen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">12. Naar een ‘sagesse engagée’: wijsheid als betrokken onderscheidingsvermogen</h2>
+<p>Beerling zoekt daarom een middenweg tussen wereldontvluchtende contemplatie en reductionistisch specialisme. Wijsheid kan in hedendaagse termen worden begrepen als een ‘sagesse engagée’: geen vlucht uit de concrete situatie, maar toeëigening ervan; geen veroordeling van kennis, maar opmerkzaamheid voor wat aan het weetbare onweetbaar blijft; geen opzegging van dienst aan wereld en samenleving, maar een kritische, soms eenzame betrokkenheid.</p>
+
+<p>In dat verband citeert Beerling waarderende interpretaties van φρόνησις (praktische wijsheid) en hij wijst op <span class="naam">Nicolai Hartmann</span>, die ‘sapientia’ verbindt met sapere: proeven, smaken. Wijsheid wordt dan een ethische smaak: fijn, gedifferentieerd, waardonderscheidend – een cultivering van het morele orgaan en een waardgeleid werkelijkheidsgevoel. Niet het bezit van een absolute staat, maar een geoefend onderscheidingsvermogen dat in de levensvolle werkelijkheid ‘voeling met alles’ houdt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">13. Slot: wijsheid als horizon, filosofie als onafsluitbare oefening</h2>
+<p>In Beerling’s perspectief is wijsheid ondeelbaar en compleet – en juist daarom kan zij niet ‘ten halve’ worden bezeten. Wie meent haar definitief te hebben, wekt argwaan: dan is zij eerder bovenmenselijke pose dan menselijke waarheid. De dynamische essentie van het filosoferen ligt in geestdrift: het overschrijdend drijven van de geest boven de ervaringsbepaaldheden uit, in de richting van het omvattende of grondende. Wijsheid verwijst naar die richting, maar de mens kan zich er niet in ‘houden’ zonder zijn eigen grens te overschrijden.</p>
+
+<p>Daarom bewaart Beerling de tragiek van de filosofie: op de roes van het vinden volgt de ontnuchtering van het verzaken; exaltatie wordt met ontgoocheling bekocht. Wijsheid als eindtoestand zou het tragische element uit het filosoferen wegnemen – en precies dat tragische behoort tot het menselijk lot van de filosoof. De filosoof staat, met Diotima, in het midden: niet tevreden als een god, niet onbewogen als de ‘wijze’ uit het leerboek, maar gedreven door eros – een onvoltooibare liefde tot wijsheid.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a> · <a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

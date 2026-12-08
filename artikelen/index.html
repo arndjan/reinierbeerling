@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Artikelen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:0}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+.colofon{margin-top:3.5rem;padding-top:1rem;border-top:1px solid var(--lijn-zacht);font-size:.74em;color:var(--inkt-licht)}
+@media (max-width:820px){body{font-size:18px}.blad{padding:2.5rem 1.2rem 4rem}h1{font-size:2rem}}
+
+.blad{max-width:calc(var(--maat) + 2.8rem);padding-top:5rem}
+h1{font-weight:500;font-size:2.7rem;line-height:1.1;margin:0 0 .6rem}
+.ondertitel{font-style:italic;color:var(--inkt-licht);font-size:1.1em;margin:0 0 1rem}
+.auteur{font-variant:small-caps;letter-spacing:.08em;font-size:.78em;color:var(--inkt-licht);margin:0 0 2.6rem}
+.scheiding{margin:0 0 2.4rem}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;margin:0;opacity:.85}
+ul.ingang{list-style:none;margin:0;padding:0}
+ul.ingang li{margin:0 0 1.6rem}
+ul.ingang .soort{display:block;font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht)}
+ul.ingang .soort .nr{color:var(--rood)}
+ul.ingang a{font-size:1.15em}
+ul.ingang .toelichting{display:block;font-size:.86em;color:var(--inkt-licht);margin-top:.2rem}
+h2.rubriekkop{font-variant:small-caps;letter-spacing:.09em;font-size:.8rem;font-weight:500;color:var(--inkt-licht);margin:3rem 0 1rem;padding-top:1rem;border-top:1px solid var(--lijn-zacht)}
+ul.artikelen{list-style:none;margin:0;padding:0}
+ul.artikelen li{margin:0 0 .9rem}
+ul.artikelen .omvang{white-space:nowrap;font-size:.7em;color:var(--inkt-licht);margin-left:.6rem;font-feature-settings:"onum" 1}
+ul.artikelen .toelichting{display:block;font-size:.82em;color:var(--inkt-licht);font-style:italic}
+</style>
+<style>
+.intro{margin:0 0 2.6rem;color:var(--inkt-licht)}
+h2.rubriekkop{font-variant:small-caps;letter-spacing:.09em;font-size:.8rem;font-weight:500;color:var(--inkt-licht);margin:3rem 0 1rem;padding-top:1rem;border-top:1px solid var(--lijn-zacht)}
+ul.artikelen{list-style:none;margin:0;padding:0}
+ul.artikelen li{margin:0 0 .9rem}
+ul.artikelen .omvang{font-size:.7em;color:var(--inkt-licht);margin-left:.6rem;white-space:nowrap;font-feature-settings:"onum" 1}
+ul.artikelen .toelichting{display:block;font-size:.82em;color:var(--inkt-licht);font-style:italic}
+.sprongen{font-variant:small-caps;letter-spacing:.07em;font-size:.8em;margin:0 0 1rem;line-height:2.1}
+.sprongen .sprong{white-space:nowrap}
+.sprongen .n{color:var(--inkt-licht);font-size:.9em;letter-spacing:0;font-variant:normal}
+.sprongen .tussen{color:var(--rood);margin:0 .7rem}
+ul.ingang .sub{display:block;font-size:.82em;margin-top:.35rem;line-height:1.8}
+ul.ingang .sub a{font-size:1em;margin-right:.9rem;color:var(--inkt-licht)}
+ul.register{list-style:none;margin:0 0 1.4rem;padding:0}
+ul.register li{margin:0 0 .55rem;padding-left:1.2em;text-indent:-1.2em;font-size:.92em;line-height:1.45}
+ul.register .persoon{font-variant:small-caps;letter-spacing:.03em;color:var(--inkt)}
+ul.register a{color:var(--inkt-licht)}
+ul.register .n{font-size:.75em;color:var(--inkt-licht)}
+h2.letter{font-size:1.1rem;font-weight:500;color:var(--rood);margin:2rem 0 .6rem}
+.letters{font-size:.85em;margin:0 0 2rem;line-height:1.9;position:sticky;top:0;background:var(--papier);padding:.5rem 0;z-index:2}
+.letters a{margin-right:.45em}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:18.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+  <h1>Artikelen</h1>
+  <p class="ondertitel">41 artikelen in zes rubrieken</p>
+  <h2 class="rubriekkop" id="a">Over leven en oeuvre van Beerling</h2>
+  <ul class="artikelen">
+    <li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a><span class="omvang">1.489 woorden</span><span class="toelichting">R.F. Beerling als hoogleraar in de wijsgerige sociologie te Batavia (1946–1958)</span></li>
+    <li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a><span class="omvang">2.847 woorden</span></li>
+    <li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a><span class="omvang">2.259 woorden</span></li>
+    <li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a><span class="omvang">9.662 woorden</span><span class="toelichting">R.F. Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</span></li>
+    <li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a><span class="omvang">8.916 woorden</span><span class="toelichting">Eerdere versie van Vrijheid in clair-obscur?</span></li>
+    <li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a><span class="omvang">5.639 woorden</span><span class="toelichting">R.F. Beerling over de dubbelzinnigheid van de Einbildungskraft</span></li>
+    <li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a><span class="omvang">7.585 woorden</span><span class="toelichting">De springveren van de menselijke existentie</span></li>
+    <li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a><span class="omvang">12.944 woorden</span><span class="toelichting">Transcendentie en immanentie in het denken van R.F. Beerling</span></li>
+    <li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a><span class="omvang">7.494 woorden</span><span class="toelichting">R.F. Beerling over zelfobjectivering, arbeid, spel, creativiteit en menselijke instellingen</span></li>
+    <li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a><span class="omvang">2.429 woorden</span></li>
+    <li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a><span class="omvang">10.494 woorden</span></li>
+    <li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a><span class="omvang">8.139 woorden</span><span class="toelichting">In de interpretatie van R.F. Beerling</span></li>
+    <li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a><span class="omvang">6.521 woorden</span></li>
+    <li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a><span class="omvang">14.679 woorden</span></li>
+  </ul>
+  <h2 class="rubriekkop" id="b">Wijsgerige teksten van Beerling</h2>
+  <ul class="artikelen">
+    <li><a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a><span class="omvang">4.472 woorden</span><span class="toelichting">Afscheidscollege, 5 oktober 1973</span></li>
+    <li><a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a><span class="omvang">3.352 woorden</span></li>
+    <li><a href="vervreemding.html">Vervreemding</a><span class="omvang">3.235 woorden</span></li>
+    <li><a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a><span class="omvang">1.425 woorden</span></li>
+    <li><a href="een-russisch-denker.html">Een Russisch denker</a><span class="omvang">7.022 woorden</span><span class="toelichting">Leo Sjestow</span></li>
+    <li><a href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a><span class="omvang">2.675 woorden</span></li>
+    <li><a href="tekst-en-uitleg.html">Tekst en uitleg</a><span class="omvang">4.874 woorden</span><span class="toelichting">Onvergeelde dagboekbladen</span></li>
+    <li><a href="aforismen.html">Aforismen</a><span class="omvang">1.327 woorden</span></li>
+  </ul>
+  <h2 class="rubriekkop" id="c">Schets van de wijsgerige sociologie</h2>
+  <ul class="artikelen">
+    <li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a><span class="omvang">17.296 woorden</span></li>
+    <li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a><span class="omvang">2.151 woorden</span></li>
+    <li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a><span class="omvang">3.065 woorden</span><span class="toelichting">Als voorbeeld van wijsgerige sociologie</span></li>
+    <li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a><span class="omvang">31.486 woorden</span></li>
+    <li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a><span class="omvang">19.343 woorden</span><span class="toelichting">Valt geheel samen met het voorgaande stuk</span></li>
+    <li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a><span class="omvang">3.497 woorden</span><span class="toelichting">Genealogie, theorie en actualiteit van wederkerigheid als sociaal ordeningsprincipe</span></li>
+    <li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a><span class="omvang">8.937 woorden</span></li>
+    <li><a href="over-ideologie.html">Over ideologie</a><span class="omvang">4.448 woorden</span></li>
+    <li><a href="on-ideology.html">On ideology</a><span class="omvang">4.567 woorden</span><span class="toelichting">Engelse versie van Over ideologie</span></li>
+    <li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a><span class="omvang">4.616 woorden</span></li>
+    <li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a><span class="omvang">21.678 woorden</span></li>
+    <li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a><span class="omvang">8.330 woorden</span></li>
+    <li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a><span class="omvang">6.588 woorden</span><span class="toelichting">Rousseau et Voltaire</span></li>
+    <li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a><span class="omvang">2.422 woorden</span><span class="toelichting">J.H.J. van der Pots Sinndeutung und Periodisierung der Geschichte</span></li>
+    <li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a><span class="omvang">6.698 woorden</span><span class="toelichting">Over John Passmore, The Perfectibility of Man</span></li>
+  </ul>
+  <h2 class="rubriekkop" id="d">Leven en dood</h2>
+  <ul class="artikelen">
+    <li><a href="dood-en-moderniteit.html">Dood en moderniteit</a><span class="omvang">9.916 woorden</span></li>
+    <li><a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a><span class="omvang">10.781 woorden</span><span class="toelichting">Vertaling van Zur Metaphysik des Todes (Logos, 1910)</span></li>
+  </ul>
+  <h2 class="rubriekkop" id="e">Kunst</h2>
+  <ul class="artikelen">
+    <li><a href="wat-is-muziekfilosofie.html">Wat is muziekfilosofie?</a><span class="omvang">3.311 woorden</span><span class="toelichting">Over klank, betekenis en de vraag welke taal de muziek spreekt</span></li>
+  </ul>
+  <h2 class="rubriekkop" id="f">Bibliografie</h2>
+  <ul class="artikelen">
+    <li><a href="bibliografie-beerling.html">Bibliografie van R.F. Beerling</a><span class="omvang">1.300 woorden</span></li>
+  </ul>
+  <p class="colofon">Werkversie. Indeling, volgorde en toeschrijving zijn een voorstel en nog niet vastgesteld.</p>
+</div>
+</body>
+</html>

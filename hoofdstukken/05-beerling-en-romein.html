@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beerling en Romein: over historische objectiviteit, dialectiek en intellectuele verwantschap — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a class="actief" aria-current="page" href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+
+  <article class="tekst" id="tekst">
+    <p class="rubriek">Hoofdstuk <span class="nr">·</span> vijf</p>
+    <h1>Beerling en Romein:<span class="ondertitel">over historische objectiviteit, dialectiek en intellectuele verwantschap</span></h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p>De verhouding tussen <span class="naam">Reinier Franciscus Beerling</span> (1905-1979) en <span class="naam">Jan Romein</span> (1893-1962) is geen eenvoudig geval van invloed in één richting, maar een intellectuele relatie die zich het best laat beschrijven als kritische verwantschap. Beerling was geen leerling van Romein, en Romein evenmin een wijsgerige geestverwant in strikte zin. Toch raken hun oeuvres elkaar op enkele beslissende punten: in de reflectie op geschiedschrijving, in de problematiek van historische objectiviteit, in de betekenis van dialectiek en in de vraag hoe de mens zich tot tijd, verleden en historische wording verhoudt.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> Dat juist Beerling één van de ernstigste critici van Romeins geschiedtheoretische positie werd, is daarom niet toevallig.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-1" data-ms="49"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Over de plaats van Beerling binnen de Nederlandse reflectie op geschiedenis en geschiedwetenschap, zie Jacques Bos, "Before the parting of the ways: Dutch philosophers on history and historiography, 1920-1970," <em>Tijdschrift voor Geschiedenis</em> 129, nr. 1 (2016): 35-56.</aside>
+<aside class="kant" id="noot-2" data-ms="50"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Jo Tollebeek vermeldt dat Romein Beerlings bespreking van zijn geschiedtheoretische opvattingen als de "ernstigste critiek" beschouwde; zie Jo Tollebeek, <em>De toga van Fruin. Denken over geschiedenis in Nederland sinds 1860</em> (Amsterdam: Wereldbibliotheek, 1990), 297, noot 100.</aside>
+<p>Wie de relatie tussen beide denkers wil begrijpen, moet drie niveaus onderscheiden. Ten eerste is er een biografisch-institutioneel niveau: Beerling en Romein bewogen zich deels in dezelfde Nederlandse intellectuele ruimte en waren beiden verbonden aan <em>De Nieuwe Stem</em>, waarin Romein als oprichter figureerde en Beerling later lid van de redactieraad werd.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Ten tweede is er een methodologisch niveau: Beerling heeft zich uitdrukkelijk met Romeins opvattingen over geschiedwetenschap, objectiviteit en dialectiek beziggehouden, zowel kritisch als waarderend.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a> Ten derde is er een dieper filosofisch niveau: bij alle verschillen delen zij een onmiskenbare gevoeligheid voor historische dynamiek, voor de tragische en conflictrijke structuur van menselijke cultuur, en voor het inzicht dat waarheid in historische zaken nooit in de vorm van onbeweeglijke evidentie beschikbaar komt.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-3" data-ms="51"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> <em>De Nieuwe Stem</em> 16 (1961), colofon.</aside>
+<aside class="kant" id="noot-4" data-ms="52"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Zie vooral R.F. Beerling, "Historische zekerheid en onzekerheid. Naar aanleiding van Jan Romein: In de hof der historie (1951)," <em>Algemeen Nederlands Tijdschrift voor Wijsbegeerte en Psychologie</em> 44 (1952): 207-212; en R.F. Beerling, "Romein en de dialektiek," <em>De Nieuwe Stem</em> 17 (1962): 719-726.</aside>
+<aside class="kant" id="noot-5" data-ms="53"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Vgl. R.F. Beerling, <em>Antithesen. Vier studies</em> (Haarlem: H.D. Tjeenk Willink &amp; Zoon, 1935), 28-127.</aside>
+<p>Dit hoofdstuk verdedigt de stelling dat Beerling en Romein het best kunnen worden begrepen als vertegenwoordigers van twee verschillende, maar elkaar rakende manieren van historisch denken. Romein zocht een historisch-dialectische ordening van het wereldhistorische proces; Beerling radicaliseerde juist het probleem van historiciteit door de voorwaarden van objectiviteit, interpretatie en menselijke eindigheid filosofisch te doordenken. Daardoor werd Beerling tegelijk een criticus van Romein en één van diens scherpste lezers. Hun relatie is dus niet marginaal, maar exemplarisch voor het Nederlandse debat over geschiedenis en geschiedwetenschap in het midden van de twintigste eeuw.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6" data-ms="54"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Bos, "Before the parting of the ways," 35-56.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Een gedeeld intellectueel milieu</h2>
+<p>Dat Beerling en Romein elkaar serieus namen, blijkt al uit de publieke context waarin zij verschenen. <em>De Nieuwe Stem</em> was niet zomaar een tijdschrift, maar een knooppunt van naoorlogs Nederlands cultuur- en ideedebat. Jan Romein behoorde tot de oprichters; in 1961 vinden wij Beerling en Romein samen terug in de redactieraad.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> Het tijdschrift bood een forum waarin geschiedenis, filosofie, politiek en cultuurkritiek niet strikt van elkaar gescheiden waren. Juist in zo'n omgeving kon een wijsgerig socioloog als Beerling zich met geschiedtheoretische kwesties inlaten, terwijl een historicus als Romein zich openlijk bewoog op het terrein van theorie en wereldbeschouwing.</p>
+
+<aside class="kant" id="noot-7" data-ms="55"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> <em>De Nieuwe Stem</em> 16 (1961), colofon.</aside>
+<p>Daarbij komt dat Romein Beerling niet als buitenstaander behandelde. In een tekst uit 1952 verwijst Romein expliciet naar een samenvatting die Beerling in Djakarta had gegeven van het Weber-debat over arbeid en calvinisme.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> Dat lijkt op het eerste gezicht een klein detail, maar het laat zien dat Beerling voor Romein een gesprekspartner was die niet alleen filosofisch, maar ook historisch-cultureel relevant werk leverde. Omgekeerd getuigt Beerlings latere necrologische essay <em>Romein en de dialektiek</em> van meer dan gelegenheidsretoriek: het is geen conventioneel <em>in memoriam</em>, maar een poging de motor van Romeins denken bloot te leggen.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-8" data-ms="56"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Jan Romein, "Het arbeidsbegrip in Oost en West," <em>De Nieuwe Stem</em> 7 (1952): 110-111.</aside>
+<aside class="kant" id="noot-9" data-ms="57"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> R.F. Beerling, "Romein en de dialektiek," <em>De Nieuwe Stem</em> 17 (1962): 719-726.</aside>
+<p>Deze gedeelde ruimte betekent echter niet dat Beerling en Romein tot dezelfde school behoorden. Romein bleef in de eerste plaats historicus, sterk gevormd door marxisme, wereldgeschiedenis en de zoektocht naar patronen van ontwikkeling en afwijking. Beerling was veeleer een filosoof en wijsgerig socioloog, die zich vanuit <span class="naam">Nietzsche</span>, <span class="naam">Sjestov</span>, <span class="naam">Simmel</span>, <span class="naam">Hegel</span> en de moderne levens- en cultuurfilosofie ontwikkelde. Juist daarom is hun verhouding interessant: zij is niet die van meester en leerling, maar van twee denkers die hetzelfde object - geschiedenis als menselijke werkelijkheid - vanuit verschillende intellectuele disciplines benaderden.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10" data-ms="58"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Voor Beerling als filosoof en wijsgerig socioloog, zie de auteursvermelding in DBNL en de Leidse catalogus van zijn werk.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Beerling en het objectiviteitsprobleem</h2>
+<p>Het krachtigste aanknopingspunt tussen Beerling en Romein ligt in de geschiedtheorie. <span class="naam">Jo Tollebeek</span> heeft erop gewezen dat Beerling al vroeg positie koos in het debat over historische objectiviteit en dat hij in 1952 een belangrijk artikel publiceerde naar aanleiding van Romeins <em>In de hof der historie</em>.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a> Ook <span class="naam">Jacques Bos</span> plaatst Beerling in de Nederlandse traditie van filosofische reflectie op geschiedenis vóór 1970 en benadrukt dat Beerling, anders dan oudere speculatieve geschiedenisfilosofen, de fundamenten van historiografie kritisch analyseerde in plaats van een metafysisch schema over de geschiedenis heen te leggen.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-11" data-ms="59"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Tollebeek, <em>De toga van Fruin</em>, 297, noot 100.</aside>
+<aside class="kant" id="noot-12" data-ms="60"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Bos, "Before the parting of the ways," 35-56.</aside>
+<p>In zijn artikel <em>Historische objectiviteit</em> uit 1962 formuleert Beerling een standpunt dat de relatie met Romein meteen verheldert. Beerling verwerpt een naïef realisme volgens hetwelk de historicus het verleden eenvoudig zou kunnen "weergeven" alsof er een directe vergelijking mogelijk was tussen verhaal en verleden zelf. Het verleden is, zegt hij, als zodanig niet meer direct bereikbaar; buiten de bronnen is er stilte. Historische kennis ontstaat daarom niet door onmiddellijke confrontatie met het voorbije, maar via interpretatie van getuigenissen, selecties, verbanden en contexten.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13" data-ms="61"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> R.F. Beerling, "Historische objectiviteit," <em>De Nieuwe Stem</em> 17 (1962): 242-247.</aside>
+<p>Dat standpunt brengt Beerling dicht bij Romein, die eveneens afscheid had genomen van een eenvoudig positivistisch feitenbegrip. Romeins eigen geschiedtheoretische arbeid was juist gericht op de vraag hoe historische kennis mogelijk is zonder te vervallen in de illusie van neutrale spiegeling. Toch gaat Beerling op een belangrijk punt verder. Waar Romein nog ruimte zocht voor een regulatieve, op de toekomst georiënteerde idee van objectiviteit, legt Beerling sterker de nadruk op het problematische karakter van objectiviteit zelf. Voor hem is objectiviteit geen bezit, maar een opgave; geen vaste grond, maar een regulatieve idee die de historicus aanzet tot eerbied voor de zaak zonder ooit definitieve zekerheid te garanderen.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14" data-ms="62"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Ibid., 252-253.</aside>
+<p>Hier wordt hun verschil zichtbaar. Romein wilde het objectiviteitsprobleem doorwerken zonder de historische wetenschap van haar substantie te beroven; Beerling wilde hetzelfde, maar formuleerde de voorwaardelijkheid van alle historische kennis scherper en filosofischer. Juist daardoor kon Romein Beerlings kritiek als bijzonder ernstig ervaren.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a> Beerling tastte het vak niet aan, maar dwong het tot zelfbezinning.</p>
+
+<aside class="kant" id="noot-15" data-ms="63"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Tollebeek, <em>De toga van Fruin</em>, 297, noot 100.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>De ernst van Beerlings kritiek op '<em>In de hof der historie</em>'</h2>
+<p>Volgens Tollebeek beschouwde Romein Beerlings bespreking van zijn geschiedtheoretische positie als de "ernstigste critiek" die hij op dit punt had ontvangen.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a> Die opmerking is onthullend. Zij suggereert dat Beerling niet slechts een incidenteel commentator was, maar iemand die de inzet van Romeins project precies begreep. In plaats van Romein van buitenaf af te wijzen, nam Beerling diens probleemstelling over en dreef haar naar een hoger niveau van abstractie.</p>
+
+<aside class="kant" id="noot-16" data-ms="64"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Ibid.</aside>
+<p>De kern van deze kritiek lijkt te zijn geweest dat Romein weliswaar terecht brak met een simplistisch feitenpositivisme, maar tegelijk nog vasthield aan de hoop dat dialectische of regulatieve constructies de historicus enige hogere samenhang konden bieden. Beerling erkende de noodzaak van zulke constructies, maar wantrouwde elke neiging om er een quasi-objectieve bedding van de geschiedenis in te zien. Historische kennis blijft voor hem gebonden aan perspectief, situering en interpretatieve selectie. Dat wil niet zeggen dat alles relatief of willekeurig wordt; het betekent wel dat de historicus nooit buiten zijn eigen menselijke en historische conditie kan treden.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17" data-ms="65"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> R.F. Beerling, <em>Heden en Verleden. Denken over geschiedenis</em> (Arnhem: Van Loghum Slaterus, 1962), 9-86.</aside>
+<p>Daarmee sluit Beerling aan bij de bredere traditie van het Nederlandse debat over historisme en relativisme, maar hij geeft daaraan een karakteristiek existentiële lading. Het objectiviteitsprobleem is bij hem niet alleen een kennistheoretisch probleem. Het betreft ook de mens die met verleden, eindigheid en tijdelijkheid moet omgaan. De vraag wat historische waarheid is, blijkt uiteindelijk verbonden met de vraag wat een menselijk bestaan in de tijd betekent.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18" data-ms="66"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Zie ook Beerling, <em>Antithesen</em>, 28-127.</aside>
+<p>Juist op dit punt onderscheidt Beerling zich van Romein. Romein dacht in grotere historische configuraties: patronen, omslagen, afwijkingen, ontwikkelingslogica's. Beerling daarentegen problematiseert de voorwaarden waaronder zulke configuraties überhaupt gevormd worden. Men zou kunnen zeggen: Romein zoekt de dialectiek in de geschiedenis, Beerling zoekt de dialectiek in het denken over geschiedenis.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Romein en de dialektiek: hommage en diagnose</h2>
+<p>Het essay <em>Romein en de dialektiek</em>, gepubliceerd in het Romein-herdenkingsnummer van <em>De Nieuwe Stem</em> in 1962, vormt het duidelijkste document van Beerlings verhouding tot Romein.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a> Alleen al de titel maakt veel duidelijk. Beerling herdenkt Romein niet allereerst als politiek denker, als essayist of als nationaal historicus, maar als dialecticus. Daarmee raakt hij de zenuw van Romeins intellectuele habitus.</p>
+
+<aside class="kant" id="noot-19" data-ms="67"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Beerling, "Romein en de dialektiek," 719-726.</aside>
+<p>Voor Beerling is dialectiek bij Romein geen uiterlijke methode die men op de geschiedenis toepast, maar een bewegingsvorm van het denken zelf. Romein dacht niet in statische begrippen, maar in tegenstellingen, omslagen, spanningen, ontwikkelingssprongen en onvoltooide synthesen. Die eigenschap maakte hem productief, maar ook kwetsbaar. Dialectisch denken is immers nooit voltooid; het leeft van conflict, zelfcorrectie en het vermogen zichzelf weer op het spel te zetten.</p>
+
+<p>Beerling zag daarin zowel de kracht als het risico van Romein. De kracht lag in het doorbreken van stilstand: Romein had een instinct voor wording, voor historische onrust, voor de betrekkelijkheid van elk afgerond standpunt. Het risico lag in de verleiding om de dialectiek zelf te verabsoluteren, alsof de geschiedenis uiteindelijk volgens een hoger ordeningsprincipe leesbaar zou zijn. Beerling waardeerde Romeins beweeglijkheid, maar was te zeer filosoof om zich zonder reserve aan een historische totaalvisie over te geven.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20" data-ms="68"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Vgl. Tollebeek, <em>De toga van Fruin</em>, 295-297.</aside>
+<p>Vanuit dit perspectief krijgt ook Romeins eigen latere opmerking over Beerling betekenis. In <em>Op het breukvlak van twee eeuwen</em> schrijft Romein, over Nietzsche, dat Beerling gelijk heeft wanneer hij waarschuwt diens zelfbewustzijn niet eenvoudig als symptoom van waanzin af te doen.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a> Dat is meer dan een incidenteel compliment. Het toont dat Romein Beerling las als iemand die geestelijke verschijnselen niet psychologisch wilde reduceren, maar in hun culturele en historische spanning serieus nam. Precies dat gold ook voor zijn lezing van Romein zelf.</p>
+
+<aside class="kant" id="noot-21" data-ms="69"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Jan Romein, <em>Op het breukvlak van twee eeuwen. De westerse wereld rond 1900</em> (Amsterdam: Querido, 1976), 590.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Dialectiek, historiciteit en de grenzen van synthese</h2>
+<p>Het woord dialectiek heeft bij Beerling en Romein niet exact dezelfde lading. Bij Romein hangt het samen met de zoektocht naar historische beweging, naar het omslagpunt waarop kwantiteit in kwaliteit omslaat, naar spanning tussen duur en verandering, tussen patroon en afwijking, tussen emancipatie en tegendruk.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a> Dialectiek is bij hem nauw verbonden met de overtuiging dat de geschiedenis geen losse optelsom van feiten is, maar een proces met interne tegenstellingen en overgangen.</p>
+
+<aside class="kant" id="noot-22" data-ms="70"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Zie Jan Romein, <em>De dialectiek van de vooruitgang. Bijdrage tot het ontwikkelingsbegrip in de geschiedenis</em> (Amsterdam: Querido, 1953).</aside>
+<p>Bij Beerling is dialectiek veeleer een wijsgerige categorie. In <em>Wijsheid en wijsbegeerte</em> spreekt hij over een "intern-dialektisch verbrandingsproces" van het denken.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a> Dat is veelzeggend: dialectiek is hier geen sleutel tot een sluitende wereldgeschiedenis, maar de naam voor het feit dat denken zichzelf ondermijnt, corrigeert en voortstuwt. Daarom kon Beerling Romein begrijpen, maar juist daarom kon hij ook niet eenvoudig met Romein samenvallen. Waar Romein de dialectiek op de geschiedenis toepaste, ervoer Beerling haar als een constitutieve onrust van het bewustzijn zelf.</p>
+
+<aside class="kant" id="noot-23" data-ms="71"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> R.F. Beerling, "Wijsheid en wijsbegeerte," <em>De Gids</em> 121 (1958).</aside>
+<p>Dat verschil verklaart waarom Beerlings verhouding tot Romein respectvol maar gereserveerd is. Hij herkende in Romein een groot denker van beweging en tegenspraak, maar hij wantrouwde iedere te snelle verzoening. Voor Beerling is de synthese nooit definitief; zij blijft voorlopig, corrigeerbaar, door een rest van onzekerheid achtervolgd. Men zou kunnen zeggen dat Romein de dialectiek historisch concretiseert, terwijl Beerling haar filosofisch radicaliseert.</p>
+
+<p>Daarmee raakt hun verhouding aan een fundamentele breuklijn binnen de twintigste-eeuwse Nederlandse geestesgeschiedenis. Enerzijds is er de behoefte aan ordening, patroon, ontwikkelingslogica en wereldhistorisch perspectief; anderzijds de groeiende sensibiliteit voor eindigheid, perspectiviteit en de onophefbaarheid van interpretatie. Romein belichaamt vooral het eerste zonder blind te zijn voor het tweede; Beerling belichaamt vooral het tweede zonder het eerste ooit geheel prijs te geven.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24" data-ms="72"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Bos, "Before the parting of the ways," 35-56.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Tijd en geschiedenis</h2>
+<p>Een bijzonder interessante verbinding tussen Beerling en Romein is de problematiek van de tijd. Romein was gefascineerd door grote historische overgangen, door periodisering, door de verhouding tussen continuïteit en breuk. Beerling keerde in zijn latere werk herhaaldelijk terug naar de vraag wat tijd eigenlijk is voor een menselijk bewustzijn. In <em>De tijd, ons een zorg</em> noemt hij de moderne tijdsconceptie een "afwijking van het <em>Algemeen Menselijk Patroon</em>, zoals Jan Romein zou zeggen".<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a> Deze formulering toont meer dan alleen een verwijzing; zij laat zien dat Romeins vocabulaire in Beerlings denken was opgenomen.</p>
+
+<aside class="kant" id="noot-25" data-ms="73"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> R.F. Beerling, "De tijd, ons een zorg," <em>De Gids</em> 137 (1974): 197.</aside>
+<p>Dat is veelzeggend. De beroemde formule van de "Europese afwijking van het "Algemeen Menselijk Patroon" is bij Romein een cultuurhistorische diagnose van de uitzonderlijke dynamiek van het Westen. Wanneer Beerling die formule inzet in een filosofische reflectie op tijd, verplaatst hij haar uit het domein van de wereldgeschiedenis naar dat van de existentiële en conceptuele analyse. Hij eigent Romeins begrip niet simpelweg toe, maar vertaalt het. Hier wordt hun verhouding bijna emblematisch: Romein levert krachtige historische categorieën; Beerling onderzoekt hun wijsgerige draagwijdte.</p>
+
+<p>Dit samenspel maakt hun relatie vruchtbaar voor de geschiedenis van ideeën. Het laat zien hoe in het Nederlandse intellectuele leven de grens tussen historiografie en filosofische antropologie poreus kon zijn. De historicus leverde geen "ruwe stof" voor de filosoof; de filosoof corrigeerde niet van buitenaf de historicus. Beide disciplines kruisten elkaar in het probleem van tijdelijkheid zelf.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Overeenstemming en verschil</h2>
+<p>De overeenstemming tussen Beerling en Romein ligt dus niet in identiteit van doctrine, maar in een gedeelde ernst. Beiden weigeren geschiedenis te reduceren tot louter chronologie of tot een verzameling losse feiten. Beiden erkennen dat historische kennis slechts mogelijk is via selectie, interpretatie en ordening. Beiden verwerpen impliciet de gedachte dat objectiviteit eenvoudig samenvalt met neutrale registratie.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26" data-ms="74"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Beerling, "Historische objectiviteit," 242-253; Romein, <em>In de hof der historie</em>.</aside>
+<p>Toch lopen hun wegen uiteen zodra de vraag gesteld wordt wat het resultaat van die ordening mag heten. Romein blijft, ondanks alle nuances, zoeken naar grotere bewegingsvormen: dialectische ontwikkeling, culturele patronen, wereldhistorische samenhang. Beerling verlegt het accent naar de voorlopigheid van ieder ordeningsprincipe. Voor hem is geschiedtheorie alleen vruchtbaar indien zij haar eigen voorwaarden en grenzen meedenkt. Daarom staat hij dichter bij een zelfkritische filosofie van historiciteit dan bij een substantiële filosofie van de geschiedenis.</p>
+
+<p>Men kan deze tegenstelling ook anders formuleren. Romein is productiever als bouwer van historische configuraties; Beerling is scherper als ontleder van hun epistemische status. Romein wil weten hoe geschiedenis als proces gedacht moet worden; Beerling vraagt onder welke voorwaarden men zulk denken verantwoord kan noemen. Geen van beide vragen maakt de andere overbodig. Integendeel: zij hebben elkaar nodig. Juist daarom is de relatie tussen Beerling en Romein zo belangwekkend.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2>Conclusie</h2>
+<p>De verhouding tussen R.F. Beerling en Jan Romein laat zich het best omschrijven als een relatie van kritische nabijheid. Institutioneel ontmoetten zij elkaar in hetzelfde naoorlogse publieke domein; inhoudelijk ontmoetten zij elkaar in de problematiek van geschiedenis, objectiviteit, tijd en dialectiek. Beerling las Romein niet als een incidenteel auteur, maar als een denker die de kern van het geschiedtheoretische probleem had geraakt. Romein op zijn beurt beschouwde Beerling als een criticus van gewicht en verwees ook later nog met instemming naar diens interpretatieve scherpzinnigheid.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a></p>
+
+<aside class="kant" id="noot-27" data-ms="75"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Tollebeek, <em>De toga van Fruin</em>, 297, noot 100; Romein, <em>Op het breukvlak van twee eeuwen</em>, 590.</aside>
+<p>Hun verschil is even verhelderend als hun verwantschap. Romein vertegenwoordigt de ambitie de historische werkelijkheid in haar spanning en wording dialectisch te begrijpen. Beerling vertegenwoordigt de wijsgerige noodzaak om de voorwaarden, risico's en voorlopigheid van zo'n begrip te expliciteren. In die zin is Beerling geen tegenstander van Romein, maar de filosoof die de innerlijke spanning van Romeins project blootlegt.</p>
+
+<p>Voor de Nederlandse intellectuele geschiedenis is deze verhouding van groot belang. Zij toont dat het debat over geschiedenis in de twintigste eeuw niet alleen een zaak van historici was, maar ook van filosofen en wijsgerig sociologen. Bovendien laat zij zien dat de scheiding tussen geschiedenisfilosofie en concrete historiografie destijds nog poreus was. In Beerling en Romein ontmoeten twee stijlen van denken elkaar: de ene meer historisch-dialectisch, de andere meer filosofisch-analytisch en existentieel. Juist in die ontmoeting wordt zichtbaar hoe rijk het Nederlandse denken over geschiedenis in het midden van de twintigste eeuw is geweest.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a></p>
+
+<aside class="kant" id="noot-28" data-ms="76"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Bos, "Before the parting of the ways," 35-56.</aside>
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+<section class="literatuur"><h2 class="bibkop">Bibliografie</h2>
+<p class="bib">Beerling, R.F. <em>Antithesen. Vier studies</em>. Haarlem: H.D. Tjeenk Willink &amp; Zoon, 1935.</p>
+
+<p class="bib">Beerling, R.F. <em>Heden en Verleden. Denken over geschiedenis</em>. Arnhem: Van Loghum Slaterus, 1962.</p>
+
+<p class="bib">Beerling, R.F. "Historische objectiviteit." <em>De Nieuwe Stem</em> 17 (1962): 242-253.</p>
+
+<p class="bib">Beerling, R.F. "Historische zekerheid en onzekerheid. Naar aanleiding van Jan Romein: In de hof der historie (1951)." <em>Algemeen Nederlands Tijdschrift voor Wijsbegeerte en Psychologie</em> 44 (1952): 207-212.</p>
+
+<p class="bib">Beerling, R.F. "Romein en de dialektiek." <em>De Nieuwe Stem</em> 17 (1962): 719-726.</p>
+
+<p class="bib">Beerling, R.F. "De tijd, ons een zorg." <em>De Gids</em> 137 (1974): 585-594.</p>
+
+<p class="bib">Bos, Jacques. "Before the parting of the ways: Dutch philosophers on history and historiography, 1920-1970." <em>Tijdschrift voor Geschiedenis</em> 129, nr. 1 (2016): 35-56.</p>
+
+<p class="bib">Romein, Jan. <em>In de hof der historie. Kleine encyclopedie der theoretische geschiedenis</em>. Amsterdam: Querido, 1951.</p>
+
+<p class="bib">Romein, Jan. <em>De dialectiek van de vooruitgang. Bijdrage tot het ontwikkelingsbegrip in de geschiedenis</em>. Amsterdam: Querido, 1953.</p>
+
+<p class="bib">Romein, Jan. <em>Op het breukvlak van twee eeuwen. De westerse wereld rond 1900</em>. Amsterdam: Querido, 1976.</p>
+
+<p class="bib">Tollebeek, Jo. <em>De toga van Fruin. Denken over geschiedenis in Nederland sinds 1860</em>. Amsterdam: Wereldbibliotheek, 1990.</p>
+
+</section>
+
+    <p class="colofon">Proefhoofdstuk. De tekst is ongewijzigd overgenomen uit het manuscript; alleen de opmaak is toegevoegd. De 28 noten zijn per hoofdstuk genummerd en komen overeen met de noten 49–76 in het manuscript. Op brede schermen staan ze in de kantlijn, op smalle schermen onder de alinea. Deze pagina is ook bedoeld om afgedrukt te worden. Letter: EB Garamond.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

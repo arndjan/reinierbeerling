@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De maakbaarheid en haar grenzen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a class="actief" aria-current="page" href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>De maakbaarheid en haar grenzen<span class="ondertitel">Over John Passmore, The Perfectibility of Man</span></h1>
+    <details class="inhoud"><summary>Inhoud · 29 secties</summary><ol><li><a href="#s1">1. Inleiding: een idee met twee gezichten</a></li><li><a href="#s2">2. Auteur, context en intellectuele positie</a></li><li><a href="#s3">3. Bronnen en methode: wat “voedt” Passmore’s reconstructie?</a></li><li><a href="#s4">4. De strekking van het boek: van “perfection” naar “perfectibilism”</a></li><li><a href="#s5">5. Rousseau bij Passmore: perfectibilité als ambivalent principe</a></li><li><a href="#s6">6. Receptie en kritiek: lof voor de synthese, vragen bij de inzet</a></li><li><a href="#s7">7. Conclusie: waarom Passmore nu nog relevant is</a></li><li><a href="#s8">Primaire tekst</a></li><li><a href="#s9">Context en hulpmiddelen</a></li><li><a href="#s10">Recensie (gedeeltelijk toegankelijk via preview/scan)</a></li><li><a href="#s11">1. Waarom Rousseau bij Passmore een spilfiguur is</a></li><li><a href="#s12">2. Rousseau’s definitie: perfectibilité als “faculty of self-improvement”</a></li><li><a href="#s13">3. Passmore’s interpretatieve kern: “perfectibility” garandeert geen morele vooruitgang</a></li><li><a href="#s14">4. Van perfectibilité naar amour-propre: hoe verbetering tot afhankelijkheid en ongelijkheid wordt</a></li><li><a href="#s15">5. Eigendom, instituties en de “anarchistische” Rousseau—maar Rousseau is geen anarchist</a></li><li><a href="#s16">6. Handel, luxe en de verdwijning van de deugd: Rousseau als criticus van “commercial society”</a></li><li><a href="#s17">7. Tussen diagnose en therapie: Rousseau’s ambivalente remedie (en Passmore’s balans)</a></li><li><a href="#s18">Noten</a></li><li><a href="#s19">Abstract</a></li><li><a href="#s20">1. Inleiding: waarom “perfectibiliteit” een gevaarlijke belofte kan worden</a></li><li><a href="#s21">2. Auteur, context en methode</a></li><li><a href="#s22">3. Kernbegrippen: perfection, perfectibility, perfectibilism</a></li><li><a href="#s23">4. De grote lijn: van Griekse vorming tot twintigste-eeuwse dystopie</a></li><li><a href="#s24">5. Strekking: meliorisme tegen totaliserende maakbaarheid</a></li><li><a href="#s25">6. Rousseau bij Passmore: perfectibilité als ambivalent scharnierbegrip</a></li><li><a href="#s26">7. Receptie en kritiek: bewondering voor de synthese, vragen bij de reikwijdte</a></li><li><a href="#s27">8. Conclusie</a></li><li><a href="#s28">Verbindingsparagraaf (Passmore – Starobinski – Popper/Berlin/Arendt)</a></li><li><a href="#s29">Nieuwe voetnoten (doorlopend op uw vorige nummering)</a></li></ol></details>
+
+<p><span class="naam">John Passmore</span>, <em>The Perfectibility of Man</em> (1970; 3e ed. Indianapolis: Liberty Fund)</p>
+
+<p>Samenvatting</p>
+
+<p>John Passmore’s <em>The Perfectibility of Man</em> is een monumentale ideeënhistorische studie van een begrip dat in de moderne tijd zowel emancipatoire hoop als totalitaire verleiding heeft gevoed: de “perfectibiliteit” van de mens. Passmore reconstrueert, over een traject van Homerus tot de twintigste-eeuwse dystopie, hoe verschillende tradities (Griekse filosofie, christelijke theologie, renaissancehumanisme, Verlichting, negentiende-eeuwse sociaalwetenschap, modern technocratisch denken) telkens nieuwe betekenissen gaven aan “verbeterbaarheid” en “volmaaktheid”. Zijn centrale inzet is kritisch: juist waar “perfectibiliteit” verandert in een ideologie van <em>perfectibilisme</em>—het geloof dat mens en samenleving op planmatige wijze tot een eindtoestand van volmaaktheid kunnen worden gebracht—wordt vrijheid kwetsbaar en groeit de neiging tot dwang. Tegelijk verdedigt Passmore een nuchtere <em>melioristische</em> houding: verbetering is mogelijk, maar altijd beperkt, feilbaar en moreel ambivalent. Een sleutelpassage in zijn argumentatie betreft <span class="naam">Jean-Jacques Rousseau</span>, bij wie het begrip <em>perfectibilité</em> een dubbele lading krijgt: bron van menselijke ontwikkeling én van menselijke ellende. Dit artikel bespreekt (1) Passmore’s bronnen en methode, (2) de strekking en opbouw van het boek, (3) contemporaine en latere kritiek, en (4) Passmore’s lezing van Rousseau.¹</p>
+
+<p><strong>Trefwoorden:</strong> perfectibiliteit, maakbaarheid, vooruitgang, utopie, meliorisme, Verlichting, Rousseau, ideeëngeschiedenis</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">1. Inleiding: een idee met twee gezichten</h2>
+<p>De moderniteit is niet alleen het tijdperk van revoluties en industrialisering, maar ook van een nieuw moreel-politiek zelfbeeld: de mens is niet louter onderworpen aan lot, natuur of voorzienigheid, maar kan zichzelf—via opvoeding, wetenschap, instituties—veranderen. De vraag is echter <em>hoe</em> die veranderbaarheid moet worden gedacht. Is verbetering een open proces zonder eindpunt? Is er een normatieve maatstaf voor “beter”? En vooral: wat gebeurt er wanneer verbetering wordt omgezet in een politiek programma dat aanspraak maakt op historisch of wetenschappelijk noodzakelijke uitkomsten?</p>
+
+<p>Passmore’s <em>The Perfectibility of Man</em> behoort tot de klassieke, Angelsaksische traditie van de ideeëngeschiedenis: hij volgt begrippen door tijd en tekst, met oog voor semantische verschuivingen én voor de sociale praktijken (opvoeding, ascese, hervorming, planning) waarin die begrippen werkzaam werden. Hij presenteert zijn boek zelf als een “mosaic” opgebouwd uit fragmenten die “in large part” door anderen zijn “excavated”—een expliciete aanwijzing dat zijn onderneming synthetisch is, niet de uitputtende filologische reconstructie van één traditie.²</p>
+
+<p>Een bibliografische opmerking is hier nodig. U vraagt naar de “Third Edition, 1970, Indianapolis”. De door Liberty Fund uitgegeven derde editie is inderdaad in Indianapolis verschenen, maar in 2000; het boek werd oorspronkelijk gepubliceerd in 1970 (o.a. bij Charles Scribner’s Sons; ook in een Londense editie bij Duckworth).³ In wat volgt verwijs ik primair naar de Liberty Fund-editie (3e ed.) omdat deze het meest gecanoniseerd en digitaal toegankelijk is, terwijl ik de oorspronkelijke datering (1970) als historische context aanhoud.³</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">2. Auteur, context en intellectuele positie</h2>
+<p>John Passmore (1914–2004) was een Australisch filosoof die een groot deel van zijn loopbaan verbonden was aan de Australian National University. Biografische schetsen benadrukken zijn vorming in de Australische academische wereld (o.a. onder invloed van John Anderson) en zijn contacten met toonaangevende twintigste-eeuwse filosofen (waaronder <span class="naam">Karl Popper</span>).⁴ In zijn oeuvre vallen twee lijnen op: (1) een analytisch-historische belangstelling voor het moderne denken (bijv. zijn invloedrijke <em>A Hundred Years of Philosophy</em>), en (2) een moreel-politieke gevoeligheid voor de maatschappelijke consequenties van ideeën (later ook zichtbaar in zijn ecologische werk).⁴</p>
+
+<p><em>The Perfectibility of Man</em> past precies op het snijvlak van die twee lijnen. Het boek is geen utopie- of ideologiekritiek in pamflettaire stijl, maar een lange genealogie die laat zien hoe “perfectibiliteit” zich in de westerse traditie vertakt in uiteenlopende projecten: ascetisch en mystiek, pedagogisch en republikeins, wetenschappelijk en technocratisch, revolutionair en totalitair. De context van publicatie—de decennia na de Tweede Wereldoorlog, met hun ervaring van totalitaire “maakbaarheids”-politiek, maar ook met hun optimisme rond wetenschap en planning—verleent aan Passmore’s studie een duidelijke urgentie: hoe kan men over verbetering spreken zonder in eindtoestanden, dwang en mensenfabricage te vervallen?</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">3. Bronnen en methode: wat “voedt” Passmore’s reconstructie?</h2>
+<h4>3.1 Primaire tradities (klassieke teksten en bewegingen)</h4>
+<p>Passmore’s bronnen zijn in de eerste plaats <em>canonieke</em> teksten en controverses, eerder dan archiefmateriaal. Zijn “vast” materiaal bestaat uit:</p>
+
+<ol type="1">
+<li><p><strong>Griekse filosofie:</strong> discussies over de vorming van de ziel, deugdethiek, opvoeding en staatsinrichting (van <span class="naam">Plato</span> en <span class="naam">Aristoteles</span> tot laat-klassieke en neoplatonische lijnen).</p></li>
+<li><p><strong>Christelijke theologie en kerkgeschiedenis:</strong> de spanning tussen volmaaktheid als eschatologische belofte en volmaaktheid als aardse mogelijkheid; de discussies rond genade, wil en heiliging; en vooral de rol van ascese en mystiek.</p></li>
+<li><p><strong>Renaissance en vroegmoderniteit:</strong> herwaardering van opvoeding, humanistische vorming en de veranderbaarheid van de mens door cultuur.</p></li>
+<li><p><strong>Verlichting:</strong> het idee dat onderwijs, instituties en wetenschap systematisch verbetering kunnen bewerkstelligen; tegelijk de tegenstemmen die wijzen op morele corrosie door luxe, handel en “beschaving”.</p></li>
+<li><p><strong>Negentiende eeuw:</strong> positivisme, historisme, evolutionisme en socialistische tradities waarin vooruitgang soms een quasi-natuurwetmatige vorm aanneemt.</p></li>
+<li><p><strong>Twintigste eeuw:</strong> technocratische planning en gedragstechnologie, maar ook de dystopische literatuur als waarschuwing tegen perfectie-machines en total programmeren.²</p></li>
+</ol>
+
+<p>De breedte van dat corpus is door recensenten al vroeg onderstreept: de studie bestrijkt “three thousand years” en beweegt zich door filosofie, theologie, politieke en sociale theorie.²</p>
+
+<h4>3.2 Secundaire literatuur en “geleerde bemiddelaars”</h4>
+<p>Passmore erkent expliciet dat veel van zijn “fragmenten” door andere handen zijn opgegraven.² Daarmee positioneert hij zich als synthetiserend historicus van ideeën. Daarnaast is er aanwijzing dat het boek voortbouwt op eerdere, meer specifieke studies van Passmore zelf, zoals zijn bijdrage over de “malleability” van de mens in achttiende-eeuws denken (1965), die thematisch direct aansluit bij de verlichtingshoofdstukken van <em>Perfectibility</em>.⁵</p>
+
+<h4>3.3 Methodische keuze: semantiek én normatieve inzet</h4>
+<p>De methode is dubbel: (1) beschrijvend (hoe spreken tradities over perfectie/verbetering?), en (2) evaluatief (wanneer wordt verbetering een gevaarlijke ideologie?). Die tweede laag is essentieel: Passmore wil niet alleen laten zien dát het begrip verandert, maar ook hoe het, in bepaalde gedaanten, politieke en morele schade aanricht—met name waar perfectibiliteit als legitimatie dient voor dwang en “social engineering”. Dit element is in latere beschrijvingen van het boek vaak benadrukt: perfectibilisme heeft, aldus een samenvattende karakterisering, herhaaldelijk “catastrophic” gevolgen gehad voor vrijheid en verantwoordelijkheid.⁶</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">4. De strekking van het boek: van “perfection” naar “perfectibilism”</h2>
+<h4>4.1 Een kernonderscheid: volmaaktheid, verbeterbaarheid, ideologie</h4>
+<p>Een van Passmore’s fundamentele manoeuvres is het uiteenleggen van “perfection” (volmaaktheid) en “perfectibility” (verbeterbaarheid). Het eerste is meestal normatief geladen: een toestand (of ideaal) van voltooide excellentie, moreel of spiritueel. Het tweede duidt op een capaciteit: dat mensen kunnen leren, zich vormen, zich moreel disciplineren, of institutioneel worden “geciviliseerd”. Het gevaar ontstaat wanneer die capaciteit wordt omgezet in een leer: <em>perfectibilism</em>, de overtuiging dat de mens niet alleen verbeterbaar is, maar in beginsel (via juiste middelen) tot volmaaktheid kan worden gebracht—en dat samenleving en staat daarbij het gereedschap zijn.</p>
+
+<h4>4.2 Een genealogie met breuklijnen</h4>
+<p>De strekking van de historische hoofdstukken is niet: “de mens gelooft altijd hetzelfde, maar met andere woorden”. Integendeel: Passmore laat juist breuklijnen zien:</p>
+
+<ul>
+<li><p><strong>Van deugd naar techniek:</strong> waar verbetering in klassieke ethiek verbonden is met oefening van deugd en karakter, verschuift in moderniteit het accent naar institutionele en technische middelen (onderwijsprogramma’s, sociale planning, gedragstechnologie).</p></li>
+<li><p><strong>Van innerlijke ascese naar externe organisatie:</strong> christelijke en mystieke tradities benadrukken vaak innerlijke transformatie (met eschatologische horizon), terwijl modern perfectibilisme verbetering projecteert op politiek-institutionele inrichting.</p></li>
+<li><p><strong>Van open einde naar eindtoestand:</strong> veel vroegere tradities spreken over “progress toward perfection” (vooruitgang <em>naar</em>), niet over een realiseerbare finale toestand. Passmore ziet juist in het geloof aan een realiseerbare eindtoestand een bron van dwang.²</p></li>
+</ul>
+
+<h4>4.3 Passmore’s eigen positie: meliorisme</h4>
+<p>Passmore’s normatieve sympathie ligt bij een gematigd, fallibilistisch verbeteringsdenken: hervormen waar nodig, experimenteren waar mogelijk, maar zonder te doen alsof een totale oplossing beschikbaar is. Hij is kritisch op politiek perfectionisme dat vrijheid ondergeschikt maakt aan een veronderstelde “ware” vorm van menselijkheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">5. Rousseau bij Passmore: <em>perfectibilité</em> als ambivalent principe</h2>
+<h4>5.1 Rousseau als “populariseerder” van het begrip</h4>
+<p>Passmore stelt expliciet dat Rousseau de term <em>perfectibilité</em> beroemd heeft gemaakt: “Rousseau is commonly said to have popularized the term ‘perfectibilité’.”⁷ Maar onmiddellijk nuanceert hij: Rousseau introduceert geen eenduidig progressie-optimisme; zijn <em>perfectibilité</em> wijst op een menselijke plasticiteit die zowel deugd als ondeugd kan versterken.</p>
+
+<p>Cruciaal is Passmore’s lezing van Rousseau’s <em>Discours sur l’origine et les fondements de l’inégalité parmi les hommes</em>(het zgn. tweede discours). Daarin functioneert <em>perfectibilité</em> als het vermogen waardoor mensen zich uit de “natuurlijke” toestand verwijderen—met alle morele en sociale complicaties van dien. Passmore onderstreept Rousseau’s paradoxale stelling dat dezelfde capaciteit die beschaving mogelijk maakt ook vervreemding, competitie, ijdelheid en ongelijkheid voedt.</p>
+
+<h4>5.2 Perfectibiliteit is moreel niet “gecodeerd”</h4>
+<p>Passmore citeert Rousseau’s gedachte dat perfectibiliteit een neutrale versterker is: een succesvolle misdadiger kan er meer gebruik van maken dan een deugdzame boer. De pointe is dat “verbetering” niet automatisch morele verheffing betekent. In Passmore’s weergave: “the successful criminal makes use of his perfectibility to a greater degree than the virtuous farmer.”⁸ Daarmee snijdt Rousseau, in Passmore’s interpretatie, door twee moderne simplificaties heen: (a) dat ontwikkeling gelijkstaat aan morele vooruitgang, en (b) dat opvoeding en beschaving de mens vanzelf “beter” maken.</p>
+
+<h4>5.3 Rousseau tegen de “harmonie” van deugd en commercie</h4>
+<p>Passmore leest Rousseau bovendien als iemand die de verlichtingsharmonie tussen beschaving, handel en deugd radicaal betwijfelt. Hij vat Rousseau’s redenering samen: vooruitgang in comfort en “conveniences” kan moed en eenvoud ondermijnen; luxe maakt mensen zwakker, afhankelijker, ijdeler. In een typische formulering merkt Passmore op dat Rousseau “could easily be read” als iemand die een incompatibiliteit ziet tussen “virtue” en “commercial progress”.⁹ Hier wordt <em>perfectibilité</em> verbonden met een cultuurkritiek: niet alles wat mensen <em>kunnen</em> verwerven of ontwikkelen, is daarom goed voor hun karakter of vrijheid.</p>
+
+<h4>5.4 Passmore’s polemiek tegen “anarchistische” toe-eigening</h4>
+<p>Een opvallend moment is Passmore’s afrekening met een bepaalde, politiek-romantische lezing van Rousseau. Hij schrijft dat alleen door “careless reading” anarchisten uit Rousseau zouden kunnen halen dat perfectibiliteit een bron van bevrijding is, terwijl Rousseau haar juist aanduidt als “source of all human misfortunes”.¹⁰ Passmore gebruikt Rousseau dus als getuige tegen naïef emancipatorisch perfectibilisme: de mens is veranderbaar, ja, maar die veranderbaarheid is precies wat hem ook kwetsbaar maakt voor corruptie, imitatie, statusstrijd en institutionele dwang.</p>
+
+<h4>5.5 Rousseau’s plaats in Passmore’s bredere argument</h4>
+<p>Rousseau is voor Passmore geen curiosum, maar een scharnierfiguur. Hij staat midden in de Verlichting, spreekt de taal van ontwikkeling en mensvorming, maar levert tegelijk een immanente kritiek op het vooruitgangsgeloof. Passmore gebruikt Rousseau om te laten zien dat modern perfectibilisme niet simpelweg “verlichting = optimisme” is; er loopt vanaf het begin een tegenlijn die de ambivalentie van verbetering benadrukt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">6. Receptie en kritiek: lof voor de synthese, vragen bij de inzet</h2>
+<h4>6.1 Contemporaine ontvangst: “te groot om volledig te bespreken”</h4>
+<p>De recensieliteratuur rond <em>The Perfectibility of Man</em> is omvangrijk en verspreid over uiteenlopende tijdschriften (filosofie, theologie, algemene cultuurkritiek). Verzamelpagina’s (zoals PhilPapers) documenteren meerdere recensies in o.a. <em>Mind</em>, <em>The Philosophical Review</em>, en andere tijdschriften.¹¹</p>
+
+<p>Een goed voorbeeld van de toon van vroege receptie biedt Alan R. Drengson: hij noemt het boek “impressive” door de “scholarship” én door Passmore’s “provocative analysis”, en merkt tegelijk op dat het “too large” is om in detail te recenseren—een oordeel dat meteen als impliciete kritiek functioneert: de reikwijdte is tegelijk de kracht en de zwakte.¹²</p>
+
+<p>Interessant is dat Passmore zelf een dergelijke kritiek registreert: bij verschijnen in de VS zou een criticus hebben gezegd dat het “a good book” zou zijn geweest als het alleen uit “the last three chapters” had bestaan.¹³ Dat is niet enkel een anekdote, maar een indicatie van een structureel spanningspunt in de receptie: veel lezers waarderen Passmore’s twintigste-eeuwse diagnose (dystopie, nieuw mysticisme, ideologiekritiek) sterker dan de lange historische voorbouw.</p>
+
+<h4>6.2 Kritiektypen (geordend)</h4>
+<p>Omdat veel recensieteksten achter betaalmuren vallen, moet een deel van de volgende punten als <em>gereconstrueerde</em>kritieklijnen worden gepresenteerd: ze volgen uit de aard van Passmore’s project, uit de beschikbare recensiesamenvattingen, en uit latere wetenschappelijke omgang met zijn theses. Waar mogelijk haak ik ze aan expliciet citeerbare ontvangstsignalen (zoals Drengson en Passmore’s eigen preface-opmerking).¹² ¹³</p>
+
+<p><strong>(1) Reikwijdte en selectiviteit.</strong><br>
+De breedte van “drie duizend jaar” is indrukwekkend, maar roept vragen op over evenwichtigheid: sommige perioden krijgen noodzakelijkerwijs schetsmatige behandeling. Drengson’s opmerking dat het boek te groot is om in detail te bespreken suggereert precies dit probleem: het werk is encyclopedisch, maar niet overal even diep.¹²</p>
+
+<p><strong>(2) Westers zwaartepunt en comparatieve beperkingen.</strong><br>
+Hoewel Passmore religies “Eastern and Western” in het blikveld neemt (althans volgens beschrijvingen van het project), blijft het argument in hoofdzaak Westers-canoniek.⁶ Dat is methodisch verdedigbaar (een afgebakende genealogie), maar nodigt uit tot kritiek vanuit wereldfilosofie of postkoloniale perspectieven: perfectibiliteitsideeën bestaan ook buiten de Europese traditie, en vergelijking zou het begrip kunnen relativiseren.</p>
+
+<p><strong>(3) Normatieve bias: liberalisme versus utopie.</strong><br>
+Passmore’s kritiek op perfectibilisme is in sterke mate een vrijheidsethiek: waar eindtoestanden worden nagestreefd, wordt dwang plausibel. Dit kan door sommige lezers worden gezien als een (te) liberale lens, waarin egalitaire of revolutionaire projecten snel als “ideologisch” en “gevaarlijk” verschijnen. De vraag is dan of Passmore voldoende onderscheid maakt tussen totaliserende en niet-totaliserende vormen van sociale hervorming—met andere woorden: of zijn <em>meliorisme</em> niet te snel als enige rationele positie wordt gepresenteerd.</p>
+
+<p><strong>(4) Ideeëngeschiedenis versus sociale geschiedenis.</strong><br>
+Een klassieke kritiek op ideeëngeschiedenis is dat zij teksten volgt maar context (economische structuren, machtsverhoudingen, institutionele belangen) minder systematisch analyseert. Passmore’s aanpak is sterk in conceptuele helderheid, maar kan (zo luidt een vaak geuite academische bedenking bij dit genre) tekortschieten in verklaringskracht: waarom krijgt perfectibilisme op bepaalde momenten politieke tractie? Welke sociale coalities dragen het? Hier zou men sociale theorie of politieke economie willen zien.</p>
+
+<p><strong>(5) Rousseau-interpretatie: een nuttig tegenbeeld, maar ook een reductie?</strong><br>
+Passmore’s Rousseau is in de eerste plaats de criticus van beschavingsoptimisme en de denker van ambivalentie.⁸–¹⁰ Dat is filologisch verdedigbaar (Rousseau is inderdaad geen simpel vooruitgangsapostel), maar de nadruk kan ook reductief uitpakken: Rousseau’s normatieve project (autonomie, republikeinse vrijheid, opvoeding tot burgerlijkheid) bevat óók een positieve constructie. Een lezer kan dus vragen: wordt Rousseau bij Passmore niet vooral ingezet als “wapen” tegen perfectibilisme, en minder als systematisch denker van politieke vorming?</p>
+
+<h4>6.3 De blijvende betekenis van de kritiek</h4>
+<p>Opmerkelijk is dat juist de “te groot”-kritiek—die een recensent tot een beperking verklaart—ook de reden is waarom het boek duurzaam functioneert als referentiepunt. Het is tegelijk een naslagwerk (genealogie) en een normatieve waarschuwing. Passmore’s eigen verdediging is dat “our past is still alive in our present”: de lange geschiedenis is nodig om hedendaagse verleidingen te begrijpen.¹³</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">7. Conclusie: waarom Passmore nu nog relevant is</h2>
+<p>Passmore’s <em>The Perfectibility of Man</em> is een studie over een idee dat telkens terugkeert wanneer samenlevingen hun eigen toekomst als maakbaar gaan zien. Zijn bijdrage is niet dat hij “tegen” verbetering zou zijn, maar dat hij verbetering conceptualiseert als een open, moreel ambivalent proces dat nooit tot een finale toestand kan worden opgeblazen zonder vrijheid te bedreigen. In dat kader is Rousseau bij Passmore een cruciale bondgenoot: <em>perfectibilité</em> is het menselijke vermogen dat zowel beschaving als verval mogelijk maakt. Wie perfectibiliteit als vanzelf “progressief” leest, mist precies de dubbelzinnigheid die Rousseau (en Passmore na hem) centraal stelt.⁸–¹⁰</p>
+
+<p>De kernwaarde van Passmore’s boek ligt daarom in een driedubbele les: (1) ideeën hebben geschiedenis—en die geschiedenis werkt door; (2) “verbetering” is geen synoniem voor “verheffing”; en (3) elke politiek die zich beroept op een eindbeeld van de mens, moet wantrouwig worden bevraagd op haar neiging tot dwang. In tijden van data-gestuurde gedragssturing, biotechnologische “enhancement” en algoritmische planning blijft die waarschuwing—juist door haar historische diepte—intellectueel productief.</p>
+
+<ol start="2" type="1">
+<li><strong>Voetnoten</strong></li>
+</ol>
+
+<ol type="1">
+<li><p>John Passmore, <em>The Perfectibility of Man</em>, 3rd ed. (Indianapolis: Liberty Fund, 2000); oorspronkelijk gepubliceerd in 1970.</p></li>
+<li><p>Passmore, <em>Perfectibility</em>, “Preface/Acknowledgments”: het boek als “mosaic” van door anderen “excavated” fragmenten; reikwijdte “three thousand years … from Homer to the present day.”</p></li>
+<li><p>“First published in 1970 by Charles Scribner’s Sons”; 3e ed. uitgegeven door Liberty Fund (Indianapolis) met ©2000-vermelding.</p></li>
+<li><p>Biografische gegevens over Passmore (ANU, studie onder John Anderson; contacten met o.a. Popper; hoofdwerken).</p></li>
+<li><p>Vermelding van Passmore’s eerdere studie “The Malleability of Man in Eighteenth-Century Thought” (1965) als relevante voorstudie.</p></li>
+<li><p>Karakterisering van Passmore’s project als geschiedenis van perfectibiliteit en kritiek op de ideologie van perfectibilisme met gevolgen voor vrijheid en verantwoordelijkheid.</p></li>
+<li><p>“Rousseau is commonly said to have popularized the term ‘perfectibilité’.”</p></li>
+<li><p>“the successful criminal makes use of his perfectibility … more … than the virtuous farmer.”</p></li>
+<li><p>Passmore over Rousseau’s (mogelijke) these dat deugd en commerciële vooruitgang niet samengaan (“virtue and commercial progress … do not go together”).</p></li>
+<li><p>Passmore tegen een “careless reading” van Rousseau door anarchisten; Rousseau noemt perfectibiliteit “source of all human misfortunes.”</p></li>
+<li><p>Overzicht van diverse recensies in filosofische tijdschriften (documentatie van receptie).</p></li>
+<li><p>Drengson: lof voor “scholarship” en “provocative analysis”; tegelijk “too large to review in detail.”</p></li>
+<li><p>Passmore’s preface-opmerking: een Amerikaanse criticus vond het een goed boek als het alleen uit de laatste drie hoofdstukken had bestaan; Passmore’s verdediging dat het verleden “still alive” is.</p></li>
+</ol>
+
+<ol start="3" type="1">
+<li><strong>Beknopte literatuurlijst (selectie)</strong></li>
+</ol>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">Primaire tekst</h2>
+<ul>
+<li>Passmore, John. <em>The Perfectibility of Man</em>. 3rd ed. Indianapolis: Liberty Fund, 2000. (Eerste publicatie 1970).</li>
+</ul>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">Context en hulpmiddelen</h2>
+<ul>
+<li><p>National Portrait Gallery (Australia). “John Passmore AC.” (Biografische schets en portretinformatie).</p></li>
+<li><p>Te Ara – The Encyclopedia of New Zealand. “John Passmore” (biografische notities rond Otago/ANU).</p></li>
+<li><p>National Library of Australia. “Papers of John Passmore” (archiefbeschrijving incl. dossiers met recensies).</p></li>
+<li><p>PhilPapers. “John Arthur Passmore, <em>The perfectibility of man</em>” (bibliografische registratie en verwijzing naar recensies).</p></li>
+</ul>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Recensie (gedeeltelijk toegankelijk via preview/scan)</h2>
+<ul>
+<li>Drengson, Alan R. Review van Passmore, <em>The Perfectibility of Man</em>. <em>Dialogue</em> 12, nr. 2 (1973): 350–353.</li>
+</ul>
+
+<p>Als u wilt, kan ik hierna (zonder extra onderzoek) een apart onderdeel schrijven van ca. 2–3 pagina’s dat uitsluitend Rousseau bij Passmore uitwerkt (met meer tekstexegese rond het tweede <em>Discours</em> en de relatie tussen <em>perfectibilité</em>, ongelijkheid en moraal).</p>
+
+<p> Ja graag!</p>
+
+<p>Nagedacht gedurende 4m 51s</p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image1.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image2.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image3.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image4.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><strong>Rousseau in Passmore’s <em>The Perfectibility of Man</em>: “perfectibilité” als scharnierbegrip tussen antropologie en kritiek op vooruitgang</strong></p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">1. Waarom Rousseau bij Passmore een spilfiguur is</h2>
+<p>In <em>The Perfectibility of Man</em> behandelt John Passmore Rousseau niet primair als “klassiek auteur” onder vele anderen, maar als een draaipunt in de geschiedenis van het westerse verbeteringsdenken. Rousseau levert (a) een terminologisch scharnier—hij brengt het woord <strong>“perfectibilité”</strong> in omloop—én (b) een inhoudelijke correctie op het naïeve vooruitgangsgeloof: het vermogen tot verbetering is voor Rousseau reëel, maar <strong>moreel ambivalent</strong>. Daarmee fungeert Rousseau bij Passmore als een soort lakmoesproef: wie “perfectibility” leest als garantie op morele groei, leest volgens Passmore selectief en ideologisch. </p>
+
+<p>Die dubbele rol verklaart ook waarom Passmore Rousseau expliciet positioneert ten opzichte van twee latere “lectuurgemeenschappen”: anarchistische lezingen (Godwin, <span class="naam">Proudhon</span>) die Rousseau’s slogans radicaliseren, en meer “hermeneutisch” ingestelde herlezingen die Rousseau’s complexiteit en coherentie benadrukken. Over die laatste stroming noteert Passmore dat een groot deel van de recente literatuur erop gericht is Rousseau consistenter en zinvoller te maken dan zijn discipelen én critici doorgaans aannamen, en hij verwijst daarbij onder meer naar Talmon, <span class="naam">Peter Gay</span> en Grimsley. </p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">2. Rousseau’s definitie: perfectibilité als “faculty of self-improvement”</h2>
+<p>Passmore zet Rousseau’s sleutelpassage uit het <em>Second Discourse</em> (het <em>Discourse on the Origin of Inequality</em>) centraal. Rousseau onderscheidt mens en dier niet zozeer door “verstand” in abstracto, maar door vrijheid en vooral door een <strong>vermogen tot zelf-verbetering</strong>: de mens heeft een plasticiteit die, geholpen door omstandigheden, alle andere vermogens kan ontwikkelen. In de Engelse vertaling luidt dat als “the faculty of self-improvement”. </p>
+
+<p>Maar meteen volgt bij Rousseau een paradoxale omkering: dezelfde “almost unlimited faculty” kan worden gezien als bron van ellende, omdat zij de mens uit een primitieve toestand van “peace and innocence” trekt en hem, via ontdekkingen én dwalingen, tot “a tyrant both over himself and over nature” maakt. </p>
+
+<p>Passmore leest deze passage als een principiële breuk met elk automatisch moralisme over vooruitgang. De mens <strong>kan</strong>zichzelf verbeteren, maar die mogelijkheid is geen morele belofte. Rousseau’s “perfectibilité” is in de kern een <strong>capaciteit</strong>(een “could”), geen normatieve opdracht (een “ought”) en evenmin een historische noodzaak.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">3. Passmore’s interpretatieve kern: “perfectibility” garandeert geen morele vooruitgang</h2>
+<p>In een cruciale passage wijst Passmore erop dat anarchisten Rousseau slechts door “careless reading” kunnen gebruiken om de stelling te funderen dat de mens <em>verplicht</em> is zichzelf te vervolmaken. Rousseau zegt wel dat perfectibilité de mens van dieren onderscheidt—en dat hij het woord populair maakte—maar voegt eraan toe dat dit vermogen “the source of all human misfortunes” kan zijn. </p>
+
+<p>Passmore maakt dit concreet met een scherp (en pedagogisch effectief) contrast: <strong>de succesvolle crimineel</strong> kan zijn “perfectibility” in sterkere mate mobiliseren dan de “virtuous patriarchal farmer” uit Rousseau’s morele verbeelding. Met andere woorden: zelfs als we “ontwikkeling” empirisch vaststellen (slimheid, effectiviteit, strategie, zelfbeheersing), volgt daaruit niet dat de actor moreel beter wordt. </p>
+
+<p>Wat hier op het spel staat, is Passmore’s algemene these dat “perfectibilism” pas ontstaat wanneer (i) verbeterbaarheid wordt verbonden met (ii) een <em>norm</em> of een <em>teleologie</em>—een idee van waartoe de mens behoort te worden—en (iii) vaak ook met (iv) een <em>mechanisme</em> (educatie, instituties, wetgeving, wetenschap) dat die vervolmaking moet realiseren. Rousseau levert wel (i), maar problematiseert (ii) en (iv): de moderniteit kán verbeteren, maar kan ook corrumperen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">4. Van perfectibilité naar amour-propre: hoe verbetering tot afhankelijkheid en ongelijkheid wordt</h2>
+<p>Om te begrijpen waarom Rousseau’s perfectibilité zo dubbelzinnig is, helpt de (door Passmore veronderstelde) antropologische lijn uit het <em>Second Discourse</em>: zodra mensen niet meer “gespreid” leven maar duurzaam samenkomen, ontstaan vergelijking, ijdelheid en rivaliteit. In latere terminologie heet dit <strong>amour-propre</strong>: een zelfliefde die van erkenning en rangorde afhankelijk is.</p>
+
+<p>De Stanford Encyclopedia vat dit (in hedendaagse termen) als volgt samen: vrijheid en perfectibility maken rationaliteit en moraliteit mogelijk, maar blijken historisch eerder te leiden tot een sociale wereld van “dependence, oppression, and domination”; amour-propre wordt daarbij het scharnier waar erkenning omslaat in competitie en conflict. </p>
+
+<p>Rousseau’s genealogie van ongelijkheid (met landbouw, metaalbewerking en eigendom) radicaliseert dit: materiële interdependentie versterkt de behoefte aan erkenning, waardoor afhankelijkheid en misrepresentatie structureel worden. Ook hier past Passmore’s lezing: “ontwikkeling” (meer techniek, meer verfijning, meer sociale complexiteit) produceert geen morele vooruitgang, maar kan juist morele vervorming institutionaliseren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">5. Eigendom, instituties en de “anarchistische” Rousseau—maar Rousseau is geen anarchist</h2>
+<p>Passmore analyseert hoe anarchisten Rousseau’s retoriek letterlijk nemen. Hij noemt expliciet de “cymbal-clashing slogans” uit <em>Émile</em> (“everything degenerates at the hands of man”) en <em>The Social Contract</em> (“man is born free… in chains”) en benadrukt dat zij binnen Rousseau’s eigen politieke denken niet betekenen wat een “uninstructed reader” ervan maakt. Rousseau zelf is volgens Passmore <strong>geen</strong> anarchist: dezelfde samenleving die de val veroorzaakt kan, onder condities, ook de redding zijn. </p>
+
+<p>Toch is er veel bij Rousseau dat anarchistische conclusies uitnodigt, vooral waar Rousseau het ontstaan van eigendom als een catastrofale drempel beschrijft: “The first man who… said This is mine… was the real founder of civil society,” gevolgd door de beroemde gedachte dat men de mensheid misdaden en ellende had kunnen besparen door de palen uit de grond te trekken. </p>
+
+<p>Passmore gebruikt dit tweesporig: (1) hij toont waarom Rousseau als bron voor anarchistische kritiek plausibel is; maar (2) hij corrigeert de reductie van Rousseau tot slogans, door te wijzen op Rousseau’s eigen institutionele en wetgevende motieven (bijv. de rol van “the Legislator” in <em>The Social Contract</em>, en Rousseau’s politieke teksten zoals over Polen). </p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">6. Handel, luxe en de verdwijning van de deugd: Rousseau als criticus van “commercial society”</h2>
+<p>Een tweede as waarop Passmore Rousseau inzet, betreft de spanning tussen deugd en commerciële moderniteit. Passmore plaatst Rousseau hier naast <span class="naam">Mandeville</span>: bij Mandeville is commercieel succes afhankelijk van trots, jaloezie en ijdelheid; bij Rousseau kan men—volgens Passmore—een parallelle these lezen dat “virtue and commercial progress do not go together”. Passmore citeert Rousseau’s diagnose dat naarmate “conveniences of life” toenemen en luxe zich uitbreidt, “true courage flags” en “the virtues disappear”. </p>
+
+<p>Voor Passmore is dit opnieuw een vorm van anti-teleologisch denken: geschiedenis kan technisch, economisch en esthetisch “vooruitgaan”, maar tegelijkertijd de voorwaarden van karaktervorming (moed, eenvoud, burgerdeugd) ondermijnen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s17">7. Tussen diagnose en therapie: Rousseau’s ambivalente remedie (en Passmore’s balans)</h2>
+<p>In Passmore’s reconstructie is Rousseau dus niet de auteur van een eenduidig perfectibilisme, maar de auteur die de <strong>dubbelzinnigheid van vervolmaking</strong> op de agenda zet. Rousseau kan tegelijk worden gelezen als iemand die “natuurlijke goedheid” en “natuurlijke vrijheid” benadrukt én als iemand die laat zien hoe sociale instituties die goedheid corrumperen—zodanig dat latere denkers (Proudhon) hem als autoriteit inroepen voor de stelling dat de mens “virtuous by nature” is en slechts vrijheid nodig heeft om deugdzaam te handelen. Passmore registreert dit beroep, maar laat ook zien dat Rousseau’s eigen perfectibilité-begrip elk simpel automatisme ondergraaft. </p>
+
+<p>Daarmee krijgt Rousseau bij Passmore een precieze functie: hij is de auteur die (i) het <strong>vermogen</strong> tot verbetering filosofisch articuleert, maar (ii) de <strong>mythe</strong> ontkracht dat het moderne proces van ontwikkeling vanzelf moreel beter maakt. Rousseau is, kort gezegd, de denker die “perfectibility” ontdoet van zijn geruststellende aura en het terugplaatst in de harde ruimte van geschiedenis, instituties en macht.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s18">Noten</h2>
+<ol type="1">
+<li><p>Passmore over Rousseau als bron voor anarchistische lezing en tegelijk als niet-anarchist, met bespreking van slogans uit <em>Émile</em> en <em>The Social Contract</em>. </p></li>
+<li><p>Rousseau’s definitie van perfectibilité als “faculty of self-improvement” en de paradox dat zij bron van misfortunes kan zijn. </p></li>
+<li><p>Passmore’s kernstelling dat anarchisten Rousseau alleen door “careless reading” kunnen gebruiken voor een doctrine van noodzakelijke morele vervolmaking; inclusief het “successful criminal”-voorbeeld. </p></li>
+<li><p>Hedendaagse samenvatting van vrijheid en perfectibility en de rol van amour-propre in de overgang naar afhankelijkheid en dominatie (SEP). </p></li>
+<li><p>Rousseau’s eigendomsformule (“This is mine…”) als drempel naar burgerlijke samenleving; Passmore’s gebruik daarvan in zijn bespreking van anarchistische receptie. </p></li>
+<li><p>Passmore’s bespreking van Rousseau’s kritiek op luxe/handel en de spanning tussen deugd en commerciële vooruitgang. </p></li>
+<li><p>Passmore’s verwijzing naar (toen) recente Rousseau-literatuur (o.a. Talmon, Peter Gay, Grimsley) als context voor de “nieuwe Rousseau”. </p></li>
+</ol>
+
+<p>Als je wilt, kan ik deze sectie naadloos <strong>invoegen</strong> in het grotere Passmore-hoofdstuk (met doorlopende nummering van voetnoten en een korte subparagraaf “Rousseau vs. Condorcet/Godwin” als overgang).</p>
+
+<p>Ja, graag</p>
+
+<p>Nagedacht gedurende 2m 1s</p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image3.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image5.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image4.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<p><img src="media/de-maakbaarheid-en-haar-grenzen/image6.jpeg" style="width:6.3in;height:6.3in"></p>
+
+<ol start="4" type="1">
+<li><strong>De maakbaarheid en haar grenzen</strong></li>
+</ol>
+
+<p><strong>John Passmore, <em>The Perfectibility of Man</em> (1970; 3e ed. Liberty Fund, Indianapolis 2000) – met geïntegreerde Rousseau-sectie</strong></p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s19">Abstract</h2>
+<p>John Passmore’s <em>The Perfectibility of Man</em> is een brede ideeënhistorische reconstructie van “perfectibiliteit” (verbeterbaarheid) en “perfectibilisme” (de leer/ideologie dat mens en samenleving tot volmaaktheid kunnen worden gebracht). Passmore volgt het begrip van de Griekse filosofie via christelijke ascese, Verlichting, anarchisme, wetenschappelijk vooruitgangsgeloof en twintigste-eeuwse dystopieën tot aan de “nieuwe mystiek”. Dit artikel bespreekt (1) Passmore’s bronnen en methode, (2) de strekking en opbouw van het boek, (3) de receptie en kernkritiek, en (4) Passmore’s interpretatie van Rousseau, bij wie <em>perfectibilité</em> tegelijk motor van ontwikkeling en bron van vervreemding wordt.</p>
+
+<p><strong>Trefwoorden:</strong> perfectibiliteit, maakbaarheid, utopie, meliorisme, dystopie, Rousseau, Verlichting, ideeëngeschiedenis</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s20">1. Inleiding: waarom “perfectibiliteit” een gevaarlijke belofte kan worden</h2>
+<p>In de moderniteit fungeert “de mens is verbeterbaar” vaak als morele vrijbrief: voor onderwijsprogramma’s, sociale hervorming, gezondheids- en gedragspolitiek, technologische “enhancement”, en soms revolutionaire projecten. Passmore’s vraag is dan ook niet óf mensen kunnen veranderen, maar wat er gebeurt wanneer verbetering verandert in een <em>totaalprogramma</em> met een einddoel—een toestand van “volmaaktheid”—dat politiek wordt afgedwongen. Zijn inzet is tweeledig: (a) semantische helderheid (wat bedoelt men met “perfection” en “perfectibility”?), en (b) normatieve waakzaamheid tegenover ideologieën die vrijheid en pluraliteit opofferen aan een vermeende eindtoestand.¹</p>
+
+<p>Dat verklaart ook het karakter van het boek: het is, in Passmore’s eigen woorden, “een wat ongewoon boek” dat “drie duizend jaar” bestrijkt en in één beweging filosofie, theologie, religies (ook buiten het Westen), politieke idealen en zelfs theater betrekt.²</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s21">2. Auteur, context en methode</h2>
+<h4>2.1 Passmore in vogelvlucht</h4>
+<p>John Passmore (1914–2004) was een Australisch filosoof, o.a. verbonden aan de Australian National University. Biografische schetsen benadrukken zijn vorming onder John Anderson, zijn werk in Londen met o.a. Karl Popper, en zijn brede intellectuele agenda (van <em>A Hundred Years of Philosophy</em> tot ecologische filosofie).³</p>
+
+<h4>2.2 “Mosaic”-geschiedschrijving: bronnen en werkwijze</h4>
+<p>Passmore positioneert zijn werk expliciet als synthetisch: hij reconstrueert een “vast theme” via een reeks tradities en teksten, maar erkent dat veel van de “fragmenten” door anderen zijn “excavated”. Hij probeert daaruit een “mosaic” te construeren—niet de uitputtende filologie van één auteur, maar een grote genealogie.⁴</p>
+
+<p>Die methode is typisch ideeënhistorisch: begrippen reizen door perioden, veranderen van functie en koppelen zich aan praktijken (ascese, opvoeding, wetgeving, planning, wetenschap). Tegelijk is het boek normatief gestuurd: het is niet alleen een geschiedenis <em>van</em> een idee, maar ook een kritiek op de politieke verleiding om die idee tot dogma te verharden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s22">3. Kernbegrippen: perfection, perfectibility, perfectibilism</h2>
+<p>Passmore opent met een analytisch onderscheid. “Perfection” is in het dagelijks taalgebruik vaak “technisch”: men is “perfect” als men een taak op het hoogste niveau uitvoert (de perfecte secretaresse, de perfecte vervalser). Maar die “technische perfectie” zegt niets over “de perfecte mens”. Passmore zet zo de toon: zodra “perfect” van taak naar mens en samenleving verschuift, verandert de betekenis én stijgt het risico op ideologische overbelasting.¹</p>
+
+<p><strong>Perfectibility</strong> (verbeterbaarheid) duidt bij Passmore primair een <em>capaciteit</em> aan: mensen kunnen leren, hun gewoonten vormen, hun instituties herzien. <strong>Perfectibilism</strong> daarentegen is de overtuiging dat deze verbeterbaarheid (i) een vast einddoel heeft en (ii) via de juiste middelen betrouwbaar realiseerbaar is. In die overgang—van open hervorming naar sluitend eindbeeld—localiseert Passmore het gevaar.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s23">4. De grote lijn: van Griekse vorming tot twintigste-eeuwse dystopie</h2>
+<p>Passmore’s inhoudelijke traject laat zich lezen als een reeks verschuivingen in <em>drager</em> en <em>middel</em> van vervolmaking:</p>
+
+<ol type="1">
+<li><p><strong>Griekse filosofie:</strong> vervolmaking als deugd en wijsheid; het “goddelijke” in de mens (Aristoteles tot Plotinus).²</p></li>
+<li><p><strong>Christendom:</strong> een dubbel spoor: enerzijds afwijzing van aardse volmaaktheid, anderzijds ascetisch-mystieke praktijken die heiliging en zuivering nastreven.²</p></li>
+<li><p><strong>Perfecting by social action:</strong> vervolmaking verschuift van innerlijke discipline naar maatschappelijke interventie—opvoeding, wetgeving, hervorming.²</p></li>
+<li><p><strong>Wetenschappelijk vooruitgangsgeloof:</strong> het idee dat kennis en techniek de mens kunnen “maken”; en later evolutionaire schema’s waarin vooruitgang als ontwikkeling wordt geïnterpreteerd (van Joachim tot Marx; van Darwin tot Teilhard).²</p></li>
+<li><p><strong>Dystopieën:</strong> waar perfectibilisme totalitair en bureaucratisch wordt, keert het om in literaire waarschuwingen (“perfection renounced”).²</p></li>
+</ol>
+
+<p>Een opvallend element is Passmore’s zelfbewuste omgang met zijn breedte: hij nodigt lezers uit om selectief te lezen, en noteert dat een Amerikaanse criticus ooit zei dat het “een goed boek” zou zijn als het slechts uit de “laatste drie hoofdstukken” bestond—waarop Passmore antwoordt dat “our past is still alive in our present”.⁵ Die zin vat zijn methode samen: zonder lange voorgeschiedenis wordt de hedendaagse maakbaarheidsverleiding onbegrijpelijk.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s24">5. Strekking: meliorisme tegen totaliserende maakbaarheid</h2>
+<p>Passmore verdedigt geen cynisch anti-hervormingsdenken. Zijn onderliggende voorkeur is <em>melioristisch</em>: verbetering is mogelijk, maar altijd beperkt, contextueel en moreel ambivalent. De kernwaarschuwing betreft projecten die (a) een eenduidig mensbeeld absoluteren, (b) pluraliteit als afwijking behandelen, en (c) de samenleving willen “sluiten” rond één definitie van het goede leven.</p>
+
+<p>Waar perfectibilisme de geschiedenis leest als noodzakelijk pad naar harmonie, ontstaan twee mechanismen die Passmore steeds opnieuw signaleert: (1) <strong>dwang</strong> (want wie tegen de “toekomst” is, is tegen het goede), en (2) <strong>ontmenselijking</strong>(want individuen worden materiaal voor een plan). Zijn ideeëngeschiedenis fungeert daarmee als een politieke ethiek van terughoudendheid: hervormen zonder eindstaat.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s25">6. Rousseau bij Passmore: <em>perfectibilité</em> als ambivalent scharnierbegrip</h2>
+<h4>6.1 Rousseau populariseert de term, maar saboteert het optimisme</h4>
+<p>In het hoofdstuk over “Governmentalists, Anarchists, and Geneticists” gebruikt Passmore Rousseau als sleutelgetuige tegen het idee dat verbeterbaarheid automatisch morele vooruitgang betekent. Hij schrijft dat het “Rousseau [was] who brought into vogue the word ‘perfectibilité’” en dat Rousseau het vermogen tot perfectibiliteit beschouwt als datgene wat de mens van dieren onderscheidt.⁶ Maar precies Rousseau benadrukt ook de donkere keerzijde: deze capaciteit kan “the source of all human misfortunes” zijn en de mens uiteindelijk maken tot “a tyrant both over himself and over nature”.⁶</p>
+
+<p>Passmore’s interpretatieve stap is helder: Rousseau levert geen simpel verlichtingsoptimisme, maar een theorie van plasticiteit die de mens tegelijk verheft en in gevaar brengt.</p>
+
+<h4>6.2 Anti-teleologie: verbetering is geen garantie op morele verheffing</h4>
+<p>Passmore keert zich expliciet tegen een “anarchistische” toe-eigening van Rousseau. “Only by careless reading,” zo stelt hij, konden anarchisten uit Rousseau de doctrine halen dat de mens <em>gebonden</em> is zichzelf te vervolmaken.⁶ Rousseau’s perfectibiliteit is een kracht die “as readily” tot ondeugd als tot deugd kan leiden. Dat maakt Passmore concreet met een berucht contrast: “the successful criminal makes use of his ‘perfectibility’ to a greater degree” dan de “virtuous patriarchal farmer” uit Rousseau’s morele verbeelding.⁷</p>
+
+<p>De pointe is methodisch en normatief: (a) ontwikkeling (slimheid, strategie, culturele verfijning) kan moreel neutraal of negatief zijn; (b) perfectibiliteit is geen morele teleologie. Rousseau is daarmee, bij Passmore, een interne criticus van vooruitgangsgeloof: hij ontkoppelt “meer kunnen” van “beter zijn”.</p>
+
+<h4>6.3 Rousseau en de genealogie van corruptie: instituties als bron van vervorming</h4>
+<p>Passmore vervolgt met de receptiegeschiedenis: Rousseau “helped to teach” (of hij het wilde of niet) dat de mens “naturally good and naturally free” is, terwijl huidige instituties “the source of all his corruption” zijn—een gedachte die Proudhon gebruikt om te betogen dat mensen slechts vrijheid nodig hebben om deugdzaam te handelen.⁸ Rousseau fungeert hier als brugfiguur: niet de utopist van een eindstaat, maar de genealogische denker die laat zien hoe instituties (eigendom, hiërarchie, erkenningsstrijd) mensen omvormen.</p>
+
+<h4>6.4 Luxe, commercie en de verdwijning van burgerdeugd</h4>
+<p>Een tweede Rousseau-lijn bij Passmore betreft de spanning tussen <strong>deugd</strong> en <strong>commerciële moderniteit</strong>. Passmore leest Rousseau als iemand bij wie men gemakkelijk de stelling kan vinden dat “virtue and commercial progress do not go together”. In Rousseau’s diagnose ondermijnt groei in “conveniences” en luxe moed en eenvoud; de “virtues disappear” wanneer comfort en pronkzucht domineren.⁹</p>
+
+<p>Voor Passmore is dit opnieuw anti-teleologisch: maatschappelijke “vooruitgang” in welvaart en verfijning kan tegelijk morele voorwaarden (moed, eenvoud, civic virtue) aantasten. Rousseau wordt zo, in Passmore’s hand, een correctief op het idee dat beschaving per definitie humanisering is.</p>
+
+<h4>6.5 Rousseau’s functie in Passmore’s totale argument</h4>
+<p>Rousseau is bij Passmore niet slechts een episode; hij is een <strong>scharnier</strong> tussen twee moderniteiten:</p>
+
+<ul>
+<li><p>de moderniteit van hervorming (opvoeding, wetgeving, emancipatie), en</p></li>
+<li><p>de moderniteit van maakbaarheidsverleiding (een sluitend programma dat “de mens” definieert).</p></li>
+</ul>
+
+<p>Door Rousseau centraal te zetten in een discussie over anarchisme en perfecteermoraal, onderstreept Passmore zijn hoofdstelling: wie “perfectibility” verwart met gegarandeerde morele progressie, verandert een antropologische capaciteit in een ideologie—en opent zo de deur naar dwang.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s26">7. Receptie en kritiek: bewondering voor de synthese, vragen bij de reikwijdte</h2>
+<h4>7.1 Contemporaine recensies en receptie-overzicht</h4>
+<p>De academische ontvangst was breed: er verschenen recensies in uiteenlopende tijdschriften (o.a. <em>Dialogue</em>, <em>Review of Metaphysics</em>, <em>British Journal of Educational Studies</em>, <em>Philosophy East and West</em>).¹⁰ Dat Passmore’s nalatenschap dossiers met recensies (1970–74) bevat, bevestigt de intensiteit van de vroege receptie.¹¹</p>
+
+<h4>7.2 Terugkerende kritiektypen</h4>
+<p>Zonder elk oordeel aan één specifieke recensie toe te schrijven (veel teksten zijn niet vrij toegankelijk), kan men de kritiek groeperen langs vijf assen die ook Passmore’s eigen zelfpresentatie oproept:</p>
+
+<ol type="1">
+<li><p><strong>Enorm bereik, ongelijke diepte.</strong> Een boek dat “drie duizend jaar” bestrijkt, moet selecteren; sommige perioden verschijnen schetsmatig.²</p></li>
+<li><p><strong>Westers-canoniek zwaartepunt.</strong> Hoewel Passmore religies breder noemt, blijft de argumentatieve kern sterk Westers en “canoniek”.²</p></li>
+<li><p><strong>Normatieve bias.</strong> Passmore’s waarschuwing tegen perfecteerstaten kan gelezen worden als een liberaal-fallibilistische lens die radicale egalitaire projecten snel verdacht maakt.</p></li>
+<li><p><strong>Ideeëngeschiedenis vs. sociale verklaring.</strong> De analyse volgt teksten en begrippen; sociaal-economische mechanismen achter de populariteit van perfectibilisme blijven vaker impliciet dan uitgewerkt.</p></li>
+<li><p><strong>Instrumentele inzet van Rousseau.</strong> Passmore’s Rousseau is vooral criticus van vooruitgangsoptimisme; wie Rousseau’s constructieve politiek (wetgever, republikeinse vorming) centraal stelt, kan de lezing eenzijdig vinden.</p></li>
+</ol>
+
+<p>Passmore anticipeert op (1) en (4) door zijn boek expliciet als gids te presenteren en lezers zelfs te adviseren bepaalde “swamps” te vermijden; tegelijk verdedigt hij de historische breedte: het verleden “is still alive” in het heden.⁵</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s27">8. Conclusie</h2>
+<p><em>The Perfectibility of Man</em> blijft sterk omdat het twee dingen tegelijk doet: het biedt een lange genealogie van een idee dat modern beleid en modern zelfbegrip doordringt, én het geeft een normatieve waarschuwing tegen de overgang van <em>verbeterbaarheid</em> naar <em>perfectibilisme</em>. De geïntegreerde Rousseau-sectie laat zien waarom Passmore’s boek niet simpelweg anti-utopisch is: Rousseau zelf, vaak als “verlichtingsdenker” gelezen, toont dat perfectibiliteit moreel dubbelzinnig is. Wie verbetering als vanzelf morele verheffing begrijpt, mist precies de kern van Passmore’s diagnose: dat maakbaarheid zonder grenzen, en zonder pluraliteit, gemakkelijk omslaat in dwang.</p>
+
+<ol start="5" type="1">
+<li><strong>Voetnoten</strong></li>
+</ol>
+
+<ol type="1">
+<li><p>John Passmore, <em>The Perfectibility of Man</em>, 3rd ed. (Indianapolis: Liberty Fund, 2000), hfdst. 1 (openingsanalyse van “technical perfection”). </p></li>
+<li><p>Passmore, <em>Perfectibility</em>, “Preface” (over “three thousand years” en het ongebruikelijke bereik). </p></li>
+<li><p>National Portrait Gallery (Australia), biografische notitie bij “John Passmore AC”; en Te Ara Encyclopedia of New Zealand, “John Passmore” (foto + korte loopbaan).</p></li>
+<li><p>Passmore, <em>Perfectibility</em>, “Acknowledgments” (mosaic/fragmenten “excavated by other hands”). </p></li>
+<li><p>Passmore, “Preface” (anekdote over de “last three chapters” + “our past is still alive in our present”). </p></li>
+<li><p>Passmore, hfdst. 9 (Rousseau, “perfectibilité”, “careless reading”, “source of all human misfortunes”, “tyrant both over himself and over nature”). </p></li>
+<li><p>Passmore, hfdst. 9 (de “successful criminal” vs. “virtuous … farmer”-passage). </p></li>
+<li><p>Passmore, hfdst. 9 (Rousseau’s invloed op Proudhon: natuurlijke goedheid/vrijheid; instituties als bron van corruptie). </p></li>
+<li><p>Passmore, hfdst. 9 (Rousseau over luxe/comfort en de spanning tussen deugd en “commercial progress”). </p></li>
+<li><p>PhilPapers-record met overzicht van recensies in meerdere tijdschriften. </p></li>
+<li><p>National Library of Australia, “Papers of John Passmore”: dossier “Reviews of <em>The perfectibility of man</em>, 1970–74”. </p></li>
+</ol>
+
+<ol start="6" type="1">
+<li><strong>Beknopte literatuurlijst (selectie)</strong></li>
+</ol>
+
+<ul>
+<li><p>Passmore, John. <em>The Perfectibility of Man</em>. 3rd ed. Indianapolis: Liberty Fund, 2000. (Front matter: “First published in 1970 by Charles Scribner’s Sons.”) </p></li>
+<li><p>National Portrait Gallery (Australia). “John Passmore AC.”</p></li>
+<li><p>Te Ara Encyclopedia of New Zealand. “John Passmore.”</p></li>
+<li><p>PhilPapers. “John Arthur Passmore, <em>The perfectibility of man</em>” (recensie-overzicht). </p></li>
+<li><p>National Library of Australia. “Papers of John Passmore” (reviewdossiers). </p></li>
+</ul>
+
+<p>Als je dit hoofdstuk wilt gebruiken in je Beerling-biografie: ik kan er meteen een <strong>korte verbindingsparagraaf</strong> bij schrijven die Passmore’s anti-perfectibilisme koppelt aan (bijv.) Starobinsky’s lezing van Rousseau en aan twintigste-eeuwse maakbaarheidskritiek (Popper, Berlin, Arendt), zodat het naadloos in jouw Beerling-hoofdstuk past.</p>
+
+<p>ja, graag</p>
+
+<p>Nagedacht gedurende 15s</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s28">Verbindingsparagraaf (Passmore – Starobinski – Popper/Berlin/Arendt)</h2>
+<p>Passmore’s anti-perfectibilistische inzet kan vruchtbaar worden “opgehangen” aan Starobinski’s klassieke Rousseau-interpretatie: waar Passmore in Rousseau’s <em>perfectibilité</em> vooral de <strong>ambivalentie van menselijke vormbaarheid</strong>benadrukt (een vermogen dat evenzeer tot deugd als tot corruptie kan leiden), laat Starobinski zien hoe Rousseau’s ideaal van <strong>transparantie</strong> (authenticiteit, onmiddellijke zelfpresentie) steeds botst op het <strong>obstacle</strong>—de sociale bemiddeling die erkenning omzet in afhankelijkheid en maskerade.¹² In die optiek wordt het gevaar van modern perfectibilisme zichtbaar als een politieke verharding van een moreel-psychologische spanning: de wens om de mens “doorzichtig” en de samenleving “zuiver” te maken kan omslaan in een <em>programmering</em> van subjectiviteit (opvoeding, wetgeving, institutionele discipline) die precies de pluraliteit en onvoltooidheid van mens-zijn ontkent. Het is deze sprong—van opvoedkundige en morele verbetering naar een <strong>sluitend antropologisch eindbeeld</strong>—die Passmore historisch reconstrueert en normatief wantrouwt, en die Starobinski op het niveau van Rousseau’s innerlijke drama (transparantie versus sociale obstructie) begrijpelijk maakt.¹³</p>
+
+<p>Daarmee ontstaat een directe brug naar de twintigste-eeuwse kritiek op “social engineering”. Popper’s aanval op historicisme—de claim dat de geschiedenis een kenbare wetmatige richting heeft—treft het epistemische fundament van perfectibilisme: wie een noodzakelijke eindtoestand meent te kennen, legitimeert al snel dwang als “rationele” versnelling van het onvermijdelijke.¹⁴ Berlin levert vervolgens het normatieve vocabulaire om Passmore’s zorg precies te formuleren: waardepluralisme en negatieve vrijheid maken het verdacht om één model van menselijke volmaaktheid politiek te absoluteren, omdat zulke monistische idealen vrijwel automatisch offers eisen (van afwijkende levensvormen, van dissensus, van tragische keuzen).¹⁵ Arendt tenslotte laat zien hoe totalitaire heerschappij juist gedijt waar een <em>fictie van totale maakbaarheid</em> ontstaat—niet alleen via geweld, maar via een mobiliserende ideologie die de mens reduceert tot materiaal voor een project en de spontane ruimte van handelen en oordelen vernietigt.¹⁶ In een Beerling-hoofdstuk kan deze keten (Rousseau → Starobinski → Passmore → Popper/Berlin/Arendt) zo functioneren als intellectuele ruggengraat: van antropologische plasticiteit, via de psychologische en sociale dialectiek van moderniteit, naar een politieke ethiek van begrensde hervorming en institutionele terughoudendheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s29">Nieuwe voetnoten (doorlopend op uw vorige nummering)</h2>
+<ol start="12" type="1">
+<li><p>Jean Starobinski, <em>Jean-Jacques Rousseau: la transparence et l’obstacle</em> (Paris: Plon, 1957); Engelse vert. <em>Jean-Jacques Rousseau: Transparency and Obstruction</em> (Chicago: University of Chicago Press, 1988).</p></li>
+<li><p>John Passmore, <em>The Perfectibility of Man</em>, 3rd ed. (Indianapolis: Liberty Fund, 2000), hfdst. 9 (Rousseau: perfectibilité als ambivalent vermogen; kritiek op “careless reading”).</p></li>
+<li><p>Karl R. Popper, <em>The Open Society and Its Enemies</em>, 2 vols. (London: Routledge, 1945); en idem, <em>The Poverty of Historicism</em> (London: Routledge, 1957).</p></li>
+<li><p>Isaiah Berlin, “Two Concepts of Liberty,” in <em>Four Essays on Liberty</em> (Oxford: Oxford University Press, 1969); zie ook “The Pursuit of the Ideal,” in <em>The Crooked Timber of Humanity</em> (London: John Murray, 1990).</p></li>
+<li><p>Hannah Arendt, <em>The Origins of Totalitarianism</em> (New York: Harcourt, Brace, 1951), m.n. de analyse van ideologie en terreur als mechanismen die pluraliteit en spontane handeling ondermijnen.</p></li>
+</ol>
+
+<p>Als u wilt, kan ik ook meteen een <strong>korte alinea (±150 woorden)</strong> toevoegen die deze lijn expliciet koppelt aan Beerling (bijv. zijn houding tegenover geschiedenisfilosofie/utopie, en zijn sociologische visie op instituties en vrijheid), zodat het echt “invoegklaar” is in uw biografiehoofdstuk.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a> · <a href="dood-en-moderniteit.html">Dood en moderniteit</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

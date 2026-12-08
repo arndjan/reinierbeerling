@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Max Webers Die protestantische Ethik und der Geist des Kapitalismus — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a class="actief" aria-current="page" href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Max Webers Die protestantische Ethik und der Geist des Kapitalismus</h1>
+    
+
+<p>1. INLEIDING</p>
+
+<p>Geschiedschrijving is wel eens vergeleken met het maken van een foto van het verleden. Het komt ons echter voor, dat dit beeld niet helemaal opgaat. Men zou beter kunnen zeggen, dat geschiedschrijving vergeleken kan worden met het kijken door een verrekijker naar het verleden. Het verleden is immers niet iets, wat eens en voor altijd op een foto vastgelegd wordt. Elke tijd kent zijn eigen problemen, en daarom stelt elke tijd zijn eigen vragen aan het verleden. Het verleden wordt veelal beschouwd onder de gezichtshoek van de problemen van het heden. Dit voorgaande lijkt ons regelrecht van toepassing op de diskussies over de zgn. Weber-these. Sinds <span class="naam">Max Weber</span> in 1904-1905 een verband veronderstelde tussen de protestantse ethiek en de geest van het kapitalisme, zijn er talloze diskussies geweest over dit onderwerp. In de eerste periode van de diskussie richtte de aandacht zich vooral op een aantal pure verschijningsvormen van het kapitalisme, zoals die bijvoorbeeld destijds door <span class="naam">Franklin</span> gepropageerd werden. Later kwam de diskussie meer in het licht van de algemene technische en ekonomische ontwikkeling te staan, bijvoorbeeld bij <span class="naam">Tawney</span>. De laatste jaren is opnieuw een kentering in de diskussie merkbaar: de Weber-these wordt momenteel meer en meer beschouwd vanuit de gezichtshoek van de aktuele milieu- en groeiproblematiek. De gedachtengang hierbij is, dat het christendom vanwege zijn steun aan het kapitalisme en vanwege de opdracht uit <a href="https://bijbel.bmuonline.nl/statenvertaling/genesis/1/#28"><u>Gen. 1 : 28</u></a> regelrecht aansprakelijk is voor alle negatieve gevolgen van de moderne ontwikkeling. Het lijkt ons toe, dat deze gedachtengang wel een kritische beschouwing behoeft. In het hiernavolgende zal in het kort de Weber-these behandeld worden, waarna een schets gegeven zal worden van het verloop van de diskussie over de Weber-these. Eveneens zal een poging ondernomen worden tot een evaluatie.</p>
+
+<p>Max Weber werd in 1864 te Erfurt geboren. Hij stamde uit een aristokratische familie. Hij studeerde rechten, terwijl ook de andere maatschappijwetenschappen zijn aandacht hadden. Tijdens zijn studietijd kreeg hij een grote aversie tegen het feit, dat sommige hoogleraren hun kolleges lieten opgaan in politieke toespraken. In een van zijn latere publikaties ("Wissenschaft als Beruf') geeft Weber een nadere (zeer boeiende) verantwoording van zijn visie dat 'profeten en demagogen' niet op de katheders thuishoren. In ieder geval is tijdens zijn studententijd reeds de kiem gelegd voor zijn latere methodologische stellingname over de scheiding van praktisch-politieke overtuiging en logisch-wetenschappelijke analyse.</p>
+
+<p>De belangrijkste periode brak aan voor Weber, toen hij in 1897 benoemd werd tot hoogleraar in de 'Staatswissenschaft' aan de universiteit van Heidelberg. Hier brak voor hem een periode van grote aktiviteit aan, niet alleen in de studeerkamer, maar ook in het publieke leven. Hij werd een invloedrijk man in intellektuele kringen. Meer en meer ging Weber zich interesseren voor geschiedenis en sociologie. In 1904-1905 publiceerde hij zijn bekende "Die protestantische Ethik und der Geist des Kapitalismus", in 1906 gevolgd door een supplement "Die protestantische Sekten und der Geist des Kapitalismus". Deze artikelen vormen de eerste bijdragen van Weber in het veld van de godsdienstsociologie. Later publiceerde hij nog veel meer fundamenteel werk in deze jonge tak van wetenschap (men zie daartoe zijn "Gesammelte Aufsätze zur Religionssoziologie"). Ook in de wetenschapsfilosofie en politiek was Weber zeer geïnteresseerd. Met name in de Eerste Wereldoorlog kantte hij zich fel tegen de door Duitsland gevoerde politiek. In 1919 vertrok hij als hoogleraar naar München, waar hij een jaar later reeds stierf.</p>
+
+<p>2. DE WEBER-THESE</p>
+
+<p>Heeft de Reformatie, en in het bijzonder het calvinisme, een aanzienlijke invloed gehad op de ontwikkeling van het moderne kapitalisme? Deze door Weber aan de orde gestelde vraag is nu al bijna 70 jaar een oorzaak van grote kontroverses tussen historici, sociologen, theologen en ekonomen.</p>
+
+<p><em>Achtergronden</em></p>
+
+<p>Twee faktoren vormden de achtergrond voor Weber's hypothese omtrent het verband tussen het calvinisme en het kapitalisme. In de eerste plaats werd Weber in 1902 gekonfronteerd met een diepgaande en boeiende studie van de bekende historikus <span class="naam">Sombart</span>. In deze studie, genaamd "Der Moderne Kapitalismus", benadrukte Sombart het belang van "Der Geist des Kapitalismus" als een motor in de ontwikkeling van het moderne kapitalisme. Uitgaande van Sombart's gedachtengang trachtte Weber vervolgens dieper door te dringen tot de oorsprong van "Der Geist des Kapitalismus", waarbij hij met name een verklaring zocht in de calvinistische ethiek. Een tweede faktor, die een rol heeft gespeeld bij de totstandkoming van Weber's hypothese, is zijn wetenschapsfilosofische visie. Wetenschap houdt zich bezig met de vaststelling van feiten en logische verbanden over de struktuur van kultuurgronden. Van een wetenschapsman mag derhalve intellektuele rechtschapenheid en waardevrijheid verlangd worden: geen politiek in de kollegezaal! Nu was Weber getroffen door de ideologische vooringenomenheid van de socialistische en kommunistische geschiedschrijving. Met name de visie van <span class="naam">Marx</span>, dat de produktieverhoudingen in laatste instantie de bovenbouw van religie en kultuur bepalen, achtte hij eenzijdig. Weber trachtte vervolgens uit de historie aan te tonen, dat dit verband evenzeer in de omgekeerde richting gelegd zou kunnen worden (zonder daarbij overigens te poneren dat dit omgekeerde verband noodzakelijkerwijs moet gelden).</p>
+
+<p><em>Weber's visie op het kapitalisme</em></p>
+
+<p>De belangrijkste ideeën van Weber over de ontwikkeling van het kapitalisme en het calvinisme zijn te vinden in zijn "Die protestantische Ethik und der Geist des Kapitalismus". Weber geeft in het begin van deze studie een situatieschets van het kapitalisme. Het kapitalisme is niet een levenshouding, waarbij de zucht naar geld vooropstaat; een dergelijke levenshouding is er altijd al in de historié geweest. Volgens Weber wordt het kapitalisme gekenmerkt door een voortdurend streven naar ondernemerswinst, in die zin dat winstverwachtingen in een ondernemingsgewijze produktie de motor van het ruil- en marktproces zijn. Dit kapitalisme is evenwel niet nieuw: het bestond al in vroeger tijden in China, India, Babyion, Egypte en het Middellandse Zeegebied. Volgens Weber heeft echter het kapitalisme in het westen een nieuwe gedaante gekregen, nl. als een rationele, kapitalistische organisatie van vrije arbeid; er is een distantie opgetreden tussen de industriële ondernemer en de (formeel) vrije arbeider. Deze vorm van het kapitalisme werd mede mogelijk gemaakt door het technisch gebruik van wetenschappelijke kennis, die op zijn beurt weer impulsen kreeg vanuit ekonomische ontwikkelingen (moderne wiskunde, boekhouden, enz.). De diepere bronnen van deze impulsen moeten echter gezocht worden in de eigengeaardheid van de westerse maatschappijstruktuur. Immers, waarom zou anders niet in India of China een modern kapitalisme ontstaan zijn? Waarom werd in die landen niet het pad van de rationele arbeidsorganisatie gevolgd? Waar komt de rationele trek in het westers kapitalisme vandaan? Weber merkt daarbij op dat veel handelslieden uit protestantse kring stammen. Het relatieve aandeel van protestanten in industrie, handel, financiering en techniek is groter dan dat van rooms-katholieken. Dit gold vroeger al met name voor de calvinistische tak van het protestantisme (de Franse hugenoten, de Nederlandse protestanten en de Engelse puriteinen), en veel minder voor het lutheranisme. Kan men nu zeggen dat het protestantisme meer materialistisch en minder ascetisch is dan bijvoorbeeld het rooms-katholicisme? Stellig niet: het calvinisme heeft immers een strenge ethiek. De vraag rijst nu of de belangstelling van veel protestanten voor handel en industrie iets te maken heeft met de calvinistische ethiek. Evenzeer rijst de vraag of de opkomst van het moderne kapitalisme 'toevallig' is, of nauw verbonden is met het ascetisch calvinisme. Deze vragen kunnen volgens Weber niet alleen met ekonomische argumenten beantwoord worden. De ontwikkeling van het westers ekonomisch rationalisme wordt mede bepaald door de geneigdheid van de mens om zich bepaalde vormen van rationeel gedrag eigen te maken. De religieuze krachten en de daaruit voortkomende gedragsethiek, hebben in het verleden in belangrijke mate bijgedragen tot bepaalde gedragsvormen. De kern vanj^eber's analyse wordt dan ook gevormd door een onderzoek naar de invloed van religieuze overtuigingen op het ethos van het ekonomisch handelen</p>
+
+<p><em>De 'geest' van het kapitalisme</em></p>
+
+<p>Weber richt zich in het bijzonder op de invloed van de rationele ethiek van het ascetisch protestantisme op de 'geest' van het modern ekonomisch leven. Deze 'geest' van het modern westers kapitalisme is meer en meer geworden tot een rationele ethiek van geld verzamelen. Deze 'geest' van het nieuwe kapitalisme bespeurt Weber met name in een boek van Franklin, getiteld "Advice to a Young Tradesman". Franklin zegt daarin onder meer: "Remember that time is money. He who could make ten shillings a day through f his work, but goes walking half the day or idles in his room, even if he W o v ; spends for his amusement only a sixpence, may not count this alone (as a loss), but he has, in addition, given up five shillings, or rather thrown it away". Het gaat Franklin niet zozeer om het zuinig omgaan met geld, maar veeleer om het feit, dat geld verdienen een doel in zichzelf is: zijn kapitalistische ethiek neemt het geld verdienen ('making money') als uitgangspunt. Franklin beroept zich hiervoor zelfs op de Bijbel. Immers, in <a href="https://bijbel.bmuonline.nl/statenvertaling/spreuken/22/#29"><u>Spreuken 22 : 29</u></a> staat te lezen: "Seest thou a man diligent in business? he shall stand before kings"1. Franklin poneert nu, dat <a href="https://bijbel.bmuonline.nl/statenvertaling/spreuken/22/#29"><u>Spreuken 22 : 29</u></a> niet zozeer een aansporing is om goed te werken, maar een verplichting oplegt om geld te vermeerderen. Met andere woorden, geld verdienen is niet een plezier, het is een dure plicht. Deze dure plicht tot voortdurend verzamelen van geld is een ethische trek, die het moderne kapitalisme onderscheidt van vroegere vormen. Het moderne kapitalisme met zijn rationele arbeidsorganisatie en zijn konsekwent streven om geld te vermeerderen kan niet alleen vanuit ekonomische overwegingen verklaard worden, maar juist in belangrijke mate vanuit de achterliggende ethiek. Bovendien is er nog een ander verschijnsel in het geding. Het was Weber opgevallen, dat zij, die zeer suksesvol waren in handel en industrie, een grote mate van zelf-discipline hadden: zij leefden ondanks hun rijkdom opmerkelijk sober, en smeten het geld niet over de balk. Naast de verplichting om geld te vermeerderen wordt het moderne kapitalisme veelal gekenmerkt door ascetische trekken. Waarom? Om nog meer geld te verdienen? Dit zou als zodanig irrationeel zijn. Deze laatste karakteristiek van het moderne kapitalisme, namelijk het ascetisme, is een nieuwe trek, die vroegere vormen van het kapitalisme (bijv. het middeleeuwse kapitalisme in Florence) niet kenden. Hoe valt deze kombinatie van geld verdienen en ascetisme te rijmen? Is hier niet een religie in het geding, waarvan op de een of andere wijze de ethiek bovenstaande irrationele trekken met elkaar weet te verzoenen? Kan de calvinistische ethiek niet als de voedingsbodem opgetreden zijn voor bovenstaande verschijnselen?</p>
+
+<p><em>Weber's visie op de calvinistische beroepsethiek</em></p>
+
+<p>Weber schenkt daarom zeer uitgebreid aandacht aan de calvinistische ethiek, daarbij bovendien een vergelijking makend met het lutheranisme en het rooms-katholicisme. Wat het lutheranisme betreft, merkt Weber op dat <span class="naam">Luther</span> het woord 'beroep' (Beruf) in een zeer specifieke zin gebruikt. Hij legt er een religieus element in. Het beroep van iemand is een door God opgelegde taak. Aldus geeft Luther het woord 'beroep' een religieuze inhoud: alle aktiviteiten op deze aarde vallen onder het beslag van Gods opdracht. Er is geen scheiding tussen een aards bezig zijn en een hogere kontemplatie, zoals het rooms-katholicisme leert. Het kloosterleven en het celibaat staan niet op een hoger niveau dan het gewone leven. Ieder moet op gelijke wijze de geboden van het Evangelie vervullen, niet in het klooster, maar in het normale aardse leven. Luther geeft op deze manier een religieuze zin aan het normale dagelijkse leven. Belangrijk in het bovenstaande is, dat Luther niet dg .nadruk legt op datgene wat men met zijn beroep ('per vocationem') kan bereiken, maar op de geest van gehoorzaamheid en berusting die men in zijn beroep ('in vocatione') ten toon spreidt. Ondanks het feit dat Luther een nieuwe heiliging van het dagelijks leven voorstaat door het rooms-katholieke onderscheid tussen het aardse en het religieuze leven te verwerpen, leidt zijn ethiek van het beroep niet tot dadendrang (zoals bijvoorbeeld het rusteloos geld vergaren bij het kapitalisme). Het voorgaande werpt volgens Weber nieuw licht op de vraag waarom niet het rooms-katholicisme het voertuig is geweest van handel en nijverheid: het aardseïeveri was hier van een lagere moraliteit dan het religieuze leven. Het protestantisme echter leerde een heiliging van het dagelijkse leven: de religie trad de sfeer van het aardse leven binnen. Bij Luther evenwel was geen spoor te bekennen van enige geneigdheid in de richting van de irreligieuze geest van het moderne kapitalisme. Zou dan soms de andere tak van het protestantisme, namelijk humanisme, te maken hebben met de geest van het kapitalisme? De calvinisten zijn immers zo aktief in handel en nijverheid. Daarom analyseert Weber vervolgens de calvinistische arbeids- en beroepsethiek. Volgens Weber is er een verschil tussen Luther's en <span class="naam">Calvijn's</span> startpunt. Terwijl Luther begint met de menselijke ervaring van de rechtvaardiging door het geloof, begint Calvijn bij de grootheid en de absoluutheid van God: God is vrij in Zijn handelen. Hij heeft de aarde geschapen en de mens daarop zijn plaats gegeven. Zijn Woord kan alleen maar aanvaard worden, ook al gaat God Zelf het menselijk verstand te boven. Het doel van de mens is om God te loven en te prijzen. Alles wat de mens van deze lofprijzing afbrengt, moet vermeden worden. Ditjeidtregel recht tot de ascetische levenshouding, die volgens Weber zo kenmerkend is voor het calvinisme en het puritanisme. De grootheid van God uit zich ook hierin, dat de mens zelf niets kan doen om zalig te worden. Hij wordt door God uitverkoren of verworpen. De mens heeft hierop geen enkele invloed. Geen sakrament, geen priester en geen kerk kunnen de mens hierbij helpen; dit is de totale'Entzauberung der Welt', de definitieve loslating van alle gewijde magie en van alle genademiddelen tussen God en de mens. De mens staat volkomen geïsoleerd voor God. Het dogma van de predestinatie houdt volgens Weber een sterke individualistische trek in, een trek die hij onder meer ook signaleert in Bunyan's pelgrimsreis. Dit individualisme uit zich echter niet in wereldmijding, maar juist in een strijd met de wereld: niet van de wereld, maar wel jr^de wereld. Het fundamentele doel immers van alle aktiviteiten is de glorie van Uod, niet alleen in het individuele leven, maar ook in het maatschappelijke leven. Naast een individualistische trek blijkt er in de calvinistische ethiek toch ruimte te zijn voor een maatschappelijke belangstelling: door verbetering van de samenleving ten dienste van de naaste wordt God ook geprezen. Het gevolg is dat de christen de 'schuilkelder' verlaat. In de middeleeuwen was sterk de nadruk gelegd op een 'ausserweltlich' bestaan (binnen de kloostermuren bijvoorbeeld). Onder invloed van het calvinisme kreeg het menselijk bestaan een 'innerweltlich' karakter. Dit leven in de wereld mocht echter niet opgaan in genotzucht, maar juist in soberheid ('innerweltliche Askese'). Hoe komt nu de hierboven genoemde verbetering van de samenleving tot stand? Door getrouwheid in het beroep. De menselijke aktiviteiten zijn niet gericht op aards welzijn, maar op de verheerlijking van God. God heeft de aarde geschapen en Zijn wetten gegeven. Door voortdurende inspanning in het beroep wordt God ere toegebracht.</p>
+
+<p><em>Weber's visie op het leerstuk der uitverkiezing</em></p>
+
+<p>De hierboven gesignaleerde dadendrang wordt echter nog geïntensiveerd door het leerstuk van de uitverkiezing. Volgens Weber is de grote vraag voor de calvinist: hoe ben ik zeker van mijn uitverkiezing? Bij Calvijn domineerde deze vraag niet: Gods beloften in de Heilige Schrift en Calvijn's onwankelbaar geloof in Christus maakten elke twijfel overbodig. Met de verdere ontwikkeling van het calvinisme is volgens Weber echter deze vraag steeds urgenter geworden: de twijfel ging de boventoon voeren. De christen heeft wel van God een opdracht gekregen voor zijn taak in deze wereld, maar ten opzichte van God Zelf staat de christen geheel alleen. Hij is in geen enkel opzicht zeker van zijn uitverkiezing. Hoe is nu toch zekerheid te krijgen? Zijn er herkenbare zaken aan te wijzen in het leven van een christen, waardoor hij zich verzekerd weet van zijn uitverkiezing? De calvinistische praktijk van zielzorg is nu volgens Weber meer en meer geworden een benadrukking van uiterlijke tekenen: sukses in het beroep werd meer en meer erkend als een,aan wijzing, dat men uitverkoren was. Alleen door hard, gedisciplineerd en ernstig te werken, door een rusteloze beroepsijver, door veel resultaten te boeken, kon men enige zekerheid krijgen over het uitverkoren-zijn. De manier, waarop de psychologische spanning over de onzekerheid van de uitverkiezing wordt opgelost, houdt dus een overgang in naar een sterke nadruk op aardse aktiviteiten. De uitwerking van het calvinisme is dan ook totaal verschillend van die van het lutheranisme. Bij het lutheranisme zijn de werken middelen tot redding, bij het calvinisme middelen tot zekerheid. Bij het lutheranisme is geen nadruk op een ascetische levenshouding te bespeuren, zoals die bij het calvinisme zo kenmerkend is. Kortom: het calvinisme leert een leven met strikte zelfdiscipline in een wereldse omgeving met als enig doel God te verheerlijken, en impliceert een streven naar zekerheid omtrent het uitverkoren-zijn. Dit laatste was evenwel niet alleen een psychologisch proces in de geest van vele christenen, het werd ook theologisch van een fundament voorzien. Weber beroept zich hiervoor met name op het puriteins oeuvre van een Engels theoloog, <span class="naam">Baxter</span>, vooral op "The Saints", "Everlasting Rest", en "Christian Directory". Weber is ervan overtuigd dat diepere overtuigingen dan alleen ekonomisch eigenbelang de wortels van het moderne kapitalisme vormen. Weber tracht dan vervolgens aan te tonen, dat de rationele, aktieve en ascetische levenswijze van het puriteins calvinisme een religieuze basis van het kapitalisme vormt, zonder welke het kapitalisme nooit die afmetingen zou hebben aangenomen die het nu heeft. Met name bij Baxter zijn talrijke passages te vinden, waaruit blijkt hoezeer de nadruk op hard werken wordt gelegd, bijvoorbeeld: "Be wholly taken up in diligent business of your lawful callings when you are not exercised in the more immediate service to God". Het werken wordt door vele puriteinse theologen zeer sterk benadrukt om tweeërlei reden. In de eerste plaats moet er gewerkt worden omdat het Gods bevel is, m.a.w. omdat het is ter ere van God. In de tweede plaats wordt werken aanbevolen als een middel tot zelfdiscipline, nl. als een remedie tegen religieuze twijfel, sexuele aanvechtingen enzovoort ('unclean life'). Daarom is ledigheid zeer afkeurenswaardig: de tijd moet uitgebuit worden. Alleen een volledig opgaan in de roeping is ter ere van God. Hard werken wordt beschouwd als het grote doel van onze menselijke aktiviteiten. Ledigheid is een symptoom van een geringere betrokkenheid op de taak van de mens om God te eren. Uiteraard is er een fundamenteel verschil met Franklin's mening over 'tijd is geld': bij de puriteinen gaat het immers niet om aktiviteiten als zodanig, maar om de glorie van God. Rijkdom is als zodanig (afgezien van alle gevaren) niet af te keuren, wanneer men althans zijn roeping op de juiste wijze heeft uitgeoefend. Rijkdom wordt meer en meer beschouwd als een zegen op vlijtige arbeid. Sterker nog, door de rusteloze beroepsarbeid als middel tot zelfdiscipline en als middel om verzekerd te worden van de uitverkiezing vindt een sterke opeenhoping van geld plaats, gepaard aan een ascetische levenswijze zonder overbodige luxe.</p>
+
+<p><em>Konklusie</em></p>
+
+<p>De rusteloze beroepsarbeid leidt dus tot een aanzienlijke uitbreiding van produktie en winsten, terwijl anderzijds de sobere levenswijze leidt tot een grote kapitaalakkumulatie. Het maken van winst wordt meer en meer gelegaliseerd, omdat het beschouwd wordt als een bewijs van een goede uitvoering van de menselijke roeping, ja zelfs als een maat voor Gods genade voor de mens. Weber haalt hiervoor onder meer <span class="naam">John Wesley</span> aan, die gezegd heeft: "We ought not to prevent people from being diligent and frugal; we must exhort all Christians to gain all they can and to save all they can, that is, in effect, to grow rich. What way can we take that our money-making may not sink us to the nethermost hell? There is one way, and there is no other under heaven. If those who gain all they can and save all they can will also give all they can (the 'ascetic' motive), then, the more they gain the more they will grow in grace and the more treasure they will lay up in heaven". Volgens Weber ligt hier de kern. De puriteinse houding t.a.v. ascese en beroepsarbeid leidt automatisch tot kapitaalakkumulatie. Voor een groot gedeelte is de calvinistische visie op het beroep van de mens verantwoordelijk voor de 'geest' van het kapitalisme. Na de grote ekonomische vooruitgang in de zeventiende, achttiende en negentiende eeuw, door de handelsrelaties met het Verre Oosten, met Afrika en met Amerika en door de opkomst van de industrie wordt het maken van winst geleidelijk een doel in zichzelf. Immers, de religie had 'money making' gewijd. De praktische konsekwentie hiervan is, dat men uitkomt bij Franklin die kapitaalakkumulatie propageert. Bij deze nieuwe vorm van kapitalisme echter wordt het transcendentale begrip 'beroep' vervangen door het 'horizontale' begrip 'werk'. Aldus vormt het calvinisme de voedingsbodem voor de 'geest' van het moderne kapitalisme.</p>
+
+<p>3. WEBER EN HET CALVINISME</p>
+
+<p>Heeft Weber ten diepste wel oog gehad voor de geestelijke erfenis van Calvïjn? Heeft hij de diepere intentie van het calvinisme verstaan? Deze vragen zullen ons in deze paragraaf bezighouden. </p>
+
+<p><em>Weber, Calvijn en het calvinisme</em></p>
+
+<p>Allereerst moet opgemerkt worden, dat Weber wel Calvijn gelezen heeft, maar dat zijn interesse helemaal niet uitging naar Calvijn zelf. Hij was alleen geïnteresseerd in de wijze waarop de volgelingen van Calvijn hun ethiek ontwikkeld hebben. Het ging Weber niet om de inhoud en de invloed van de bijbelse leer van Calvijn, maar om de ontwikkeling die bepaalde grondgedachten van Calvijn in de loop van een aantal eeuwen doorgemaakt hebben. Noch de invloed van de grote reformator, noch de invloed van de Reformatie, maar de historische evolutie van bepaalde takken van het calvinisme vormde zijn uitgangspunt. Weber trekt zich hiermee ogenschijnlijk terug in een schier onneembare vesting. Immers, de kritiek dat hij Calvijn geen recht zou doen en diens grondgedachten niet begrepen zou hebben, deert hem niet. Hij spreekt niet over de invloed van Calvijn op het kapitalisme, maar over de wijze waarop bepaalde volgelingen van Calvijn inhoud hebben gegeven aan hun praktische ethiek. Weber wil doelbewust geen diskussie over de vraag, of de volgelingen van Calvijn terecht bepaalde konklusies uit Calvijn's theologie hebben getrokken, en nog veel minder een diskussie over de vraag wiens ethiek Gods Woord naspreekt. Vanuit zijn waardevrijheidsideaal neemt hij de historische evolutie van het calvinisme als een datum, als een gegeven, aan in zijn analyse. Weber blijkt hiermee geen oog te hebben voor de ware betekenis van Calvijn en het calvinisme. Het calvinisme is niet zomaar een religieus-historische stroming die gekarakteriseerd wordt door de een of andere interessante beroepsethiek. De kern van het calvinisme wordt gevormd door het feit, dat zij het volle licht van Gods woord ten volle wil laten schijnen in alle sektoren van het leven. Als zodanig betekende het calvinisme een bevrijding van de kerk uit scholastische middeleeuwse ketenen. Weber spreekt hierover niet; hij blijft staan in zijn ogenschijnlijk waardevrije ivoren toren. De vraag rijst nu, of het voor Weber een houdbare positie is om het calvinisme te beschouwen als een menselijk-religieuze stroming, zonder haar diepere wortels, namelijk Gods genade en almacht, erin te betrekken. Onzes inziens moet een dergelijk uitgangspunt wel tot vertekeningen aanleiding geven, en is Weber hieraan niet ontkomen. Weber moge immers wel niet in Calvijn persoonlijk geïnteresseerd zijn, maar hij hanteert toch maar een van de centrale leerstukken uit het christelijk geloof, waaraan Calvijn grote aandacht heeft geschonken, namelijk het leerstuk van uitverkiezing of verwerping. Weber moge wel met grote distantie hierover spreken, maar het is zijn persoonlijke keus om dit leerstuk een centrale rol te laten vervullen bij zijn uiteenzettingen over de calvinistische beroepsethiek en haar relatie t.a.v. het kapitalisme. Het is Weber geweest, die dit leerstuk uit de calvinistische theologie geselekteerd heeft en geplaatst heeft binnen het raam van het moderne kapitalisme. Deze selektie van 'historische feiten' berust niet op een mechanische registratie van het verleden door de historikus, maar op een doelbewuste keus. Het is immers Weber, die de 'geest' van het kapitalisme gesignaleerd heeft en die voor dit nieuwe kapitalisme een verklaring zoekt in de calvinistische beroepsethiek. Ter wille van een sluitende verklaring gaat Weber dan zover om de calvinistische beroepsethiek 'in een zodanig jasje te steken', dat Calvijn's opvattingen hierin niet meer te herkennen zijn. De bijbelse troost van de uitverkiezing wordt ingeruild voor een grenzeloze onzekerheid, en de bijbelse idee van soberheid wordt ingeruild voor een ongeremd winststreven. Het is duidelijk dat dit 'omgekeerde' calvinisme niets meer met Calvijn van doen heeft. Deze gewrongen konstruktie van Weber is niet alleen verbonden met zijn onhoudbaar waardevrijheidsideaal, maar ook met zijn geringe affiniteit t.a.v. de essentie van het protestantisme. Weber zou op dergelijke kritiek antwoorden, dat de historische ontwikkeling van het calvinisme redelijkerwijs aanleiding gegeven kan hebben tot een dergelijke omwenteling in het calvinisme. De historische feiten (door hem geselekteerd!) wijzen in ieder geval in die richting. Met name de ontwikkeling binnen het Engelse puritanisme ondersteunt zijn hypothese, dat de protestantse beroepsethiek de voedingsbodem vormt van de 'geest' van het kapitalisme. Er zij hier echter opgemerkt, dat het bewijs voor de 'omgekeerde' predestinatieleer moeilijk te geven is en door Weber niet gegeven wordt. Calvijn heeft zich nooit in deze zin uitgelaten; bij hem was juist het vaste fundament van Gods Woord en de onderhouding van Zijn geboden het uitgangspunt. Weber beroept zich voor zijn 'omgekeerde' predestinatieleer op enige puriteinse theologen (Baxter, Wesley), die zich in deze richting uitgelaten zouden hebben, maar dit is beslist geen afdoende bewijs. Ook art. 16 van de Westminster Confessie, waarin gesteld wordt dat 'Good Works strengthen assurance', geeft hier niet de doorslag, omdat hier goede werken de vrucht van het geloof en van het onderhouden van Gods geboden zijn (vgl. ook Heidelbergse Catechismus zondag 32 en de Dordse Leerregels (I, 12 en V, 10). Dat rijkdom een teken van Gods welgevallen en van de uitverkiezing is, kan niet algemeen uit de puriteinse theologie afgeleid worden. Integendeel, Baxter zegt in zijn "Christian Directory": "Another thinks he is no worldling because he useth no unlawful means, but the labour of his calling, to grow rich. The same answer serves to this. The love of wealth for the satisfying of the flesh is unlawful whatever the means be". Onzes inziens blijft Weber in gebreke bij het bewijs dat de leer van de uitverkiezing de spil is van de calvinistische beroepsethiek en van de daaruit voortgevloeide 'geest' van het kapitalisme. De rationalisering van de arbeid en de rusteloze beroepsijver blijken nauwelijks een aantoonbaar fundament te vinden in de calvinistische theologische literatuur. Het frappante is nu, dat Weber zich hierover weinig zorgen maakt. Dit hangt samen met zijn wetenschapsfilosofische visie over 'ideaaltypen'. Ideaaltypen zijn bepaalde abstrakties van de werkelijkheid; het zijn gestileerde konsepten om wetenschappelijk greep te krijgen op de chaotische werkelijkheid. Zowel het begrip 'calvinisme' als 'geest van het kapitalisme' zijn bij Weber ideaaltypen, die hij hanteert om een bepaalde struktuur op te leggen aan de ongeordende realiteit. Deze ideaaltypen zijn als het ware onderdelen van een 'ideale' samenleving. Weber's bedoeling is 'slechts' om een verwantschap aan te tonen tussen beide voorgaande ideaaltypen. Weber's visie op ideaaltypen mag als zodanig zinvol zijn, het mag nooit inhouden dat de historie geweld wordt aangedaan door terwille van een sluitende verklaring een ideaaltype zodanig te konstrueren, dat dit een komplete omkering inhoudt van de essentie van zo'n ideaaltype. Onzes inziens heeft Weber te krampachtig gezocht naar een relatie tussen het calvinisme en de 'geest' van het kapitalisme. Daardoor heeft hij de werkelijkheid geweld moeten aandoen, en zijn ontoelaatbare vertekeningen opgetreden.</p>
+
+<p><em>De beroepsethiek van het calvinisme</em></p>
+
+<p>Het voorgaande geldt ook voor Weber's tweede gedachtengang, waarbij de soberheid van het calvinisme ingeruild wordt voor een staalharde koopmansmentaliteit. Weber geeft voor het bewijs van zijn visie vele citaten van Baxter e.a., maar onzes inziens doet hij Baxter niet helemaal recht. Voorop stond bij Baxter het gevaar van rijkdom, zoals ook blijkt uit het volgende citaat: "Choose that employment or calling (so far as you have your choice), in which you may be most serviceable to God. Choose not that in which you may be most Rich or Honourable in the world; but that in which you may do most good, and best escape sinning". Dat Baxter zijn lezers aanspoort tot getrouwheid in het beroep en tot hard werken, is een puur bijbelse gedachtengang. Nergens is bij hem echter een uitspraak te vinden, dat rijkdom uiteindelijk een doel in zichzelf of uitsluitend een middel ter verzekering van het heil zou zijn. Ook hier is het weer Weber, die bepaalde fragmenten uit de puriteinse theologie gedestilleerd heeft en zodanig gestruktureerd, dat zij gingen beantwoorden aan het door hem gekreëerde ideaaltype. Dit laatste is des te ernstiger, omdat Weber af en toe zeer uitgebreid spreekt over het calvinisme, maar zijn bewijs grotendeels heeft opgehangen aan het Engelse puritanisme. Deze verwisseling van zestiende-eeuws calvinisme en zeventiende-eeuws puritanisme is onzes inziens niet toelaatbaar, omdat het puritanisme niet als een zuivere voortzetting van het calvinisme kan worden beschouwd. Het ware dan ook beter geweest wanneer Weber in de titel van zijn opstel de term 'protestantse ethiek' vervangen had door 'puriteinse ethiek'. Weber zelf zegt hierover, dat hij in wezen het ascetisch protestantisme als één geheel beschouwt, maar dat dit geheel het duidelijkst tot uitdrukking kwam in het Engelse puritanisme uit het eind van de zeventiende eeuw. Deze stelling lijkt ons niet terecht: er is immers een groot verschil tussen bijvoorbeeld de Franse hugenoten en de Nederlandse calvinisten enerzijds en de Engelse puriteinen anderzijds. Weber is dus niet geïnteresseerd in het calvinisme als zodanig, maar meer in de 'ethische Praxis der Alltagsmenschen'. Het is echter twijfelachtig of een dergelijke scheiding tussen de calvinistische theologie enerzijds en de praktijk van de zielzorg anderzijds wel gemaakt kan worden. Immers, de calvinistische theologie is niet een abstrakt leerstelsel, maar is ook relevant voor de praktijk van het dagelijks leven. De officiële leer werd immers via prediking, catechisatie en pastorale begeleiding uitgedragen, en het is nauwelijks aantoonbaar dat er een zo grote diskrepantie heeft bestaan tussen de officiële calvinistische leer en de praktijk van de zielzorg. De reden waarom Weber zich vooral konsentreerde op het Engelse puritanisme is, dat hij daar vele schrijvers aantrof, die een praktische ethiek leerden welke een verbinding mogelijk maakte met de kapitalistische lektuur van Franklin. Weber plaatste met name Baxter in het centrum van de diskussie vanwege diens zeer praktische en realistische houding en vanwege diens verreikende invloed (Baxter's boeken werden bij voorbeeld verschillende malen herdrukt). Daarnaast moet beseft worden, dat Engeland in wezen de bakermat van de Industriële Revolutie was, welke het grootkapitalisme eerst recht mogelijk maakte. Het is begrijpelijk dat Weber zich daarom concentreert op het Engelse puritanisme, maar daarmee is het bewijs niet geleverd dat de ethiek van deze stroming mutatis mutandis van toepassing mag worden verklaard voor het gehele calvinisme. Vervolgens moet ook nog opgemerkt worden, dat de Engelse puriteinen nooit een duidelijke meerderheid hebben gevórmd en van huis uit vrij konservatief waren, zodat hun invloed vaak beperkt is gebleven. Het is dan ook de vraag of zij alleen verantwoordelijk gesteld kunnen worden voor de 'geest' van het kapitalisme, en of er niet andere faktoren werkzaam geweest kunnen zijn.</p>
+
+<p><em>Andere faktoren</em></p>
+
+<p>Wat de Nederlandse situatie betreft, zijn er zeker andere faktoren in het spel bij het ontstaan van het kapitalisme. Allereerst is er de grote konsentratie van joden in Amsterdam, die een zeer grote stimulans is geweest voor het bankwezen, voor de handel en voor de nijverheid. Daarnaast is het frappant, dat de hogere stand (waaronder handelslieden) voor een aanzienlijk gedeelte uit remonstranten bestond, die nota bene juist op het punt van de leer van de uitverkiezing van Calvijn afweken. Juist van hen zou men niet verwachten, dat zij de zogenaamde onzekerheid met betrekking tot de uitverkiezing zouden afreageren door hard werken. Wat de Nederlandse situatie betreft, heeft de Weber-these dan ook nauwelijks enige geldigheid. Er is echter nog meer in het geding, want men kan zich afvragen waarom de vertegenwoordigers van handel en nijverheid zo rijk aanwezig waren in remonstrantse kringen. Is er misschien in het remonstrantisme iets te vinden, dat een wortel van het kapitalisme zou kunnen zijn? Onzes inziens zijn dergelijke elementen wel degelijk aanwezig in het remonstrantisme. Immers, in de remonstrantse visie (zie bijv. Episcopius) heeft de mens van God velerlei gaven ontvangen (waaronder intellekt en inzicht) ten einde op deze wijze de schepping onder kontrole te houden. Er is een voortdurende strijd nodig om de macht en heerschappij over andere schepselen te behouden. Het komt ons W I voor, dat deze remonstrantse visie mogelijkerwijs één van de wortels van het kapitalisme van de negentiende eeuw kan zijn geweest. Hieruit blijkt eens te meer dat het puriteins calvinisme niet noodzakelijk de enige wortel van het kapitalisme is geweest. Dit moge nog geadstrueerd worden aan de hand van de Nederlandse situatie. Het koopliedenpatriciaat en de regentenklasse zijn nooit overwegend calvinistisch geweest, maar eerder vertegenwoordigers van een vrijzinnig of arminiaans christendom. Ook uiterlijk werd hun houding niet gekenmerkt door soberheid, maar juist door pracht en praal. De 'innerweltliche Askese' was hier wel ver te zoeken. Inmiddels moet niet over het hoofd gezien worden dat de hierboven beschreven remonstrantse visie zeer nauw aansluit bij het denken van verschillende humanistische filosofen. Zo verkondigt <span class="naam">Bacon</span> in zijn "The New Atlantis"' de gedachte, dat de mens macht gekregen heeft om de natuur te veranderen en aan te passen voor menselijk gebruik. Net zoals de grote ontdekkingsreizen de horizon van de mens verbreed hebben, stond hij een program van beheersing van de aarde voor. Daarnaast moet ook met name Leibnitz genoemd worden: bij hem is het heersen over de natuur een teken van vooruitgang. De vooruitgang van de beschaving is te meten aan de ontwikkeling van de aarde door mensenhanden tot een bewoonbare planeet. Zo weerspiegelt de vooruitgang van de beschaving de ondernemende aktiviteiten van de mens. De konklusie uit dit alles is dat Weber niet heeft aangetoond, dat de leer van de uitverkiezing de geboorte van het moderne kapitalisme heeft ingeluid. Integendeel, in remonstrantse en humanistische kringen zijn veel meer elementen te vinden die de voedingsbodem van dit moderne kapitalisme zouden hebben kunnen vormen. Dit neemt evenwel niet weg, dat er mogelijkerwijs in het calvinisme andere elementen te vinden zijn, die vruchtbaar zijn geweest voor de ontwikkeling van het kapitalisme. Met name in een aantal recente artikelen is hierop door verschillende auteurs gewezen, reden waarom we hierop later nog terugkomen.</p>
+
+<p>4. WEBER EN HET KAPITALISME</p>
+
+<p><em>Inleiding</em></p>
+
+<p>Volgens Weber werd het moderne kapitalisme gekenmerkt door een rationele organisatie van arbeid, gevoed door een staalharde koopmansmentaliteit en een ongeremd winststreven. Aan de wieg van dit kapitalisme stond volgens hem het ascetisch protestantisme. In vroeger tijden was er individueel ook wel een neiging om zoveel mogelijk geld te willen verdienen, maar dit werd niet gevoed door een uniforme maatschappelijke kode. In grote lijnen stond het verdienen van geld en maken van winst niet als doel op zich op de voorgrond. Geld was voornamelijk een middel om te leven; zelfs in de handel maakte men zich vaak niet al te bezorgd over een teruggang.</p>
+
+<p><em>Tekortkomingen in Weber's visie op het kapitalisme</em></p>
+
+<p>Het is onzes inziens de vraag of de voorgaande schets van de ontwikkeling van het kapitalisme geheel recht doet aan de historie. Het is bij voorbeeld bekend dat in de Renaissance-tijd het koopmanshuis Fugger (uit roomskatholieke kring overigens) een grote invloed in Europa uitoefende. Deze vorm van vroegkapitalisme kan in geen geval op rekening van het calvinisme geschreven worden. Door verschillende auteurs is dan ook gewezen op vele zwakke plekken in Weber's beschrijving van het kapitalisme. Daarnaast is er door velen op gewezen, dat in streken waar het calvinisme toch ook een belangrijke invloed heeft gehad, het moderne kapitalisme niet is opgedoken (bij voorbeeld in Hongarije), terwijl ook een streek als Schotland ekonomisch sterk is achtergebleven. Weber's beroep op Franklin als representant van het kapitalisme wordt door velen afgewezen. Diens adviezen voor jonge handelslieden kunnen beslist niet beschouwd worden als een zuivere situatieschets van het moderne kapitalisme als zijnde een ekonomisch stelsel gebaseerd op ondernemingsgewijze produktie. Daarbij komt nog, dat er ten diepste een brede kloof gaapt tussen Franklin als promotor van het kapitalisme en puriteinse theologen zoals Baxter. De laatsten kunnen beschouwd worden als puriteinse moralisten, terwijl de eerste een verlicht denker is, een figuur van de Aufklärung. Dit laatste geeft eens temeer voedsel aan de veronderstelling, dat het individualistisch humanisme mogelijkerwijs de bodem bouwrijp gemaakt zou kunnen hebben voor het kapitalisme. Het moge dan ook zinvol zijn om in zeer kort bestek het verloop van de diskussie over Weber's these ten aanzien van het kapitalisme en haar voedingsbodem weer te geven. In eerste instantie ontving Weber naast een aantal afwijzende reakties in 1912 een welkome steun van de theoloog en leidend figuur in de godsdiensthistorische school, <span class="naam">Troeltsch</span> die in zijn bekende boek "Die sozialen Lehren der christlichen Kirchen und Gruppen" Weber's visie onderstreepte. Troeltsch' adhesieverklaring aan Weber was gebaseerd op een uitgebreid onderzoek van de ontwikkeling van de sociale ethiek van het christendom. Troeltsch ging zelfs nog verder dan Weber door te verklaren dat Calvijn in Genève reeds een begunstiger was geweest van het kapitalisme door handel en nijverheid aan te moedigen. Dat Calvijn de 'anti-Mammon' verenigbaar' achtte met grote ekonomische aktiviteit, betekende een enorme stimulans voor het moderne kapitalisme.</p>
+
+<p>Er zij hier overigens opgemerkt dat deze ogenschijnlijke steun aan Weber's these onzes inziens evenzeer als een partiële kritiek op Weber's these beschouwd kan worden. Immers, bij Weber vormt juist niet de leer van Calvijn, maar diens 'omgekeerde' predestinatieleer de voedingsbodem van het kapitalisme, terwijl bij Troeltsch de leer van Calvijn zelf mede een verklarend element is geworden! Vlak na de verschijning van Troeltsch' boek publiceerde de reeds eerder genoemde historikus Sombart een nieuw boek, getiteld "Der Bourgeois". Dit boek betekende een zeer zware aanval op Weber's these. Sombart betoogde hierin dat de ontwikkeling van het moderne kapitalisme reeds lang begonnen was voor de opkomst van het calvinisme. Bovendien betoogde hij dat de sociale houding en de ekonomische praktijk van het jodendom de belangrijkste bronnen van de 'geest' van het kapitalisme waren. In 1926 publiceerde de bekende ekonomisch historikus Tawney zijn "Religion and the Rise of Capitalism". Tawney kon tot op zekere hoogte wel met Weber's visie meegaan, maar hij bekritiseerde Weber omdat hij met zijn these een sleutel pretendeerde te bezitten, die op alle sloten past. Volgens Tawney is het onmogelijk om vanuit een enkel principe verschijnselen te verklaren, die in wezen de resultante zijn van verschillende konvergerende oorzaken. Het kapitalisme is naar zijn mening reeds veel ouder en spruit beslist niet voort uit het puritanisme. Wel zijn er volgens hem bepaalde aspekten in het puritanisme aan te wijzen, die een stimulans vormden voor de uitbouw van het kapitalisme. Tawney poneert echter dat er geen sprake is van een kausale relatie tussen het protestantisme en de 'geest' van het kapitalisme. Volgens hem heeft het kapitalisme een veel bredere voedingsbodem, namelijk in de algemene politieke, sociale en ekonomische situatie gedurende de zestiende en zeventiende eeuw. Ook een andere ekonoom, Robertson, ondersteunde Tawney's visie. In zijn boek " Aspects of the Rise of Economie Individualism" geeft hij een uitgebreide kritiek op Max Weber en zijn school. Naar zijn mening is de 'geest' van het kapitalisme opgekomen uit de materiële kondities van de beschaving, daarbij begunstigd door de opkomst van het handels- en marktwezen en de moderne boekhoudkunde. Eveneens benadrukt hij de joodse invloed op het ontstaan van de 'geest' van het kapitalisme. De konklusie, die uit het bovenstaande getrokken kan worden, is dat ook in Weber's visie op het kapitalisme vele vertekeningen en tekortkomingen zijn aan te wijzen. Het door hem gelegde verband tussen de predestinatieleer en de 'geest' van het kapitalisme is spekulatief en kan op velerlei gronden weerlegd worden. Ten aanzien van het puritanisme is het mogelijk dat zijn these enige beperkte geldigheid bezit, maar zij kan beslist niet worden beschouwd als een algemeen principe.</p>
+
+<p>Momenteel lijkt de diskussie over de Weber-these weer een opleving door te maken, reden waarom in een volgende paragraaf enige meer moderne opvattingen ten gehore zullen worden gebracht</p>
+
+<p>5. MODERNE VARIATIES OP DE WEBER-THESE</p>
+
+<p>De diskussie over de Weber-these is nog steeds springlevend. Voortdurend wordt nieuw wetenschappelijk speurwerk verricht om de (op zichzelf originele) vondst van Weber betreffende het verband tussen ekonomische orde, praktische ethiek en religie uit te diepen of te bekritiseren. De laatste jaren evenwel is het aksent steeds meer verlegd naar de relatie tussen de uitwassen van de moderne samenleving en haar oorspronkelijke christelijke voedingsbodem. £)e moderne ontwikkeling van de westerse samenleving met haar ekologische problemen, met haar machtskonsentraties en met haar blijvende sociaalekonomische ongelijkheid is voor velen aanleiding geweest om de relatie tussen kapitalisme (of de gevolgen daarvan) en christendom opnieuw onder de loep te nemen. Kenmerkend voor vele benaderingen is, dat men het christendom vaak zeer onzorgvuldig behandelt. Vele bijbelse noties over de zin van het werken worden vaak volledig uit hun kontekst gerukt en gebruikt om het christendom aansprakelijk te stellen voor alle negatieve gevolgen van de naoorlogse ekonomische en technologische groei. Was Weber nog zeer voorzichtig met zijn konklusies, vele moderne wetenschappers schijnen alle integriteit bij de evaluatie van de gevolgen van het christendom voor de ekonomisch-ekologisch-technologische 'architektuur' van de moderne samenleving verloren te hebben. Een sprekend voorbeeld hiervan is de benadering van Jacobi, waaraan in een eerdere publikatie (zie Nijkamp en Douma) aandacht werd besteed. Andere auteurs, die zich met de hierboven genoemde relatie bezig hebben gehouden, zijn onder meer Van Arkel, Black, Chasteen, Flemlin, McHarg en White. Het is zinvol om ter illustratie de visie van een van de hierboven genoemde auteurs nader te bezien, namelijk die van White. White is als historikus verbonden aan de Universiteit van Californra te Los Angeles. Volgens White is de overwinning van het christendom op het heidénHonTSe grootste psychische revolutie in de geschiedenis van onze kuituur. Hij poneert vervolgens dat de joods-christelijke traditie hoofdzakelijk aansprakelijk is voor de ontwikkeling van de westerse houding ten aanzien van de natuur. Daarbij gaat White ervan uit dat de wijze, waarop de mens gestalte geeft aan zijn omgeving, bepaald wordt door zijn visie op de natuur en op zijn plaats daarin. Zelfs nu we leven in een post-christelijke tijd, wordt toch de westerse wijze van handelen en leven bepaald door een joods-christelijke erfenis: de huidige attitudes en waarden zijn gegrondvest op joods-christelijke dogma's. Naar White's mening kreeg de mens na de schepping de opdracht om te heersen over alle schepselen "for man's benefit and rule: no item in the physical creation had any purpose save to serve man's purposes". Daaruit trekt White de konklusie, dat het christendom de meest antropocentrische religie is die de wereld ooit gekend heeft. Het christendom bracht op een bepaald moment niet alleen een dualisme tussen de mens en de natuur teweeg, maar poneerde ook dat naar Gods wil de mens de natuur moest exploiteren voor zijn eigen doeleinden. Deze situatie hangt volgens White samen met een verschuiving in de natuurlijke theologie (door hem opgevat als de religieuze studie van de natuur teneinde een beter begrip te krijgen van God). Diende deze theologie in de Middeleeuwen mede om Gods grootheid in de natuur te openbaren ('artistiek'), later werd zij steeds meer een middel om Gods Geest te begrijpen door te ontdekken hoe de schepping in elkaar zat ('wetenschappelijk'). De mier was niet langer een voorbeeld voor de luiaard, maar werd een objekt van wetenschappelijk onderzoek! Deze ontwikkeling leidde volgens White de geboorte in van de moderne wetenschapsbeoefening met zijn voortdurende en ongeremde vooruitgangsstreven als verwerkelijking van het christelijk dogma betreffende de heerschappij van de mens over de natuur. White gelooft dat het voorgaande credo vervangen moet worden door een, dat gebaseerd is op een meer harmonieuze relatie tussen de mens en de natuur. Franciscus van Assisi wordt door hem aangewezen als een lichtend voorbeeld voor deze veranderde houding. Dit zou bijvoorbeeld moeten impliceren, dat ten aanzien van de natuur een houding wordt aangenomen, die milieu-vriendelijke toepassingen van de technologie bevordert. Het is uiteraard niet moeilijk om mankementen en fouten aan te wijzen in het betoog van White. Met name zijn visie op de bijbelse opdracht 'van den beginne', als zou de mens een autonome machthebber over de natuur zijn, is bezijden de waarheid. De kern van het menselijk bezig-zijn en van de menselijke arbeid is, dat de mens juist niet in het middelpunt staat. De bijbelse openbaring is juist niet antropocentrisch: zij wijst naar het verbond met de Schepper, waarin de mênsln Christus is opgenomen. Dit kan nooit betekenen, dat de mens zijn aktiviteiten richt op eigen machtsstreven of eigen doeleinden: de mens staat in een voortdurende afhankelijkheidsrelatie ten opzichte van de God van het Verbond. Het is dan ook betreurenswaardig dat White in zijn beschouwingen niet de ontwikkeling van het humanisme betrekt. Met name in het idealistisch rationalisme liggen onzes inziens een aantal wortels voor de autonome beheersingsdrift van de mens. Immers, in deze laatste visie wordt de mens beschouwd als een autonoom wezen, begiftigd met een verstand, op grond waarvan de mens verheven is boven de natuur, en op grond waarvan hij een voortdurende vooruitgang kan realiseren. Door middel van materiële en organisatorische technieken kan de mens het aardse gebeuren naar zijn hand zetten.</p>
+
+<p>De arbeidsethiek blijkt een belangrijke sleutel te zijn zowel in de Weberthese als in meer moderne variaties hierop. Uiteraard zijn er grote verschillen tussen de oorspronkelijke Weber-these en deze variaties (bijv. op het punt van de leer van de uitverkiezing), maar de overeenkomst is, dat bij beiden de christelijke arbeidsethiek verantwoordelijk wordt gesteld voor de wijze waarop de samenleving zich ontwikkelt (hetzij op sociaal-ekonomisch terrein, hetzij op technologisch-ekologisch terrein). Ondanks alle tekortkomingen aan de hierboven weergegeven visies van Weber c.s. op het christendom, ligt hierin toch een waarschuwing voor ons. Is er niet een gevaar dat het christelijk arbeidsethos wordt losgemaakt uit de diepere verbondsrelatie en als gesekulariseerd progressiestreyen een eigen leven gaat leiden? Maar al te snel zijn wij in deze gebroken wereld geneigd ons werk los te zien van haar uiteindelijk doel: de verheerlijking van de Schepper, en het te gebruiken tot meerdere glorie van onszelf, waarbij niet uit kan blijven dat wij daarbij de schepping geen goed doen. Voortdurend zal daarom bij al ons doen en laten teruggevraagd moeten worden naar de wijze waarop de mens als partner in het Verbond met God dient te functioneren. Dit betekent ook dat niet alleen de intentie van het menselijk handelen, maar ook het resultaat (inklusief de negatieve gevolgen) vanuit bijbels oogpunt ter diskussie gesteld dienen te worden. De ontwikkeling van de schepping en van de samenleving krijgt alleen dan een bijbels perspektief, indien ook alle facetten hiervan transparant zijn naar de bijbelse openbaring. Hierin ligt een geweldige taak, maar ook een geweldige toekomst voor hen die zich geborgen weten in Gods verbond. Moge dit de les zijn van de Weber-these.</p>
+
+<p>BIBLIOGRAFIE</p>
+
+<p>Arkel, D. van, "Society and technology: 30.000 years in short-hand", Man and environment Ltd. (red. H. G. T. van Raay en A. E. Lugo). Rotterdam University Press. 1974, pp. 19-32.</p>
+
+<p>Baxter, R., Chapters from a christian directory or a sum of practical cases of conscience (red. J. Tawney), Bell &amp; Sons, Londen, 1925</p>
+
+<p>Beerling, R. F., Protestantisme en kapitalisme, Publicatie Sociologisch Instituut No. 3, Groningen, 1946.</p>
+
+<p>Beetham, D., Max Weher and the theory of modern politics. Allen &amp; Unvvin, Londen, 1974</p>
+
+<p>Beins, E., Die Wirtschaftsethik der Calvinistischeri Kirche der Niederlande 1565-1650,</p>
+
+<p>Nijhoff, 's-Gravenhage, 1931.</p>
+
+<p>Besnard, Ph., Protestantisme et capitalisme, Colin, Parijs, 1970.</p>
+
+<p>Black, J., The dominion of man, Edinburgh University Press, Edinburg, 1970.</p>
+
+<p>Chasteen, E. R., The case for compulsory birth control, Prentice-Hall, Englewood Cliffs, 1971</p>
+
+<p>Diepenhorst, P. A., Calvijn en de economie, Vada, Wageningen, 1904.</p>
+
+<p>Fanfani, A., Catholicism, protestantism and capitalism, Sheed and Ward, New York, 1955</p>
+
+<p>Fischoff, E., "The protestant ethic and the spirit of capitalism: the history of a controversy", Social Research, vol. 11, 1944, pp. 61-77.</p>
+
+<p>Flemlin, J., Be fruitful and multiply, Rupert Hart-Davis, Londen, 1972.</p>
+
+<p>Fullerton, K., "Calvinism and capitalism", The Harvard Theological Review, vol. 21, 1928, pp. 163-191.</p>
+
+<p>Glacken, C. J., "Man against nature: an outmoded concept", The environmental crisis (red. H. W. Helfrich Jr.), Yale University Press, New Haven, 1970, pp. 127-142.</p>
+
+<p>Hilbers, A., Een goddelijk beroep, Oosterbaan &amp; Le Cointre, Goes, 1962.</p>
+
+<p>Hill, C , "Protestantism and the rise of capitalism", The rise of capitalism (red. D. S. Landes), MacMillan, New York, 1966, pp. 41-52.</p>
+
+<p>Hudson, W. S., "Puritanism and the spirit of capitalism", Church History, vol. 18, 1949, pp. 3-16.Hyma, A., Renaissance to reformation, Eerdmans Publ. Co., Grand Rapids, 1955.</p>
+
+<p>Jacobi, C , De menselijke springvloed, Meulenhoff, Baarn, 1970.</p>
+
+<p>Kooy, T. P. van der, Op het grensgebied van economie en religie, Zomer &amp; Keuning, Wageningen, 1953.</p>
+
+<p>McHarg, I. L., "The plight", The environmental crisis (red. H. W. Helfrich), Yale University Press, New Haven, 1970, pp. 15-31</p>
+
+<p>Nijkamp, P., and J. Douma, Het gelaat van de aarde, De Vuurbaak, Groningen, 1974.</p>
+
+<p>Robertson, H. M., Aspects of the rise of economic individualism, Cambridge University Press, Cambridge, 1933Rostow, W. W., The stages of economic growth, Cambridge University Press, Cambridge, 1960</p>
+
+<p>Schaafsma, T. J., "De bergen zullen vrede dragen", De Reformatie, jaargang 49, nrs. 43-46, 1974Sée, H., "Dans quelle mesure puritains et juifs ont-ils contribué aux progrès du capitalisme moderne?", Revue Historique, vol. 155, 1927, pp. 57-64.</p>
+
+<p>Sombart, W., Der moderne Kapitalismus, Dunckert &amp; Humblot, München, 1919.Sombart, W., The quintessence of capitalism, Dutton, New York, 1915 (Engelse vertaling van "Der Bourgeois"</p>
+
+<p>Stuijvenberg, J. H. van, "De these van Weber: een poging tot interpretatie", Economie dezer dagen (red. W. Begeer, L. H. Klaassen en J. R. Zuidema), Universitaire Pers, Rotterdam, 1973, pp. 249-271.</p>
+
+<p>Tawney, R. H., Religion and the rise of capitalism, Murray, Londen, 1926.</p>
+
+<p>Teilegen, E., De sociologie in het werk van Max Weber, Boom, Meppel, 1968.</p>
+
+<p>Troeltsch, E., The social teaching of the christian churches, MacMillan, New York, 1931 (Engelse vertaling van "Die sozialen Lehren der christlichen Kirchen und Gruppen").</p>
+
+<p>Weber, M., Gesammelte Aufsätze zur Religionssoziologie, Tübingen, 1920-1921.</p>
+
+<p>Weber, M., Wetenschap als beroep en roeping (vertaling van "Wissenschaf als Beruf"), Samsom. Alphen a/d Rijn, 1970.</p>
+
+<p>Wieringa, W. J., "Kanttekeningen bij Webers these inzake protestantisme en kapitalisme", Kritisch Kwintet, Amsterdam, 1964.</p>
+
+<p>White, L., "The historical roots of our ecologic crisis", Science, CLV, no. 3767,10 maart 1967. pp. 1203-1207.</p>
+
+<p>' De Engelse term 'diligent in business' sluit beter aan bij Franklin's gedachtengang dan de Nederlandse vertaling 'vaardig in zijn werk'.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a> · <a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

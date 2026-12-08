@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Klein mens- en tijdsbeeld — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a class="actief" href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span><ul><li><a class="actief" aria-current="page" href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a></li><li><a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a></li><li><a href="vervreemding.html">Vervreemding</a></li><li><a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a></li><li><a href="een-russisch-denker.html">Een Russisch denker</a></li><li><a href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a></li><li><a href="tekst-en-uitleg.html">Tekst en uitleg</a></li><li><a href="aforismen.html">Aforismen</a></li></ul></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#b">Wijsgerige teksten van Beerling</a></p>
+    <h1>Klein mens- en tijdsbeeld<span class="ondertitel">Afscheidscollege, 5 oktober 1973</span></h1>
+    <p class="auteur">R.F. Beerling</p>
+
+<p>Een afscheidscollege zou niet in de eerste plaats geleerd, maar vooral onderhoudend en zo mogelijk algemeen toegankelijk moeten zijn. Een academicus -in- functie is aan zijn stand verplicht geleerd te doen, althans van geleerdheid op zijn vakgebied blijk te geven. In zijn carrière heeft hij de gelegenheid gehad te tonen wat hij in dit opzicht waard is. Gaat hij weg dan is dat niet meer nodig. Maar wat geleerdheid als zodanig nu eigenlijk waard is, dat is een vraag, die zich met het klimmen der jaren en de verandering der tijden steeds moeilijker laat wegdrukken. Op die manier rijpt meteen de tijd om met een emeritaat te gaan en over die vraag, zonder directe schade voor het academische leven, verder na te denken.</p>
+
+<p>Wegens de titel van mijn voordracht en de aardigheid van het aanloopje wil ik in herinnering brengen, dat meer dan een halve eeuw geleden in hetzelfde gebouw---maar dan een verdieping hoger-----G. J. P. J. Bolland, toen even oud als ik nu, zijn snel berucht geworden rede over de tekenen des tijds gehouden heeft. Een gebeurtenis, waarop hij blijkbaar met groot welgevallen terugzag, want hij trok met de hier ten doop gehouden tekst het land in om haar ook in andere plaatsen ten gehore te brengen. Als redemeester vermomd stelde de Leidse zedemeester drie machten in aan de kaak, die naar zijn oordeel verantwoordelijk waren voor de ontwrichting, vervuiling en ontreddering van de Europese samenleving: de nivellerende democratie, de goddeloze arbeidersklasse en het internationale Jodendom. Talrijk waren de voorbeelden, die hij rondstrooide om er de ‘kwade toekomst’, die ons te wachten stond, mee te illustreren, zoals de toenemende gejaagdheid van de tijd, die, zoals hij het uitdrukte, ‘altegader kwam van onze nieuwe verkeersmiddelen, zoals treinen, vrachtwagens en stoomfietsen’.</p>
+
+<p>Voor de tegenwoordige, met supersonische vliegtuigen en interplanetaire ruimtevaart vertrouwde lezer klinkt dat wel enigszins bizar, maar misschien toch meer door de archaïsche klank van zekere nu in onbruik geraakte woorden als stoomfiets, vrachtwagen en altegader dan wegens de gedachte achter dat terminologisch achterhaalde vocabulaire. Die gedachte, op zichzelf genomen, maakte Bolland namelijk niet tot een grotere dwaas dan een hedendaagse beroemdheid als W. H. Auden, die nog in juni van dit jaar in de <em>New York Review of Books</em> verkondigde, dat de auto en de moderne camera dingen waren, die nooit uitgevonden hadden moeten worden. Wel is het uitermate komisch te lezen en was het een halve geleden voor sommigen misschien ook al komisch om te horen om wat voor redenen Bolland het niet begrepen had op, dus geen begrip kon opbrengen voor het ons nu zo onschuldig voorkomen en opnieuw populair geworden rijwiel. Hij stelde het met gebruik maken van wat wij misschien het beste als mannelijke inleving- of indringingsvermogen kunnen omschrijven aan de kaak als trillend en schokkend verderver van de vrouwelijke onderbuik, middel tot heimelijk verkeer en alsof dat nog niet genoeg was, factor van gezag vernietigende verijdeling van zedelijke opvoeding.</p>
+
+<p>Er is over deze toespraak als staal van onredelijk verkeerdheid of verkeerde redelijkheid zoveel heibel ontstaan en er is al zoveel commentaar op verschenen, dat het op dit ogenblik en bij deze gelegenheid goedkoop zou aandoen er langer bij stil te blijven staan, wat ik ook helemaal niet van plan ben. Ik veroorloof mij onze grote hekelaar alleen als aanloop of aanleiding te gebruik en bovendien, -ondanks het overtrokken en afkeurenswaardige waar zijn tekst zo vol van is-- waait bij herlezing hier en daar toch nog wel iets uit over, dat dan hedendaagse stemmingen en opvattingen apeleert. Bij bijvoorbeeld zijn uitspraak, dat alles vooruitgaat naar beneden en plat en gemeen was. Of de slottirade, waarin hij zegt dat geesteloze en grove uitwendigheid van technologische beschaving nog een tijd lang mag voortduren, maar dat het Europese westen zijn beste tijd heeft gehad. De teneur van het stuk als geheel is in harmonie met het donkere tegenstem, die de hymne van de vooruitgang, zoals die eeuwenlang door het Europese hoofdkoor ten gehore is gebracht, altijd min of meer obstinaat onderbroken heeft. <span class="naam">Huizinga’s</span> boeken over de geschonden wereld en de schaduwen van van morgen, om een ander groots voorbeeld te noemen, kunnen tot hetzelfde genre gerekend worden. Het aantal beoefenaars van dit genre is sinds de tweede wereldoorlog bijna exponentieel toegenomen en hetzelfde kan met recht van de tekenen des tijds worden gezegd, die dit soort literatuur ten slotte toch zoiets als een argumentatiebasis moeten verschaffen. Een paar voorbeelden.</p>
+
+<p>Bij de opening van de Salzburger Festspiele 1972 heeft Unesco een toespraak gehouden, die in pessimisme misschien alles overtrof wat er de laatste decennia in deze toonsoort is gecomponeerd. Uit de tekst, zoals die onder de titel <em>Facing the inferno</em> (ontmoeting met de hel) in <em>Encounter</em> van december 1972 verscheen, bleek dat de beroemde toneelschrijver wat hij onze zogenaamde cultuur noemde als een kaartenhuis beschouwde dat op instorten stond. De hele mensheid was zich bewust geworden van de bestaansellende onder de heersende systemen en de hele wereld was, geestelijk gesproken, bezig af te sterven. Hij schetste onze cultuur als onmenselijk en ontmenselijkt en geheel en al gedesoriënteerd. Het leven was, zoals hij het paradoxaal uitdrukte, onmogelijk geworden omdat wij het alleen maar willen leven.</p>
+
+<p>De uiterste pessimistische toon van deze toespraak moet wel schril afgestoken hebben tegen de feestelijke omstandigheden waaronder zij gehouden werd: de opening van wat in het tegenwoordige spraakgebruik een culturele manifestatie wordt genoemd. Zulke manifestaties, waarbij cultuur in geconcentreerde vorm wordt opgediend ten einde door krachtig publiek geconsumeerd te worden levert natuurlijk geen bewijs af, dat die cultuur voor het werkelijke leven nog iets te betekenen heeft. Vandaar waarschijnlijk, dat Ionesco juist een dergelijke gelegenheid aangreep om, voordat Bach en Mozart ten gehore werden gebracht, zijn doodsgezang bij wijze van prelude of tragische ouverture tot klinken te brengen.</p>
+
+<p>Anderen grijpen andere gelegenheden aan voor de vertolking van stemmingen, gemoedstoestanden of standpunten, die, met inachtneming van de nodige nuanceringen, als listen kunnen worden gekwalificeerd en de indruk versterken van een om zich heen grijpend, dus epidemisch, cultuurpessimisme. Zo schetste de socioloog Hauser in zijn presidentieel adres tot de <em>American Sociological Association</em> in 1968 de hedendaagse maatschappij als chaotisch en anarchistisch. Hij beschouwt dat als het gevolg van een grote sociaal-morfologische revolutie, op gang gebracht door de ongeëvenaard toegenomen grote, dichtheid en heterogeniteit van de bevolking en de uitwerking daarvan op de meer traditionele levensvormen.</p>
+
+<p>Nog een voorbeeld. Lion Trilling hield in april van het vorig jaar een voordracht onder de titel <em>Mind in de modern World</em>, waarin hij tot een aantal drastische conclusies kwam. Hij constateerde een ideologische trend, die erop uit is het overgeleverde geestbegrip in diskrediet te brengen en het gezag, waarmee het vroeger bekleed was te ondermijnen. In plaats van, zoals in de 18<sup>e</sup> eeuw, als een vooruitgang en sociale gelijkheid bevorderend vermogen of beginsel te worden geapprecieerd wordt de geest ontluisterd en met diep wantrouwen bejegend. De objectiviteitspretenties en objectiviteitsverplichtingen, die van het traditionele geestbegrip onmogelijk kunnen worden losgemaakt, worden medeverantwoordelijk gesteld voor de dehumaniserende kenmerken van de contemporaine maatschappij. Wat onze tijd kenmerkt is, in de woorden van Trilling, is een opmerkelijk terugtreden van de geest, een verval van het vertrouwen in de geest in zichzelf. Iets dergelijks bedoelde <span class="naam">Adorno</span> jaren eerder al, toen hij constateerde dat de geest zijn ruggegraat gebroken was.</p>
+
+<p>Inderdaad, wanneer wij aan het vroegere vooruitgangsenthousiasme terugdenken, dan is de mens daarvan op een dramatische manier bekomen en een geweldig eind in de tegengestelde richting doorgeschoten. Voor wie op de puinhopen vast staat kan dat geloof nauwelijks meer dan een dagdroom of een schrijftafelconclusie zijn geweest. Een moderne, dus foutieve idee, zoals <span class="naam">Nietzsche</span> zou zeggen. In plaats van het licht al te zien gloren merkt de hedendaagse mens, dat de lucht dichttrekt en hoort hij het overal onweren. Hij schrijft dan geen blinde, onbekende of mythische, maar in hem zelf gelegen krachten toe, die hij verkeerd heeft gebruikt en waarvan hij de dialectische listen heeft onderschat. Hij komt zichzelf niet langer voor als de trotse, maar als een bekaide plaatsvervanger van een voor altijd verjaagde schepper God. Hij probeert zich te bevrijden van of althans zich beheersing te verzekeren over de door hem zelf op gang gebrachte machinerie, maar kan het niet. Hij weet de draad naar de uitgang van hetzelfde labyrinth niet meer te vinden en wordt bang in een door eigen toedoen veroorzaakte duisternis. De fakkel der wetenschap begint bedenkelijk te walmen en wij zijn in onze techniek, die ons voort moest helpen, als een klem op ons pad verstrikt geraakt. Macht en geweld, waarmee de humaniserende en rationaliserende krachten gemakkelijk spel leken te hebben gedragen zich daartegenover resistenter dan ooit en horen nog steeds tot de zo niet voornaamste dan toch belangrijkste protagonisten op het grote wereldtoneel. Dat de afloop van het hele spel wel eens catastrofaal zou kunnen zijn, is een gedachte, die de prometheïsche mens in de fase van zijn kernsplitsingen en planetaire ondernemingen niet meer loslaat. Aan het technische meesterschap knaagt de worm van het slechte geweten. De weg vooruit, vroeger zo eenvoudig lijkend, voert naar ingewikkelde kruispunten en het is of elke richting, die in gedachten inslaan alleen maar nieuwe obstakels, dilemma’s en impasses in petto heeft. Velen verlaten daarom de gebaande wegen om terzijde daarvan in natuur of mystiek op adem te komen en zichzelf te hervinden. Zij zien het, zoals dat tegenwoordig wordt uitgedrukt, maatschappelijk niet meer zitten en scheiden zich af, het liefst op plaatsen waar de openingen naar het transcendente nog niet geheel dichtgetrokken zijn. De maatschappij wordt gezien als de grote identiteits- en authenticiteits verstoorder. Het eertijds zo hoog geprezen, objectiviteitsbeginsel wordt als bestanddeel van burgerlijke ideologie en dekmantel van belangenbehartiging aan de kaak gesteld. Wetenschap, die van vooroordelen heette te bevrijden, wordt slaafsheid aan de gangbare systemen verweten. Het standpunt, dat de mens zich door kritische waakzaamheid tegen vooroordelen kan vrijwaren wordt van alle het diepste vooroordeel genoemd. Dit continuïteit van het vroegere lineair-progressieve geschiedenisbeeld wat opgebroken om te laten zien, dat er binnen onderling verschillende ideologische of paradigmatische kaders wereldbeelden of liever werelden ontstaan, die niet in elkaar kunnen worden vertaald en voor het ene waarvan als feit geldt wat het voor het andere niet kan zijn. En de gedachte grijpt om zich heen, dat mens en mensheid versneld aflopende zaken zijn, die zich alleen maar op een ongelegen moment ten onrechte in het centrum van de kosmische evolutie genesteld hebben.</p>
+
+<p>Zo vergaat het de mens en wij moeten erbij zeggen, dat hij het zichzelf allemaal aandoet. Onder de dieren is hij het enige met ongeduld behepte, want beelden, voorstellingen en verwachtingen aangaande zichzelf in zich omdragende, waarmee hij de werkelijkheid in overeenstemming wil brengen om zo het gat te dichten waaruit hij leeft. Gaat hem dat te langzaam of heeft het de schijn dat geen vulling het houdt, dat wil hij eruit springen of er zich in laten terugzinken, bewegingen die wij onderkennen als eigen aan alles wat wij onder mystiek verstaan. Dwars door de gewone wereld heen baant het ongeduld zich een weg naar de werkelijkheid, althans de voorstelling daarvan, waarin de beperkingen van tijd, plaats en handeling ongedaan zijn gemaakt en alle verschillen zijn opgelost in een ondeelbaar gebeuren. Het verzet tegen alles wat het leven in dwangvormen snoert en zo afknijpt roept herinneringen aan of verlangens naar aanvangstoestanden op, die de mens tot zijn ongeluk verlaten zou hebben door aan cultuur te gaan doen. Vermoeid door zijn vijandige krachtmeting met de natuur begint hij te haken naar het ideaal van een onbezwaard leven, dat als een spel kan worden opgevoerd.</p>
+
+<p>Het eigentijdse is het verscheurde en onverzoende. En de mens is zo niet fraaiste, dan toch de opmerkelijkste en raadselachtigste vogel, die in de natuur rondvliegt. Hij is dat voor zichzelf. Dat is en blijft de doorslaggevende zaak. De andere onderbreken hun vlucht niet door reflectie. Als allergrootste en gevaarlijkste roofvogel kan de mens niet alleen op zijn prooi neerschieten, maar door inwendige aandoeningen of door het overgewicht van zijn bewerktuiging omlaag storten. Hij onderkent zichzelf als een dier met het ingewikkeldste bovenwerk, dat hem naar beneden dreigt te trekken. Hij houdt zichzelf van ouds het beeld van de gevalle voor. Hij valt voor zijn scheppingen, die hem in hun val meeslepen. Het is misschien onvermijdelijk, dat elke actueel pessimisme zich krachtens een soort van historische kortsluiting voor nieuw, uniek of ongeëvenaard houdt. Wel weten wij, dat het de menselijke zelfreflectie van ouds als een hardnekkige schaduw heeft begeleid en dat het volgens de antieke tragedieschrijver beter ware nooit geboren te zijn. Maar geen verwijzing naar het verleden kan hedendaagse kwalen verhelpen. En het nieuwe, unieke of ongeëvenaarde waarden van onze tegenwoordige zwartgalligheid moet misschien worden gezocht in de schaal waarop de slotsom zich verbreedt, dat de mens in zelfkennis evenmin opschiet als in zedelijkheid of kunst en dat hij wel eens in incidenteel en individueel, maar niet als soort verbeterings-of veredelingsvatbaar is. Hij loopt wel rechtop, maar gekromd onder zijn tekorten. Als het wezen, dat uit het tegenwoordige naar herkomst en toekomst vraagt schijnt hij niettemin, in het groot gezien, de pas op de plaats te maken. Als <em>bestia cupidissima rerum novarum</em>, zoals <span class="naam">Max Scheler</span> hem noemde, is hij een vooruitloper en ontsluiter, maar het nieuwe helpt hem van zijn oude kwalen en krachten niet af. Hij is een door de natuur gelegde knoop, die zichzelf moet ontwarren. Misschien is het zijn zogenaamde wezen, dat hij dat najaagt zonder het te vinden en moet daarin gezien worden wat <span class="naam">Darwin</span>, op de mensen doelend, nog het wonder en de glorie van het universum noemde. Sommigen zijn de natuur ingegaan om het te schieten, anderen hebben naar de hemel gekeken om het in het vizier te krijgen. Maar het werd nooit neergelegd en wist altijd te ontsnappen. Het ‘ergens’ waar het zich ophoudt lijkt ‘nergens’ te zijn. En antropologie schijnt te kunnen worden opgevat als de leer van het wezen, dat zichzelf krachtens zijn neocorticale woekering in de pluralis zet.</p>
+
+<p>Om dat wezen te leren kennen zijn vroeger eenzijdig of overwegend zijn zogenaamde geestvermogens op de voorgrond gesteld. Tegenwoordig weten wij, dat er niet alleen aan zijn centraal zenuwstelsel, maar ook aan zijn eeltloze zitvlak, zijn handen en grote teen moet worden gedacht. Als enige uitsluitend rechtop oplopende prmaat is hij een handige en daardoor handelende hersenspecialist geworden. Het oude <em>nihil in intellectu</em> enzovoort komt in een nieuw licht staan door de onderkenning van de betekenis van zijn sub- of prehumane biologische infrastructuur, waarvan ook in de taal nog het nodige blijft doorklinken: ik be-grijp het, ik zie het, ik vat het, ik kijk ervan op. Als exclusief tweebenige primaat zou hij het als nadenken en kunstenmaker nooit zo heerlijk wijd gebracht hebben wanneer hij door de bomen te verlaten zijn bovenste extremiteiten niet vrij gekregen had om die te ontwikkelen tot multifunctionele of gegeneraliseerde of, samen met de evolutie van de onderste van grijp- naar schrijd-voet. Zo werd hij het enige dier, dat niet alleen als enige primaat in staat is duim en wijsvinger precies bij elkaar te brengen en daaruit symboliek te ontwikkelen, maar ook het enige dat zichzelf ter sprake brengt omdat hij taalkundig is en zich aldus op zijn aanwezigheid betrapt, -tegelijk het wezen, dat alle andere wezens maar ook zichzelf de grootste schrik in boezemt. Wat wij geest of rede noemen was niet het begin, maar een gevolg. Dat is geen nieuw inzicht, maar het is, vooral onder invloed van de hedendaagse ethologie en antropologie, weer boven gekomen. <span class="naam">Kant</span> kende de hier bedoelde gang van zaken: de mens kreeg verstand door zijn recht -opgaande plaats in het universum (de mens ‘bekam Vernunft durch die aufrechte Stellung’).</p>
+
+<p>Oud geworden willen wij toch al eens teruggrijpen naar boeken, die ons in onze meest ontvankelijke tijd de weg gewezen hebben. Onze geestelijke levensloop houden zij ons als in de spiegel voor, zodat wij de afstand kunnen schatten die we intussen zijn gegaan, niet alleen, maar samen met talloze anderen, die aan hetzelfde intellectuele klimaat en dezelfde veranderingen daarvan blootgesteld zijn geweest. Zo heb ik, onder de indruk van de alom eerdere verduistering van het mensbeeld en het toenemende beslag, dat de bestuurders van het dierlijke gedrag en in het bijzonder de primatologen daarop leggen, de kennismaking met <span class="naam">Herder</span> zijn Ideeën zur <em>Philosophie der Geschichte der Menschheit</em> hernieuwd, na ongeveer een halve eeuw lang niet meer naar te hebben omgekeken. Het beroemde boek is van 1784 en mijn vraag was, of er na twee eeuwen nog iets uit te leren viel. Het zou natuurlijk kunnen zijn, dat het daar zoveel vermeerdering van empirische kennis op het gebied van de biologie, de zoölogie, de morfologie, de anatomie en nog een aantal disciplines de indruk zou maken van een idealistisch fossiel uit de historische voortijd, goed voor een rariteitenverzameling, maar niet waard om nog ernstig genomen te worden. Fouten zouden er, naar de tegenwoordige stand der kennis gemeten, genoeg in te vinden zijn, maar die waren als voer voor specialisten voor mij als niet-specialist oninteressant. Het was mij niet op de details, maar om het geheel te doen. Van de überschwängliche termen, waarin het boek over de bestemming der mens het handelde, stond mij nog wel iets bij. Ook, dat het min of meer een overgang vertegenwoordigde tussen het religieus-idealistische en het evolutionistisch denken over de natuur, natuur opgevat als effectief geworden idee, zoals Herder haar fraai noemt. In de biologisch-antropologische literatuur van de laatste decennia was ik hem vaak tegengekomen en ik wist nog goed dat <span class="naam">Arnold Gehlen</span> hem de stamvader van de zogenaamde gebrekstheorie had genoemd.</p>
+
+<p>Dat er van Herder, dus lang voor de 20<sup>e</sup> eeuw wetenschappelijke kennismaking met de chimp als onze naaste buurman en nog langer voor de ontdekking van de <em>sweet potato washing</em> Makaken lijnen zouden lopen naar Köhler, Portman, Gehlen, <span class="naam">Plessner</span>, <span class="naam">Teilhard de Chardin</span>, Herder, Morris, Goodall, Harlow et tutti quanti viel dus gemakkelijk te vermoeden het werd door herlezing van de tekst ook bevestigd. In die ideeën vindt men al bijna alle gedachten uitgesproken en problemen aangesneden, die de antropologische discussie tot vandaag beheersen, zoals Altner in zijn samen met Hofer geschreven boek over die <em>Sonderstellung des Menschen</em> van 1972 ongeveer formuleren. Er is geen tijd omdat hier in bijzonderheden uit de doeken te doen en er ook nog andere geschriften van Herder, zoals dat over de oorsprong van de taal, bij de betrekken. Ik kan alleen aan een paar spectaculaire punten laten zien hoe hij zich bewoog in wat Heberer het <em>Tier-Mensch-Uebergangsfeld</em> heeft genoemd. Min of meer aforistisch laat ik daar zijn mensbeeld uit te voorschijn komen, vooral om te demonstreren hoe daar een idealistisch-realistische, om niet te zeggen op optimistisch-pessimistische scheur doorheen loopt, een scheur die zich in onze tijd en onze strijd tussen doordravende ethologen en van <em>naked-apery</em> afkerige anti’s alleen nog maar heeft verwijd.</p>
+
+<p>Eerst dan het religieus-humanistische of idealistische aspect, zoals het door Herder bijna dichterlijk-extatisch en dithyrambisch bezongen wordt. De mens, anthropos, is een ‘über sich<strong>,</strong> ein weit um sich schauendes Geschöpf, voornaamste sieraad, kroon en diadeem, ‘regent en tweede schepper’ der natuur, het allerheiligste der schepping’. Geheel afwijkend van de heden ten dage in bepaalde kringen populaire verwijzing naar het hoofd als het kwaadaardig gezwel noemt Herder het een bloem op het verlengde ruggenmerg. De ware mens is vrij en gehoorzaam uit goedheid en liefde. ‘Betrachten wir die Menschheit, wie wir sie kennen, nach den Gesetzen, die in ihr liegen, so kennen wir nichts Höheres als Humanität im Menschen’. Hij is de ‘Mittelring zwischen zwei ineinandergreifenden Sysyemen der Schöpfung’. Evenwel, en nu komt het: op aarde kan hij geen nieuwe vormen meer aannemen, dus moet uiteindelijke verwerving van de kroon der humaniteit in een nader, bovenaards bestaan worden aangenomen. Het aardse bestaan moet als niets meer dan een oefenplaats worden opgevat. ‘Blick also auf den Himmel, o Mensch, und erdfreue dich schaudernd deines unermesslichen Vorzugs’. Hier kunnen wij constateren hoe de genoemde scheur begint te werken. Het gebruik van een woord als ‘schaudernd’ mag in dit verband misschien typerend worden genoemd. Het doet denken aan wat Kant twee jaar later over de rand van de afgrond zou zeggen, waarop de mens kwam te staan, nadat hij het vermogen en zijn bestemming had onderkend om ‘ von dem Naturtriebe abtrünnig zu werden’ en met haar geboden te chicaneren. Herders extrapolatie van een nadere toestand op grond van de grote afstand, die het aardse leven ten opzichte van het humanistisch ideaal openlaat, verraadt zijn verlegenheid. Hij was een criticus van het vooruitgangsoptimisme der verlichters en ontwikkelde nog niets, dat gelijkenis vertoont met een seculariserende geschiedenisfilosofie. Zijn verwijzing naar iets dat wij met de algemene term hiernamaals aanduiden is in de letterlijke zin van dat woord een uitvlucht, gevolg van de meer realistische of zelfs pessimistische trekken, die hij als harde ingrediënten aan zijn mensbeeld toevoegde. Zodoende komt hij verrassend dicht te staan bij het machoïstische genoegen waarmee in zekere, niet alleen literaire maar ook wetenschappelijke kringen tegenwoordig de menselijke defecten en operaties uitgemeten worden.</p>
+
+<p>Want Herder stelt tegenover de menselijke perfectibiliteit de menselijke corrupte mobiliteit. Hij constateert dat de mens ‘unter allen Tieren des Geschöpf der feinsten Organe’, onder die dieren tegelijk de grootste moordenaar is. ‘Kein Tier frisst seinesgleichen aus Leckerei; kein Tier mordet sein Geschlecht auf den Befehl eines dritten mit kaltem Blut’. Dergelijke uitlatingen steken, moet men zeggen, zeer vreemd af tegen eerdere, waarin bijvoorbeeld gezegd wordt, dat de menselijke bouw niet op aanval maar op verdediging is afgestemd niet op ‘räberische Mordverwüstung’, maar op vreedzaamheid. Herder vindt het bevreemdend, maar tegelijk onloochenbaar, dat onder alle levende wezens het menselijke geslacht het verst van zijn bestemming verwijderd blijft. En dan komt het hoge woord, dat ons tegelijk nu zo vertrouwd in de oren klinkt, eruit: vanwege de discrepantie bestemming-bereiking is alleen de mens ‘im Widerspruch mit sich selbst’.</p>
+
+<p>De twee daarstraks genoemde componenten van Herders mensbeeld zijn hiermee voldoende uit de verf gekomen. Een andere component, waarop ik, eveneens in het kort, de aandacht nog wil vestigen is de scherpte en moderniteit van wat men zijn morfologisch-anatomisch-ethologische blik kan noemen. Wij moeten daarbij natuurlijk in acht nemen, dat er in zijn tijd nog niets bekend was over de hogere, aan het vermogen tot symbolisering grenzende prestaties van bepaalde primaten. Niettemin vinden wij in de Ideeën uitspraken als dat de denkkracht van de aap dicht aan de rand van de rede staat; hij wil zich vervolmaken maar kan het niet en de deur blijft gesloten, waardoor hij de geboren knecht in de huishouding der natuur blijft. Niettemin zijn bij de dieren ‘Voranstalten’ van de rede te vinden. Bij het gedomesticeerde dier worden de instincten al geremd: ‘seine Seele wird mit Vorideeen genährt’.</p>
+
+<p>Anderzijds -ook een modern inzicht- dient de mens te bedenken hoe hecht de wortels zijn, waarmee hij aan het pre-humane vastzit. Men moet hem evenmin te hoog verheffen als neerhalen tot een ontaard dier. Het enige volstrekt natuurlijke aan hem is, dat hij recht oploopt, voor het overige is hij een ‘Kunstgeschöpf’. Wat zijn hersenen, deze heilige werkplaatsen der ideeën betreft, moet niet alleen op de grootte, maar ook op de structuur daarvan worden gelet. Uit wat wij tegenwoordig cerebralisatie noemen mag niet worden afgeleid, dat dit ten koste van zijn instincten is gegaan. Alle dierlijk instincten blijven hem eigen, alleen – ‘zu einem feineren Verhältnis gemildert’. Tot de verschillen met de andere dieren hoort, dat het mensenkind zwakker en hulpelozer ter wereld komt, zodoende een invalide van zijn hogere krachten blijft en alles nog moeten aanleren. Het is bijna alsof Herder hier het extra-uterine Frühjahr van Adolf Portman en nog allerlei meer, dat tot de standaardthema’s van de tegenwoordige antropologie en antropobiologie behoort, preludeert.</p>
+
+<p>Ik geloof dus niet te overdrijven wanneer ik zeg, dat van onze situatie uit de terugreis naar 1784 nog ten volle loont en de waarheid bevestigt, dat er van reizen veel te leren valt. Wetenschappelijke zijn Herders ideeën natuurlijk achterhaald, maar de vraag is wel of wat wij met een algemene term de huidige zelfkennis van en visie op de mens kunnen noemen hem eveneens heeft ingehaald. Daar kunnen wij een vraagteken bij zetten. De hoofdlijnen, waarlangs ook de tegenwoordige mens het beeld van zichzelf nog trekt, zijn bij hem al duidelijk ontwaarbaar. De vraag was bij hem al en is voor ons nog ons nog welke het zwaarst moeten worden aangezet en hoe zij elkaar ontmoeten of kruisen. Wel is het zo, dat het licht de schaduwpartijen in het beeld van Herder ten slotte terugdringt, maar dan ten koste van wat wij een extra-mundane verwijzing kunnen noemen, die nu in het betoog de indruk van een onfunctioneel aanhangsel maakt. Dat alleen de mens met zichzelf in tegenspraak is kan tot zijn oudste zelfinzichten gerekend worden. Tot de grote twistpunten, die door de filosofische antropologie heen lopen behoort de vraag of die zelftegenspraak als wel of niet beëindigbaar of oplosbaar moet worden opgevat. In de zogenaamde moderne wereld heeft men zich lang vastgeklamt aan geschiedenis- en menstheorieën, die het historische proces dienaangaande een langzame maar zekere genezende of verzoenende functie toegeschreven hebben.</p>
+
+<p>Vandaag zeggen zulke concepties weinig meer, omdat V er te wetenschappelijk en te ongelovig voor geworden zijn. Maar misschien nog meer, omdat onze wonden zo sterke bloeden en de kroon, die het laatste schepping product zolang tot ze vaste attributen rekende te diep in het slijk is weggezonken om nog te worden opgeraapt en schoongemaakt. Misschien blijkt achteraf, indien er nog iets te blijken valt, dat die situatie, tegen het hele verhaal van de menselijke zelfinterpretatie gehouden, niets dan een episode of incident en een voorbijgaande verbijstering is geweest. Misschien zal zij door latere generaties, als die er nog zijn, als een waarschuwing ter harte genomen moeten genomen worden, dat de mens zich niet moet overtillen. Misschien waarderen zij wat wij onze moeite, ervaringen en perplexies kunnen noemen als een bijdrage tot de leer aangaande het wezen van de mens, die actueel zou blijven zolang hij niet met zichzelf samenvalt en zich door opheffing van alle contradicties zelf opheft. Hoe vaak ook als fantoom verjaagd klopt dat wezen steeds opnieuw aan de deur van onze binnenruimte als de plaats van de menselijke zelfreflectie. Het wezen van de mens is dat hij cultuurwezen is. En van cultuur komt er niets aangevlogen; hij moet leren haar zich eigen te maken en voortdurend bijleren. Tot het wezen van de mens als cultuurwezen hoort weer, dat het directe contact van de organen met de natuurlijke omgeving door de invoeging van tussenstukken bemiddeld wordt: de voedselbereiding, ruil en arbeidsdeling; ontmoeting met de vijand door wapens; de seksualiteit door voorschriften en de uitstippelen van geslachtsrollen. Symboolgebruik, normatieve gedragscodes, kunst, lijkbezorging, voorstellingen aangaande leven en lot van de groep en nog het een en ander meer moeten tot de solerende cultuurconstanten gerekend worden. En de slogan, dat de mens de cultuur moet opgeven om weer natuurlijk te worden komt erop neer, dat hij zichzelf zou proberen te villen.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a> · <a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

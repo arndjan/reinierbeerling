@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Over ideologie — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a class="actief" aria-current="page" href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Over ideologie</h1>
+    
+
+<p>De omstandigheid dat de mens zich in zijn gedrag als sociaal wezen laat sturen door bepaalde ideeën, meningen of gezichtspunten die niet uit zijn eigen denken voortkomen maar die hij overneemt omdat zij gangbaar zijn in de wereld om hem heen of binnen zijn eigen specifieke groep, heeft pas betrekkelijk onlangs de aandacht getrokken en aanleiding gegeven tot een afzonderlijk probleem. Dit is het probleem van de oorsprong en de geldigheid of houdbaarheid van die bijzondere ideeën; met andere woorden: het is het probleem van de ideologie en het zogeheten ideologische bewustzijn. Dit kon pas een probleem worden in een samenleving die zowel de aanleiding als de ruimte biedt voor fundamentele kritiek. Kritiek van dit type ontbreekt in zogenoemde gesloten of homogene samenlevingen, die immers steunen op bepaalde heilige of traditioneel vast verankerde waarden, al voorzien zij doorgaans in een aantal ‘veiligheidskleppen’ om sociale onvrede te laten ontsnappen zonder de maatschappelijke structuur in gevaar te brengen. Vanaf <span class="naam">Bacon</span> kunnen wij als ideologen aanduiden allen die ooit een kritische en analytische onderzoeking van de menselijke geest en zijn producten hebben ondernomen om de ware grondslagen en het juiste gebruik daarvan bloot te leggen. Gaandeweg begon hun aandacht zich op de samenleving te richten.</p>
+
+<p>Door zich te beroepen op de rede als een natuurlijk bezit van alle mensen, waarin alle menselijke instituties geworteld zouden moeten zijn, uitten zij hun kritiek op de bestaande orde. Zowel Kerk als Staat, die belang hadden bij het intact houden van vooroordelen, trachtten de mondigheid van de mens tegen te houden door voor alle gevestigde autoriteit een goddelijke sanctie op te eisen. De lijn die bij Bacon begint loopt via <span class="naam">Bayle</span>, <span class="naam">Helvétius</span> en <span class="naam">Destutt de Tracy</span> naar <span class="naam">Feuerbach</span> en <span class="naam">Marx</span>, en wij zien de ideologiekritiek deels als een psychologische, deels als een sociologische ontmaskering (démasqué). Termen als ideologie en ideologisch bewustzijn hebben, vooral onder invloed van het marxisme, hun weg gevonden naar zowel wetenschappelijke als populaire geschriften. Maar beweren dat hun betekenis geheel vrij is van dubbelzinnigheid zou te ver gaan. Het is vergeefs unanimiteit te verwachten over de oorzaken van ideologie en ideologisch bewustzijn, over de wijze waarop zij functioneren, over de mate waarin zij kunnen worden geïdentificeerd en over de vraag of men mag verwachten dat zij zullen verdwijnen of zelfs nu reeds bezig zijn te verdwijnen. Gewoonlijk maakt men een vergelijking tussen de subjectiviteit of relativiteit van een ideologie en de objectiviteit van wetenschappelijke kennis, maar het dialectisch materialisme omschrijft zichzelf als een ‘wetenschappelijke ideologie’.</p>
+
+<p>De term ideologie wordt soms gebruikt in de betekenis van een samenstel van ideeën of opvattingen dat de status quo rechtvaardigt, om het te onderscheiden van utopisme, dat berust op een beeld van de toekomst. Daartegenover kunnen wij echter lezen over vertegenwoordigers van pas opgerichte naties die op een conferentie bijeenkomen, met het uitdrukkelijke doel een gemeenschappelijke ideologie te ontwikkelen. Dat is dan steeds een stelsel van ideeën – sommige wellicht teruggaand op een prekoloniaal verleden – dat men selecteert in de verwachting dat het bij de betrokken volkeren een gevoel van nationale trots zal stimuleren. Wie zonder onderscheid nota neemt van ideologieën en ideologisch bewustzijn, zonder een meta‑ideologische positie veilig te stellen die als uitgangspunt dient, komt onvermijdelijk in theoretische moeilijkheden terecht. Als bewustzijn ideologisch heet omdat en voor zover het zich voor iets houdt wat het niet is (bijv. ‘adequaat aan de werkelijkheid’), dan kan dit alleen als zelfbedrog worden vastgesteld op basis van een waar of echt bewustzijn. Wanneer Marx in zijn Deutsche Ideologie zegt: ‘Die Menschen haben sich bisher stets falsche Vorstellungen über sich selbst gemacht, von dem, was sie sind oder sein sollen’, impliceert hij dat deze fouten of misvattingen kunnen worden gecorrigeerd door een inzicht dat overeenstemt met de ‘ware essentie’ van de mens.</p>
+
+<p>Zo’n inzicht veronderstelt op zijn beurt een juiste visie op de mens als sociaal wezen en op de structuur van de samenleving waarvan hij deel uitmaakt. Als de sociale orde een verkeerde is – d.w.z. in strijd met menselijkheid, menselijke waardigheid of menselijke bestemming – zal zij een verkeerd bewustzijn voortbrengen dat niet onderkent dat zijn verschillende bestanddelen sociaal bepaald zijn. Ideeën die in werkelijkheid niet meer zijn dan uitdrukkingen of weerspiegelingen van bepaalde sociale posities of omstandigheden zullen worden gepresenteerd als van algemene of universele geldigheid. Ideologisch bewustzijn is een noodzakelijk bijverschijnsel van een samenleving waarin verschillende sociale posities met tegengestelde belangen verbonden zijn, en het zal dat blijven totdat het van zijn antagonisme kan worden ‘ontwaterd’. Ideologisch bewustzijn als verkeerd bewustzijn is onbewust het slachtoffer van een pars‑pro‑toto‑dwaling, waarbij één bepaald aspect van de werkelijkheid wordt aangezien voor de gehele werkelijkheid of voor werkelijkheid als zodanig. De vraag of ideologisch bewustzijn fundamenteel als ‘verkeerd’ moet worden beschouwd, zou – wanneer wij ons op marxistisch materialisme baseren – bevestigend moeten worden beantwoord. Want volgens dit materialisme zijn alle ideeën die autonomie en universele geldigheid claimen illusies of hersenschimmen, en in werkelijkheid niets dan afleidingen uit de gegeven materiële verhoudingen.</p>
+
+<p>Wanneer wij daarentegen rekening houden met het feit dat Marx’ geschiedfilosofie van meet af aan door hegeliaans denken is geïnspireerd, moeten wij dat antwoord ten minste in één belangrijk opzicht nuanceren. In het perspectief van deze geschiedfilosofie verschijnt ideologisch bewustzijn namelijk eerder als onvolledig, imperfect of voorlopig dan als volledig verkeerd. Het hangt samen met een specifieke, noodzakelijke fase in het totale historische proces. De betekenis van dit historische proces is het verdwijnen of de opheffing van ideologisch bewustzijn door veranderingen in de sociale structuur die aan het proces zelf inherent zijn. Zelfs de materialist Marx wordt in zijn kritiek op ideologieën bezield door idealistische, of althans humanistische motieven. Want ideologie en ideologisch bewustzijn zijn termen die dienen om de vervreemding van de mens van zichzelf aan te duiden; men neemt aan dat deze vervreemding, verre van voor eeuwig bestemd, in feite een voorfase vormt van de opkomst van de ‘eigenlijke’ mens.</p>
+
+<p>Intussen zullen wij het moeten doen met de dubbelzinnigheden waarmee de term ideologie is belast. Hij wordt soms bijvoorbeeld in een polemische en kritische zin gebruikt om andermans fouten of vooroordelen aan de kaak te stellen. Of hij wordt in een neutrale, ‘waardevrije’ zin gebruikt om ideeën of ‘categoriale structuren’ te analyseren in termen van logica, sociologie of psychologie. De een gebruikt ideologie in een partiële zin, de ander in een totale zin. Het ontstaan van ideologie en ideologisch bewustzijn kan aan bepaalde sociale constellaties worden toegeschreven en kan, wanneer men bewustzijn als zodanig als sociaal bepaald beschouwt, een tijdelijk verschijnsel worden genoemd dat in de ‘ware samenleving’ niet meer bestaat. In dat geval is ideologisch bewustzijn inadequaat ten opzichte van een werkelijkheid die historisch‑sociaal wordt geïnterpreteerd, omdat die werkelijkheid, zolang zij nog in wording is, zelf nog niet aan zichzelf waar kan zijn. Na de invoering van een totaal ideologiebegrip, dat alle ideeën en meningen van de mens omvat, zou men enige bescherming tegen een alles‑ontwrichtend relativisme kunnen zoeken door de totaliteit van deze ‘projecties’ te confronteren met een dynamisch in plaats van een statisch begrip van absolute waarheid of betekenisverwerkelijking. Een totaal ideologiebegrip zou echter als het ware de grond onder zijn eigen voeten wegslaan door ook zo’n confrontatie als een ideologische uitvlucht te bestempelen. Met andere woorden: het bewustzijn zal ergens onderweg naar zijn eigen algemene ‘zelf‑ideologisering’ moeten halt houden, als het niet in zijn eigen valkuil wil lopen. Zelfs als het deze val vermijdt, zal het meer moeilijkheden ondervinden bij het vinden van voldoende heldere criteria om in zijn eigen producten het ideologische kaf van het niet‑ideologische koren te scheiden. De hele ideologiekritiek staat of valt hiermee.</p>
+
+<p>Ideologieën zijn geen systemen van wetenschappelijke kennis, maar wereldbeschouwelijke interpretatiesystemen die – zoals eens is gezegd – ergens tussen mythe en wetenschap gesitueerd zijn. ‘Wetenschappelijke ideologie’ is daarom een contradictio in terminis. ‘Ware’ of ‘de enige ware’ ideologie is voor haar aanhangers geen contradictio in terminis. Dat is echter een (groeps‑)subjectief criterium. Evenmin is ‘ideologie van de wetenschap’ een contradictio in terminis voor zover dit verwijst naar de overtuiging – een overtuiging die niet wetenschappelijk kan worden bewezen of beargumenteerd – dat de hele werkelijkheid of alle verschijnselen volledig door de wetenschap kunnen worden verklaard. De mens is een animal ideologicum omdat hij zich niet kan neerleggen bij de werkelijkheid zoals die is of zoals die hem verschijnt. Voor hem is het altijd een werkelijkheid in een bepaalde zin of vorm – geografisch, historisch, sociocultureel – en is zij dus fragmentarisch van aard. Elders is de werkelijkheid anders, vroeger was zij anders, en in de toekomst zal zij opnieuw anders zijn. Mythe is de eerste manier om de eindige grenzen en het partiële karakter van de onmiddellijke werkelijkheid van de mens te overstijgen. Ideologie kan ertoe dienen dat de mens zich met de feitelijke situatie verzoent door middel van die transcendentie, zoals blijkt uit het Indiase kastenstelsel als een metafysisch gesanctioneerd systeem dat samenhangt met de beginselen van karma en reïncarnatie en de mens van louter feitelijkheid ‘verlost’. Zij kan hem ook aansporen tot opstand tegen de bestaande sociale werkelijkheid en hem aanmoedigen de gevestigde orde te veranderen. Een voorbeeld hiervan is de burgerlijk‑liberale ideologie, die zich in naam van individuele vrijheid als hoogste goed keert tegen absolutisme en tegen inmenging van de overheid.</p>
+
+<p>Het hangt in de eerste plaats van de historische omstandigheden af of een ideologie als mantel dan wel als speerpunt zal worden gebruikt. Maar het kan ook gebeuren dat een als speerpunt gebruikte ideologie (d.w.z. gericht op radicale sociale verandering) zóveel schade toebrengt aan een gevestigde ‘mantel‑ideologie’ dat deze niet langer bruikbaar is en – als eerste resultaat van de botsing en als eerste stadium in een voortgaand desintegratieproces – nog het meest op een lappendeken lijkt. Van het eerste voorbeeld (het Indiase kastenstelsel) mag worden aangenomen dat het ongeveer 3000 jaar geleden is ontstaan door een dramatische omstandigheid, zoals de vestiging van een nieuwe heersende klasse die werd gerekruteerd uit een binnenvallend ruitervolk. De uitwerking van de ideologie van het nieuwe systeem als metafysisch gerechtvaardigd, dat wil zeggen de duurzame bestendiging ervan, moet worden toegeschreven aan de vertegenwoordigers van de nieuwe sociale bovenlaag. Derhalve kunnen wij – om de terminologie van Röpke<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> te gebruiken– spreken van een dubbele ‘overlagering’ (Überlagerung), een feitelijke en een ideologische, waarbij de laatste de eerste op boven‑feitelijke gronden rationaliseert. Nieuwe feiten, die ruwweg kunnen worden gekarakteriseerd als de transformatie van India van object tot subject op het wereldpolitieke toneel, gepaard – het behoeft nauwelijks te worden gezegd – met tot dusver onbekende ideologische spanningen, beginnen de fundamenten van het traditionele, diep geïnternaliseerde sociaal‑religieuze systeem te ondermijnen. De uitkomst kan niet met nauwkeurigheid worden voorspeld. Zoals <span class="naam">Kroeber</span> (zie de sectie ‘Caste’ in Encyclopaedia of the Social Sciences; New York) het ziet: ‘In the contact of the two idea‑systems, caste will either be broken down or will keep India economically medieval or will hybridize into some new and unforeseeable cultural form.’ De hybridisering van historisch gewortelde ideologieën die metafysische categorieën hanteren door een externe oorzaak is een belangrijk sociologisch verschijnsel.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> A. Röpke, <em>Ortsbestimmung der Gegenwart</em> I, Zürich‑Stuttgart, 1950.</aside>
+<p>De situatie bij ons tweede voorbeeld is anders. Hier gaat het om een ideologie die in het sociale systeem zelf ontstaat en daarin als gist werkt. Zij heeft een duidelijke speerpuntfunctie: zij is gericht op het wegnemen van de resterende barrières voor de ontwikkeling van individuele vrijheid, de primaire motor van algemene sociale en intellectuele vooruitgang. Wat dan gebeurt, is dat naarmate de door de aanhangers van de ideologie gestelde doelen worden gerealiseerd in de vorm van vaste verworvenheden en de daarmee corresponderende sociaal‑politieke posities, de punt van de speer steeds botter wordt. Die posities zullen vervolgens verdedigd moeten worden tegen programma’s die revolutionaire sociale verandering bepleiten ten gunste van de laagste, armste sociale klassen die vrijwel geen politieke rechten bezitten. Zodra zo’n programma wordt uitgevoerd, zou het leiden tot een situatie en een sociale orde waarin een in wezen individualistische ideologie geen kans meer zou maken. De groep die verantwoordelijk was voor haar invoering en die daarmee een belangrijke historische taak vervulde bij het tot stand brengen van een constitutionele staat, parlementaire regering, sociale wetgeving, enz., ziet haar eigen positie bedreigd door de consequent toegepaste werking van juist het beginsel dat zij bepleitte – het beginsel van emancipatie – en trekt zich terug in een defensieve houding. Tegelijk begint zij, door een ingewikkeld complex van politieke, sociale en technische veranderingen, die bijzondere kenmerken te verliezen die haar eens als groep onderscheidden. Een diepgaand verschil tussen de twee voorbeelden die wij gaven is dat de burgerlijk‑liberale ideologie niet uiteenvalt als gevolg van een externe impuls in een overwegend statische samenleving, maar dat zij krachtens een inherente dialectiek betrokken raakt bij de processen van sociale verandering die een dynamische samenleving als een wezenlijk onderdeel van zichzelf herkent.</p>
+
+<p>De definitie van ideologieën als een geheel van opvattingen of ideeën over de wereld of over een op een of andere manier gekwalificeerde werkelijkheid, dat geldigheid claimt en mensen tot handelen inspireert, wijkt duidelijk af van die van <span class="naam">Mannheim</span>, die bijvoorbeeld het vrijheidsidee de ‘utopie’ van de opkomende middenklassen noemt. Hij beschouwt als ideologische bestanddelen alles wat nog niet tot werkelijkheid is geworden. Naar onze opvatting moet echter ook het utopische element, d.w.z. het naar de toekomst verwijzende element, als ideologie worden geclassificeerd. Dit neemt de moeilijkheid weg dat men pas achteraf kan vaststellen welke delen van een bepaald stelsel van ideeën enz. als ideologisch moeten worden gekarakteriseerd en onderscheiden van wat Mannheim het relatief‑utopische, d.w.z. het niet‑ideologische, noemde. Wij zijn daarmee ook verlost van de noodzaak een criterium te zoeken waarmee men het relatief‑utopische van het volledig‑utopische kan scheiden. Sommige ideologieën bevatten ‘utopische verwijzingen’ die ingaan tegen en uitstijgen boven alles wat de facto aanwezig is in een historisch en sociaal gegeven werkelijkheid. Andere ideologieën werken met verwijzingen die zich als een uitbreiding van de feitelijke werkelijkheid voordoen; die feitelijke werkelijkheid wordt dan uitgeroepen tot iets dat zich volgens een voorbeschikte richting ontwikkelt. Een van de verschillen tussen beide soorten ideologie is dat de eerste de bestaande orde geneigd is principieel als onveranderlijk te aanvaarden, terwijl de tweede haar vanuit een evolutionair of revolutionair gezichtspunt benadert. Maar zij stemmen erin overeen dat zij nooit twijfelen aan de waarheid, juistheid of houdbaarheid van de afwisselend verticale of horizontale, transcendente of immanente perspectieven.</p>
+
+<p>Een ideologie is een complex van uitspraken of meningen in de vorm van activerende waardeoordelen over een werkelijkheid, waaraan wordt vastgehouden door een macht bezittende of naar macht strevende groep<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a>. Een definitie van dit soort is onverenigbaar met de opvatting dat de wezenlijke of exclusieve functie van ideologie erin bestaat de gegeven sociale en machtsstructuur te rechtvaardigen en te helpen handhaven, terwijl utopisme daarentegen zou proberen haar te veranderen of omver te werpen. De zogenoemde utopische delen van ideologieën – in de zin van hun teleologische referentiepunten of ultieme horizonten – zijn niet los te maken van deze ideologieën. Het is echter waar dat men binnen ideologieën verschillende andere elementen kan onderscheiden.</p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> R. F. Beerling, <em>Kratos, studies over macht</em>, Amsterdam‑Antwerpen, 1956, p. 69.</aside>
+<p>Een uitspraak van twee aanhangers van de marxistisch‑leninistische ideologie, namelijk dat de hedendaagse Sovjet‑Unie de gehele natie belichaamt en dat klassen zijn verdwenen omdat de boeren en de intelligentsia de Weltanschauung en idealen van de arbeidersklasse hebben overgenomen, moet als ideologisch worden geclassificeerd; dat wil zeggen: de uitspraak camoufleert eerder dan dat zij met de werkelijke situatie overeenstemt. Zowel mijn rationele overtuiging dat volledige unanimiteit inzake levensbeschouwingen nooit te vinden kan zijn in een natie van miljoenen mensen, als mijn kennis van wat er feitelijk in de Sovjet‑Unie gebeurt, dwingen mij tot de conclusie dat hier niets in de aard van een Mannheimse Deckung (overeenstemming) aanwezig is. Wij hebben hier feitelijk te maken met een ideologische uitspraak van een machtshoudende groep (de partij), d.w.z. een activerend waardeoordeel in pseudo‑cognitieve vorm. De vraag of degenen die deze visie verkondigen persoonlijk overtuigd zijn van haar waarheid, is voor onze ideologische diagnose niet relevant.</p>
+
+<p>De officieel aanvaarde marxistisch‑leninistische doctrine is door dit proces niet gereduceerd tot een loutere ‘mantel’-ideologie. Het is juist haar speerpuntfunctie om de geschetste situatie – ‘de staat belichaamt de gehele natie’ – niet als de ultieme situatie voor te stellen, maar als relatief ten opzichte van een transcenderend perspectief: volkszelfbestuur volgens communistische lijnen. Dit veronderstelt op zijn beurt het geleidelijke verdwijnen van de staat als geweldsinstrument, het verdwijnen van de rechtsstaat zoals wij die tot nu toe kennen, het naleven van de regels of normen van de samenleving als de meest natuurlijke levenswijze, en het spontane uitschakelen van al afwijkend gedrag door de leden van deze homogene gemeenschap zelf, ‘zo eenvoudig en gemakkelijk’, in Lenins woorden, ‘als elke groep beschaafde mensen in onze huidige samenleving degenen uit elkaar haalt die met elkaar op de vuist zijn geraakt en geen geweld tegen een vrouw duldt’. En inderdaad spreken de schrijvers van het pamflet waar het hier om gaat de verwachting uit dat in de verre toekomst de staatszaken ‘waarschijnlijk’ door een a‑politieke wetenschappelijke samenleving zullen worden behartigd. Hoewel wij hier te maken hebben met een extreem voorbeeld van wat wij zojuist de teleologische referentiepunten of ultieme horizon van een ideologie noemden, bewijst dit niet dat zij ongeldig is. Zij zou nauwelijks extremer kunnen worden genoemd dan de reïncarnatietheorie, noch kan worden ontkend dat zij haar eigen reïncarnatie‑element bezit. Haar utopische kwaliteit ligt in het feit dat zij gelooft in de mogelijkheid van een toekomstige samenleving die geen behoefte voelt ruimte te scheppen voor fundamentele kritiek en die geheel berust op energieën die voortkomen uit vrijwillig handelen, unanimiteit en natuurlijke impulsen. Zij ontleent haar kracht aan de dynamische ideologie van een historisch proces dat naar zijn culminatie beweegt, namelijk het uiteindelijke verdwijnen van de eeuwenoude antagonismen, machtsongelijkheden en sanctiestelsels door middel van een in het proces zelf besloten dialectiek. Of degenen die dit idee naar voren brengen zelf overtuigd zijn van zijn waarheid, maakt opnieuw niets uit voor het vaststellen van zijn ideologische karakter. Wat ons interesseert is het feit dat het utopische bestanddeel aan de ideologie zelf moet worden ‘toegerekend’.</p>
+
+<p>Het ligt voor de hand dat wij moeten beginnen met het volkomen duidelijk te maken dat het geen zin heeft te spreken in termen van een verkeerd of ongeldig bewustzijn, of van de verkeerdheid van de structuur van het bewustzijn (zoals Mannheim bijvoorbeeld doet), voordat is beslist wat onder ‘bewustzijn‑als‑zodanig’ moet worden verstaan. Bovendien moet men bedenken dat als men stelt dat bewustzijn noodzakelijkerwijs afhankelijk is van, verbonden is met of gebonden is aan ‘werkelijkheid’, de specifieke aard van die relatie nog altijd een probleem blijft, evenals de vraag wat precies met ‘werkelijkheid’ en met ‘zijn’ wordt bedoeld. Als het voor iedereen mogelijk was onmiddellijk en intuïtief de ‘essentie’ van het bewustzijn te vatten, samen met de ‘essentie’ van de werkelijkheid, dan zou het probleem van ideologie en ideologisch bewustzijn nooit zijn ontstaan.</p>
+
+<p>Als wij alles samenvatten wat over het zogenoemde verkeerde bewustzijn is gezegd, kunnen wij slechts concluderen dat dit tot enorme verwarring heeft geleid. Het is een begrip dat typisch is voor een cultuur die zich lange tijd heeft beziggehouden met een kritiek op het bewustzijn, waarbij het bestaan van reële, onderling tegenstrijdige Weltanschauungen als vanzelfsprekend is gaan gelden; een cultuur die aan de wetenschap voorrang geeft bij het bepalen van wat waar of onwaar, legitiem of onverdedigbaar is. Deze combinatie van factoren heeft in Europa het ideologieprobleem doen ontstaan. De paradox van een ideologiekritiek die voor wetenschappelijke doeleinden wordt ondernomen, ligt hierin dat zij het bewustzijn toestaat de waarheid over zijn eigen onjuistheid uit te spreken. Dieper liggende, meer algemene filosofische inzichten werken onder of achter die wetenschappelijke bedoelingen. Iedere uitspraak dat bewustzijn als zodanig, of bewustzijn in zichzelf, verkeerd is, is volkomen betekenisloos. Zij heeft alleen zin wanneer zij bedoeld is als uitdrukking van de opvatting dat de mens zijn vermogen tot bewustzijn verkeerd kan gebruiken; iets wat alleen kan gebeuren wanneer hij niet begrijpt of niet realiseert wat dat bewustzijn eigenlijk is, en wat tegelijk alleen kan worden vastgesteld wanneer hij het punt bereikt heeft dat men hem in staat acht deze vraag juist te beantwoorden.</p>
+
+<p>De opvatting dat wij verplicht zijn van gebrekkig bewustzijn te spreken telkens wanneer niet wordt erkend dat bewustzijn niet in zichzelf gecentreerd is maar op de werkelijkheid betrokken is en zich alleen van die werkelijkheid bewust kan worden, keert met zekere hardnekkigheid terug in de ideologiekritiek. Werkelijkheid kan niet alleen zintuiglijke gegevens omvatten, maar ook natuur, samenleving en geschiedenis als potentiële inhouden van het bewustzijn. Wat wij precies moeten verstaan onder ‘betrokken op de werkelijkheid’ is allesbehalve een nutteloze vraag. Het antwoord kan zijn dat de bedoelde relatie het bewustzijn als zodanig betreft. Het veronachtzamen van deze relatie moet dan als een subjectieve fout of illusie worden gekwalificeerd waaraan zowel individuen als groepen geneigd zijn. Hun ontbreekt de afstand die nodig is om het besef te wekken dat de ideeën waaraan zij vasthouden gevolgen, functies, reflexen, sublimaties enz. zijn van de historisch en sociaal bepaalde werkelijkheid, de ‘voor‑wetenschappelijke leefwereld’ (<span class="naam">Husserl</span>) waarmee zij feitelijk hebben te maken.</p>
+
+<p>Elke verwijzing naar productieverhoudingen in deze context mag uiteraard niet worden opgevat als een verwijzing naar een complex van louter materiële gegevens, maar naar de wijze waarop datgene wat Marx beschreef als het ‘metabolismeproces in de natuur als geheel’ binnen een bepaalde samenleving wordt gereguleerd. Dit is slechts mogelijk wanneer de leden van die samenleving ook beschikken over een aantal praktische, juridische en morele normen of regels waaraan zij gebonden zijn en die zij doorgaans ook naleven. Het zal nauwelijks nodig zijn toe te voegen dat het zinloos zou zijn deze normen of regels, zonder welke een samenleving niet als ‘lopende zaak’ kan bestaan, als ideologisch of illusoir te bestempelen, d.w.z. als producten van een gebrekkig bewustzijn. Het is echter wel juist te zeggen dat degenen die de regels naleven misleidende ideeën kunnen ontwikkelen over hun toekomst en hun status, hetzij uit eigen beweging, hetzij omdat men hen daartoe heeft verleid of gedwongen. In dat geval beschouwen zij de normen of regels die zij naleven als op zichzelf geldig, en vergeten zij dat het hun functie is het cement te leveren dat de bestaande orde bijeenhoudt. Wij zijn dan gerechtvaardigd dit bewustzijn van de regels of normen illusoir, verkeerd of ideologisch te noemen, maar dat geldt niet voor de normen en regels zelf.</p>
+
+<p>De geschiedenis biedt echter geen enkel voorbeeld van een samenleving die zich zou hebben beperkt tot de algemene regels of normen van sociaal gedrag waarover hier sprake is. Samenlevingen zijn altijd omheind of ondersteund geweest door meer omvattende visies en meningen, d.w.z. door algemene ideeën over de aard van de mens, de wereld, de samenleving, goed en kwaad, enz. Uit die ideeën worden de ultieme motieven geput om de concrete regels van het dagelijks leven te gehoorzamen. Wat men behoort te doen, behoort niet te worden gedaan omdat het noodzakelijk is voor het behoud van een bepaald sociaal systeem, maar omdat het in overeenstemming is met wat men beschouwt als het essentiële, fundamentele of ware karakter van een sociale, historische, natuurlijke, goddelijke, kosmische enz. werkelijkheid en met de positie van de mens binnen die werkelijkheid. Al zulke fundamentele ideeën waarop een sociaal systeem zich beroept of waarnaar het verwijst in het proces van zelf‑legitimatie, kunnen ideologie worden genoemd in de meer beperkte zin. Zij omkranst als een krans of halo de feitelijke normen en regels die de leden van die samenleving moeten naleven. Deze ideeën vloeien niet voort uit de logica van de empirische wetenschap, maar uit wereldbeschouwelijke postulaten. Marx heeft de neiging hun enige functie te zien in de bescherming of bevordering van bepaalde klassenbelangen, een functie die voor de betrokkenen verborgen blijft. Het is duidelijk dat deze ideeën, voor zover zij door belanghebbenden bewust worden ingezet om hun eigen belangen te bevorderen, nauwelijks als producten van een illusoir of gebrekkig bewustzijn kunnen worden aangeduid. Dat is alleen het geval wanneer zij dergelijke ideeën onbewust voor hun eigen belangen aanwenden. In het algemeen is de situatie, zoals <span class="naam">Plamenatz</span><a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> met grote helderheid heeft laten zien, dat zowel ‘theorieën’ die op illusies berusten als theorieën die dat niet doen even bruikbaar zijn bij de bevordering van klassenbelangen, en dat speculatieve of fantastische theorieën die men met bepaalde belangen in verband kan brengen daarom niet noodzakelijk met specifieke klassenbelangen hoeven samen te vallen. Het woord ‘ideologie’ zou in deze context gemakkelijk voor ‘theorie’ kunnen worden ingevuld.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> J. Plamenatz, <em>Man and Society</em>, London, 1963, p. 330.</aside>
+<p>Ideologieën zijn ‘alternatieven voor de waarheid’ genoemd<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a>. De vraag is echter of waarheid, in de zin van alles wat wetenschappelijk kan worden vastgesteld, niet geleidelijk de ideologie aan het inhalen is. Dan, en alleen dan, zouden wij kunnen spreken van het einde van de ideologie. Eventuele aanwijzingen in die richting die tot nu toe zijn opgemerkt, betreffen slechts specifieke ervaringen en veranderingen in specifieke delen van de wereld. Misschien is de situatie daar zo dat hun ideologieën veel van hun kracht hebben verloren als uitdrukking van interne antagonismen, omdat het sociale systeem er grotendeels bovenuit is gegroeid. Of misschien heeft hun dramatische ervaring met totalitaire ideologieën, gebruikt door sluwe massamoordenaars als een fraseologische mantel voor hun activiteiten, bijgedragen aan het ontstaan van zoiets als een algemeen scepticisme of wantrouwen tegenover ideologie. Ten slotte kan worden gesteld dat beschavingen of samenlevingen met lang gevestigde posities die zij moeten verdedigen, geleidelijk minder ideologisch elan tonen dan de krachten die die posities uitdagen, of dat zij geleidelijk meer gewicht gaan hechten aan het bewaren van de status quo dan aan verandering. De Engelse historicus Carr wijst er bijvoorbeeld op dat tussen het midden van de negentiende eeuw en 1914 historische veranderingen door een Engelse historicus werden begroet als veranderingen ten goede, maar dat na de Grote Oorlog alle veranderingen als veranderingen ten kwade werden beschouwd, een houding die gepaard ging met een zekere vrees voor de toekomst. Een herleving van conservatief denken was een van de gevolgen en het vooruitgangsidee begon plaats te maken voor het cyclische geschiedbegrip, ‘de karakteristieke ideologie van een samenleving in verval<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a>’.</p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> W. Stark, <em>The Sociology of Knowledge</em>, London, 1958, p. 80.</aside>
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> E. H. Carr, <em>What is History?,</em> London, 1961, p. 31.</aside>
+<p>Waarheid en ideologie zijn geen alternatieven in die zin dat wij, door voor het een te kiezen, het ander onherroepelijk prijsgeven. Ideologieën bevinden zich tussen mythe en kennis of tussen geloof en waarheid. Zij baseren zich op beide en zij delen in beide. De verwachting dat de empirische wetenschap blijvend zal vervangen wat ideologie tot nu toe heeft vertegenwoordigd, is zelf een product van ideologisch denken. Ideologieën geven de mens een antwoord op de vraag hoe hij zich moet gedragen, zowel als individu als als lid van de samenleving. Hoewel dat antwoord door wetenschappelijke argumenten kan worden ondersteund, is het meer dan slechts een product daarvan.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a> · <a href="on-ideology.html">On ideology</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 5 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

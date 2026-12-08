@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tussen grens en overschrijding — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a class="actief" aria-current="page" href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Tussen grens en overschrijding<span class="ondertitel">Transcendentie en immanentie in het denken van R.F. Beerling</span></h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 14 secties</summary><ol><li><a href="#s1">Inleiding: het probleem van de menselijke overschrijding</a></li><li><a href="#s2">Begripsverheldering: immanentie, transcendentie en het transcendentale</a></li><li><a href="#s3">Beerling: de mens als grenswezen</a></li><li><a href="#s4">Van metafysische polariteit naar sceptische transcendentie: Beerlings ontwikkeling</a></li><li><a href="#s5">Karl Jaspers: grenssituatie, Existenz en chiffre</a></li><li><a href="#s6">Wolfhart Pannenberg: van wereldopenheid naar Godsopenheid</a></li><li><a href="#s7">Abraham Joshua Heschel: transcendentie als aangesproken worden</a></li><li><a href="#s8">Helmuth Plessner: excentrische positionaliteit als antropologische matrix</a></li><li><a href="#s9">Vier andere modellen van transcendentie</a></li><li><a href="#s10">Sociologische transcendentie: Luckmann en Berger</a></li><li><a href="#s11">Charles Taylor: het immanente kader en de moderniteit</a></li><li><a href="#s12">Systematische vergelijking</a></li><li><a href="#s13">Tabel 1. Modellen van transcendentie in vergelijking</a></li><li><a href="#s14">Kritische evaluatie van Beerlings positie</a></li></ol></details>
+
+<p>Dit hoofdstuk onderzoekt de verhouding tussen transcendentie en immanentie vanuit het werk van <span class="naam">Reinier Franciscus Beerling</span>. Centraal staat de gedachte dat de mens geen opgesloten immanentie en evenmin een reeds ontgrensd wezen is, maar een ‘begrensde ontgrenzer’: een eindig wezen dat zijn gegeven grenzen voortdurend overschrijdt zonder zijn eindigheid te kunnen opheffen. In Beerlings antropologie worden grens en overschrijding daarom niet als tegengestelden maar als correlaten gedacht. De grens is weerstand én overgang; juist doordat de mens begrensd is, kan hij zichzelf, zijn wereld, zijn sociale ordeningen, zijn historische situatie en zelfs de horizon van leven en dood kritisch op afstand plaatsen. Deze structuur wordt in het volgende vergeleken met <span class="naam">Karl Jaspers’</span> leer van grenssituaties en chiffren, <span class="naam">Wolfhart Pannenbergs</span> verbinding van wereldopenheid en Godsopenheid, <span class="naam">Abraham Joshua Heschels</span> religieuze fenomenologie van ontzag en aangesproken-worden, <span class="naam">Helmuth Plessners</span> excentrische positionaliteit, <span class="naam">Martin Heideggers</span> ontologische transcendentie, <span class="naam">Paul Tillichs</span> symbolische bemiddeling van het onvoorwaardelijke, <span class="naam">Emmanuel Levinas’</span> ethische transcendentie, <span class="naam">Ernst Blochs</span> ‘nog-niet’ en <span class="naam">Thomas Luckmanns</span> sociologische gradaties van transcendentie. Ten slotte wordt <span class="naam">Charles Taylors</span> begrip van het ‘immanente kader’ gebruikt om Beerlings blijvende betekenis voor de diagnose van de moderne seculariteit te verduidelijken. De intellectueel-biografische conclusie luidt dat Beerlings transcendentiebegrip niet mag worden vereenzelvigd met een persoonlijke theïstische geloofspositie. Zijn latere expliciete ongeloof maakt juist zichtbaar dat transcendentie bij hem primair een structuur van mens-zijn, vrijheid en zingeving is, terwijl de metafysische vraag naar God principieel open en problematisch blijft.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Inleiding: het probleem van de menselijke overschrijding</h2>
+<p>‘Subjectiviteit en transcendentie zijn de voornaamste menselijke springveren’: met deze aan Beerling toegeschreven formulering kunnen we zicht krijgen op het centrale thema van dit hoofdstuk. Zij geeft een toegang tot een van de meest karakteristieke spanningsvelden van Beerlings denken. De mens valt niet samen met wat hij op een bepaald ogenblik feitelijk is. Hij leeft niet alleen in een wereld van feiten, waarnemingen en instituties, maar ook vanuit mogelijkheden, afwezigheden, verwachtingen, idealen en ontkenningen. Hij kan zich voorstellen wat er niet is, het bestaande beoordelen vanuit een norm die nog niet gerealiseerd is, de eigen positie tot voorwerp van reflectie maken en de dood als grens anticiperen. Beerlings term voor deze constitutieve beweging is de ‘overschrijdingsbehoefte’. Mythe, religie, utopie, filosofie en ideologie zijn verschillende – en lang niet gelijkwaardige – wijzen waarop die behoefte cultureel gestalte krijgt.</p>
+
+<p>De vraag naar transcendentie is daarom bij Beerling breder dan de klassieke vraag of er een bovennatuurlijke werkelijkheid bestaat. Zij betreft eerst de structuur van het mens-zijn: hoe kan een wezen dat volstrekt deel van natuur, geschiedenis en samenleving is tegelijk afstand nemen van natuur, geschiedenis en samenleving? Hoe kan een organisme zich tegenover zijn eigen lichamelijkheid verhouden, een sociaal wezen instituties bekritiseren waaraan het zijn identiteit ontleent, en een sterfelijk wezen het leven onder het gezichtspunt van de dood denken? De relatie tussen immanentie en transcendentie is in deze formulering geen ruimtelijke tegenstelling tussen ‘hierbeneden’ en ‘daarboven’, maar een polariteit binnen de menselijke werkelijkheid zelf. Transcenderen gebeurt vanuit de immanentie, aan immanente grenzen en met immanente middelen – taal, verbeelding, denken, handelen – maar het ontleent zijn zin eraan dat het gegevene niet als laatste instantie wordt aanvaard.</p>
+
+<p>Die inzet maakt Beerling verwant aan een brede twintigste-eeuwse constellatie. Bij Jaspers wordt menselijke existentie wakker in grenssituaties en leest zij het immanente als mogelijke chiffre van Transcendentie. Bij Plessner is de mens excentrisch gepositioneerd: hij is lichaam, heeft een lichaam en kan zich tot beide verhouden. Bij Pannenberg wordt die excentriciteit theologisch geïnterpreteerd als wereldopenheid die uiteindelijk Godsopenheid is. Heschel beschrijft de religieuze mens niet primair als producent van betekenissen maar als degene die zich door het verhevene, het mysterie en de geschiedenis laat aanspreken. Heidegger radicaliseert transcendentie in ontologische richting: Dasein transcendeert niet eerst naar een bovenzinnelijke wereld, maar is als zijn-in-de-wereld reeds een overschrijdende openheid. Levinas verplaatst het accent naar de ethiek: de Ander doorbreekt de totaliteit van mijn immanente betekenissysteem. En bij Ernst Bloch verschijnt een vorm van ‘immanente transcendentie’: het bestaande draagt mogelijkheden in zich die nog niet gerealiseerd zijn.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Voor Jaspers zie Karl Jaspers, <em>Philosophie</em>, 3 dln. (Berlin: Springer, 1932), in het bijzonder dl. II, <em>Existenzerhellung</em>, en dl. III, <em>Metaphysik</em>.</aside>
+<p>Een intellectuele biografie van Beerling, zoals die hier wordt beproefd, heeft er belang bij deze verwantschappen niet als een rij losse ‘invloeden’ te presenteren. Belangrijker is de probleemgeschiedenis waarin zijn denken staat. Vanaf <em>Antithesen</em> (1935), via <em>Crisis van den mensch</em> (1938) en zijn dissertatie <em>Moderne doodsproblematiek</em> (1945), tot zijn latere beschouwingen over vervreemding, dood, tijd en godsgeloof, blijft de vraag terugkeren hoe eindigheid en overschrijding zich tot elkaar verhouden.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> Daarbij tekent zich bovendien een ontwikkeling af die voor het transcendentiethema beslissend is. De vroege Beerling kan in uitgesproken metafysische taal spreken over God, Niets, eeuwigheid en ‘hoogste Zijn’; de latere Beerling profileert zich openlijk als ongelovige. In het volgende wordt de these verdedigd dat die overgang geen simpele breuk is. Juist de blijvende antropologische functie van transcendentie verklaart waarom Beerling over God kan blijven denken nadat hij een persoonlijk godsbestaan niet meer als geloofsmogelijkheid voor zichzelf erkent.</p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Beerling zelf keek in 1976 kritisch terug op zijn vroege Heidegger-receptie in <em>Antithesen</em> en <em>Moderne doodsproblematiek</em>. Zie R.F. Beerling, ‘Vestdijk over Heidegger en Beerling’, <em>Vestdijkkroniek</em> (1976). <em>Moderne doodsproblematiek. Een vergelijkende studie over Simmel, Heidegger en Jaspers</em> verscheen als proefschrift te Delft bij de Delftsche Uitgeversmaatschappij, 1945.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">Begripsverheldering: immanentie, transcendentie en het transcendentale</h2>
+<p>‘Transcendentie’ behoort tot de filosofische begrippen die historisch telkens van betekenisveld veranderen. De Latijnse wortel <em>transcendere</em> duidt op overstijgen of overschrijden. In de klassieke metafysica kan transcendentie slaan op datgene wat de orde van eindige zijnden te boven gaat; in de theologie op Gods niet-herleidbaarheid tot de schepping; bij <span class="naam">Kant</span> op wat buiten de grenzen van mogelijke ervaring ligt; in de fenomenologie en existentie-filosofie op de beweging waardoor bewustzijn of Dasein zichzelf naar wereld, mogelijkheid of zijn overschrijdt. Deze betekenissen mogen niet zonder meer in elkaar worden geschoven. Wanneer men zegt dat de mens ‘transcendeert’, volgt daaruit nog niet dat een transcendente God bestaat. Omgekeerd kan een theologie van goddelijke transcendentie de menselijke capaciteit tot zelftranscendentie juist sterk relativeren.</p>
+
+<p>‘Immanentie’ is evenmin eenduidig. Het woord kan betekenen: wat binnen een bepaald domein blijft; wat in de wereld of ervaring gegeven is; wat zich binnen het bewustzijn afspeelt; of, in een moderne secularisatietheorie, een levenshorizon die verklaringen en doeleinden uitsluitend binnen de natuurlijke en menselijke wereld zoekt. De simpele tegenstelling ‘transcendent = bovenwerelds, immanent = binnenwerelds’ is daarom analytisch te grof. Zij miskent dat veel moderne filosofen transcendentie juist binnen de structuur van wereldbetrokkenheid situeren. Heideggers transcendentie is geen ontsnapping uit de wereld maar de openheid waardoor er überhaupt een wereld kan zijn. Levinas’ transcendentie gebeurt in de ontmoeting met een ander mens. Blochs ‘nog-niet’ is immanent aan de historische werkelijkheid, maar overschrijdt haar actuele vorm.</p>
+
+<p>Daarbij moet transcendentie scherp worden onderscheiden van het transcendentale. In de Kantiaanse traditie betekent ‘transcendentaal’ niet: bovenzinnelijk, maar: betrekking hebbend op de voorwaarden waaronder ervaring, kennis of objectiviteit mogelijk zijn. Het is terecht dit onderscheid als een afzonderlijk problem op te vatten, mede via Heidegger. Bij hem kunnen ‘wereld’, tijdelijkheid, zorg en ontologische waarheid als transcendentale structuren worden opgevat omdat zij het concrete transcenderen van Dasein mogelijk maken.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Voor Beerling is deze precisering relevant, omdat zijn ‘grenswezen’ niet een empirische eigenschap naast andere is, maar de formele structuur beschrijft waardoor concrete ervaringen van begrenzing en ontgrenzing mogelijk worden.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> . Vgl. Martin Heidegger, ‘Vom Wesen des Grundes’ (1929), later opgenomen in <em>Wegmarken</em>.</aside>
+<p>Voor de verdere analyse is het nuttig zes vormen te onderscheiden. (1) <em>Ontologische transcendentie</em>: de verhouding tot zijn, wereldgrond of God. (2) <em>Epistemische transcendentie</em>: het overschrijden van onmiddellijke ervaring door begrip, theorie en idee. (3) <em>Existentiële transcendentie</em>: het zichzelf vooruit-zijn in mogelijkheden en het zich verhouden tot eindigheid en dood. (4) <em>Religieuze transcendentie</em>: het aangesproken of betrokken zijn op het heilige, goddelijke of onvoorwaardelijke. (5) <em>Ethisch-sociale transcendentie</em>: het beoordelen en transformeren van bestaande instituties vanuit normen die niet met de feitelijke orde samenvallen. (6) <em>Historisch-utopische transcendentie</em>: het openhouden van het heden naar een nog niet gerealiseerde toekomst. Beerlings eigen kracht ligt juist daarin dat hij deze registers niet reduceert tot één enkel register. Zijn begrip ‘grens’ verbindt ze zonder hun verschillen uit te wissen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">Beerling: de mens als grenswezen</h2>
+<h3>3.1 Grens als weerstand en overgang</h3>
+<p>Het filosofische zwaartepunt van het oeuvre van Beerling ligt in de definitie van de mens als grenswezen. Een grens is daar allereerst afscheiding: zij onderscheidt hier van ginds, vroeger van later, ik van wereld, leven van dood. Maar de grens is tegelijk overgang. Zij is niet alleen het punt waar iets ophoudt, maar ook het punt waar iets anders kan beginnen. Deze dubbelzinnigheid is beslissend. Zou de grens enkel afsluiting zijn, dan was transcendentie onmogelijk; zou zij enkel doorlaatbaarheid zijn, dan verloor het begrip grens zijn betekenis. De menselijke positie bestaat juist in het tegelijk ervaren van weerstand en mogelijkheid.</p>
+
+<p>Daaruit volgt Beerlings pregnante antropologische formule: de mens is ‘de begrensde en de ontgrenzende, maar nooit de ontgrensde uit eigen kracht’. De zin bevat drie beweringen. Ten eerste: de mens is eindig. Hij heeft zijn bestaan niet zelf gesticht, kan zijn geboorte niet herroepen en zijn sterfelijkheid niet opheffen. Ten tweede: zijn eindigheid is niet louter passief. Hij kan een houding innemen tegenover wat hem begrenst, grenzen kennen, benoemen, verleggen en symbolisch overschrijden. Ten derde: geen enkele grensoverschrijding maakt hem tot een oneindig wezen. De ontgrenzing blijft de beweging van een eindig subject. Daarmee keert Beerling zich zowel tegen naturalistische reductie als tegen antropologische zelfvergoddelijking. De mens is meer dan zijn actuele toestand, maar niet alles wat hij zich kan voorstellen.</p>
+
+<p>Deze structuur verklaart waarom Beerling de grens niet als ‘kluister’ maar als ‘speelruimte’ kan beschrijven. Vrijheid is niet de afwezigheid van grenzen. Een volstrekt onbegrensd wezen zou niet hoeven kiezen, zich niet hoeven oriënteren en geen weerstand hoeven overwinnen; juist de beperkte situatie maakt handelen mogelijk. Dat inzicht staat dicht bij de existentie-filosofische overtuiging dat vrijheid gesitueerde vrijheid is. Het menselijk handelen begint niet in een vacuüm, maar in een al gegeven lichaam, taal, geschiedenis en samenleving. Toch is de situatie niet hetzelfde als noodlot. De mens kan haar interpreteren, bekritiseren en transformeren. Hierin ligt een wijsgerig-sociologische betekenis van transcendentie: het sociale is noodzakelijk, maar geen laatste instantie.</p>
+
+<h3>Geboorte, dood en de eerste omheining van de existentie</h3>
+<p>Beerlings vroege confrontatie met de doodsproblematiek is voor dit grensdenken fundamenteel. Geboorte en dood ‘omheinen’ de speelruimte van het mensenbestaan. Zij zijn grenzen die niet door techniek, kennis of wil kunnen worden opgeheven. In <em>Denken over de dood</em> uit 1966 formuleert Beerling dit nuchterder dan in zijn vroegere existentiefilosofische werk: wetenschap kan sterven biologisch onderzoeken, maar de dood als dood-zijn ontsnapt aan de ervaring. Wij denken over de dood altijd vanuit het leven; juist het bewustzijn dat de levensweg eindig is, roept geloof, speculatie en ascese op als pogingen de macht van die grens symbolisch te breken.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> R.F. Beerling, ‘Denken over de dood’, <em>De Gids</em> 129 (1966), 201 e.v. Vooral de passages waarin de mens als enig wezen wordt beschreven dat de dood buiten direct doodsgevaar kan anticiperen en ‘kanttekeningen’ bij leven en dood plaatst.</aside>
+<p>De dood levert zo een model van transcendentie dat niet op empirische uitbreiding lijkt. Men kan de horizon van het sterven niet overschrijden zoals men een geografische grens passeert. Wel kan men op de dood vooruitlopen, hem verdringen, ritueel markeren, religieus interpreteren of filosofisch in het levensontwerp opnemen. Transcendentie betekent hier: het afwezige in de tegenwoordige levensvoering werkzaam laten worden. Beerlings analyse van de ‘dialectiek van het aanwezige en het afwezige’ sluit aan bij zijn algemene beschrijving van de mens als wezen dat leeft onder het perspectief van wat ontbreekt. De dood is afwezig zolang wij leven, maar structureert juist daardoor onze mogelijkheden.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Beerling, ‘Denken over de dood’, met name de bespreking van het menselijke vermogen afstand te nemen van het <em>hic et nunc</em> en leven en dood in onderlinge betrekking te denken.</aside>
+<h3>Natuur, religie en kennis als grensverhoudingen</h3>
+<p>Ook de natuur dient als grens te worden beschreven. Zij verschijnt enerzijds als vreemde, niet-menselijke macht: de mens ervaart afhankelijkheid van processen die hij niet heeft ingesteld en die zich niet aan zijn wensen onderwerpen. Anderzijds kan hij de natuur kennen en technisch bewerken. Elke kennisdaad vereist volgens Beerling zowel afstand als verwantschap: het gekende moet als object tegenover het subject staan, maar volstrekte vreemdheid zou kennis onmogelijk maken. Daarom kan hij kernachtig zeggen dat iedere kenverrichting een grensoverschrijding is. Epistemische transcendentie bestaat dus niet in het verlaten van de ervaringswereld, maar in het opheffen van onmiddellijke gebondenheid door begrip, vergelijking en theorie.</p>
+
+<p>In de religieuze sfeer krijgt dezelfde structuur een intensere vorm. God verschijnt als het radicaal andere tegenover menselijke beperktheid, maar juist die afstand kan aantrekking wekken. Beerling grijpt hier terug op <span class="naam">Rudolf Otto’s</span> polariteit van <em>mysterium tremendum</em> en <em>fascinans</em>: het heilige stoot af en trekt aan. Religieus verlangen is daarom voor hem een verlangen naar ontgrenzing, zichtbaar in voorstellingen van genade, verlossing, wedergeboorte en mystieke zelfontlediging. Van belang is dat Beerling het afstandsmoment niet als een achterhaald stadium beschouwt. Waar religie de grens tussen mens en God eenvoudig uitwist, dreigt volgens hem juist een omkering van de afhankelijkheidsverhouding: de mens eigent zich toe wat slechts als gave denkbaar is.</p>
+
+<h3>Sociale en historische transcendentie</h3>
+<p>De sociologische betekenis van het grensbegrip wordt zichtbaar zodra Beerling naar maatschappelijke verbanden kijkt. Samenleven betekent binding, rolverwachting, hiërarchie en dwang; vanuit de vrijheid van de persoon is de sociale werkelijkheid daarom altijd gedeeltelijk ‘ontoereikend’. Maar het sociale is niet alleen grensstellend. Het is ook het medium waarin emancipatie, kritiek en revolutie mogelijk worden. Normen als gerechtigheid, vrijheid en barmhartigheid kunnen bestaande ordeningen onder druk zetten. De mens transcendeert de maatschappij niet door buiten alle samenleving te treden, maar door binnen sociale relaties een discrepantie waar te nemen tussen feit en norm en daarop handelend te reageren.</p>
+
+<p>Hetzelfde patroon keert terug in de geschiedenis. Historische processen begrenzen de persoon: niemand kiest de tijd waarin hij geboren wordt of de erfenissen waarop hij moet antwoorden. Toch is historisch determinisme voor Beerling een ‘vluchtveld’ waarin verantwoordelijkheid kan verdwijnen. De geschiedenis is zowel lot als arena van vrijheid. Zij wordt pas menselijk verstaan wanneer gebeurtenissen in een zinverband worden geplaatst dat nooit geheel met de feitelijke opeenvolging samenvalt. Dit is een belangrijk punt voor zijn geschiedfilosofie: transcendentie is niet noodzakelijk ontsnapping uit de tijd, maar het vermogen de tijd te interpreteren vanuit een horizon die meer omvat dan het momentane gebeuren.</p>
+
+<h3>Ontlopen en overlopen: twee pathologieën van de grens</h3>
+<p>Beerlings grensfilosofie krijgt haar scherpste normatieve contour in het onderscheid tussen het <em>ontlopen</em> en het <em>overlopen</em> van de grens. Ontlopen betekent dat een eindig fragment tot totaliteit wordt verheven. Wetenschap, staat, natie, klasse, humanisme of ideologie kunnen dan tot ‘behuizingen’ worden waarin de mens zich veilig opsluit. Beerling gebruikt hier Jaspers’ woord <em>Gehäuse</em>: eindige oriëntatiekaders zijn onontbeerlijk, maar worden gevaarlijk zodra hun begrensdheid wordt vergeten. De mythe is in deze kritische betekenis niet eenvoudig een onwaar verhaal, maar de verabsolutering van een perspectief dat zijn eigen eindigheid ontkent.</p>
+
+<p>Overlopen is het spiegelbeeldige gevaar. Hier erkent de mens wel dat het eindige niet genoeg is, maar interpreteert hij zijn vermogen tot overschrijding als een recht op ontgrensdheid. De grensoverschrijding slaat om in hubris: de mens maakt zichzelf tot maat van alle dingen of schrijft aan een menselijke orde goddelijke finaliteit toe. Beerlings verwijzingen naar <span class="naam">Nietzsche</span>, <span class="naam">Dostojewski</span> en mystieke <em>theosis</em> laten zien dat hij niet alleen het gesloten immanentisme wantrouwt, maar ook iedere Prometheïsche toe-eigening van het absolute. De pointe luidt dat zowel reductief naturalisme als vergoddelijking van de mens dezelfde structuurfout maken: zij verbreken de polariteit waarin mens-zijn juist bestaat.</p>
+
+<p>Daarom is Beerlings mooiste formule wellicht dat ‘de grens wel het zegel, maar niet de bezegeling van de menselijke eindigheid’ is. Grensoverschrijding is geen overmoed zolang het hoogste niet als buit maar als geschenk wordt gedacht. Filosofisch vertaald: transcendentie is legitiem wanneer zij eindigheid niet uitwist maar verdiept. De mens mag het gegevene overschrijden, maar niet doen alsof hij de grond van zijn eigen overschrijdingsvermogen is. Hier raakt de vroege Beerling aan religieuze taal, zonder dat uit deze structuur noodzakelijk een dogmatisch theïsme volgt.</p>
+
+<h3>De dialectiek van polariteit: geen middenweg maar een structuur</h3>
+<p>De term ‘polariteit’ verdient bijzondere aandacht, omdat hij voorkomt dat Beerlings positie wordt opgevat als een compromis tussen een materialistische immanentie en een religieuze transcendentie. Een polariteit is geen rekenkundig midden tussen twee reeds zelfstandige grootheden. De polen bepalen elkaar. Begrensdheid wordt pas als begrensdheid ervaren doordat de mens een verhouding heeft tot wat buiten de actuele grens ligt; omgekeerd heeft overschrijding alleen betekenis wanneer er een reële weerstand of eindigheid wordt overschreden. Transcendentie en immanentie zijn daarom bij Beerling relationele begrippen. Zij beschrijven twee momenten van één menselijke bestaanswijze. Dat verklaart ook waarom zijn denken zo gemakkelijk dialectische formuleringen aanneemt: nabijheid en afstand, feitelijkheid en ontwerp, gebondenheid en vrijheid, presentie en absentie, individualiteit en socialiteit, leven en dood.</p>
+
+<p>Deze dialectische vorm is niet identiek met <span class="naam">Hegels</span> speculatieve dialectiek. Beerling vertrouwt niet op een noodzakelijke opheffing waarin tegenstellingen uiteindelijk in een hogere totaliteit worden verzoend. De spanning kan productief zijn zonder ooit definitief te verdwijnen. Juist de onophefbaarheid van sommige grenzen – geboorte, contingentie, lichamelijkheid, de ander en de dood – verhindert een triumfalistische synthese. Dat punt is intellectueel-biografisch belangrijk. De jonge Beerling werd sterk aangetrokken door antithesen en existentieel geladen tegenstellingen, maar zijn latere werk ontwikkelt een meer sobere ‘dialectiek zonder eindgarantie’: de mens moet zich oriënteren terwijl de uiteindelijke zin van het geheel niet theoretisch beschikbaar is.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Voor de vroege voorkeur voor antithetische en existentiefilosofische problematiek vgl. Beerlings <em>Antithesen</em> (1935) en <em>Moderne doodsproblematiek</em> (1945). Zijn latere terugblik op zijn Heidegger-receptie is aanzienlijk gereserveerder en onderstreept de ontwikkeling naar een minder doctrinaire existentie-filosofie.</aside>
+<p>Het grensbegrip functioneert daarom tegelijk descriptief en normatief. Descriptief zegt het dat de mens altijd vanuit een situatie leeft die hij niet zelf heeft voortgebracht. Normatief zegt het dat een goede verhouding tot die situatie noch capitulatie noch almachtsfantasie is. De mens moet weerstand kunnen erkennen en toch mogelijkheden ontsluiten. Dit dubbele criterium maakt van transcendentie een maatstaf voor vrijheid. Vrijheid is niet ‘doen wat men wil’, maar een reflexieve verhouding tot wat gegeven is: men kan redenen wegen, afstand nemen van onmiddellijke impulsen, alternatieven voorstellen en zich aan normen binden die niet samenvallen met feitelijk gedrag. In die zin is transcendentie de antropologische voorwaarde voor verantwoordelijkheid.</p>
+
+<p>Dat helpt ook Beerlings religiekritiek te begrijpen. Religie kan de menselijke grensverhouding verdiepen doordat zij eindigheid, afhankelijkheid en niet-beschikbaarheid symboliseert; zij kan diezelfde verhouding echter corrumperen wanneer een kerk, dogma of politieke theologie beweert het transcendente definitief te bezitten. Het religieuze is bij Beerling dus nooit simpelweg het tegendeel van immanentie. Religieuze voorstellingen zijn zelf historische en sociale verschijnselen, en daarmee immanent. Hun mogelijke transcendente betekenis ligt juist in het vermogen het eindige niet met het absolute te laten samenvallen. Dit verklaart waarom een ongelovige Beerling religie filosofisch relevant kan blijven vinden: de waarheidsvraag naar God en de antropologische functie van transcendentie vallen niet samen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">Van metafysische polariteit naar sceptische transcendentie: Beerlings ontwikkeling</h2>
+<p>Voor een intellectuele biografie is het noodzakelijk Beerlings grensdenken diachroon te lezen. De vroege werken ontstaan in de context van levensfilosofie en existentie-filosofie. <em>Antithesen</em> (1935) introduceerde vroeg in Nederland thema’s uit de Duitse existentiefilosofie; <em>Crisis van den mensch</em> (1938) verbond de crisisdiagnose van de moderne cultuur met de vraag naar de mens; <em>Moderne doodsproblematiek</em> (1945) vergeleek <span class="naam">Simmel</span>, Heidegger en Jaspers vanuit de grens van de dood.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> In dit vroege register is de taal van God, eeuwigheid en absolute zin nog zonder veel ironische distantie aanwezig.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Over Beerlings vroege rol in de Nederlandse receptie van existentie-filosofie zie onder meer de terugblik in DBNL, ‘Fenomenologie en existentiefilosofie in Nederland’, en Beerlings eigen retrospectieve ‘Vestdijk over Heidegger en Beerling’ (1976).</aside>
+<p>In het werk van de jaren zestig verschuift het accent. Het artikel ‘Vervreemding’ (1961) beschrijft de <em>condition humaine</em> als spanning tussen feitelijkheid en ontwerp. Vervreemding is niet een accidentele sociale storing, maar een structuur waarin de mens discrepantie ervaart en juist daardoor naar vervulling vraagt.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> Deze formulering kan worden gelezen als een secularisering van het vroegere grensmotief: niet de metafysische topografie staat voorop, maar de constitutieve niet-samenvalling van mens en wereld.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> R.F. Beerling, ‘Vervreemding’, <em>De Gids</em> 124 (1961), vooral pp. 3–5 van de DBNL-weergave. Beerling noemt vervreemding ‘specifiek voor het mens-zijn’ en verbindt haar met de spanning van feitelijkheid en ontwerp.</aside>
+<p>Nog duidelijker wordt die verschuiving in ‘Leven alsof God bestond’ (1972). Beerling zegt daar dat God in zijn persoonlijke, existentiële leven ‘helemaal niets’ heeft betekend. Hij ontkent niet dat de godsvraag intellectueel belangrijk is; hij ontkent dat hij zich door God geleid of aangesproken heeft geweten. Tegelijk omschrijft hij het religieuze leven als opgenomen worden in een verband dat de mens niet zelf sticht.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a> De spanning is veelzeggend. Beerling kan het fenomenologische en antropologische gewicht van religieuze transcendentie erkennen zonder haar existentiële waarheid voor zichzelf te beamen.</p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> R.F. Beerling, ‘Leven alsof God bestond’, <em>De Gids</em> 135 (1972), 490–491. De tekst is digitaal beschikbaar via DBNL.</aside>
+<p>Zijn <em>Profession de non-foi</em> (1978) radicaliseert dit. Zonder aan God te geloven, schrijft Beerling, heeft hij ‘wel wat met hem te stellen’. Voor de ongelovige bestaat God voor zover mensen in dat bestaan geloven; geloof verandert niet de natuurwetten of historische feiten, maar de ‘signatuur’ waaronder de werkelijkheid wordt verstaan.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a> Dit late perspectief nodigt uit Beerlings transcendentiebegrip niet ontologisch te overbelasten. De centrale continuïteit is eerder de vraag hoe de mens zijn facticiteit onder een niet-factische horizon plaatst. Religie is één antwoord op die vraag, maar niet het enige.</p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> R.F. Beerling, ‘Profession de non-foi’, <em>De Gids</em> 141 (1978), 573 e.v.; later verwant verwerkt in <em>Niet te geloven. Wijsgerig schaatsen op godgeleerd ijs</em> (Deventer: Van Loghum Slaterus, 1979).</aside>
+<p>Juist hier blijkt de betekenis van de polariteit immanentie–transcendentie voor Beerlings gehele oeuvre. Zij is geen verborgen geloofsbelijdenis die onder zijn scepticisme moet worden teruggevonden. Zij is een analytisch schema waarmee hij laat zien dat menselijke betekenisproductie steeds meer vraagt dan registratie van feiten. De ongelovige filosoof kan transcendentie nodig hebben als categorie voor vrijheid, normativiteit, verbeelding en zelfkritiek. In die zin wordt Beerlings late scepticisme niet de vernietiging van transcendentie, maar haar ont-dogmatisering.</p>
+
+<h3>Continuïteit: de mens als niet-samenvallend wezen</h3>
+<p>Wanneer de verschillende perioden van Beerlings oeuvre naast elkaar worden gelegd, blijkt dat niet zozeer één antwoord als wel één probleem constant blijft: de mens valt niet samen met zijn feitelijkheid. In de vroege doodsfilosofie blijkt dit uit het vermogen op het eigen einde vooruit te lopen; in de antropologie uit de afstand tot de eigen positie; in de sociologie uit de discrepantie tussen persoon en rol; in de ideologiekritiek uit het vermogen een dominante voorstelling als voorstelling te doorzien; in de geschiedfilosofie uit het onderscheid tussen het gebeuren en de betekenis die eraan wordt gegeven. De vormen veranderen, maar de grammatica blijft dezelfde: mens-zijn veronderstelt een ‘meer’ dan onmiddellijk aanwezig is.</p>
+
+<p>Deze continuïteit maakt het mogelijk Beerlings latere ongeloof niet als breuk met zijn hele vroege denken te beschrijven. Wat verdwijnt, is de vanzelfsprekendheid waarmee transcendente symbolen metafysisch kunnen worden gelezen; wat blijft, is de vraag waardoor de mens aan het gegevene niet genoeg heeft. Zijn uitspraak dat hij kan leven ‘alsof God bestond’ is in dit licht geen terugkeer naar orthodoxie, maar een gedachte-experiment over de signatuur van de werkelijkheid: wat verandert er in ons verstaan van mens, verantwoordelijkheid en hoop wanneer de ultieme horizon als goddelijk dan wel niet-goddelijk wordt geïnterpreteerd?<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> R.F. Beerling, ‘Leven alsof God bestond’, <em>De Gids</em> 135 (1972); vgl. idem, ‘Profession de non-foi’, <em>De Gids</em> 141 (1978). In beide teksten onderscheidt Beerling persoonlijke geloofsbetrokkenheid van de filosofische betekenis van het godsprobleem.</aside>
+<h3>Discontinuïteit: van metafysische taal naar reflexieve reserve</h3>
+<p>Toch zou een loutere continuïteitslezing de ontwikkeling afvlakken. In de vroege teksten functioneert de tegenstelling God–Niets soms nog als een metafysisch decor waarbinnen het menselijk drama wordt gesitueerd. In de latere teksten wordt juist de status van zulke woorden problematisch. Beerling wil niet doen alsof ‘God’ een object is waarover de filosoof op dezelfde wijze kennis kan verzamelen als over een sociaal verschijnsel. Ook weigert hij de stap van menselijke behoefte naar ontologische vervulling: dat mensen naar zin, geborgenheid of oneindigheid verlangen, bewijst niet dat een transcendente werkelijkheid aan dat verlangen beantwoordt. De antropologische diagnose moet daarom onderscheiden blijven van metafysische bevestiging.</p>
+
+<p>Deze reserve brengt Beerling dichter bij Jaspers dan bij Pannenberg. Zij sluit echter een besliste secularistische reductie eveneens uit. De atheïst kan niet eenvoudig zeggen dat de religieuze taal betekenisloos is zodra haar referent niet empirisch aantoonbaar blijkt. Godsgeloof verandert volgens Beerling de horizon waarin de gelovige zichzelf en de werkelijkheid begrijpt; daarom is het ook voor de niet-gelovige een filosofisch relevante mogelijkheid van zelfinterpretatie. Het late denken bevindt zich zo in een merkwaardige tussenpositie: existentieel niet-theïstisch, epistemisch sceptisch, maar hermeneutisch open voor de transcenderende functie van religieuze taal. Precies deze combinatie maakt Beerling moeilijk in een conventioneel schema van geloof versus ongeloof onder te brengen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">Karl Jaspers: grenssituatie, Existenz en chiffre</h2>
+<p>Van alle vergelijkingsfiguren staat Jaspers het dichtst bij Beerlings vocabulaire van grens en overschrijding. Reeds in <em>Psychologie der Weltanschauungen</em> (1919) analyseert Jaspers hoe wereldbeelden tot vaste ‘behuizingen’ kunnen worden. In <em>Philosophie</em> (1932) krijgt de grens een existentieel-systematische betekenis. De mens kan objecten kennen en situaties beheersen, maar stuit op grenssituaties – dood, lijden, strijd, schuld en toeval – die niet als technisch probleem kunnen worden opgelost. Men kan er slechts existentieel in gaan staan. In die confrontatie breekt de vanzelfsprekendheid van de objectieve wereldoriëntatie open en wordt de vraag naar Existenz gesteld.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Jaspers, <em>Philosophie</em>, dl. II; vgl. Thornhill, ‘Karl Jaspers’, waar grenssituaties worden beschreven als ervaringen waarin de vernauwing van bestaande vormen van bewustzijn zichtbaar wordt.</aside>
+<p>Transcendentie is bij Jaspers vervolgens niet een object achter de wereld. Iedere poging haar als een zijnde te kennen maakt haar tot immanent object en mist daarom haar karakter. De wereld kan echter ‘chiffre’ worden: een taal waarin Transcendentie zonder objectivering present kan zijn. Natuur, kunst, historische gebeurtenissen en religieuze symbolen kunnen zulke chiffren zijn. Zij leveren geen bewijzen; zij krijgen betekenis in de existentiële toe-eigening.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> Deze apofatische reserve is voor het immanentieprobleem cruciaal: het immanente wordt niet opgeheven, maar kan drager van een verwijzing worden die niet in immanente kennis opgaat.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Karl Jaspers, <em>Chiffren der Transzendenz</em> (München: Piper, 1970; latere drukken). Zie ook <em>Von der Wahrheit</em> (München: Piper, 1947).</aside>
+<p>Het verschil met Beerling is subtiel. Beerling kan, vooral in zijn vroege grensessay, metafysischer formuleren: menselijk leven voltrekt zich tussen God en Niets, met een ‘achterstand op God’. Jaspers zou dergelijke taal slechts als chiffre willen aanvaarden en wantrouwt positieve categorieën die van de immanentie op God worden overgedragen. Schüßler benadrukt dat Jaspers de klassieke analogia entis afwijst: uitspraken over goddelijke persoonlijkheid, wijsheid of goedheid geven volgens hem geen kennis van Transcendentie, omdat hun categorieën uit de wereld stammen.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a> Beerling is minder systematisch apofatisch, maar zijn latere scepticisme beweegt wel in dezelfde richting: godstaal onthult eerder de menselijke wijze van wereldduiding dan een objectief kenbare bovenzinnelijke entiteit.</p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Werner Schüßler, ‘Chiffer, Symbol und Analogia Entis. Karl Jaspers und Paul Tillich im Vergleich’, oorspronkelijk in <em>Jahrbuch der Österreichischen Karl Jaspers Gesellschaft</em> 20 (2007).</aside>
+<p>Een tweede verschil betreft vrijheid. Bij Jaspers is transcenderen nauw verbonden met het worden van Existenz in communicatie. De mens wordt niet authentiek door zich solistisch boven de wereld te verheffen, maar door grenssituaties en communicatie waarin vaste zelfbeelden worden doorbroken. Beerling deelt de anti-solipsistische strekking, maar voegt een explicieter sociologisch register toe: instituties en ideologieën zijn tegelijk noodzakelijke vormen en potentiële verabsoluteringen. Zijn ‘begrensde ontgrenzer’ is daardoor niet alleen existentieel maar ook cultuur- en maatschappijkritisch.</p>
+
+<h3>Grenssituaties en de onmogelijkheid van een objectieve uitweg</h3>
+<p>Jaspers’ grenssituaties zijn voor de vergelijking vooral belangrijk omdat zij niet moeten worden verward met problemen die technisch oplosbaar zijn. Een probleem kan verdwijnen wanneer meer informatie beschikbaar komt; een grenssituatie behoort tot de structuur van het bestaan. Dat ik moet sterven, dat handelen schuld kan voortbrengen, dat toeval mijn leven mede vormt en dat strijd niet volledig uit menselijke verhoudingen verdwijnt, zijn geen tekorten in onze kennis. Zij confronteren de mens met de eindigheid van iedere objectieve wereldoriëntatie. De existentiële ‘sprong’ die Jaspers hierbij beschrijft, is daarom geen ontsnapping naar een tweede empirische wereld, maar een verandering in zelfverhouding: ik word mijzelf waar ik ophoud mijn bestaan als volledig beheersbaar object te behandelen.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Karl Jaspers, <em>Philosophie</em>, 3 dln. (Berlin: Springer, 1932), in het bijzonder dl. II, <em>Existenzerhellung</em>, over Grenzsituationen.</aside>
+<p>Beerling neemt deze ernst van de grens over, maar democratiseert haar als het ware. Zijn grensbegrip beperkt zich niet tot uitzonderlijke crisismomenten. Ook kennis, sociale binding, geschiedenis en normatieve kritiek zijn grensverhoudingen. Daardoor krijgt transcendentie bij hem een grotere continuïteit met het alledaagse leven. Men hoeft niet eerst in dood, schuld of wanhoop terecht te komen om te transcenderen; iedere reflexieve afstandname bevat al een minimale overschrijding. Tegelijk blijven de extreme grenssituaties een toetssteen, omdat zij zichtbaar maken dat niet elke grens door meer macht of techniek verdwijnt.</p>
+
+<h3>Chiffre, symboliek en filosofische bescheidenheid</h3>
+<p>Het begrip <em>Chiffre</em> biedt vervolgens een model voor spreken over transcendentie zonder haar tot object te maken. Een chiffre is geen empirisch teken waarvan één vaststaande zaak de betekenis uitput. Wereldlijke gestalten kunnen voor Existenz een verwijzende diepte krijgen, maar de Transcendentie kan niet uit de chiffre worden gededuceerd. Dezelfde wereld blijft voor een andere lezer stom. Jaspers wil daarmee zowel positivistische reductie als dogmatische metafysica vermijden. Hier ontstaat een spanning: als elke positieve bepaling van God ‘verwereldlijking’ is, hoe kan dan nog zinvol van Transcendentie worden gesproken?<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a> Juist deze spanning is voor Beerling productief. Ook hij heeft behoefte aan taal die de grens articuleert zonder haar op te heffen. Zijn termen ‘God’, ‘Niets’, ‘oneindigheid’ en ‘hoogste Zijn’ kunnen in de latere ontwikkeling steeds minder als theoretische beschrijvingen worden gelezen en steeds meer als grensmarkeringen van menselijke zelfinterpretatie. Toch blijft Beerling aardser dan Jaspers: zijn aandacht voor sociale dwang, ideologie en historische veranderbaarheid verhindert dat transcendentie uitsluitend in de solitaire existentiële beslissing wordt gelokaliseerd. De grens is niet alleen metafysisch of existentieel, maar ook institutioneel.</p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Vgl. Karl Jaspers, <em>Der philosophische Glaube angesichts der Offenbarung</em> (München: Piper, 1962), en <em>Chiffren der Transzendenz</em> (München: Piper, 1970).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Wolfhart Pannenberg: van wereldopenheid naar Godsopenheid</h2>
+<p>Pannenberg biedt een contrasterende mogelijkheid om de antropologische transcendentie theologisch te interpreteren. In <em>Was ist der Mensch?</em> en vooral in <em>Anthropologie in theologischer Perspektive</em> (1983) zoekt hij aansluiting bij biologische, psychologische, sociologische en wijsgerig-antropologische kennis. De theologie begint hier niet met een geïsoleerd dogma over een bovennatuurlijke ziel, maar met de menselijke wereldopenheid. De mens is niet vastgelegd op een soortspecifieke Umwelt; hij kan afstand nemen, leren, symboliseren, instituties vormen en zichzelf als geheel problematiseren.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a> Pannenberg neemt daarbij veel over van <span class="naam">Max Scheler</span> en Helmuth Plessner. De mens heft zijn centrum niet alleen in zichzelf maar tegelijk buiten zichzelf. Deze excentrische structuur maakt zelfreflexie en objectivering mogelijk. Pannenberg trekt daaruit echter een stap die Plessner zelf veel voorzichtiger formuleert: wereldopenheid is ten diepste Godsopenheid. Geen eindig object kan de onbegrensde oriëntatie van de mens definitief vervullen. Religie is daarom niet een toevallige culturele toevoeging, maar antwoord op de structuur van menselijke zelftranscendentie.</p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Wolfhart Pannenberg, <em>Anthropologie in theologischer Perspektive</em> (Göttingen: Vandenhoeck &amp; Ruprecht, 1983); Engelse vertaling <em>Anthropology in Theological Perspective</em> (Philadelphia: Westminster Press, 1985).</aside>
+<p>De parallel met Beerling is evident. Beiden beginnen bij menselijke onafheid, afstandelijkheid en oriëntatiebehoefte. Beiden weigeren de mens te reduceren tot zijn biologische of sociale bepaaldheid. En beiden verstaan vrijheid als een vorm van zelftranscendentie. Maar Pannenberg theologiseert de structuur sterker. Waar Beerling kan volstaan met de constatering dat mensen het eindige onder het perspectief van afwezigheid en mogelijkheid plaatsen, stelt Pannenberg dat de openheid naar onbeperkte zin objectief correspondeert met God. Voor hem wordt de antropologische vraag uiteindelijk eschatologisch: de menselijke identiteit vindt haar voltooiing niet in zelfproductie, maar in de geschiedenis die door Gods toekomst wordt voltooid. Ook het begrip vertrouwen markeert dit verschil. Pannenberg verbindt persoonlijke identiteit met een grondvertrouwen dat de draagkracht van menselijke autoriteiten overschrijdt. De relatie tot God geeft een onbegrensde geborgenheid die sociale erkenning niet kan garanderen. Zijn gedachte kan als volgt worden samengevat: de transcendentie van het zelf - boven zijn sociale situaties-correspondeert met de godsbetrekking van het grondvertrouwen. Bij Beerling is het wantrouwen tegen eindige behuizingen vergelijkbaar, maar hij weigert later de stap van ‘onbegrensde behoefte’ naar ‘werkelijk bestaand onbeperkt object’ als vanzelfsprekend te beschouwen. Dit verschil maakt de vergelijking intellectueel vruchtbaar: Pannenberg levert de theologische maximalisering van een antropologische structuur die Beerling uiteindelijk sceptisch open laat.</p>
+
+<h3>Plessner als scharnier tussen antropologie en theologie</h3>
+<p>De vergelijking met Pannenberg wordt het helderst wanneer Plessner als gemeenschappelijke schakel wordt genomen. Excentrische positionaliteit betekent dat de mens lichamelijk in een centrum leeft en tegelijk buiten dat centrum kan staan: hij is lichaam, heeft een lichaam en kan zich tot beide verhouden. Voor Beerling levert dit een antropologische structuur op die de polariteit van immanentie en transcendentie zonder onmiddellijke theologische conclusie beschrijfbaar maakt. Pannenberg leest dezelfde structuur sterker teleologisch. Wereldopenheid is volgens hem niet slechts onbepaaldheid, maar een openheid die uiteindelijk op de totaliteit van werkelijkheid is gericht. Omdat geen eindig object die gerichtheid kan vervullen, krijgt zij een impliciete verhouding tot God.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Wolfhart Pannenberg, <em>Anthropologie in theologischer Perspektive</em> (Göttingen: Vandenhoeck &amp; Ruprecht, 1983), vooral de hoofdstukken over Weltoffenheit, identiteit en religie; Helmuth Plessner, <em>Die Stufen des Organischen und der Mensch</em> (Berlin/Leipzig: de Gruyter, 1928).</aside>
+<p>Hier wordt een fundamenteel verschil zichtbaar in de inferentiestap. Beerling kan uit menselijke zelftranscendentie afleiden dat geen eindig kader de mens volledig definieert; hij hoeft daaruit niet af te leiden dat het object van deze openheid God is. Pannenberg meent dat de onbegrensde gerichtheid van het menselijk verlangen en vertrouwen juist een theologische interpretatie verlangt. De godsdienst is niet alleen een cultureel antwoord op oriëntatiebehoefte, maar onthult de bestemming van die behoefte. Waar Beerling het antropologische probleem openhoudt, sluit Pannenberg het in een theologische horizon in – zij het niet door een extern bovennatuurlijk gegeven, maar door een interpretatie van dezelfde menselijke natuur.</p>
+
+<h3>Identiteit, grondvertrouwen en het ‘buiten zichzelf zijn’</h3>
+<p>Pannenbergs analyse van identiteit verdiept dit verschil. De persoon bezit identiteit niet als een kant-en-klaar innerlijk eigendom. Identiteit ontstaat in tijd, erkenning en verwachting; zij is afhankelijk van anderen en tegelijk gericht op een heelheid die pas aan het einde van de levensgeschiedenis volledig denkbaar wordt. Daarom krijgt grondvertrouwen een transcenderende structuur: wie vertrouwt, steunt op iets dat niet volledig in eigen macht ligt. Religie radicaliseert dit tot vertrouwen op God als onbeperkte grond van geborgenheid. De formule dat ‘de transcendentie van het zelf-zijn over zijn sociale situaties’ correspondeert met de godsbetrekking van het grondvertrouwen vat dit kernachtig samen.</p>
+
+<p>Beerling deelt de gedachte dat identiteit niet in sociale feitelijkheid opgaat. Juist zijn kritiek op rollen, instituties en ideologische totalisering veronderstelt dat de persoon meer is dan de som van maatschappelijke classificaties. Maar hij zou terughoudender zijn om dat ‘meer’ direct aan een goddelijke garantie te koppelen. Dat verschil maakt Pannenberg voor een Beerling-biografie bijzonder vruchtbaar: hij laat zien welke theologische gevolgtrekking uit een Plessneriaanse antropologie mogelijk is, en daardoor ook precies waar Beerling die stap niet of niet meer zet. De vergelijking verheldert dus niet alleen overeenkomst, maar de betekenis van Beerlings reserve.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">Abraham Joshua Heschel: transcendentie als aangesproken worden</h2>
+<p>Heschel verplaatst het zwaartepunt nogmaals. Waar een moderne filosofie vaak begint bij het subject dat betekenis verleent, begint Heschel bij verwondering en respons. In <em>Man Is Not Alone</em> (1951) en <em>God in Search of Man</em> (1955) is ‘radical amazement’ geen emotionele versiering van de kennis, maar een fundamentele houding waarin de vanzelfsprekendheid van de wereld doorbroken wordt. De religieuze mens ervaart werkelijkheid niet als volledig beschikbaar object. Het verhevene, het mysterie en de heerlijkheid verwijzen naar een meer dat niet door het subject is geproduceerd.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Abraham Joshua Heschel, <em>Man Is Not Alone: A Philosophy of Religion</em> (New York: Farrar, Straus and Young, 1951); <em>God in Search of Man: A Philosophy of Judaism</em> (New York: Farrar, Straus and Cudahy, 1955).</aside>
+<p>Heschels structuur is als volgt weer te geven: de mens is deel van de wereld en gaat haar tegelijk te boven; hij is ‘zin’, maar niet zijn eigen zin. Religieuze ervaring is niet primair het succes van een menselijke klim naar boven, maar een situatie waarin de mens ontdekt dat hij gezien, gevraagd en betrokken wordt. God is daarom niet eenvoudig object van menselijke kennis; in Heschels omkering is de mens het object van Gods kennen en zoeken. Transcendentie betekent hier asymmetrie: de mens kan zich niet als soevereine producent meester maken van de bron die hem aanspreekt.</p>
+
+<p>Daarom speelt ‘gebeurtenis’ bij Heschel een grotere rol dan proces. Processen kunnen we in wetmatigheden opnemen en in zekere mate voorspellen. Een ‘gebeurtenis’ kan daarentegen een nieuwheid bevatten die de continuïteit doorbreekt. Openbaring, profetie en de geschiedenis van Israël worden in dit register verstaan. Het is betekenisvol dat Heschel ook vrijheid als act en gebeurtenis beschrijft. Zelftranscendentie is geen abstracte eigenschap, maar gebeurt wanneer de mens anders antwoordt dan zijn driften, rollen of berekeningen zouden doen verwachten.</p>
+
+<p>De overeenkomst met Beerling ligt in het verzet tegen gesloten immanentie. Zowel de ‘begrensde ontgrenzer’ als Heschels antwoordende mens is meer dan een bundel causale processen. Maar Heschel legt sterker dan Beerling de nadruk op heteronomie in positieve zin: transcendentie is uiteindelijk niet alleen het menselijke vermogen grenzen te overschrijden, maar het voorafgaande appèl dat overschrijding mogelijk en noodzakelijk maakt. Ook ethisch is dit relevant. De mens zoekt volgens Heschel niet slechts zijn oorsprong maar zijn bestemming; mens-zijn wordt afgemeten aan wat men met zijn natuur doet. Waar Beerling de grens ziet als prikkel tot vrijheid, ziet Heschel haar als plaats van verantwoordelijkheid voor Gods droom van gerechtigheid en verzoening.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Abraham Joshua Heschel, <em>Who Is Man?</em> (Stanford: Stanford University Press, 1965).</aside>
+<h3>Verwondering is geen subjectieve projectie</h3>
+<p>Heschels betekenis ligt mede in zijn verzet tegen een model waarin religie begint bij een autonoom subject dat vervolgens betekenis op de wereld projecteert. <em>Radical amazement</em> is voor hem een antwoord op een voorafgaande werkelijkheid. Het wonderlijke is niet dat de mens een gevoel van verheffing produceert, maar dat de wereld hem als niet-vanzelfsprekend treft. In die zin bewaart Heschel een sterke asymmetrie: het mysterie is geen product van de vraag, maar datgene waardoor de vraag mogelijk wordt. De mens staat niet als soevereine zingever tegenover een neutraal universum; hij ontdekt zichzelf als aangesprokene.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Abraham Joshua Heschel, <em>Man Is Not Alone: A Philosophy of Religion</em> (New York: Farrar, Straus and Young, 1951); idem, <em>God in Search of Man: A Philosophy of Judaism</em> (New York: Farrar, Straus and Cudahy, 1955).</aside>
+<p>Voor Beerling is dit zowel verwant als te sterk. Verwant is de kritiek op een mens die zichzelf tot maat van alle dingen maakt. Ook bij Beerling is de grens ervaring van weerstand: het andere stelt grenzen aan mijn beschikking. Te sterk is Heschels zekerheid dat deze aanspraak als goddelijke aanwezigheid mag worden geïnterpreteerd. Beerlings latere ongeloof dwingt hem onderscheid te maken tussen de fenomenologische structuur van ontzag en de theologische duiding ervan. Men kan diep worden getroffen door schoonheid, dood, liefde of onrecht zonder dat de ontologische status van die ervaring daarmee beslist is. De ervaring opent een vraag; zij levert niet vanzelf het antwoord.</p>
+
+<h3>Tijd, gebeurtenis en verantwoordelijkheid</h3>
+<p>Heschel verschuift transcendentie bovendien van ruimte naar tijd. De bijbelse religie is niet allereerst gericht op heilige plaatsen maar op heilige momenten en gebeurtenissen. Openbaring is geen tijdloze idee die boven de geschiedenis zweeft; zij gebeurt in geschiedenis. Daardoor wordt immanentie niet gedevalueerd. Het transcendente meldt zich juist in het concrete, eenmalige gebeuren dat niet volledig in een algemeen proces opgaat. Deze nadruk op gebeurtenis biedt een interessante parallel met Beerlings geschiedfilosofie, waarin historische feiten pas menselijke betekenis krijgen binnen een interpretatief zinverband dat nooit uit causaliteit alleen kan worden afgeleid.</p>
+
+<p>Ook ethisch verschilt Heschel van een verticale vlucht uit de wereld. De religieuze mens moet Gods zorg om de mens in handelen beantwoorden. Transcendentie wordt daarmee praxis: gerechtigheid, eerbied en medemenselijkheid zijn vormen waarin het ‘meer dan gegevene’ immanent gestalte krijgt. Dit sluit aan bij Beerlings gedachte dat normen als gerechtigheid en vrijheid sociale ordeningen kunnen transcenderen zonder buiten de samenleving te gaan staan. Het verschil blijft dat Heschel deze normatieve overschrijding theologisch fundeert, terwijl Beerling haar later eerder als constitutief voor menselijke zelfinterpretatie behandelt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">Helmuth Plessner: excentrische positionaliteit als antropologische matrix</h2>
+<p>De meest directe filosofisch-antropologische achtergrond van Beerlings grensdenken is Helmuth Plessner. In <em>Die Stufen des Organischen und der Mensch</em> (1928) wordt de mens niet gedefinieerd door één bijzondere substantie of faculteit, maar door een specifieke positionaliteit. Een levend lichaam heeft een grens die het organisme tegelijk van zijn omgeving onderscheidt en ermee verbindt. Bij de mens wordt deze positionaliteit excentrisch: hij leeft vanuit zijn centrum en kan zich tegelijk buiten dat centrum plaatsen. Hij is lichaam en heeft een lichaam; hij neemt een standpunt in en kan dat standpunt weer tot object maken.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a></p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Helmuth Plessner, <em>Die Stufen des Organischen und der Mensch. Einleitung in die philosophische Anthropologie</em> (Berlin/Leipzig: de Gruyter, 1928). Voor recente toelichting zie Francesco Michelini, ‘Neither vitalist nor mechanist…’, <em>History and Philosophy of the Life Sciences</em> 43 (2021).</aside>
+<p>Deze structuur verklaart veel van Beerlings terminologie. Een excentrisch wezen is per definitie nooit geheel bij zichzelf. Het moet een verhouding tot zichzelf tot stand brengen en kan die verhouding ook verliezen. Het heeft daarom cultuur, rollen, taal en instituties nodig. Tegelijk kan geen enkele culturele vorm de excentriciteit definitief sluiten. Plessners bekende antropologische wetten – natuurlijke kunstmatigheid, bemiddelde onmiddellijkheid en de utopische standplaats – beschrijven precies deze constitutieve spanning. Vooral de ‘utopische standplaats’ is relevant: de mens zoekt een definitieve grond en weet tegelijk dat geen empirische plaats die grond volledig verschaft.</p>
+
+<p>Beerling maakt van deze formele excentriciteit een meer normatief grensbegrip. Bij hem wordt expliciet gesproken over het ontlopen en overlopen van grenzen, over vrijheid, verantwoordelijkheid en mythische verabsolutering. Daarin ligt zijn eigen accent. Plessner levert de antropologische grammatica; Beerling gebruikt die grammatica voor een kritiek van ideologie, historicisme, scientisme en religieuze of humanistische zelfvergoddelijking. Dit verklaart ook waarom Beerlings transcendentie niet hoeft te verdwijnen wanneer zijn geloofsscepsis toeneemt. Excentrische positionaliteit blijft functioneren als een immanente grond voor zelfoverschrijding.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">Vier andere modellen van transcendentie</h2>
+<h3>Heidegger: transcendentie als zijn-in-de-wereld</h3>
+<p>Heidegger ondergraaft de voorstelling dat transcendentie een beweging van een binnenwerelds subject naar een bovenzinnelijke sfeer is. In <em>Sein und Zeit</em> en <em>Vom Wesen des Grundes</em> wordt transcendentie verbonden met Daseins wereldontsluiting. Dasein is niet eerst opgesloten in innerlijkheid om vervolgens contact met buiten te zoeken; het is van meet af aan ‘buiten’, betrokken op dingen, anderen, taken en mogelijkheden. In die zin is zijn-in-de-wereld zelf transcenderend. De wereld is niet het object waarheen een subject springt, maar de horizon waarin zijnden betekenisvol kunnen verschijnen.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Martin Heidegger, <em>Sein und Zeit</em> (Tübingen: Niemeyer, 1927); idem, <em>Vom Wesen des Grundes (</em>1929), in <em>Wegmarken</em>. Voor de plaats van transcendentie in Heideggers fenomenologie zie ook de Stanford Encyclopedia of Philosophy (SEP), lemma ‘Martin Heidegger’.</aside>
+<p>Beerlings vroege Heidegger-receptie verklaart waarom zijn grensdenken zo existentieel klinkt. Toch is er verschil. Heidegger wil de metafysische tegenstelling immanent–transcendent juist achter zich laten en de vraag naar zijn openen; Beerling blijft polariteiten als eindigheid–oneindigheid, God–Niets en feit–norm productief gebruiken. Bovendien geeft Beerling aan de sociale en morele consequenties van grensoverschrijding meer expliciete aandacht. Zijn latere distantie tot Heidegger betekent daarom geen afscheid van de problematiek van transcendentie, maar een verschuiving van ontologie naar antropologie, sociologie en sceptische levensfilosofie.</p>
+
+<h3>Tillich: symbool, oneindige gerichtheid en het gevaar van afgoderij</h3>
+<p>Paul Tillich biedt een model dat tussen Jaspers’ apofatische terughoudendheid en Pannenbergs theologische affirmatie in ligt. Religie is bij Tillich de toestand van ‘ultimate concern’: de mens is uiteindelijk betrokken op iets dat onvoorwaardelijke aanspraak maakt. Het goddelijke is niet één hoogste object naast andere objecten, maar de grond of macht van het zijn. Daardoor kan taal over God slechts symbolisch zijn. Een authentiek religieus symbool verwijst niet alleen naar het onvoorwaardelijke maar participeert, volgens Tillich, in datgene waarnaar het verwijst.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Paul Tillich, <em>Dynamics of Faith</em> (New York: Harper &amp; Brothers, 1957); idem, <em>Systematic Theology</em>, 3 dln. (Chicago: University of Chicago Press, 1951–1963).</aside>
+<p>Dit model vertoont een opmerkelijke affiniteit met Beerlings waarschuwing tegen verabsolutering van het eindige. Wanneer natie, staat, wetenschap of succes de plaats van het ultieme innemen, ontstaat bij Tillich afgoderij; bij Beerling worden eindige waarden tot mythen en behuizingen. Beiden zien dus niet transcendentie zelf maar misplaatste transcendentie als gevaar: het eindige presenteert zich als oneindig. Het verschil is dat Tillich een positieve ontologische symboliek van de ‘grond van het zijn’ verdedigt, terwijl Beerling in zijn latere fase veel sceptischer is over de cognitieve status van zulke taal.</p>
+
+<h3>Levinas: de Ander als breuk in de totaliteit</h3>
+<p>Levinas geeft transcendentie een radicale ethische wending. In <em>Totalité et Infini</em> (1961) is de ware exterioriteit niet een bovennatuurlijke regio, maar de Ander die niet in mijn categorieën opgaat. Het gelaat van de ander doorbreekt de totaliteit van mijn representaties en stelt mij verantwoordelijk vóórdat ik een wederkerig contract sluit. Transcendentie is hier dus geen uitbreiding van mijn macht, maar de ervaring dat mijn macht begrensd wordt door iemand die ik niet tot hetzelfde mag reduceren.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Emmanuel Levinas, <em>Totalité et Infini. Essai sur l’extériorité</em> (Den Haag: Martinus Nijhoff, 1961). Zie voor transcendentie als exterioriteit en verantwoordelijkheid het SEP-lemma ‘Emmanuel Levinas’.</aside>
+<p>Beerlings grensconcept kan door Levinas worden aangescherpt. Bij Beerling dreigt transcendentie soms nog als beweging van het subject te worden gedacht: de mens overschrijdt. Levinas vraagt wie of wat die beweging onderbreekt en oriënteert. Niet alle overschrijding is vrijheid; sommige grenzen zijn ethische verboden. Het gelaat is geen obstakel dat moet worden overwonnen, maar een grens die juist als grens moet worden geëerbiedigd. Dit corrigeert een Prometheïsche lezing van ontgrenzing en sluit tegelijk aan bij Beerlings eigen kritiek op ‘overlopen’ en willekeur.</p>
+
+<h3>Bloch: immanente transcendentie en het ‘nog-niet’</h3>
+<p>Ernst Bloch laat zien dat transcendentie niet noodzakelijk een transcendente entiteit veronderstelt. Zijn filosofie van hoop zoekt in natuur, cultuur en geschiedenis naar het ‘nog-niet’ dat in het bestaande als reële mogelijkheid aanwezig is. De wereld is onvoltooid; subject en werkelijkheid vallen nog niet samen met wat zij kunnen worden. Blochs formule ‘S is nog niet P’ maakt deze niet-identiteit tot ontologisch principe. Utopie is dan geen vlucht uit de werkelijkheid, maar anticipatie van mogelijkheden die de huidige werkelijkheid overschrijden.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Ernst Bloch, <em>Das Prinzip Hoffnung</em>, 3 dln. (Frankfurt am Main: Suhrkamp, 1959); vgl. Ivan Boldyrev, ‘Ernst Bloch’, Stanford Encyclopedia of Philosophy.</aside>
+<p>Hier ligt een onverwacht sterke verwantschap met Beerlings beschrijving van de mens als wezen dat het bestaande onder het perspectief van het afwezige en ontbrekende houdt. Ook bij Beerling zijn utopieën producten van de overschrijdingsbehoefte. Maar hij is ambivalenter dan Bloch over hun politieke status. Utopie kan bevrijdende kritiek zijn, maar ook mythische totalisering worden wanneer een mogelijke toekomst als noodzakelijk einddoel wordt voorgesteld. Beerlings grensdenken biedt daarom een anti-totalitaire correctie op utopisch transcenderen: het ‘nog-niet’ moet mogelijkheid blijven en mag niet worden omgezet in een rechtvaardiging van geweld namens een vermeend eindstadium.</p>
+
+<h3>De modellen naast Beerling: verticale, horizontale en reflexieve transcendentie</h3>
+<p>De vier boven besproken modellen laten zien dat ‘transcendentie’ minstens drie richtingen kan aanduiden. In een verticale betekenis verwijst zij naar God, het absolute of de grond van het zijn; Tillich vertegenwoordigt hiervan een niet-objectiverende variant. In een horizontale betekenis overschrijdt de mens de gegeven sociale en historische toestand naar de Ander of naar een nog niet gerealiseerde toekomst; Levinas en Bloch accentueren deze beweging. In een reflexieve betekenis gaat het om de afstand tot de eigen positie en het openen van een wereld van mogelijkheden; Heidegger en Plessner staan hier dichter bij Beerling. Zijn grensbegrip is opmerkelijk juist omdat het deze richtingen kan verbinden zonder ze te vereenzelvigen.</p>
+
+<p>Die veelheid verklaart tevens waarom discussies over transcendentie vaak langs elkaar heen lopen. De positivist kan met recht bestrijden dat er empirische kennis van een bovennatuurlijke entiteit bestaat en toch voorbijgaan aan de vraag hoe normatieve of existentiële zelfoverschrijding mogelijk is. De theoloog kan terecht benadrukken dat God niet tot menselijke zelfprojectie gereduceerd mag worden en toch te snel iedere menselijke openheid als impliciete religie duiden. Beerlings vocabulaire van grens en overschrijding heeft het voordeel dat het de verschillende niveaus eerst beschrijft voordat hun onderlinge verhouding metafysisch wordt beslist. Dat maakt zijn positie geschikt als analytisch raamwerk voor een vergelijkende studie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Sociologische transcendentie: Luckmann en Berger</h2>
+<p>Voor een filosoof die wijsgerige sociologie beoefende, is het van belang transcendentie niet uitsluitend theologisch of ontologisch te behandelen. Thomas Luckmann heeft in zijn godsdienstsociologie een model ontwikkeld waarin transcendentie een constitutief kenmerk van menselijk bewustzijn is. In <em>The Invisible Religion</em> en later in <em>Shrinking Transcendence, Expanding Religion?</em> onderscheidt hij kleine, middelgrote en grote transcendenties. Kleine transcendenties overbruggen ruimtelijke en temporele afwezigheid; middelgrote betreffen de toegang tot de innerlijke wereld van andere personen; grote transcendenties overschrijden de alledaagse werkelijkheid als geheel en krijgen typisch religieuze articulaties.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a></p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Thomas Luckmann, <em>The Invisible Religion: The Problem of Religion in Modern Society</em> (New York: Macmillan, 1967); idem, <em>Shrinking Transcendence, Expanding Religion?,</em> <em>Sociological Analysis</em> 51, nr. 2 (1990): 127–138.</aside>
+<p>Luckmanns model helpt Beerlings ‘overschrijdingsbehoefte’ te differentiëren. Niet iedere transcendentie is religieus. Alledaagse herinnering, verwachting, rolwisseling en intersubjectiviteit bevatten reeds overschrijdingen van het onmiddellijk gegevene. Religie radicaliseert een vermogen dat in gewone menselijke ervaring aanwezig is. Dit sluit nauw aan bij Beerlings overtuiging dat mythologische, utopische, wetenschappelijke en religieuze voorstellingen uit dezelfde structurele mogelijkheid tot afstand nemen voortkomen, hoewel hun geldigheidsaanspraken verschillen.</p>
+
+<p><span class="naam">Peter Berger</span> verbindt deze sociologische analyse met een meer expliciete openheid naar het transcendente. In <em>A Rumor of Angels</em> spreekt hij over ‘signals of transcendence’: ervaringen in het gewone leven – orde, spel, hoop, humor, verontwaardiging over kwaad – die de geslotenheid van een strikt immanente wereldinterpretatie kunnen onderbreken. Het zijn geen deductieve godsbewijzen, maar fenomenen die een religieuze interpretatie mogelijk maken.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a> De verwantschap met Beerling is dat de transcendente vraag vanuit immanente ervaringen wordt geopend. Het verschil is dat Berger meer dan Beerling zoekt naar een inductieve beweging van menselijke ervaring naar theologische plausibiliteit.</p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Peter L. Berger, <em>A Rumor of Angels: Modern Society and the Rediscovery of the Supernatural</em> (Garden City, NY: Doubleday, 1969).</aside>
+<h3>Alledaagse transcendentie en de sociale constructie van werkelijkheid</h3>
+<p>De sociologische benadering heeft nog een tweede voordeel: zij maakt duidelijk dat het transcenderen altijd sociaal bemiddeld is. Mensen leren door taal afwezige dingen tegenwoordig stellen, toekomstige situaties voorstellen en perspectieven van anderen innemen. Een kind verwerft zijn vermogen tot zelfafstand niet buiten socialisatie, maar juist door rollen, namen, verhalen en symbolische universa. In die zin is de transcenderende mens tegelijk een sociaal gevormde mens. Dat punt is essentieel om Beerlings nadruk op subjectiviteit niet individualistisch te lezen. Het subject overstijgt maatschappelijke rollen, maar beschikt over dat vermogen dankzij culturele middelen die het niet zelf heeft uitgevonden.</p>
+
+<p>Hier raakt Luckmann aan Berger en Luckmanns bredere kennissociologie. Symbolische universa plaatsen afzonderlijke ervaringen in een omvattend betekenisverband en legitimeren instituties door ze in een groter verhaal op te nemen. Religie is historisch een krachtige vorm van zulke kosmisering geweest, maar moderne samenlevingen kennen ook seculiere varianten. Voor Beerling is precies daar de ambivalentie van transcendentie zichtbaar: een betekenisverband is noodzakelijk om fragmenten te ordenen, maar het kan mythisch worden zodra zijn perspectivische en historische karakter wordt vergeten.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a></p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Peter L. Berger en Thomas Luckmann, <em>The Social Construction of Reality: A Treatise in the Sociology of Knowledge</em> (Garden City, NY: Anchor Books, 1966), vooral de passages over symbolische universa en legitimatie.</aside>
+<p>Een wijsgerige sociologie van transcendentie moet daarom twee reducties vermijden. Zij mag religie en normativiteit niet wegverklaren als louter sociale producten, want sociale herkomst beslist niet over waarheid. Maar zij mag evenmin doen alsof transcendente overtuigingen buiten historische bemiddeling staan. Beerling is op dit punt bijzonder bruikbaar: hij houdt de menselijke behoefte aan zin en overschrijding vast en onderzoekt tegelijk de maatschappelijke vormen waarin deze behoefte zich fixeert. Ideologiekritiek is dan niet de afschaffing van transcendentie, maar kritiek op een bepaalde verstarring ervan.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">Charles Taylor: het immanente kader en de moderniteit</h2>
+<p>Charles Taylors <em>A Secular Age</em> (2007) kan vanzelfsprekend geen invloed op Beerling hebben uitgeoefend, maar biedt wel een vruchtbaar retrospectief vocabulaire. Taylor vraagt niet alleen waarom minder mensen geloven, maar hoe de voorwaarden van geloven veranderd zijn. Moderne westerlingen leven volgens hem binnen een ‘immanent frame’: een sociale en kosmische orde die in beginsel zonder beroep op bovennatuurlijke oorzaken kan worden beschreven. Dat kader kan echter ‘open’ of ‘gesloten’ worden geïnterpreteerd. De moderniteit dwingt dus niet logisch tot atheïsme; zij maakt zowel geloof als ongeloof tot reflexieve opties.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a></p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Charles Taylor, <em>A Secular Age</em> (Cambridge, MA: Belknap Press of Harvard University Press, 2007), vooral deel V, ‘Conditions of Belief’, en het hoofdstuk ‘The Immanent Frame’.</aside>
+<p>Taylors analyse van het ‘buffered self’, exclusief humanisme, onttovering, volheid en ‘cross pressures’ is in dit verband relevant. De kern is dat het gesloten immanente kader stabiliteit en autonomie kan bieden, maar ook als vlak, leeg of betekenisarm kan worden ervaren. De vraag ‘Is dit alles?’ is dan zelf al een vorm van negatieve transcendentie: niet een bewezen toegang tot God, maar het besef dat de beschikbare horizon mogelijk tekortschiet.</p>
+
+<p>Hier is de analogie met Beerling opvallend. Zijn kritiek op <em>Gehäuse</em> en mythische verabsolutering van eindige kaders anticipeert structureel op Taylors onderscheid tussen open en gesloten immanentie. Het probleem is niet dat de mens in immanentie leeft – dat kan hij niet anders – maar dat een immanent kader zichzelf als volledig en definitief presenteert. Beerling zou zeggen: de grens wordt ontlopen doordat zij niet meer als grens wordt gezien. Taylor spreekt van een gesloten wereldstructuur die haar eigen vooronderstellingen tot vanzelfsprekendheid maakt.</p>
+
+<p>Tegelijk bewaart Beerling een nuttige distantie tot Taylors soms meer religieus geladen diagnostiek. Een gevoel van leegte bewijst niets over Gods bestaan. Ook de ervaring van ‘volheid’ kan naturalistisch, esthetisch, ethisch of religieus worden geïnterpreteerd. Beerlings late scepticisme verhindert dat het antropologische verlangen naar transcendentie rechtstreeks tot een theologisch argument wordt gemaakt. Zijn positie kan daarom worden omschreven als <em>open immanentisme</em>: de wereld van ervaring is het onvermijdelijke vertrekpunt, maar geen eindig beschrijvingskader mag bij voorbaat worden geïdentificeerd met het geheel van mogelijke zin.</p>
+
+<h3>Open en gesloten immanentie als diagnose van moderniteit</h3>
+<p>Taylors onderscheid tussen een open en een gesloten immanent kader maakt het mogelijk Beerlings oude grensmetafoor naar de moderne seculariteitsdiscussie te vertalen. Een gesloten immanentie is niet simpelweg een wereld zonder kerk of zonder geloof. Het is een interpretatief kader waarin de mogelijkheid dat iets de immanente orde werkelijk overstijgt bij voorbaat als ondenkbaar geldt. Zo’n kader kan zich beroepen op wetenschap, autonomie of historische vooruitgang, maar de beslissende stap is filosofisch: een methode of maatschappelijk arrangement wordt tot alomvattende ontologie verheven. Precies dit mechanisme herkent Beerling in de verabsolutering van ‘de’ wetenschap, staat, natie of ideologie.</p>
+
+<p>De overeenkomst moet echter niet tot een anachronistische identificatie leiden. Taylor reconstrueert vijf eeuwen westerse seculariseringsgeschiedenis en schrijft vanuit een expliciet katholieke positie; Beerling werkt vanuit een twintigste-eeuwse combinatie van filosofische antropologie, sociologie en existentieel scepticisme. Bij Beerling is ‘openheid’ geen verborgen godsbewijs. Zij is eerst een verbod op premature afsluiting. De intellectuele deugd die bij zijn grensdenken hoort, is fallibilistische bescheidenheid: weten dat een perspectief noodzakelijk is, maar eveneens dat geen perspectief zonder rest met de werkelijkheid samenvalt.</p>
+
+<h3>Seculariteit als verandering van transcendentievormen</h3>
+<p>Vanuit Luckmann en Taylor kan vervolgens worden betoogd dat secularisering niet eenvoudig transcendentieverlies betekent. Sommige ‘grote’ transcendenties verliezen institutionele vanzelfsprekendheid, terwijl andere overschrijdingsvormen zich uitbreiden: kunst, therapeutische zelfvorming, politieke utopie, ecologische verbondenheid, mensenrechten, herinneringscultuur en persoonlijke spiritualiteit kunnen functies overnemen die eerder religieus werden gearticuleerd. In dit verband is het zoeken naar ‘volheid’ binnen het immanente kader relevant. Voor Beerling is dit herkenbaar: de overschrijdingsbehoefte verdwijnt niet wanneer traditionele metafysica verzwakt; zij zoekt nieuwe voorstellingscomplexen.</p>
+
+<p>Daarin schuilt tegelijk een gevaar. Wanneer religieuze transcendentie afneemt, kan de mens eindige zaken met extra absoluut gewicht beladen. Nationalisme, politieke ideologie, ras, klasse, technologische vooruitgang of zelfs een therapeutisch ideaal van volledige zelfrealisatie kunnen de plaats innemen van een religieuze horizon. Beerlings mythekritiek krijgt hierdoor actualiteit: seculariteit beschermt niet automatisch tegen absolutering. Zij kan de sacrale energie juist naar immanente objecten verplaatsen. De vraag is daarom niet óf moderne mensen transcenderen, maar hoe zij hun overschrijdingsbehoefte symboliseren en welke grenzen zij daarbij erkennen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">Systematische vergelijking</h2>
+<p>De besproken denkers kunnen worden gerangschikt naar de vraag waar het initiatief van transcendentie ligt. Bij Heidegger en Plessner is transcendentie primair een structuur van menselijk bestaan: wereldbetrokkenheid respectievelijk excentriciteit. Bij Beerling krijgt deze structuur een normatieve polariteit van begrenzing en ontgrenzing. Jaspers ziet in de immanentie chiffren die alleen existentieel gelezen kunnen worden; de Transcendentie zelf blijft onobjectiveerbaar. Pannenberg en Heschel gaan verder: de antropologische openheid correspondeert met een werkelijke goddelijke werkelijkheid, maar bij Heschel ligt het initiatief nadrukkelijk aan Gods zijde. Levinas seculariseert de asymmetrie in ethische richting: de Ander spreekt mij aan. Bloch lokaliseert het ‘meer’ in de nog-niet-gerealiseerde mogelijkheden van de wereld. Luckmann generaliseert transcendentie sociologisch als constitutieve overschrijding van onmiddellijkheid. Taylor analyseert ten slotte de culturele condities waaronder al deze opties geloofwaardig of ongeloofwaardig worden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">Tabel 1. Modellen van transcendentie in vergelijking</h2>
+<div class="tabel"><table style="width:99%;">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 18%">
+<col style="width: 25%">
+<col style="width: 28%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Denker</strong></th>
+<th style="text-align: left;"><strong>Vertrekpunt</strong></th>
+<th style="text-align: left;"><strong>Vorm van transcendentie</strong></th>
+<th style="text-align: left;"><strong>Relatie tot immanentie</strong></th>
+<th style="text-align: left;"><strong>Risico / grens</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Beerling</td>
+<td style="text-align: left;">Eindigheid en grens</td>
+<td style="text-align: left;">Begrensde ontgrenzing; vrijheid; zingeving</td>
+<td style="text-align: left;">Transcendentie ontstaat aan immanente grenzen</td>
+<td style="text-align: left;">Ontlopen of overlopen; absolutering</td>
+</tr>
+<tr>
+<td style="text-align: left;">Jaspers</td>
+<td style="text-align: left;">Grenssituatie en Existenz</td>
+<td style="text-align: left;">Chiffren van onobjectiveerbare Transcendentie</td>
+<td style="text-align: left;">Immanentie kan taal/chiffre worden</td>
+<td style="text-align: left;">Objectivering van God</td>
+</tr>
+<tr>
+<td style="text-align: left;">Pannenberg</td>
+<td style="text-align: left;">Wereldopenheid</td>
+<td style="text-align: left;">Zelftranscendentie als Godsopenheid</td>
+<td style="text-align: left;">Immanente antropologie heeft theologische strekking</td>
+<td style="text-align: left;">Autonomie als zelfsluiting</td>
+</tr>
+<tr>
+<td style="text-align: left;">Heschel</td>
+<td style="text-align: left;">Ontzag en appèl</td>
+<td style="text-align: left;">Antwoord op mysterie en goddelijke aanspraak</td>
+<td style="text-align: left;">Goddelijke betekenis breekt in gebeurtenissen door</td>
+<td style="text-align: left;">Reductie van mysterie tot object</td>
+</tr>
+<tr>
+<td style="text-align: left;">Plessner</td>
+<td style="text-align: left;">Excentrische positionaliteit</td>
+<td style="text-align: left;">Afstand tot eigen centrum</td>
+<td style="text-align: left;">Transcendentie is immanente levensstructuur</td>
+<td style="text-align: left;">Fixatie in één positie</td>
+</tr>
+<tr>
+<td style="text-align: left;">Heidegger</td>
+<td style="text-align: left;">Zijn-in-de-wereld</td>
+<td style="text-align: left;">Wereldontsluiting en mogelijkheid</td>
+<td style="text-align: left;">Geen vlucht uit wereld; wereld zelf is horizon</td>
+<td style="text-align: left;">Metafysische objectivering</td>
+</tr>
+<tr>
+<td style="text-align: left;">Levinas</td>
+<td style="text-align: left;">Gelaat van de Ander</td>
+<td style="text-align: left;">Ethische exterioriteit</td>
+<td style="text-align: left;">Transcendentie gebeurt in ontmoeting</td>
+<td style="text-align: left;">Totalisering van de Ander</td>
+</tr>
+<tr>
+<td style="text-align: left;">Bloch</td>
+<td style="text-align: left;">Onvoltooide werkelijkheid</td>
+<td style="text-align: left;">Nog-niet en concrete utopie</td>
+<td style="text-align: left;">Immanente mogelijkheden overstijgen actualiteit</td>
+<td style="text-align: left;">Utopie wordt totalitaire zekerheid</td>
+</tr>
+<tr>
+<td style="text-align: left;">Luckmann</td>
+<td style="text-align: left;">Bewustzijn en alledaagse ervaring</td>
+<td style="text-align: left;">Kleine, middelgrote, grote transcendenties</td>
+<td style="text-align: left;">Religie radicaliseert gewone overschrijding</td>
+<td style="text-align: left;">Reductie religie tot institutie</td>
+</tr>
+<tr>
+<td style="text-align: left;">Taylor</td>
+<td style="text-align: left;">Modern immanent kader</td>
+<td style="text-align: left;">Openheid naar meer-dan-immanente volheid</td>
+<td style="text-align: left;">Kader kan open of gesloten worden gelezen</td>
+<td style="text-align: left;">Gesloten wereldstructuren</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>De tabel laat zien waarom Beerlings positie zich moeilijk onder één klassieke categorie laat brengen. Zij is niet eenvoudig ‘theïstisch’ tegenover ‘immanentistisch’. Zijn antropologie vertrekt immanent: van lichamelijkheid, geboorte, dood, samenleving, geschiedenis en kennis. Tegelijk beweert zij dat geen van deze domeinen de menselijke betekenisbeweging volledig kan sluiten. De mens vormt zich door grenzen te overschrijden die hij niet zelf heeft ingesteld. Dat is een transcendentiestructuur zonder gegarandeerde metafysische bestemming.</p>
+
+<p>Juist deze middenpositie maakt Beerlings denken actueel. In hedendaagse debatten wordt vaak gekozen tussen twee reducties. Enerzijds kan men transcendentie vereenzelvigen met geloof in een bovennatuurlijke entiteit; wie dat geloof verwerpt, zou dan volledig immanent moeten denken. Anderzijds kan men iedere menselijke overschrijding meteen als bewijs van religieuze diepte interpreteren. Beerling biedt een derde mogelijkheid: het vermogen tot transcenderen is filosofisch en antropologisch onontkoombaar, maar de interpretatie van het ‘waartoe’ van die overschrijding blijft betwistbaar. Daarmee bewaart hij ruimte voor zowel religieuze als niet-religieuze wereldduidingen.</p>
+
+<h3>Zes vragen waarmee de posities kunnen worden onderscheiden</h3>
+<p>De vergelijking kan worden aangescherpt aan de hand van zes vragen. Ten eerste: <em>wat</em> wordt overschreden – onmiddellijke ervaring, het zelf, de sociale situatie, de wereld als geheel of het zijnde? Ten tweede: <em>wie of wat</em> initieert de overschrijding – het subject, de Ander, de geschiedenis of God? Ten derde: heeft het transcendente een objectieve ontologische status of functioneert het als grensbegrip, chiffre of horizon? Ten vierde: hoe wordt de overschrijding bemiddeld – door rede, symbool, openbaring, ethisch appèl, utopie of sociale interactie? Ten vijfde: welk normatief criterium onderscheidt legitieme transcendentie van illusie of hubris? Ten zesde: welke relatie blijft er bestaan tot de immanentie die wordt overschreden?</p>
+
+<p>Op deze vragen antwoordt Beerling op karakteristieke wijze. Overschreden wordt telkens een eindig kader; het initiatief ligt in de menselijke structuur van niet-samenvallen, maar wordt door reële weerstand uitgelokt; de uiterste ontologische status van het transcendente blijft in zijn latere werk open; bemiddeling geschiedt via verbeelding, begrip, norm, mythe, religie en geschiedenis; legitieme overschrijding bewaart het besef van eindigheid; en de immanentie wordt nooit definitief verlaten. Deze antwoorden maken zijn positie minder spectaculair dan een metafysica van twee werelden, maar filosofisch consistenter met een moderne antropologie van gesitueerde vrijheid.</p>
+
+<h3>Een continuüm van sterke naar zwakke transcendentie</h3>
+<p>Men kan de besproken posities ten slotte op een continuüm plaatsen. Aan de ‘sterke’ zijde staat transcendentie voor een werkelijkheid die onafhankelijk van menselijke interpretatie bestaat en de mens aanspreekt of draagt: Heschel en Pannenberg staan hier het duidelijkst. Jaspers neemt een tussenpositie in: Transcendentie is reëel, maar principieel onobjectiveerbaar en slechts in chiffren existentieel toegankelijk. Tillich spreekt over het Zijn-zelf en het onvoorwaardelijke, eveneens zonder God als zijnde onder de zijnden te objectiveren. Aan de ‘zwakke’ zijde staan antropologische of sociologische vormen waarin transcendentie primair overschrijding van onmiddellijke gegevenheid betekent: Plessner, Luckmann en in andere zin Heidegger. Bloch en Levinas doorbreken dit continuüm doordat zij het ‘buiten’ respectievelijk in toekomst en alteriteit lokaliseren.</p>
+
+<p>Beerling beweegt gedurende zijn leven binnen dit veld. Zijn vroege vocabulaire nadert soms een sterke metafysische transcendentie, terwijl zijn latere non-foi de ontologische aanspraak terugneemt. Wat niet verdwijnt, is een sterke <em>antropologische</em> transcendentie: de overtuiging dat menselijke vrijheid, normativiteit en zingeving niet adequaat kunnen worden beschreven wanneer men de mens tot actuele feitelijkheid reduceert. Dat onderscheid tussen metafysische en antropologische sterkte is wellicht de belangrijkste systematische opbrengst van de vergelijking.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">Kritische evaluatie van Beerlings positie</h2>
+<h3>Sterkte: transcendentie zonder dualistische vlucht</h3>
+<p>De eerste sterkte van Beerlings model is dat het transcendentie losmaakt van een primitieve twee-wereldenleer. De mens hoeft de aarde niet te verlaten om te transcenderen. Hij transcendeert wanneer hij een feit onder een norm plaatst, een sociale rol relativeert, toekomstige mogelijkheden ontwerpt, een theorie vormt die verder reikt dan losse waarnemingen, of zijn sterfelijkheid in zijn levenshouding betrekt. Daarmee is transcendentie ingebed in de immanente praxis. Deze opvatting sluit aan bij Plessner, Heidegger en Luckmann, maar behoudt meer dan zij een expliciet normatieve spanning tussen feitelijkheid en zin.</p>
+
+<h3>Sterkte: kritiek op gesloten totaliteiten</h3>
+<p>Een tweede sterkte is de symmetrische kritiek op gesloten immanentie en ontgrensde zelfvergoddelijking. Beerling wantrouwt zowel de scientistische gedachte dat alle betekenisvragen in één verklaringskader kunnen worden opgelost als de religieuze of politieke claim dat een menselijk systeem het absolute belichaamt. Zijn analyse van ‘behuizingen’ en mythen maakt duidelijk dat totalisering een structurele verleiding van menselijke oriëntatie is. We hebben kaders nodig, maar vergeten gemakkelijk dat het kaders zijn. In dat opzicht raakt Beerling aan Taylors gesloten immanente kader en Tillichs kritiek op afgoderij.</p>
+
+<h3>Probleem: wat is de status van het ‘hoogste’?</h3>
+<p>De grootste moeilijkheid ligt in de ontologische status van Beerlings transcendentietaal. Wanneer het vroege werk zegt dat de mens tussen God en Niets staat of naar voleinding in oneindigheid moet streven, is onduidelijk of dit metafysische kennis, existentiële symboliek of normatieve beeldspraak is. De latere Beerling maakt een letterlijk-theïstische lezing problematisch. Men kan daarom twee interpretaties onderscheiden. Een <em>sterke</em> lezing stelt dat Beerlings antropologie impliciet een metafysische grond veronderstelt; de menselijke overschrijdingsbehoefte zou anders richtingloos blijven. Een <em>zwakke</em> lezing ziet God en oneindigheid als grensbegrippen die menselijke eindigheid articuleren zonder objectieve bestaansaanspraak.</p>
+
+<p>De zwakke lezing lijkt voor de intellectuele biografie uiteindelijk overtuigender, mits zij niet tot puur subjectivisme wordt gereduceerd. Beerling wil juist zeggen dat grenzen werkelijk zijn: dood, natuur, andere mensen, instituties en historische contingentie laten zich niet naar believen construeren. Transcendentie is dus geen fantasie die ieder object kan kiezen. Zij wordt uitgelokt door weerstand. Wat open blijft, is hoe de uiterste horizon van die overschrijding moet worden geïnterpreteerd. Jaspers’ chiffre, Tillichs symbool, Heschels appèl en Pannenbergs Godsopenheid zijn vier mogelijke antwoorden op een vraag die Beerling steeds minder dogmatisch beantwoordt.</p>
+
+<h3>Probleem: is iedere grens er om overschreden te worden?</h3>
+<p>Een tweede correctie komt van Levinas. De metafoor ‘grensoverschrijding’ kan de suggestie wekken dat een grens pas betekenis krijgt wanneer zij wordt verlegd. Maar sommige grenzen zijn juist normatief doordat zij mijn macht begrenzen: de lichamelijke integriteit van de ander, diens onherleidbaarheid tot mijn categorieën, of de eis dat politiek niet alles mag instrumentaliseren. Beerlings eigen onderscheid tussen legitieme overschrijding en hubris bevat de middelen voor deze correctie. Zijn ‘begrensde ontgrenzer’ is niet de mens die alles mag passeren, maar degene die het verschil leert tussen grens als te transformeren beperking en grens als te eerbiedigen alteriteit.</p>
+
+<h3>Een voorstel tot systematische reconstructie</h3>
+<p>Op basis van het voorgaande kan Beerlings begrip in vier lagen worden gereconstrueerd. De eerste is antropologisch: de mens kan zichzelf en zijn situatie op afstand plaatsen. De tweede is epistemisch-hermeneutisch: hij kan het gegevene onder een ander perspectief brengen en het afwezige representeren. De derde is normatief: hij kan feit en gelding, werkelijkheid en mogelijkheid, bestaande orde en gerechtigheid onderscheiden. De vierde is existentieel-religieus: hij kan de eigen eindigheid tot de vraag naar ultieme zin, God of Niets doortrekken. Deze lagen zijn verbonden maar niet logisch identiek. Vooral de vierde volgt niet deductief uit de eerste drie. Dat onderscheid maakt begrijpelijk hoe Beerling de eerste drie krachtig kan handhaven terwijl hij persoonlijk afstand neemt van theïstisch geloof.</p>
+
+<p>Deze reconstructie voorkomt twee reducties. Een naturalistische reductie zou transcendentie volledig verklaren als een nuttige cognitieve functie en daarmee haar normatieve waarheidsvraag neutraliseren. Een theologische reductie zou iedere menselijke openheid onmiddellijk als impliciete Godsopenheid lezen en daarmee het reële verschil tussen geloof en ongeloof onderschatten. Beerling bevindt zich tussen beide. Hij naturaliseert de mens niet tot een gesloten organisme, maar theologiseert de antropologische structuur evenmin automatisch. Het resultaat is een filosofische antropologie van open eindigheid: wij zijn werkelijk immanent, werkelijk begrensd, en juist daarom in staat het gegevene te overschrijden zonder ooit een standpunt buiten alle eindigheid te bezitten.</p>
+
+<h3>Het positivistische bezwaar en de vraag naar semantische legitimiteit</h3>
+<p>Een serieuze kritiek op elk transcendentiebegrip komt van empiristische en analytisch-atheïstische zijde. Wanneer ‘transcendent’ per definitie datgene aanduidt wat iedere mogelijke ervaring overstijgt, rijst de vraag welke cognitieve inhoud uitspraken erover nog kunnen hebben. Dit probleem signaleerde de atheist <span class="naam">Herman Philipse</span>: dreigt spreken over transcendentie semantisch leeg te worden wanneer geen criteria kunnen worden gegeven voor wat als bevestiging of weerlegging geldt? Deze kritiek mag niet worden afgedaan als onbegrip voor religie. Zij dwingt tot precisie over de status van transcendentietaal: beschrijft zij een werkelijkheid, articuleert zij een levenshouding, functioneert zij symbolisch, of benoemt zij slechts een antropologische beweging?<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a></p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> Herman Philipse, <em>God in the Age of Science? A Critique of Religious Reason</em> (Oxford: Oxford University Press, 2012).</aside>
+<p>Beerlings sterkste antwoord ligt niet in een bewijs van een transcendente zijnde, maar in het ontleden van de vooronderstelling dat cognitieve betekenis uitsluitend aan empirische objectreferentie hangt. Uitspraken over rechtvaardigheid, mogelijke toekomst, persoonlijke identiteit of historische zin verwijzen evenmin op eenvoudige wijze naar waarneembare dingen, maar zijn daarom niet zonder betekenis. De mens leeft in een symbolisch en normatief universum waarin afwezige, mogelijke en niet-feitelijke inhouden werkelijk handelingskracht bezitten. Daarmee is nog niet aangetoond dat God bestaat. Wel is aangetoond dat een reductie van zin tot zintuiglijke gegevenheid onvoldoende is om menselijke zelfinterpretatie te beschrijven.</p>
+
+<p>De winst van Beerlings positie is dus onderscheidingsvermogen. Hij hoeft Philipse niet te bestrijden waar deze vraagt om helderheid over ontologische aanspraken; zijn latere ongeloof maakt hem juist gevoelig voor de gevaren van ongecontroleerde metafysica. Maar hij kan tegelijkertijd weigeren de menselijke transcendentiestructuur te laten verdwijnen zodra een theologisch bewijs mislukt. De vraag ‘bestaat God?’ en de vraag ‘wat betekent het dat mensen zichzelf en hun wereld onder een ultieme horizon interpreteren?’ zijn verschillend. Voor een intellectuele biografie is dat onderscheid cruciaal, omdat het verklaart waarom het godsprobleem in Beerlings late oeuvre blijft terugkeren zonder dat dit een heimelijke terugkeer tot persoonlijk geloof hoeft te betekenen.</p>
+
+<h3>Transcendentie als kritische categorie voor wetenschap en wereldbeschouwing</h3>
+<p>Een laatste toepassing betreft Beerlings blijvende zorg over de verhouding tussen wetenschap en wereldbeschouwing. Wetenschappelijke kennis is bij uitstek een vorm van methodische grensoverschrijding: zij corrigeert onmiddellijkheid, doorbreekt lokale perspectieven en maakt processen toegankelijk die voor de zintuigen niet rechtstreeks gegeven zijn. Juist haar succes kan echter tot een nieuwe grensblindheid leiden wanneer de methode van een bijzondere wetenschap wordt verheven tot volledig wereldbeeld. Dan verandert een legitieme epistemische transcendentie in een gesloten immanentie: alleen wat binnen één type verklaring past, zou werkelijk zijn. Beerlings grensdenken levert hier geen argument tegen natuurwetenschap, maar tegen scientisme. Het vraagt wetenschap haar eigen bereik en vooronderstellingen reflexief mee te denken.</p>
+
+<p>Daarmee krijgt transcendentie ook een wetenschapstheoretische betekenis. Zelfreflectie is de beweging waardoor een kennispraktijk haar eigen vanzelfsprekendheden tot object maakt. De socioloog kan de sociale voorwaarden van sociologie onderzoeken; de historicus kan de historische bepaaldheid van geschiedbeelden analyseren; de filosoof kan de begrippen onderzoeken waarmee hij de werkelijkheid ordent. Geen van deze reflexieve bewegingen verschaft een absoluut standpunt buiten iedere context. Zij laten wel zien dat kennis niet volledig kan worden begrepen als registratie van een kant-en-klare werkelijkheid. In Beerlings terminologie blijft de wetenschapper zelf een begrensde ontgrenzer: in staat zijn kader te verruimen, maar niet in staat de eindigheid van ieder menselijk perspectief op te heffen.</p>
+
+<p>Het transcendentie-immanentiethema kan in een intellectuele biografie als de onderhavige als verbindingsas dienen tussen ogenschijnlijk uiteenlopende fasen van Beerlings oeuvre. Zijn vroege existentiefilosofie onderzoekt de grens van dood en eindigheid; zijn wijsgerige antropologie denkt de mens als niet-vastgelegd en excentrisch; zijn sociologie analyseert de macht van rollen, instituties en ideologieën; zijn geschiedfilosofie verzet zich tegen deterministische afsluiting; zijn latere godsdienstfilosofische scepticisme onderzoekt hoe over God kan worden gesproken wanneer het persoonlijke geloof ontbreekt. In al deze gevallen keert dezelfde formele vraag terug: hoe verhoudt de mens zich tot een werkelijkheid die hem draagt en begrenst, maar waarmee hij nooit volledig samenvalt?</p>
+
+<p>Deze as verhindert ook een simplistische periodisering in een ‘religieuze jonge Beerling’ en een ‘atheïstische late Beerling’. Er is wel degelijk verandering, vooral in de epistemische en existentiële status die hij aan godstaal toekent. Maar er is tegelijk continuïteit in zijn fascinatie voor de grens. In 1972 kan hij zeggen dat God persoonlijk niets voor hem heeft betekend en toch blijven vragen wat religieuze oriëntatie structureel doet. In 1978 kan hij een ongeloofsbelijdenis schrijven en tegelijk erkennen dat het verschil tussen geloof en ongeloof de ‘signatuur’ van de werkelijkheid raakt. Dat is geen restreligiositeit die tegen zijn eigen verklaring in moet worden ontdekt; het is de consequentie van een filosofie die menselijke zelfinterpretatie nooit tot empirische registratie reduceert.</p>
+
+<p>Biografisch gezien is ook Beerlings verhouding tot zijn leermeesters en gesprekspartners hierdoor beter te begrijpen. <span class="naam">H.J. Pos</span> gaf hem een dialectische gevoeligheid voor tegenstelling en bemiddeling; de existentiefilosofie leerde hem de ernst van situatie, dood en keuze; Plessner bood later een minder dramatische maar structureel rijkere antropologie van excentriciteit; sociologische theorieën maakten zichtbaar dat individuele vrijheid steeds institutioneel bemiddeld is. Het transcendentiethema is de plaats waar deze lijnen samenkomen. Het is tegelijk antropologisch, existentieel, sociologisch en religiekritisch.</p>
+
+<p>Voor de uiteindelijke biografie verdient het daarom aanbeveling Beerlings sleutelwoorden – grens, vervreemding, vrijheid, ontwerp, mythe, ideologie, dood, geschiedenis en God – niet als afzonderlijke dossiers te behandelen. Zij vormen een netwerk rond de centrale ervaring van niet-samenvallen. De mens is nooit eenvoudig identiek met zijn natuur, rol, tijd of wereldbeeld. Dat tekort is bron van onrust, maar ook van vrijheid. Hierin ligt wellicht de diepste betekenis van de aan Beerling toegeschreven uitspraak dat subjectiviteit en transcendentie de voornaamste menselijke springveren zijn.</p>
+
+<p>Voor de biograaf volgt hieruit een methodische leesregel. Religieus of metafysisch vocabulaire mag niet zonder meer als autobiografische geloofsuitspraak worden behandeld. Een filosoof kan ‘God’, ‘eeuwigheid’ of ‘het absolute’ gebruiken als begrippen binnen een probleemstructuur, als historische categorieën, als symbolen of als hypothetische interpretaties. Vooral bij Beerling is dat onderscheid noodzakelijk omdat zijn latere teksten expliciet getuigen van ongeloof. Vroege formuleringen moeten dus telkens in hun genre en context worden gelezen: drukken zij een persoonlijke confessie uit, reconstrueren zij een existentiefilosofische positie, of fungeren zij als grensbegrippen waarmee eindigheid wordt gearticuleerd?</p>
+
+<p>Omgekeerd mag het late ongeloof niet retrospectief alle eerdere religieuze taal ontwaarden. Intellectuele ontwikkeling bestaat zelden uit het eenvoudig vervangen van één woordenboek door een ander. Sommige conceptuele structuren overleven verandering van overtuiging. Bij Beerling lijkt precies dit het geval: de metafysische zekerheid neemt af, maar de polariteit van begrenzing en overschrijding blijft de mensbeschouwing organiseren. Voor de biografie is dit een sterker continuïteitsmotief dan de vraag of hij op een bepaald moment ‘gelovig’ of ‘ongelovig’ genoemd moet worden. Het laat zien hoe een denker zijn vroegere probleemstellingen kan seculariseren zonder ze volledig op te geven.</p>
+
+<p>De relatie tussen transcendentie en immanentie is bij Beerling geen probleem dat door keuze voor één pool kan worden opgelost. Immanentie zonder transcendentie dreigt tot geslotenheid te verstarren: het bestaande wordt het enig denkbare, een wetenschap wordt wereldbeschouwing, een instituut wordt bestemming, een historische toestand wordt noodlot. Transcendentie zonder immanentie dreigt daarentegen tot willekeur, mystificatie of hubris te worden: de mens vergeet de lichamelijke, sociale en historische voorwaarden van zijn vrijheid en eigent zich het absolute toe. Beerlings ‘begrensde ontgrenzer’ bewaart de spanning. Menselijke grootheid ligt niet in ontgrensd zijn, maar in het kunnen overschrijden van grenzen zonder de eindigheid te ontkennen.</p>
+
+<p>De vergelijking met Jaspers, Pannenberg en Heschel maakt drie mogelijke radicaliseringen zichtbaar. Jaspers radicaliseert de epistemische bescheidenheid: Transcendentie kan niet tot object worden. Pannenberg radicaliseert de theologische correspondentie: wereldopenheid verwijst naar Godsopenheid. Heschel radicaliseert het antwoordkarakter: de mens transcendeert omdat hij aangesproken wordt door een werkelijkheid die hem voorafgaat. Beerling deelt elementen van alle drie, maar valt met geen van hen samen. Zijn latere ongeloof verhindert de theologische zekerheid van Pannenberg en Heschel; zijn blijvende aandacht voor antropologie, maatschappij en geschiedenis maakt hem concreter dan een puur apofatische Jaspers.</p>
+
+<p>Plessner, Heidegger, Levinas, Bloch, Luckmann, Berger, Tillich en Taylor tonen vervolgens dat ‘transcendentie’ een familie van problemen aanduidt. Zij kan betrekking hebben op zelfafstand, wereldontsluiting, ethische exterioriteit, utopische mogelijkheid, symbolische verwijzing, alledaagse overschrijding of de openheid van een seculier immanent kader. Beerlings verdienste is dat hij deze pluraliteit in één eenvoudig beeld kan concentreren: de grens die tegelijk weerstand en overgang is.</p>
+
+<p>Daarmee krijgt het transcendentiethema ook een plaats in de interpretatie van Beerlings wereldbeeld. Hij is geen denker van een veilige synthese. Zijn denken blijft dialectisch in de elementaire zin dat het de ene pool niet laat zegevieren door de andere weg te definiëren. Eindigheid heeft pas betekenis doordat zij naar overschrijding verwijst; overschrijding blijft menselijk doordat zij eindigheid niet opheft. De polariteit van immanentie en transcendentie is daarom niet een theoretisch restant uit de metafysica, maar een formulering van de paradoxale menselijke positie zelf. Juist voor een intellectuele biografie kan deze polariteit functioneren als een sleutel tot de samenhang tussen Beerlings antropologie, sociologie, geschiedfilosofie en godsdienstkritiek.</p>
+
+<p>Bibliografie</p>
+
+<p>Beerling, R.F. <em>Antithesen</em>. 1935.</p>
+
+<p>Beerling, R.F. <em>Crisis van den mensch</em>. 1938.</p>
+
+<p>Beerling, R.F. <em>Moderne doodsproblematiek. Een vergelijkende studie over Simmel, Heidegger en Jaspers</em>. Delft: Delftsche Uitgeversmaatschappij, 1945.</p>
+
+<p>Beerling, R.F. ‘Vervreemding’. <em>De Gids</em> 124 (1961).</p>
+
+<p>Beerling, R.F. <em>Heden en verleden. Denken over geschiedenis</em>. Arnhem: Van Loghum Slaterus, 1962.</p>
+
+<p>Beerling, R.F. ‘Denken over de dood’. <em>De Gids</em> 129 (1966): 201 e.v.</p>
+
+<p>Beerling, R.F. ‘Leven alsof God bestond’. <em>De Gids</em> 135 (1972): 490 e.v.</p>
+
+<p>Beerling, R.F. ‘De tijd, ons een zorg’. <em>De Gids</em> 137 (1974): 643–658.</p>
+
+<p>Beerling, R.F. ‘Vestdijk over Heidegger en Beerling’. <em>Vestdijkkroniek</em> (1976).</p>
+
+<p>Beerling, R.F. ‘Profession de non-foi’. <em>De Gids</em> 141 (1978): 573 e.v.</p>
+
+<p>Beerling, R.F. <em>Niet te geloven. Wijsgerig schaatsen op godgeleerd ijs</em>. Deventer: Van Loghum Slaterus, 1979.</p>
+
+<p>Berger, Peter L. <em>A Rumor of Angels: Modern Society and the Rediscovery of the Supernatural</em>. Garden City, NY: Doubleday, 1969.</p>
+
+<p>Berger, Peter L., en Thomas Luckmann. <em>The Social Construction of Reality: A Treatise in the Sociology of Knowledge</em>. Garden City, NY: Anchor Books, 1966.</p>
+
+<p>Bloch, Ernst. <em>Das Prinzip Hoffnung</em>. 3 dln. Frankfurt am Main: Suhrkamp, 1959.</p>
+
+<p>Heidegger, Martin. <em>Sein und Zeit</em>. Tübingen: Niemeyer, 1927.</p>
+
+<p>Heidegger, Martin. ‘Vom Wesen des Grundes’. 1929. Opgenomen in <em>Wegmarken</em>.</p>
+
+<p>Heschel, Abraham Joshua. <em>Man Is Not Alone: A Philosophy of Religion</em>. New York: Farrar, Straus and Young, 1951.</p>
+
+<p>Heschel, Abraham Joshua. <em>God in Search of Man: A Philosophy of Judaism</em>. New York: Farrar, Straus and Cudahy, 1955.</p>
+
+<p>Heschel, Abraham Joshua. <em>Who Is Man?</em> Stanford: Stanford University Press, 1965.</p>
+
+<p>Jaspers, Karl. <em>Psychologie der Weltanschauungen</em>. Berlin: Springer, 1919.</p>
+
+<p>Jaspers, Karl. <em>Philosophie</em>. 3 dln. Berlin: Springer, 1932.</p>
+
+<p>Jaspers, Karl. <em>Von der Wahrheit</em>. München: Piper, 1947.</p>
+
+<p>Jaspers, Karl. <em>Der philosophische Glaube</em>. München: Piper, 1948.</p>
+
+<p>Jaspers, Karl. <em>Der philosophische Glaube angesichts der Offenbarung</em>. München: Piper, 1962.</p>
+
+<p>Kant, Immanuel. <em>Kritik der reinen Vernunft</em>. 2e dr. Riga: Hartknoch, 1787.</p>
+
+<p>Jaspers, Karl. <em>Chiffren der Transzendenz</em>. München: Piper, 1970.</p>
+
+<p>Levinas, Emmanuel. <em>Totalité et Infini. Essai sur l’extériorité</em>. Den Haag: Martinus Nijhoff, 1961.</p>
+
+<p>Levinas, Emmanuel. <em>De Dieu qui vient à l’idée</em>. Paris: Vrin, 1982.</p>
+
+<p>Luckmann, Thomas. <em>The Invisible Religion: The Problem of Religion in Modern Society</em>. New York: Macmillan, 1967.</p>
+
+<p>Luckmann, Thomas. ‘Shrinking Transcendence, Expanding Religion?’ <em>Sociological Analysis</em> 51, nr. 2 (1990): 127–138.</p>
+
+<p>Otto, Rudolf. <em>Das Heilige</em>. Breslau: Trewendt &amp; Granier, 1917.</p>
+
+<p>Pannenberg, Wolfhart. <em>Was ist der Mensch? Die Anthropologie der Gegenwart im Lichte der Theologie</em>. Göttingen: Vandenhoeck &amp; Ruprecht, 1962.</p>
+
+<p>Pannenberg, Wolfhart. <em>Anthropologie in theologischer Perspektive</em>. Göttingen: Vandenhoeck &amp; Ruprecht, 1983.</p>
+
+<p>Philipse, Herman. <em>God in the Age of Science? A Critique of Religious Reason</em>. Oxford: Oxford University Press, 2012.</p>
+
+<p>Plessner, Helmuth. <em>Die Stufen des Organischen und der Mensch. Einleitung in die philosophische Anthropologie</em>. Berlin/Leipzig: de Gruyter, 1928.</p>
+
+<p>Schüßler, Werner. ‘Chiffer, Symbol und Analogia Entis. Karl Jaspers und Paul Tillich im Vergleich’. <em>Jahrbuch der Österreichischen Karl Jaspers Gesellschaft</em> 20 (2007).</p>
+
+<p>Struve, Wolfgang. <em>Philosophie und Transzendenz</em>. Freiburg im Breisgau: Rombach, 1969.</p>
+
+<p>Taylor, Charles. <em>A Secular Age</em>. Cambridge, MA: Belknap Press of Harvard University Press, 2007.</p>
+
+<p>Tillich, Paul. <em>Systematic Theology</em>. 3 dln. Chicago: University of Chicago Press, 1951–1963.</p>
+
+<p>Tillich, Paul. <em>The Courage to Be</em>. New Haven: Yale University Press, 1952.</p>
+
+<p>Tillich, Paul. <em>Dynamics of Faith</em>. New York: Harper &amp; Brothers, 1957.</p>
+
+<p>Wittgenstein, Ludwig. <em>Tractatus Logico-Philosophicus</em>. London: Kegan Paul, 1922.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a> · <a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 31 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

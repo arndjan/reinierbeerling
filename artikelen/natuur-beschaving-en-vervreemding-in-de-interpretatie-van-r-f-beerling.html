@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Natuur, beschaving en vervreemding — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a class="actief" aria-current="page" href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Natuur, beschaving en vervreemding<span class="ondertitel">In de interpretatie van R.F. Beerling</span></h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 19 secties</summary><ol><li><a href="#s1">Beerling en het probleem van Rousseaus cultuurprotest</a></li><li><a href="#s2">Wat betekent ‘cultuurprotest’? Pathos, nostalgie en norm</a></li><li><a href="#s3">De historische horizon: Paul Hazard en de crisis van het Europese bewustzijn</a></li><li><a href="#s4">Natuurtoestand en de kritiek op het primitivisme: Lovejoy en Boas</a></li><li><a href="#s5">Robert Spaemann: de genetisering van het natuurbegrip</a></li><li><a href="#s6">Behoefte, vergelijking en maatschappij: J. B. Müller</a></li><li><a href="#s7">Beschavingstrauma en de biografie van het geweten: Jean Guéhenno</a></li><li><a href="#s8">Starobinski I: L’Œil vivant, blik en zichtbaarheid</a></li><li><a href="#s9">Pierre Burgelin: Rousseau als filosoof van de existentie</a></li><li><a href="#s10">Stoïcijn en romanticus: Kennedy F. Roche</a></li><li><a href="#s11">Émile en het antropologische dualisme: Martin Rang</a></li><li><a href="#s12">Van natuur naar politieke vrijheid: het Contrat social</a></li><li><a href="#s13">Kant en Fichte als Rousseau-interpreten: Georg Gurwitsch</a></li><li><a href="#s14">Rousseau en de sociale dialectiek: Nauta, Gurvitch en Sartre</a></li><li><a href="#s15">Norman Cohn en de grammatica van verlossing</a></li><li><a href="#s16">Beerlings Rousseau en de tegencultuur van de jaren zestig en zeventig</a></li><li><a href="#s17">Kritische beoordeling van Beerlings interpretatie</a></li><li><a href="#s18">Conclusie</a></li><li><a href="#s19">Bibliografie</a></li></ol></details>
+
+<p><span class="naam">Beerlings</span> <em>Het cultuurprotest van <span class="naam">Jean-Jacques Rousseau</span>. Studies over het thema pathos en nostalgie</em> (1977) behoort tot de omvangrijkste Nederlandstalige filosofische studies over Rousseau. Beerling leest Rousseau niet als de theoreticus van een naïeve terugkeer naar een prehistorische ‘edele wilde’, maar als een denker die de moderne cultuur confronteert met haar eigen normatieve tekorten. De natuurtoestand fungeert daarbij als kritisch contrastbegrip; het ‘beschavingstrauma’ benoemt de historische overgang van zelfstandigheid naar afhankelijkheid, vergelijking, schijn en sociale ongelijkheid. Dit artikel reconstrueert Beerlings interpretatie en plaatst haar in gesprek met de auteurs waarop hij zich beroept: <span class="naam">Jean Guéhenno</span>, <span class="naam">Jean Starobinski</span>, <span class="naam">Pierre Burgelin</span>, <span class="naam">Robert Spaemann</span>, Johann Baptist Müller, <span class="naam">Arthur O. Lovejoy</span>, Kennedy F. Roche, <span class="naam">Norman Cohn</span>, L. W. <span class="naam">Nauta</span>, <span class="naam">Georges Gurvitch</span>, <span class="naam">Martin Rang</span>, <span class="naam">Georg Gurwitsch</span> en <span class="naam">Paul Hazard</span>. Centraal staat de vraag hoe pathos en nostalgie zich bij Rousseau verhouden tot kritiek, pedagogiek en politieke institutionalisering. De conclusie luidt dat Rousseaus cultuurprotest slechts adequaat wordt begrepen wanneer drie bewegingen bijeen worden gehouden: de genealogische kritiek op de beschaving, de existentiële eis van authenticiteit en de constructieve poging om vrijheid in opvoeding en politiek opnieuw vorm te geven. Juist daarin ligt de blijvende betekenis, maar ook de spanning, van Beerlings lezing.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Beerling en het probleem van Rousseaus cultuurprotest</h2>
+<p>In 1977 publiceerde R. F. Beerling, kort voor de tweehonderdste sterfdag van Jean-Jacques Rousseau, zijn omvangrijke Het cultuurprotest van Jean-Jacques Rousseau. Studies over het thema pathos en nostalgie.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> De titel is programmatisch. Beerling behandelt Rousseau niet primair als auteur van één politieke doctrine, als pedagoog of als autobiograaf, maar als denker bij wie een protest tegen de geciviliseerde wereld al deze genres met elkaar verbindt. Het boek telt 364 pagina’s; de eerste hoofdstukken heten veelzeggend ‘Inleiding’, ‘Natuurtoestand’ en ‘Beschavingstrauma’.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> Daarmee wordt de beweging van Beerlings interpretatie zichtbaar: van de vraag naar de aard van het protest, via de constructie van een oorsprong, naar de ervaring van de beschaving als verlies, breuk en vervreemding.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> R. F. Beerling, <em>Het cultuurprotest van Jean-Jacques Rousseau</em> (Deventer: Van Loghum Slaterus, 1977).</aside>
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Beerling, Het cultuurprotest, 9, 22 en 56.</aside>
+<p>De inzet is des te interessanter omdat Rousseau zelf moeilijk in één intellectuele positie is onder te brengen. Hij is een schrijver van de Verlichting die de verlichtingscultuur aanvalt; een denker van de natuurlijke goedheid die tegelijk beweert dat de natuurtoestand niet eenvoudig kan worden hersteld; een verdediger van individuele zelfstandigheid die in het Contrat social een vergaande collectieve binding formuleert; en een criticus van de kunsten die een van de grote stilisten van de achttiende eeuw werd. Beerlings begrip ‘cultuurprotest’ heeft de verdienste dat het deze tegenstellingen niet onmiddellijk als inconsistenties behandelt. Zij zijn veeleer verschillende antwoorden op één grondprobleem: hoe kan de mens zichzelf blijven of opnieuw zichzelf worden in een wereld die hem juist door haar eigen ontwikkelingsdynamiek van zichzelf verwijdert?</p>
+
+<p>Een contemporaine bespreking vatte Beerlings hoofdstelling treffend samen: Rousseaus beroep op de natuur is geen pleidooi voor een feitelijke terugkeer naar de primitieve mens, maar een poging de geschiedenis ‘weer op het juiste spoor’ te brengen; de natuur fungeert als norm, terwijl het sociaal contract de onomkeerbare socialisatie moet omvormen tot een orde waarin vrijheid opnieuw mogelijk wordt.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Deze interpretatie bepaalt ook het uitgangspunt van het onderhavige artikel. ‘Nostalgie’ betekent niet simpelweg antiquarisch heimwee. Zij bewaart de herinnering aan een maatstaf die in de bestaande cultuur niet wordt vervuld. ‘Pathos’ is evenmin louter emotionaliteit: het is de affectieve intensiteit waarmee een normatief tekort wordt ervaren en in kritiek wordt omgezet.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Ger Groot, bespreking van R. F. Beerling, Het cultuurprotest van Jean-Jacques Rousseau, Streven 31 (1977–1978). Groot benadrukt dat ‘natuur’ bij Beerling als norm functioneert en dat het sociaal contract de onomkeerbare socialisatie in vrije vorm moet omzetten.</aside>
+<p>Het doel is daarom tweeledig. Eerst wordt Beerlings centrale these systematisch gereconstrueerd aan de hand van Rousseaus natuurbegrip, behoefteanalyse, beschavingskritiek, pedagogiek en politieke filosofie. Vervolgens wordt onderzocht hoe de door Beerling genoemde interpreten zijn lezing ondersteunen, corrigeren of compliceren. Daarbij zullen de geschiedfilosofische context van Paul Hazard, de kritiek op het ‘primitivisme’ van Arthur O. Lovejoy, Spaemanns begripsanalyse van ‘natuur’, Müllers theorie van behoeften, Guéhenno’s biografische geschiedenis van een geweten, Starobinski’s dialectiek van transparantie en obstakel, Burgelins existentiefilosofische lezing, Roches stoïcijnse genealogie, Rangs antropologische dualisme en de studies van Gurwitsch, Nauta, Gurvitch en Cohn worden betrokken. Zo verschijnt Beerling niet als geïsoleerd commentator, maar als knooppunt in een veel bredere twintigste-eeuwse Rousseau-receptie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">Wat betekent ‘cultuurprotest’? Pathos, nostalgie en norm</h2>
+<p>Het woord ‘cultuurprotest’ is bij Beerling breder dan ‘cultuurkritiek’. Kritiek kan analytisch en lokaal blijven: zij kan een instelling, een gebruik of een ideologie afwijzen zonder de legitimiteit van de beschaving als geheel ter discussie te stellen. Protest heeft een existentieel surplus. Het veronderstelt dat de criticus zichzelf in het geding brengt, dat hij tegenover het bestaande een andere wijze van leven stelt en dat hij de heersende orde niet slechts ondoelmatig, maar in een diepere zin vals of vervreemdend acht. Bij Rousseau wordt dit zichtbaar vanaf het Discours sur les sciences et les arts. De vraag van de Académie de Dijon naar de morele werking van wetenschappen en kunsten beantwoordt hij met een provocerende omkering: culturele verfijning kan samengaan met moreel verval.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Jean-Jacques Rousseau, <em>Discours sur les sciences et les arts</em> (1750), in Œuvres complètes, dl. III, red. Bernard Gagnebin en Marcel Raymond (Paris: Gallimard, 1964).</aside>
+<p>Beerling vat die omkering niet op als een willekeurig anti-intellectualisme. Rousseau bestrijdt niet kennis als zodanig, maar de sociale organisatie van kennis, roem en distinctie. De beschaving kweekt een leven onder de blik van anderen. Men leert zichzelf beoordelen via publieke waardering; uiterlijk gedrag en innerlijke gezindheid raken uit elkaar. Het probleem is dus niet dat een samenleving tekens, rollen en instituties bezit - zonder zulke bemiddelingen bestaat geen historische cultuur - maar dat die bemiddelingen een eigen macht krijgen en de mens afhankelijk maken van een oordeel dat hij niet beheerst. Hier verschijnt het motief dat later met amour-propre wordt verbonden: het zelf wordt vergelijkend en relationeel.</p>
+
+<p>De ondertitel ‘studies over het thema pathos en nostalgie’ maakt duidelijk dat Beerling de emotionele toon van dit protest filosofisch serieus neemt. Pathos is de intensivering van het waardeoordeel tot levenshouding. Rousseau schrijft niet als een neutrale diagnost; hij klaagt aan, contrasteert, idealiseert, belijdt en dramatiseert. Nostalgie is de temporale vorm van dezelfde normativiteit. Zij projecteert het goede in een oorsprong die verloren is gegaan, maar die het heden juist daardoor kan beoordelen. De ‘oorsprong’ is niet noodzakelijk een historisch tijdvak dat archeologisch zou kunnen worden aangewezen. Zij is een gedachtefiguur waarin de mens niet door vergelijking, reputatie en kunstmatig opgewekte behoeften wordt beheerst.</p>
+
+<p>Dat verklaart Beerlings formule van het ‘beschavingstrauma’. Een trauma is meer dan een fout in een theorie: het markeert een breuk in een levenssamenhang. Bij Rousseau is beschaving traumatisch omdat zij vooruitgang en verlies tegelijk produceert. De mens verkrijgt taal, rede, arbeidsdeling en sociale verfijning, maar verliest de vanzelfsprekende maat van zijn behoeften en de directe verhouding tot zichzelf. Deze dubbelheid verhindert zowel een eenvoudig vooruitgangsgeloof als een eenvoudig primitivisme. Cultuur is niet alleen het kwaad; zij is tevens de onvermijdelijke sfeer waarin de schade moet worden hersteld. Daarom mondt Rousseaus protest uit in pedagogische en politieke ontwerpen. Het protest is negatief in zijn diagnose, maar constructief in zijn implicaties.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">De historische horizon: Paul Hazard en de crisis van het Europese bewustzijn</h2>
+<p>Paul Hazards klassieke <em>La crise de la conscience européenne</em> (1680-1715) biedt een lange voorgeschiedenis voor Rousseaus positie. Hazard beschrijft de overgang van een zeventiende-eeuwse cultuur die orde, hiërarchie, autoriteit en dogma waardeert naar een vroeg-achttiende-eeuwse cultuur waarin kritiek, natuurrecht, twijfel, individuele vrijheid en gelijkheid steeds krachtiger worden.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a> Rousseau erft deze omwenteling. Zijn kritiek op stand, conventie en ongelijkheid is zonder de natuurrechtelijke en kritische taal van de Verlichting nauwelijks denkbaar. Tegelijk keert hij die taal tegen het zelfbeeld van de Verlichting.</p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Paul Hazard, <em>La crise de la conscience européenne</em> (1680–1715), 3 dln. (Paris: Boivin, 1935), vooral dl. I, ‘Les grands changements psychologiques’ en ‘Contre les croyances traditionnelles’.</aside>
+<p>Precies daarin ligt Rousseaus historische singulariteit. De philosophes konden de bevrijdende werking van kennis, circulatie, beschaving en sociabiliteit benadrukken. Rousseau vraagt naar de prijs van die bevrijding. De nieuwe mens die zich van traditionele autoriteiten emancipeert, kan immers afhankelijk worden van nieuwe machten: geld, reputatie, mode, arbeidsdeling en publieke opinie. Het cultuurprotest is daarom geen restauratief pleidooi voor het ancien régime. Het komt voort uit dezelfde emancipatoire crisis die Hazard beschrijft, maar radicaliseert haar door ook de nieuwe burgerlijke en intellectuele orde aan kritiek te onderwerpen.</p>
+
+<p>Beerling kan Rousseau aldus lezen als een interne criticus van de moderniteit. Het natuurbegrip dat in de achttiende eeuw tegen traditie en openbaringsgezag wordt ingezet, wordt bij Rousseau een maatstaf tegen de sociale resultaten van diezelfde emancipatie. ‘Natuur’ betekent dan niet simpelweg wat feitelijk bestaat. Het is een tegenbegrip waarmee het toevallige, conventionele en historisch gegroeide van het noodzakelijke en menswaardige wordt onderscheiden. Juist doordat de achttiende eeuw de natuur als bron van legitimiteit ontdekt, kan Rousseau vragen of de bestaande civilisatie nog met die bron overeenstemt.</p>
+
+<p>Hazards perspectief voorkomt bovendien dat men Rousseau als een geïsoleerde romantische uitzondering behandelt. Zijn gevoelscultuur, zijn beroep op het geweten en zijn scepsis tegenover abstract rationalisme sluiten aan bij ontwikkelingen die al in de Europese bewustzijnscrisis aanwezig zijn. Maar bij Rousseau worden zij verbonden met een scherp sociaal-genetisch verhaal: het kwaad is niet eenvoudig een metafysisch gegeven of een erfzonde; het ontstaat in een geschiedenis van verhoudingen. De mens wordt sociaal anders. Daarmee verplaatst Rousseau de problematiek van de zondeval naar de geschiedenis van instituties en behoeften - een secularisering die Beerling later als verlossingsstructuur zal interpreteren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">Natuurtoestand en de kritiek op het primitivisme: Lovejoy en Boas</h2>
+<p>Geen onderdeel van Rousseaus denken heeft zoveel misverstanden gewekt als de natuurtoestand. In populaire samenvattingen verschijnt Rousseau nog dikwijls als de filosoof die de ‘edele wilde’ verheerlijkt en beschaving als zodanig wil terugdraaien. Arthur O. Lovejoy heeft deze voorstelling reeds in 1923 krachtig bestreden en het essay later opgenomen in Essays in the History of Ideas.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> Zijn kernpunt is dat het Discours sur l’origine et les fondements de l’inégalité parmi les hommes niet eenvoudig de oorspronkelijke natuurstaat als politiek ideaal aanwijst. Rousseau onderscheidt ontwikkelingsfasen, en vooral de tussenfase van vroege, beperkte sociabiliteit krijgt vaak een aantrekkelijker karakter dan de volledig solitaire aanvangstoestand.</p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Arthur O. Lovejoy, ‘The Supposed Primitivism of Rousseau’s “Discourse on Inequality”,’ in Essays in the History of Ideas (New York: Capricorn Books, 1960), 14–37; oorspronkelijk Modern Philology 21, nr. 2 (1923): 165–186.</aside>
+<p>Lovejoys argument sluit nauw aan bij Beerlings weigering Rousseaus natuurbegrip tot ‘terug naar de wildernis’ te reduceren. De hypothetische natuurtoestand heeft allereerst een analytische functie. Rousseau wil onderscheiden wat aan de mens oorspronkelijk toekomt en wat uit historische processen voortvloeit. Daarom verklaart hij uitdrukkelijk dat men een toestand moet onderzoeken die niet meer bestaat, misschien nooit precies heeft bestaan en vermoedelijk nooit zal bestaan, maar waarvan men toch adequate ideeën nodig heeft om de huidige toestand te beoordelen.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> De fictieve oorsprong is dus een kritisch instrument.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Jean-Jacques Rousseau, Discours sur l’origine et les fondements de l’inégalité parmi les hommes (1755), Préface. Rousseau presenteert de oorsprong uitdrukkelijk als een hypothetische reconstructie die nodig is om de huidige toestand te beoordelen.</aside>
+<p>De bredere ideeënhistorische studie van Lovejoy en George Boas, Primitivism and Related Ideas in Antiquity, maakt bovendien duidelijk dat ‘primitivisme’ geen enkelvoudige doctrine is.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> In de klassieke traditie kunnen eenvoud, natuurlijkheid, autarkie en een gouden oertijd verschillende functies hebben. Soms worden vroege mensen als moreel zuiverder voorgesteld; soms is primitiviteit juist een toestand van gebrek die cultuur moet overwinnen. Ook de Stoa en de cynische traditie kunnen een norm van leven overeenkomstig de natuur formuleren zonder daarmee een letterlijke regressie naar pre-cultureel bestaan te eisen. Deze differentiatie is essentieel voor Rousseau.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Arthur O. Lovejoy en George Boas, Primitivism and Related Ideas in Antiquity (Baltimore: Johns Hopkins Press, 1935). Het werk onderscheidt uiteenlopende klassieke vormen van primitivisme en anti-primitivisme.</aside>
+<p>Beerlings hoofdstuk ‘Natuurtoestand’ kan vanuit deze traditie worden begrepen als een oefening in begripskritiek. Natuur is oorsprong, maar ook norm; hypothetisch verleden, maar ook evaluatief contrast; ontleding van elementaire behoeften, maar tegelijk projectie van onafhankelijkheid.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a> Wie slechts één betekenis fixeert, maakt Rousseau eenvoudiger dan hij is. Het cultuurprotest ontstaat juist uit de spanning tussen genetische verklaring en normatieve beoordeling. Rousseau zegt niet dat alles wat eerder komt daarom beter is. Hij vraagt welke historische verworvenheden vrijheid vergroten en welke afhankelijkheden creëren die de mens tot slaaf maken van anderen.</p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Beerling, Het cultuurprotest, 22–55.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">Robert Spaemann: de genetisering van het natuurbegrip</h2>
+<p>Robert Spaemanns studie ‘Genetisches zum Naturbegriff des 18. Jahrhunderts’ is voor Beerlings problematiek belangrijk omdat zij laat zien dat ‘natuur’ in de achttiende eeuw zelf een historisch veranderlijk begrip is.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a> Een klassieke en scholastieke teleologie kon natuur verstaan als een orde waarin het wezen en het doel van een ding normatief samenhangen. In de moderne tijd verschuift het accent: natuur wordt enerzijds het domein van causaliteit, anderzijds de veronderstelde oorsprong waaruit culturele vormen genetisch kunnen worden afgeleid. Het beroep op natuur wordt daardoor dubbelzinnig. Het kan beschrijven hoe iets ontstaat en tegelijk voorschrijven wat oorspronkelijk, zuiver of legitiem zou zijn.</p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Robert Spaemann, ‘Genetisches zum Naturbegriff des 18. Jahrhunderts,’ Archiv für Begriffsgeschichte 11 (1967): 59–74.</aside>
+<p>Rousseau exploiteert precies deze dubbelzinnigheid. Zijn tweede Discours is een genetische reconstructie: uit eenvoudige zelfliefde, medelijden en beperkte behoeften ontstaan via contingente stappen vergelijking, bezit, arbeidsdeling, ongelijkheid en politieke overheersing. Toch is dit verhaal nooit waardeneutraal. De reconstructie meet latere vormen aan een oorspronkelijker onafhankelijkheid. Het genetische verhaal draagt een normatieve lading. De mens heeft een vermogen tot vervolmaking, perfectibilité, dat hem historisch open maakt; hetzelfde vermogen maakt zowel ontwikkeling als verval mogelijk.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Rousseau, Discours sur l’inégalité, première partie, over perfectibilité als specifiek menselijk vermogen dat zowel ontwikkeling als ontsporing mogelijk maakt.</aside>
+<p>Hier wordt zichtbaar waarom Beerlings begrip ‘nostalgie’ niet gelijkstaat aan reactionair herstel. Wie historisch veranderlijk is, kan niet eenvoudig terug. De natuurlijke mens is geen latent model dat men door het afbreken van instituties weer tevoorschijn haalt. Het menselijke vermogen tot ontwikkeling heeft de voorwaarden zelf veranderd. Het probleem luidt daarom: hoe kan een wezen dat door geschiedenis is gevormd een nieuwe orde scheppen die een norm van vrijheid realiseert die aan de fictieve oorsprong wordt ontleend? Rousseaus politieke en pedagogische werken zijn antwoorden op deze post-natuurlijke vraag.</p>
+
+<p>Spaemanns begripsanalyse helpt zo een centrale paradox bij Beerling te articuleren. ‘Natuur’ is anti-historisch als norm, maar alleen historisch toegankelijk als reconstructie. Zij staat tegenover cultuur, maar wordt in een culturele taal ontworpen. Zij belooft oorspronkelijkheid, maar functioneert als reflectief product van een vergevorderde beschaving. Rousseau kan zich daarom niet werkelijk buiten de cultuur plaatsen. Zijn protest is zelf een cultureel fenomeen: een reflexieve poging van de beschaving om haar eigen voorwaarden en ontsporingen te begrijpen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Behoefte, vergelijking en maatschappij: J. B. Müller</h2>
+<p>De overgang van natuurlijke naar maatschappelijke mens kan scherp worden geanalyseerd via het begrip behoefte. Johann Baptist Müllers Bedürfnis und Gesellschaft onderzoekt behoefte als grondcategorie in liberalisme, conservatisme en socialisme en bespreekt onder meer behoeftegroei, sociale structuur, verdeling en de maatschappijstichtende werking van behoeften.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a> Voor Rousseau is dit thema cruciaal, omdat het onderscheid tussen natuurlijke en kunstmatige behoeften het mechanisme van de beschavingskritiek draagt.</p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Johann Baptist Müller, <em>Bedürfnis und Gesellschaft: Bedürfnis als Grundkategorie im Liberalismus, Konservatismus und Sozialismus</em> (Stuttgart: Ernst Klett, 1971), met name de hoofdstukken over behoeftegroei, sociale structuur en behoefte als maatschappijstichtende kracht.</aside>
+<p>De natuurlijke mens heeft weinig behoeften en beschikt in beginsel zelf over de middelen om ze te bevredigen. Zijn amour de soi is gericht op behoud en welzijn; het medelijden begrenst de schade aan anderen. In de sociale ontwikkeling verandert de structuur van verlangen. Zodra mensen zichzelf vergelijken, wordt niet langer alleen een object begeerd, maar ook de positie die het object zichtbaar maakt. Bezit is dan teken; consumptie wordt erkenningsstrijd; reputatie krijgt een eigen waarde. Amour-propre is daarom niet eenvoudig egoïsme, maar een sociaal gevormde afhankelijkheid van waardering.</p>
+
+<p>Rousseaus beroemde passage over de eerste omheining van land vat deze ontwikkeling dramatisch samen.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> Eigendom is in zijn verhaal niet de enige oorzaak van het kwaad, maar een knooppunt waarin arbeidsdeling, afhankelijkheid, macht en normering zich verdichten. Zodra behoeften alleen via anderen kunnen worden bevredigd, wordt sociale samenwerking tegelijk noodzakelijkheid en gevaar. Men moet de ander nodig hebben en hem tegelijk overtreffen. De civilisatie produceert zo een paradox: zij vermenigvuldigt de middelen van bestaan en vergroot tegelijk de ervaring van tekort.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Rousseau, <em>Discours sur l’inégalité</em>, deuxième partie, in het bijzonder de passage over de eerste omheining van grond als symbolisch beginpunt van de société civile.</aside>
+<p>Beerlings ‘beschavingstrauma’ krijgt hier een sociologische precisie. De kwetsuur bestaat niet uitsluitend in psychologisch onbehagen, maar in de institutionele productie van afhankelijkheid. De mens gaat zich zien door de ogen van anderen en leert verlangens die zonder vergelijking niet zouden bestaan. Müllers begrippenkader maakt zichtbaar dat Rousseaus cultuurprotest ook een kritiek is op de onbeperkte uitbreiding van behoeften. Het goede leven wordt niet gemeten aan maximale behoeftebevrediging, maar aan een verhouding tussen vermogens en verlangens waarin afhankelijkheid beheersbaar blijft. In Émile wordt opvoeding daarom een kunst van de behoefte-economie: de opvoeder moet niet elk verlangen vervullen, maar voorkomen dat sociale verlangens het kind te vroeg onderwerpen aan de macht van opinie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">Beschavingstrauma en de biografie van het geweten: Jean Guéhenno</h2>
+<p>Jean Guéhenno’s monumentale Rousseau-biografie, in 1962 opnieuw uitgegeven als Jean-Jacques: histoire d’une conscience, biedt een ander perspectief dan de systematische ideeënanalyse.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a> De ondertitel ‘geschiedenis van een geweten’ suggereert dat Rousseaus filosofie niet los kan worden gemaakt van een morele zelfvorming. Het beslissende moment is de beroemde ‘illumination de Vincennes’ van 1749: onderweg naar <span class="naam">Diderot</span> leest Rousseau de prijsvraag van Dijon en ervaart hij de omkering die zijn publieke schrijverschap zal bepalen. De culturele glans van zijn tijd verschijnt opeens als mogelijke oorzaak van onvrijheid en ondeugd.</p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Jean Guéhenno, <em>Jean-Jacques: histoire d’une conscience</em>, 2 dln. (Paris: Gallimard, 1962), nieuwe editie van de drie delen die tussen 1948 en 1952 verschenen.</aside>
+<p>Voor Beerling is die biografische dimensie relevant omdat het cultuurprotest bij Rousseau geleefd wordt. De auteur die de wereld van roem, salons en letteren aanklaagt, is zelf door die wereld gevormd en zoekt er erkenning. Zijn protest is daardoor van meet af aan paradoxaal. Hij kan de beschaving alleen met de middelen van de beschaving bestrijden: drukwerk, retoriek, publieke polemiek en filosofische argumentatie. De aanklacht tegen de schijn wordt zelf een openbare verschijning. Dit maakt Rousseaus leven niet tot weerlegging van zijn theorie; het toont juist hoe diep het probleem van afhankelijkheid in de praktijk ingrijpt.</p>
+
+<p>Guéhenno’s biografische methode helpt bovendien te begrijpen waarom de term ‘geweten’ bij Rousseau meer is dan een facultatief onderdeel van moraalpsychologie. Het geweten is de plaats waar de mens aanspraak maakt op een waarheid die niet door publieke opinie wordt verleend. In de Profession de foi du vicaire savoyard krijgt dat innerlijke getuigenis een religieuze en morele betekenis. De authenticiteit van de persoon berust op het vermogen aan een innerlijke norm vast te houden, ook wanneer de sociale wereld anders oordeelt.</p>
+
+<p>Daarmee verschuift het cultuurprotest van sociologische diagnose naar existentieel conflict. De vraag is niet alleen waarom instituties ongelijkheid voortbrengen, maar hoe een individu onder vervreemdende voorwaarden een samenhangend zelf kan worden. Beerlings pathosbegrip vindt hier zijn sterkste materiaal: Rousseau beschrijft de strijd om oprechtheid met de intensiteit van een bekentenis. Nostalgie is in dat verband ook autobiografisch. De verloren eenvoud van de mensheid spiegelt de verloren onschuld van het eigen leven. De geschiedenis van de soort en de geschiedenis van Jean-Jacques raken in hetzelfde schema van oorsprong, breuk en mogelijke verzoening met elkaar verweven.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">Starobinski I: L’Œil vivant, blik en zichtbaarheid</h2>
+<p>Jean Starobinski behoort tot de belangrijkste gesprekspartners voor een filosofie van Rousseaus cultuurprotest. In L’Œil vivant (1961) onderzoekt hij het kijken als een fundamenteel motief in de literatuur. De wens om een ‘levend oog’ te worden - een formulering die hij met Rousseau verbindt - wijst op een verlangen naar een zien dat de afstand tussen subject en object opheft.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a> Het zichtbare fascineert juist omdat het tegelijk onthult en verbergt; het obstakel scherpt de blik.</p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Jean Starobinski, <em>L’Œil vivant</em> (Paris: Gallimard, 1961). Starobinski verbindt zien, verlangen, verhulling en obstakel in een reeks literaire analyses waarin Rousseau een centrale plaats inneemt.</aside>
+<p>Dit motief is direct sociaal relevant. De geciviliseerde mens leeft onder blikken. Hij verschijnt voor anderen, anticipeert hun oordeel en leert zichzelf presenteren. Daarmee ontstaat de mogelijkheid dat zichtbaarheid en waarheid uiteenlopen. De samenleving is een theater waarin tekens niet langer betrouwbaar naar innerlijke gezindheid verwijzen. Rousseaus kritiek op beleefdheid en verfijning kan daarom worden gelezen als kritiek op een regime van zichtbaarheid: men ziet veel, maar weet niet wie de ander is.</p>
+
+<p>Beerlings beschavingstrauma krijgt in deze optiek een semiotische dimensie. De breuk tussen natuur en cultuur is ook een breuk tussen zijn en verschijnen. Zodra sociale relaties door prestige, eigendom en representatie worden bemiddeld, is de ander niet meer onmiddellijk toegankelijk. Het verlangen naar natuur is dan een verlangen naar een wereld waarin teken en waarheid opnieuw samenvallen. Dat verlangen is krachtig, maar niet onproblematisch: een volledig transparante wereld zou ook een wereld zonder privacy, ambiguïteit en verschil kunnen worden.</p>
+
+<p>Starobinski maakt zichtbaar waarom Rousseaus stijl zelf zo belangrijk is. Zijn teksten argumenteren niet alleen; zij organiseren scènes van onthulling. Maskers vallen, sluiers worden weggetrokken, ketenen blijken onder bloemen verborgen. De retoriek van het cultuurprotest is een retoriek van het zien. Zij wil de lezer leren door de glans van de beschaving heen te kijken. Beerling volgt Rousseau daarom terecht niet alleen als conceptueel filosoof, maar als auteur bij wie de vorm van het protest deel van de inhoud is.</p>
+
+<p>9. Starobinski II: transparantie, obstakel en de sociale oorsprong van het kwaad</p>
+
+<p>In Jean-Jacques Rousseau: la transparence et l’obstacle krijgt deze analyse haar klassieke vorm. Starobinski reconstrueert Rousseaus oeuvre vanuit het verlangen naar transparantie van harten en het steeds terugkerende obstakel dat die onmiddellijke communicatie verhindert.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a> De beschavingskritiek begint bij de discrepantie tussen woorden en daden, uiterlijk en innerlijk, reputatie en waarheid. Het kwaad is daarom niet primair een substantie in de menselijke natuur; het ontstaat in relaties die door vergelijking, miskenning en kunstmatigheid worden vervormd.</p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Jean Starobinski, Jean-Jacques Rousseau: la transparence et l’obstacle (Paris: Gallimard, 1971).</aside>
+<p>De autobiografische episode van de gebroken kam in Bossey is voor Starobinski exemplarisch. De jonge Rousseau ervaart zichzelf als onschuldig, terwijl de uiterlijke bewijzen hem schuldig doen lijken. De ervaring leert hem dat innerlijke zekerheid niet vanzelf voor anderen zichtbaar is. De ander kan hem verkeerd lezen. Daarmee wordt de oorspronkelijke vertrouwdheid tussen bewustzijnen verbroken en krijgt de wereld zelf een sluierachtig karakter.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a> Het persoonlijke trauma en het beschavingstrauma hebben dezelfde structuur: de schijn verstoort de gemeenschap van harten.</p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Starobinski, La transparence et l’obstacle, hoofdstuk I, over de episode van Bossey en het verlies van de onmiddellijke vertrouwensrelatie tussen bewustzijnen.</aside>
+<p>Starobinski verdiept Beerlings dialectiek ook op een tweede punt. Rousseau oscilleert tussen twee beelden van de oorsprong. Soms lijkt de oorspronkelijke natuur door de geschiedenis werkelijk vervormd; soms lijkt zij slechts bedekt en onder de maatschappelijke afzettingen intact gebleven. De mythe van Glaucus - het godenbeeld dat door zee, tijd en aangroei onherkenbaar is geworden - verbeeldt deze ambiguïteit. Als de natuur slechts bedekt is, kan onthulling volstaan; als zij structureel veranderd is, is herstel alleen mogelijk door nieuwe vorming.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Starobinski, La transparence et l’obstacle, hoofdstuk over oorsprong en het beeld van Glaucus; vgl. Rousseau, Discours sur l’inégalité, Préface.</aside>
+<p>Dit onderscheid is beslissend voor de beoordeling van Rousseaus politieke project. Een loutere ontmaskering van de cultuur zou onvoldoende zijn wanneer de mens door zijn geschiedenis reëel veranderd is. Dan moet vrijheid worden gemaakt in instituties en opvoeding. Starobinski helpt aldus verklaren waarom Rousseau van de eerste polemische vertogen naar Émile en het Contrat social gaat. De negatie van de beschaving verlangt een ‘negatie van de negatie’: niet een sprong naar een verdwenen natuur, maar een kunstmatige orde die een equivalent van natuurlijke onafhankelijkheid mogelijk maakt. Dat is precies de beweging die Beerling in zijn lezing centraal stelt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">Pierre Burgelin: Rousseau als filosoof van de existentie</h2>
+<p>Pierre Burgelins <em>La philosophie de l’existence de J.-J. Rousseau</em> (1952) was een mijlpaal in de Rousseau-studie. Een vroege bespreking prees het werk omdat het de uiteenlopende rollen van Rousseau - politicus, pedagoog, dichter, religieus denker en filosoof - vanuit een onderliggende eenheid van bestaan en werk trachtte te begrijpen.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a> Burgelin verzet zich daarmee tegen de reductie van Rousseau tot een irrationele sentimentalist. De nadruk op gevoel sluit rationaliteit niet uit; zij betreft de wijze waarop waarheid existentieel wordt toegeëigend.</p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Pierre Burgelin, <em>La philosophie de l’existence de J.-J. Rousseau</em> (Paris: Presses Universitaires de France, 1952). Zie ook Jean Lacroix, bespreking in Revue française de science politique 2, nr. 2 (1952): 408–411.</aside>
+<p>Voor Beerlings thema pathos en nostalgie is deze benadering bijzonder vruchtbaar. Pathos is bij Rousseau geen tegenpool van filosofie, maar de ervaring waarin een filosofisch probleem urgent wordt. De tegenstelling tussen afhankelijkheid en vrijheid, tussen schijn en authenticiteit, is niet slechts een structuur van de maatschappij; zij wordt gevoeld als verlies van bestaan. Daarom is het ‘sentiment de l’existence’ in de latere Rêveries du promeneur solitaire zo belangrijk. In momenten van zelfgenoegzame aanwezigheid lijkt het ik niet langer van vergelijking en publieke erkenning afhankelijk. Het bestaat, zonder zich te hoeven bewijzen.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Rousseau, <em>Les Rêveries du promeneur solitaire</em>, vooral de Cinquième Promenade, in Œuvres complètes, dl. I (Paris: Gallimard, 1959).</aside>
+<p>Burgelins existentiefilosofische lezing corrigeert twee misverstanden. Ten eerste kan Rousseaus beroep op gevoel niet worden gelijkgesteld met spontane impuls. Het geweten is voor hem een normatieve ervaring, niet elk toevallig affect. Ten tweede is de cultuuroppositie niet alleen een sociologische theorie over instituties. Zij is ook een vraag naar de mogelijkheid van een niet-vervreemde wijze van bestaan. Die dubbele betekenis verklaart de nauwe band tussen Rousseaus politieke geschriften en zijn autobiografische werk.</p>
+
+<p>Beerling kan vanuit Burgelin de eenheid van het oeuvre zoeken zonder alle tegenstellingen op te heffen. De eenheid ligt niet in een deductief systeem, maar in een terugkerende probleemstructuur. Wanneer Rousseau de natuurtoestand reconstrueert, Émile opvoedt, de algemene wil formuleert of als eenzame wandelaar het onmiddellijke bestaan zoekt, probeert hij telkens de macht van externe bemiddeling te begrenzen. Het object verandert - geschiedenis, pedagogiek, politiek, autobiografie - maar de vraag naar zelfstandigheid blijft.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Stoïcijn en romanticus: Kennedy F. Roche</h2>
+<p>Kennedy F. Roche heeft in <em>Rousseau, Stoic and Romantic</em> (1974) gewezen op de stoïcijnse achtergrond van Rousseaus morele en politieke denken, in het bijzonder op de betekenis van Seneca.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a> Deze genealogie is voor Beerlings interpretatie van belang omdat zij het cultuurprotest uit de exclusieve sfeer van romantisch gevoel haalt. Leven overeenkomstig de natuur, zelfbeheersing, onafhankelijkheid van opinie en de kritiek op rijkdom en luxe behoren tot een oudere morele traditie.</p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Kennedy F. Roche, <em>Rousseau, Stoic and Romantic</em> (London: Methuen, 1974), xvi + 177 p.; vgl. Raymond Trousson, recensie, Dix-Huitième Siècle 8 (1976): 496–497.</aside>
+<p>De stoïcijnse vergelijking maakt vooral duidelijk dat ‘natuur’ een ethische norm kan zijn zonder primitivistisch te worden. De wijze hoeft niet terug naar een prehistorische toestand; hij moet zijn verlangens ordenen en onafhankelijk worden van toevallige externe goederen. Rousseaus kritiek op luxe en zijn voorkeur voor eenvoudige behoeften hebben een vergelijkbare structuur. De vrije mens is niet degene die alles kan verkrijgen, maar degene die weinig nodig heeft dat in de macht van anderen ligt.</p>
+
+<p>Toch is Rousseau, zoals Roches titel aangeeft, niet alleen stoïcijn. Zijn pathos, autobiografische gevoeligheid, natuurbeleving en verlangen naar onmiddellijke gemeenschap wijzen vooruit naar de romantiek. Waar de stoïcijn distantie zoekt, verlangt Rousseau ook naar resonantie: naar een wereld waarin het hart zich herkent in landschap, muziek, liefde en gemeenschapsfeest. Het cultuurprotest combineert daardoor ascese met gevoelsintensiteit. Het wil minder artificiële behoeften én rijker werkelijk gevoel.</p>
+
+<p>Deze dubbelheid beschermt Beerlings begrip ‘nostalgie’ tegen een te eenvoudige psychologische interpretatie. Nostalgie is zowel een morele techniek van distantie tot het bestaande als een affectieve investering in een verloren of mogelijke heelheid. Rousseau kan de stad en de publieke opinie afwijzen in naam van stoïcijnse onafhankelijkheid, maar hij kan tegelijk dromen van Clarens, Genève of het volksfeest als vormen van positieve verbondenheid. De natuur is dus niet alleen een plaats van eenzaamheid; zij levert ook het beeld voor een gemeenschap zonder vervreemdende bemiddeling.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">Émile en het antropologische dualisme: Martin Rang</h2>
+<p>Martin Rangs studie ‘Le dualisme anthropologique dans l’Émile’ benoemt een kernspanning in Rousseaus pedagogiek.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a> Aan het begin van Émile contrasteert Rousseau wat uit de handen van de maker komt met wat in menselijke handen ontaardt.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a> Maar opvoeding is zelf een menselijke kunst. De paradox is evident: hoe kan men door een uiterst geraffineerde pedagogische constructie de natuur beschermen tegen de effecten van constructie?</p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Martin Rang, ‘<em>Le dualisme anthropologique dans l’Émile</em>,’ in Jean-Jacques Rousseau et son œuvre. Problèmes et recherches (Paris: Klincksieck, 1964), 195–203.</aside>
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Jean-Jacques Rousseau, <em>Émile ou De l’éducation</em>, livre I, in Œuvres complètes, dl. IV (Paris: Gallimard, 1969).</aside>
+<p>Rang wijst op het dualisme tussen ‘mens’ en ‘burger’. De natuurlijke mens is een geheel dat zijn maat in zichzelf heeft; de burger is deel van een groter politiek geheel en ontvangt zijn betekenis mede uit de relaties waarin hij staat. Rousseau weigert beide eenvoudig te vermengen. Een slechte opvoeding produceert iemand die noch zelfstandig mens noch werkelijk burger is: hij blijft verscheurd tussen particuliere verlangens en sociale verwachtingen. Goede opvoeding moet daarom een coherente vorm kiezen.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Rang, ‘<em>Le dualisme anthropologique’</em>, 195–203; vgl. Rousseau, <em>Émile</em>, livre I, over de tegenstelling tussen l’homme naturel en le citoyen.</aside>
+<p>De zogenoemde negatieve opvoeding van de vroege boeken van Émile is geen passiviteit. De gouverneur arrangeert zorgvuldig situaties waarin het kind de ‘noodzaak van de dingen’ ervaart in plaats van de willekeur van bevelen. Het kind moet afhankelijk zijn van de werkelijkheid, niet van de grillige wil van personen. Daarmee vertaalt Rousseau de fictie van natuurlijke onafhankelijkheid in een pedagogische techniek. De natuurtoestand wordt niet gereproduceerd; haar norm wordt functioneel nagebootst.</p>
+
+<p>Beerlings cultuurprotest krijgt hier zijn constructieve zijde. De cultuur kan niet simpelweg worden afgewezen, want zelfs de bescherming tegen slechte socialisatie vereist kunst. Het beslissende onderscheid loopt daarom niet tussen natuur en iedere vorm van vorming, maar tussen vormen die afhankelijkheid, ijdelheid en schijn versterken en vormen die zelfstandigheid mogelijk maken. Rangs dualisme maakt tegelijk het risico zichtbaar: wanneer de natuurlijke mens te streng van de burger wordt gescheiden, dreigt een onoplosbare keuze tussen authenticiteit en institutionele deelname. Het Contrat social probeert precies op dit punt een politieke synthese te bieden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">Van natuur naar politieke vrijheid: het Contrat social</h2>
+<p>Rousseaus beroemde openingszin dat de mens vrij geboren is maar overal in ketenen ligt, kan gemakkelijk klinken als samenvatting van een libertair natuurprotest.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a> Maar het Contrat social gaat niet over het doorsnijden van alle banden. Het vraagt welke vorm van associatie de persoon en goederen van ieder kan beschermen terwijl ieder, verenigd met allen, toch alleen zichzelf gehoorzaamt. De oplossing bestaat in een politieke transformatie van vrijheid: natuurlijke onafhankelijkheid wordt burgerlijke en morele vrijheid.</p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Jean-Jacques Rousseau, <em>Du contrat social</em>, livre I, chap. 1, in Œuvres complètes, dl. III (Paris: Gallimard, 1964).</aside>
+<p>Dit is het punt waarop Beerlings anti-primitivistische interpretatie haar sterkste argument krijgt. De socialisatie is onomkeerbaar. De ketenen kunnen niet eenvoudig worden verwijderd; zij moeten worden omgevormd tot zelfbinding. Het sociaal pact maakt een collectief subject dat zijn wet aan zichzelf geeft. De algemene wil is niet de optelsom van particuliere wensen, maar de wil die burgers hebben voor zover zij zich als leden van een gemeenschappelijk geheel begrijpen.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Rousseau, Du contrat social, livre I, chap. 6 en livre II, chap. 1–3.</aside>
+<p>Een bespreking van Beerlings boek citeert in dit verband zijn formulering dat het sociaal contract de symbolische uitdrukking is van het gezamenlijke besluit opnieuw de weg naar zichzelf te vinden.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a> Die zin vat de verhouding tussen nostalgie en constructie samen. De weg ‘terug’ loopt vooruit. De verloren natuurlijke vrijheid kan niet letterlijk worden hersteld; zij moet op een hoger niveau worden gereproduceerd als autonomie onder wetten waarvan men mede-auteur is.</p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Beerling, <em>Het cultuurprotest</em>, 256, geciteerd en besproken in Ger Groot, ‘R. F. Beerling, Het cultuurprotest van Jean-Jacques Rousseau,’ Streven 31 (1977–1978).</aside>
+<p>Daarmee verdwijnt de spanning echter niet. De politieke gemeenschap kan zelf een macht worden die het individu absorbeert. Rousseaus taal van denaturering, eenheid en algemene wil heeft daarom zowel democratische als autoritaire interpretaties opgeroepen. Vanuit Beerlings cultuurkritische perspectief is het productiever de paradox zichtbaar te houden: instituties zijn noodzakelijk om vrijheid te stabiliseren en vormen tegelijk een permanent risico van vervreemding. Het cultuurprotest eindigt niet in een institutionele eindtoestand. Het blijft een kritische functie binnen elke orde die beweert vrijheid te realiseren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">Kant en Fichte als Rousseau-interpreten: Georg Gurwitsch</h2>
+<p>Georg Gurwitschs vroege studie ‘<span class="naam">Kant</span> und <span class="naam">Fichte</span> als Rousseau-Interpreten’ laat zien hoe Rousseaus probleemstelling in de Duitse idealistische traditie wordt getransformeerd.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a> Kant bewonderde Rousseau omdat deze hem, volgens de bekende overlevering, leerde de waardigheid van de mens centraal te stellen. In systematische zin verschuift het accent van natuurlijke eenvoud naar autonomie: vrijheid betekent niet ongehinderd spontaan handelen, maar zelfwetgeving van de rede.</p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Georg Gurwitsch, ‘<em>Kant und Fichte als Rousseau-Interpreten</em>,’ Kant-Studien 27, nr. 1–2 (1922): 138–164.</aside>
+<p>Deze kantiaanse transformatie ligt dicht bij de beweging van het Contrat social. Ook daar wordt vrijheid behouden door onderwerping aan een wet die men zichzelf, als lid van een algemeen subject, geeft. Het natuurmotief wordt dus gemoraliseerd. De oorspronkelijke onafhankelijkheid van de solitaire mens kan niet de norm voor volwassen vrijheid blijven; zij wordt vervangen door de idee dat een persoon zichzelf bindt aan een universeel geldige regel. Rousseaus protest tegen heteronomie vindt in Kant een abstractere vorm.</p>
+
+<p>Bij Fichte krijgt de actieve zijde van zelfbepaling nog meer gewicht. Het subject is niet eenvoudig gegeven, maar wordt in handelen en erkenning gerealiseerd. Gurwitschs vergelijking is daarom relevant voor Beerling: zij laat zien dat Rousseaus cultuurprotest niet alleen een bron van romantisch naturalisme is geweest, maar ook van modern autonomiedenken. De erfenis van Rousseau splitst zich: enerzijds het verlangen naar oorspronkelijkheid, gevoel en natuur; anderzijds de constructie van vrijheid als rationele zelfwetgeving.</p>
+
+<p>Beerling kan beide lijnen onder ‘pathos en nostalgie’ bijeenbrengen zolang nostalgie niet als regressie wordt opgevat. Het verloren ‘zelf’ is niet een empirische toestand die ergens achter ons ligt; het is ook een opgave. Juist de idealistische receptie maakt zichtbaar dat Rousseaus natuurtaal kan worden vertaald in een theorie van normatieve autonomie. Daarmee wordt de kritiek op de beschaving niet minder radicaal, maar haar maatstaf verandert van pre-sociale onafhankelijkheid in zelfbepaalde socialiteit.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">Rousseau en de sociale dialectiek: Nauta, Gurvitch en Sartre</h2>
+<p>Op het eerste gezicht lijken L. W. Nauta’s ‘<span class="naam">Sartres</span> neue Position’ en Georges Gurvitch’ ‘Dialectique et sociologie selon J.-P. Sartre’ ver van Rousseau verwijderd.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a> Toch verklaart hun aanwezigheid in Beerlings intellectuele omgeving veel. Sartres Critique de la raison dialectique probeerde de individuele vrijheid van het existentialisme te verbinden met de objectiverende macht van sociale structuren. Begrippen als serialiteit, het praktisch-inerte en de groep-in-fusie beschrijven hoe menselijke producten zich tegenover hun producenten kunnen verzelfstandigen.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a></p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> L. W. Nauta, ‘Sartres neue Position,’ Archiv für Philosophie 13, nr. 1–2 (1964): 141–172; Georges Gurvitch, ‘Dialectique et sociologie selon J.-P. Sartre,’ Cahiers Internationaux de Sociologie 31 (1961): 113–128.</aside>
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Jean-Paul Sartre, Critique de la raison dialectique, tome I: Théorie des ensembles pratiques (Paris: Gallimard, 1960), vooral de analyses van serialiteit, het practico-inerte en de groep.</aside>
+<p>De analogie met Rousseau moet voorzichtig worden gehanteerd: Sartres dialectiek is historisch-materialistisch georiënteerd en Rousseaus natuurtoestand behoort tot een achttiende-eeuwse antropologische problematiek. Toch delen zij een vraag naar de omslag van menselijke praxis in onvrijheid. Bij Rousseau ontstaan afhankelijkheid en ongelijkheid uit praktijken die geen demonische externe oorsprong hebben: arbeidsdeling, eigendom, erkenning en institutionalisering. Mensen maken een sociale wereld die hun vervolgens als noodzakelijkheid tegemoet treedt.</p>
+
+<p>Nauta’s analyse van Sartres ‘nieuwe positie’ benadrukt juist de verschuiving van het geïsoleerde vrijheidsbewustzijn naar een filosofie waarin geschiedenis en maatschappij de voorwaarden van handelen mede bepalen.<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a> Gurvitch, die dialectiek en sociologie intensief op elkaar betrok, las Sartre eveneens vanuit de vraag of een concrete sociale dialectiek mogelijk is zonder de pluraliteit van sociale niveaus te reduceren.<a class="ref" href="#noot-32" id="ref-32" aria-label="noot 32"><sup>32</sup></a> Vanuit dit perspectief krijgt Beerlings term ‘cultuurprotest’ een sociologische diepte: protest is reactie op objectiveringen die uit menselijke activiteit zijn voortgekomen maar als vreemde macht worden ervaren.</p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> Nauta, ‘<em>Sartres neue Position</em>,’ 141–172.</aside>
+<aside class="kant" id="noot-32"><a class="nr" href="#ref-32" aria-label="terug naar de tekst">32</a> Gurvitch, ‘<em>Dialectique et sociologie selon J.-P. Sartre</em>,’ 113–128.</aside>
+<p>Deze vergelijking maakt tevens het verschil tussen nostalgische en dialectische kritiek zichtbaar. Een puur nostalgische houding zegt: de bemiddeling is het kwaad, dus moeten wij naar onmiddellijkheid terug. Een dialectische houding vraagt: welke bemiddelingen kunnen worden getransformeerd zodat vrijheid niet door haar eigen producten wordt vernietigd? Rousseau beweegt tussen beide. Zijn autobiografische verlangen naar eenzaamheid en transparantie nadert de eerste pool; Émile en het Contrat social naderen de tweede. Beerlings belangstelling voor Sartre en Gurvitch helpt verklaren waarom hij Rousseau niet alleen als gevoelsdenker, maar ook als sociaal-filosoof leest.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">Norman Cohn en de grammatica van verlossing</h2>
+<p>Norman Cohns The Pursuit of the Millennium behandelt middeleeuwse millenaristische bewegingen en mystiek-anarchistische stromingen waarin sociale spanningen zich verbinden met verwachtingen van radicale vernieuwing.<a class="ref" href="#noot-33" id="ref-33" aria-label="noot 33"><sup>33</sup></a> Het zou historisch onjuist zijn Rousseau zonder meer in deze traditie te plaatsen. Zijn denken is noch middeleeuws chiliastisch noch gebaseerd op een concrete eindtijdprofetie. Toch biedt Cohn een vergelijkend begrippenapparaat voor de morfologie van protest: verloren orde, corrupt heden, uitverkoren of authentiek subject en belofte van regeneratie.</p>
+
+<aside class="kant" id="noot-33"><a class="nr" href="#ref-33" aria-label="terug naar de tekst">33</a> Norman Cohn, <em>The Pursuit of the Millennium: Revolutionary Millenarians and Mystical Anarchists of the Middle Ages</em>, rev. en uitgebr. ed. (London: Maurice Temple Smith, 1970).</aside>
+<p>Beerling zelf typeert Rousseaus filosofie op een punt als een in diepste zin religieus geïnspireerde sociaal-culturele verlossingsleer.<a class="ref" href="#noot-34" id="ref-34" aria-label="noot 34"><sup>34</sup></a> Deze formulering wordt begrijpelijk wanneer men let op de structurele analogie tussen zondeval en beschavingsgeschiedenis. De natuur vertegenwoordigt onschuld; de sociale geschiedenis produceert vervreemding en ongelijkheid; hervorming of regeneratie moet de mens opnieuw met zijn ware bestemming verbinden. De theologische grammatica blijft herkenbaar terwijl de inhoud grotendeels wordt geseculariseerd.</p>
+
+<aside class="kant" id="noot-34"><a class="nr" href="#ref-34" aria-label="terug naar de tekst">34</a> Beerling, Het cultuurprotest, 235. Beerling spreekt daar, volgens een latere academische bespreking van zijn studie, van Rousseaus filosofie als in diepste zin religieus geïnspireerde sociaal-culturele verlossingsleer.</aside>
+<p>Cohn waarschuwt echter impliciet ook voor de politieke risico’s van totale verlossingsschema’s. Wanneer een bestaande orde als radicaal vals wordt geduid en een toekomstige orde als volledige oplossing, kan de tussenruimte van pluraliteit, compromis en institutionele begrenzing worden gedevalueerd. Dat risico is ook in Rousseau aanwezig, vooral waar eenheid en transparantie sterk worden gewaardeerd. De algemene wil kan dan worden gelezen als belofte van een gemeenschap zonder fundamentele verdeeldheid.</p>
+
+<p>Een zorgvuldige Beerling-interpretatie moet daarom onderscheid maken tussen diagnostische radicaliteit en eschatologische totaliteit. Rousseaus kritiek op ongelijkheid, schijn en afhankelijkheid kan geldig zijn zonder dat een volledig transparante gemeenschap mogelijk of wenselijk is. De waarde van Cohn voor de discussie ligt juist in dit vergelijkende alarm: het pathos van bevrijding moet institutioneel worden getemperd door erkenning van blijvende pluraliteit. Daarmee wordt de verlossingsmetafoor analytisch vruchtbaar zonder tot historische identificatie te worden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">Beerlings Rousseau en de tegencultuur van de jaren zestig en zeventig</h2>
+<p>Het meest tijdgebonden en tegelijk meest originele deel van Beerlings boek is de confrontatie met de twintigste-eeuwse tegencultuur. In zijn slotanalyse ordent hij een reeks tegenstellingen tussen gevestigde cultuur en protestcultuur en wijst hij op parallellen met Rousseau.<a class="ref" href="#noot-35" id="ref-35" aria-label="noot 35"><sup>35</sup></a> In een latere bespreking worden drie door Beerling genoemde trekken expliciet aangehaald: afwijzing van het heersende norm- en gedragssysteem, verwerping van uitwendige macht in naam van autonomie en veroordeling van hypocrisie in naam van zuiverheid, oprechtheid en authenticiteit.<a class="ref" href="#noot-36" id="ref-36" aria-label="noot 36"><sup>36</sup></a></p>
+
+<aside class="kant" id="noot-35"><a class="nr" href="#ref-35" aria-label="terug naar de tekst">35</a> Beerling, Het cultuurprotest, 321, waar een overzicht van mogelijke opposities tussen cultuur en tegencultuur wordt gegeven.</aside>
+<aside class="kant" id="noot-36"><a class="nr" href="#ref-36" aria-label="terug naar de tekst">36</a> J. P. Guépin, ‘<em>Weg met de bohème, lang leve de bourgeoisie</em>,’ Hollands Maandblad, jaargang 1991, met verwijzing naar Beerling, Het cultuurprotest, 327.</aside>
+<p>Op een andere plaats karakteriseert Beerling de overeenkomst in bredere termen: gemeenschappelijk is de overtuiging dat de bestaande samenleving de mens van zichzelf afleidt en dat hij zich daaruit moet terugnemen om zichzelf te hervinden.<a class="ref" href="#noot-37" id="ref-37" aria-label="noot 37"><sup>37</sup></a> Het natuur-cultuurdualisme kan daarbij extreem worden: de gesocialiseerde mens ervaart de natuur als een ten onrechte geschonden onschuld. Beerlings analyse is herkenbaar als product van de jaren zeventig, met hun studentenprotest, communes, anti-autoritaire pedagogiek, kritiek op consumptie en zoektocht naar authenticiteit. Maar zij is niet enkel journalistieke actualisering. Zij probeert een recurrente grammatica van cultuurprotest te isoleren.</p>
+
+<aside class="kant" id="noot-37"><a class="nr" href="#ref-37" aria-label="terug naar de tekst">37</a> Beerling, Het cultuurprotest, 327. Vgl. de bespreking van Beerlings tegencultuurbegrip in de secundaire literatuur, waarin het motief van terugtrekking uit de bestaande samenleving om zichzelf te hervinden centraal staat.</aside>
+<p>Die grammatica bestaat uit enkele structurele opposities: binnen tegenover buiten, authentiek tegenover conformistisch, natuurlijk tegenover artificieel, spontaan tegenover gereguleerd, gevoel tegenover abstracte rationaliteit, autonomie tegenover heteronomie, gemeenschap tegenover anonieme maatschappij. Rousseau is voor Beerling een belangrijk vroegmodern knooppunt waarin deze opposities gezamenlijk vorm krijgen. Zijn invloed is dan minder een overdracht van doctrines dan een repertoire van houdingen en waarderingen.</p>
+
+<p>De vergelijking heeft echter grenzen. Rousseau is geen woordvoerder van onbeperkte spontaniteit. Émile is streng geënsceneerd, het Contrat social eist burgerlijke discipline en de stoïcijnse zijde van zijn moraal waardeert zelfbeheersing. Wie hem eenvoudig tot vader van elke anti-institutionele beweging maakt, herhaalt op een ander niveau het primitivistische misverstand. Beerlings sterkste inzicht is daarom niet de gelijkstelling van Rousseau met de tegencultuur, maar de dialectiek: cultuurprotest ontstaat binnen cultuur, gebruikt haar middelen en wordt gedwongen nieuwe vormen te creëren zodra het meer wil zijn dan terugtrekking.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s17">Kritische beoordeling van Beerlings interpretatie</h2>
+<p>Beerlings studie bezit drie blijvende verdiensten. Ten eerste neemt zij de eenheid van Rousseaus oeuvre serieus zonder die eenheid als strak systeem te construeren. De samenhang ligt in terugkerende spanningen: natuur en cultuur, onafhankelijkheid en afhankelijkheid, zijn en schijn, individu en gemeenschap, onmiddellijkheid en institutie. Daarmee wordt verklaard waarom de vertogen, Émile, het Contrat social en de autobiografische werken ondanks hun verschillen op elkaar betrokken kunnen worden.</p>
+
+<p>Ten tweede brengt Beerling sociologische en existentiële interpretatie bijeen. Starobinski en Guéhenno laten zien hoe de ervaring van miskenning, blik en geweten het persoonlijke leven structureert; Müller, Gurvitch en de vergelijking met Sartre maken zichtbaar hoe afhankelijkheid in sociale vormen wordt geproduceerd. Burgelin en Roche voorkomen vervolgens dat Rousseau tot een sociologisch determinist wordt gereduceerd: autonomie, geweten en zelfvorming blijven irreduceerbare normatieve dimensies. Deze meerstemmigheid past bij Beerlings eigen wijsgerig-sociologische methode.</p>
+
+<p>Ten derde doorbreekt Beerling overtuigend het simplistische primitivisme. Lovejoy heeft filologisch en ideeënhistorisch aangetoond dat het tweede Discours geen simpele lofzang op de oorspronkelijke wilde is; Spaemann maakt duidelijk dat natuur tegelijk genetisch en normatief functioneert; Rangs analyse van Émile toont dat de natuurlijke norm alleen via kunstmatige pedagogische bemiddeling gerealiseerd kan worden. Het sociaal contract voltooit dit argument politiek: de natuurlijke vrijheid keert niet terug, maar wordt gereconstrueerd als autonomie.<a class="ref" href="#noot-38" id="ref-38" aria-label="noot 38"><sup>38</sup></a></p>
+
+<aside class="kant" id="noot-38"><a class="nr" href="#ref-38" aria-label="terug naar de tekst">38</a> Vgl. Lovejoy, ‘<em>Supposed Primitivism,</em>’ 14–37; Spaemann, ‘<em>Genetisches zum Naturbegriff</em>,’ 59–74; Rang, ‘<em>Le dualisme anthropologique</em>,’ 195–203; en Beerling, Het cultuurprotest, 22–56 en 256.</aside>
+<p>Er zijn ook beperkingen. Het vocabulaire van ‘pathos’, ‘nostalgie’, ‘verlossing’ en ‘tegencultuur’ kan de verschillen tussen Rousseaus teksten soms nivelleren. De institutionele precisie van het Contrat social is niet volledig te vangen in het schema oorsprong-val-herstel. Evenmin is iedere sociale bemiddeling bij Rousseau negatief: taal, opvoeding, burgerlijke deugd en wet zijn ook voorwaarden van menswording. Bovendien draagt Beerlings vergelijking met de tegencultuur onvermijdelijk het stempel van de jaren zeventig. Wat toen als één protestformatie kon verschijnen, omvatte sterk uiteenlopende politieke en culturele bewegingen.</p>
+
+<p>Een aanvullende kritiek betreft de ideaalfiguur van transparantie. Starobinski’s werk laat zien dat het verlangen naar onmiddellijke leesbaarheid van harten zelf problematisch kan zijn. Moderne vrijheid vereist niet alleen authenticiteit, maar ook recht op rol, afstand, privacy en pluraliteit. Een samenleving waarin ieder volledig transparant moet zijn, kan even dwingend worden als de hypocriete beschaving die Rousseau bestrijdt. De hedendaagse waarde van het cultuurprotest ligt daarom niet in het herstel van volledige onmiddellijkheid, maar in de kritische vraag welke bemiddelingen vrijheidsbevorderend en welke vervreemdend zijn.</p>
+
+<p>Juist door deze correcties blijft Beerlings studie productief. Zij nodigt niet uit tot een dogmatisch ‘Rousseauïsme’, maar tot een filosofie van de kritische functie. Cultuur moet zich kunnen verhouden tot haar eigen negatieve effecten. In dat opzicht is Rousseau geen vijand van cultuur, maar een denker van zelfkritische cultuur: beschaving wordt menselijk wanneer zij haar eigen aanspraken op vooruitgang, vrijheid en gelijkheid voortdurend aan hun feitelijke gevolgen toetst.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s18">Conclusie</h2>
+<p>R. F. Beerlings <em>Het cultuurprotest van Jean-Jacques Rousseau</em> kan worden gelezen als een poging de vele Rousseaus - moralist, criticus, pedagoog, politicus, autobiograaf en natuurdenker - te begrijpen vanuit één probleemveld. Het kernprobleem is de paradox van de beschaving: de mens wordt door geschiedenis en maatschappij tot mens, maar kan in diezelfde processen zijn zelfstandigheid verliezen. De termen ‘natuurtoestand’ en ‘beschavingstrauma’ benoemen de twee polen van deze diagnose. Natuur is niet de geografische wildernis, maar de denkfiguur van niet-vervreemde behoefte en onafhankelijkheid; beschaving is niet eenvoudig alle cultuur, maar de formatie waarin vergelijking, schijn en afhankelijkheid de menselijke verhoudingen gaan beheersen.</p>
+
+<p>De door Beerling gebruikte secundaire literatuur verdiept elk aspect van dit schema. Hazard plaatst Rousseau in de crisis van het Europese bewustzijn; Lovejoy en Boas ontmantelen het simplistische primitivisme; Spaemann toont de historische gelaagdheid van het natuurbegrip; Müller maakt de sociale productie van behoeften zichtbaar. Guéhenno leest Rousseau als geschiedenis van een geweten, Starobinski als drama van transparantie en obstakel, Burgelin als filosofie van existentie, Roche als kruispunt van stoïcisme en romantiek, en Rang als denker van een pedagogisch antropologisch dualisme. Gurwitsch opent de idealistische receptie bij Kant en Fichte; Nauta en Gurvitch maken via Sartre de sociale dialectiek van objectivering vergelijkbaar; Cohn verheldert tenslotte de verlossingsmorfologie én haar gevaren.</p>
+
+<p>Uit deze confrontatie volgt dat Beerlings ‘pathos en nostalgie’ alleen dan filosofisch overtuigen wanneer zij op constructie worden betrokken. Rousseau kan niet terug naar de natuurtoestand. Hij kan wel de normatieve inhoud ervan - onafhankelijkheid, beperkte behoeften, afwezigheid van vernederende vergelijking - in nieuwe vormen proberen te vertalen. Émile doet dit pedagogisch; het Contrat social politiek; de Rêveries existentieel. Geen van deze oplossingen heft de spanning definitief op. De mens blijft een historisch en sociaal wezen dat naar een maatstaf van niet-vervreemde vrijheid zoekt.</p>
+
+<p>Daarmee krijgt Beerlings actualiserende vergelijking met tegencultuur haar meest duurzame betekenis. Cultuurprotest is geen eenmalige beweging en ook geen vast programma. Het is de terugkerende mogelijkheid dat mensen de vanzelfsprekendheid van hun sociale wereld onderbreken en vragen of haar behoeften, hiërarchieën en rollen nog met menselijke vrijheid te verenigen zijn. Rousseau is in die zin niet de profeet van een terugkeer, maar de denker van een kritische omweg: alleen door de beschaving heen kan de beschadigde vrijheid opnieuw gestalte krijgen. Het pathos bewaart de ernst van het verlies; de nostalgie bewaart de maatstaf; de filosofie moet beide omzetten in onderscheidingsvermogen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s19">Bibliografie</h2>
+<p>De bibliografie bevat de door Beerling betrokken auteurs en werken, aangevuld met primaire teksten van Rousseau en enkele bronnen die voor de reconstructie van Beerlings positie van belang zijn.</p>
+
+<p>Beerling, R. F. Het cultuurprotest van Jean-Jacques Rousseau. Studies over het thema pathos en nostalgie. Deventer: Van Loghum Slaterus, 1977.</p>
+
+<p>Burgelin, Pierre. La philosophie de l’existence de J.-J. Rousseau. Paris: Presses Universitaires de France, 1952.</p>
+
+<p>Cohn, Norman. The Pursuit of the Millennium: Revolutionary Millenarians and Mystical Anarchists of the Middle Ages. Revised and expanded edition. London: Maurice Temple Smith, 1970.</p>
+
+<p>Guéhenno, Jean. Jean-Jacques: histoire d’une conscience. 2 dln. Paris: Gallimard, 1962. Nieuwe editie van de driedelige biografie uit 1948–1952.</p>
+
+<p>Gurvitch, Georges. ‘Dialectique et sociologie selon J.-P. Sartre.’ Cahiers Internationaux de Sociologie 31 (1961): 113–128.</p>
+
+<p>Gurwitsch, Georg. ‘Kant und Fichte als Rousseau-Interpreten.’ Kant-Studien 27, nr. 1–2 (1922): 138–164.</p>
+
+<p>Hazard, Paul. La crise de la conscience européenne (1680–1715). 3 dln. Paris: Boivin, 1935.</p>
+
+<p>Lovejoy, Arthur O. ‘The Supposed Primitivism of Rousseau’s “Discourse on Inequality”.’ In Essays in the History of Ideas, 14–37. New York: Capricorn Books, 1960. Oorspronkelijk verschenen in Modern Philology 21, nr. 2 (1923): 165–186.</p>
+
+<p>Lovejoy, Arthur O., en George Boas. Primitivism and Related Ideas in Antiquity. Baltimore: Johns Hopkins Press, 1935.</p>
+
+<p>Müller, Johann Baptist. Bedürfnis und Gesellschaft: Bedürfnis als Grundkategorie im Liberalismus, Konservatismus und Sozialismus. Stuttgart: Ernst Klett, 1971.</p>
+
+<p>Nauta, L. W. ‘Sartres neue Position.’ Archiv für Philosophie 13, nr. 1–2 (1964): 141–172.</p>
+
+<p>Rang, Martin. ‘Le dualisme anthropologique dans l’Émile.’ In Jean-Jacques Rousseau et son œuvre. Problèmes et recherches, 195–203. Paris: Klincksieck, 1964.</p>
+
+<p>Roche, Kennedy F. Rousseau, Stoic and Romantic. London: Methuen, 1974.</p>
+
+<p>Rousseau, Jean-Jacques. Discours sur les sciences et les arts. In Œuvres complètes, dl. III. Red. Bernard Gagnebin en Marcel Raymond. Paris: Gallimard, Bibliothèque de la Pléiade, 1964.</p>
+
+<p>Rousseau, Jean-Jacques. Discours sur l’origine et les fondements de l’inégalité parmi les hommes. In Œuvres complètes, dl. III. Paris: Gallimard, 1964.</p>
+
+<p>Rousseau, Jean-Jacques. Du contrat social. In Œuvres complètes, dl. III. Paris: Gallimard, 1964.</p>
+
+<p>Rousseau, Jean-Jacques. Émile ou De l’éducation. In Œuvres complètes, dl. IV. Paris: Gallimard, 1969.</p>
+
+<p>Rousseau, Jean-Jacques. Les Confessions; Les Rêveries du promeneur solitaire. In Œuvres complètes, dl. I. Paris: Gallimard, 1959.</p>
+
+<p>Sartre, Jean-Paul. Critique de la raison dialectique, tome I: Théorie des ensembles pratiques. Paris: Gallimard, 1960.</p>
+
+<p>Spaemann, Robert. ‘Genetisches zum Naturbegriff des 18. Jahrhunderts.’ Archiv für Begriffsgeschichte 11 (1967): 59–74.</p>
+
+<p>Starobinski, Jean. L’Œil vivant. Paris: Gallimard, 1961.</p>
+
+<p>Starobinski, Jean. Jean-Jacques Rousseau: la transparence et l’obstacle. Paris: Gallimard, 1971.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a> · <a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 38 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

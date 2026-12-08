@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vervreemding — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a class="actief" href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span><ul><li><a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a></li><li><a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a></li><li><a class="actief" aria-current="page" href="vervreemding.html">Vervreemding</a></li><li><a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a></li><li><a href="een-russisch-denker.html">Een Russisch denker</a></li><li><a href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a></li><li><a href="tekst-en-uitleg.html">Tekst en uitleg</a></li><li><a href="aforismen.html">Aforismen</a></li></ul></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#b">Wijsgerige teksten van Beerling</a></p>
+    <h1>Vervreemding</h1>
+    <p class="auteur">R.F. Beerling</p>
+
+<p>In wat voor geestelijk klimaat wij ons bevinden, kunnen wij het beste bemerken uit de frequentie waarmee bepaalde begrippen in de discussies optreden en, na eenmaal te zijn gelanceerd of herontdekt, als het ware epidemisch om zich heen grijpen. Meestal zijn het polaire of alternatieve begrippenparen, die, zoals het heet, in de mode komen, om na verloop van tijd, blootgesteld aan de werkingen van een inflatoir proces, weer uit de circulatie te verdwijnen.</p>
+
+<p>Er is een periode geweest - en zij ligt nog nauwelijks achter ons -, dat ‘ontmoeting’ als een soort van sleutelbegrip fungeerde in de gesprekken tussen filosofen, theologen, psychologen en pedagogen. Vooral sinds de tweede wereldoorlog evenwel wordt het beeld veel sterker overheerst door een ander begrip, dat met ontmoeting overigens een soort van dialectische relatie onderhoudt - vervreemding (‘Entfremdung’, ‘aliénation’, ‘estrangement’). Aan beide noties zit een ingewikkelde en buitengewoon fascinerende problematiek vast en beide hebben te maken met wat wij de menselijke zelfherkenning, zelfontdekking of zelfbepaling kunnen noemen.</p>
+
+<p>Wij zouden vervreemding een relatiebegrip met een sterk normatief gekleurde inhoud kunnen noemen. Een relatiebegrip, want het verwijst naar iets, het onderstelt iets, ten opzichte waarvan vervreemding plaatsvindt of plaatsgevonden heeft. Dat kan, theologisch gesproken, zijn: van God; metafysisch-filosofisch gesproken: van de grond of de oorsprong van het Zijn; psychologisch en antropologisch gesproken: van het ‘zelf’ of zichzelf - vandaar de term ‘zelfvervreemding’.</p>
+
+<p>Het normatieve accent dat erin doorklinkt of meeklinkt, geeft te verstaan, dat wij met een toestand te maken hebben waarin verandering moet komen, of met een proces dat in de richting van vermindering of opheffing der vervreemding verloopt. Correlatieve, dus met elkaar samenhangende noties van, enerzijds, afval, verbijzondering, schuld, dwaling en noodzakelijkheid en, anderzijds, herwinning, hereniging, toeëigening, verlossing, verzoening, vrijheid breken bij de actualisering van de vervreemdingsproblematiek openlijk door of begeleiden haar als een soort van onophoudelijke achtergrondmuziek.</p>
+
+<p>En het begrip is uitermate geschikt om er alle hoofdstrekkingen van het religieus-speculatieve denken over de werkelijkheid of de wereld en de plaats van de mens daarbinnen van de vroegste tijden af tot vandaag toe mee te illustreren. Vervreemding duidt op discrepantie, zoals haar opheffing naar vervulling verwijst. Dat is het dynamische grondpatroon, waaruit de bevreemding als eigenlijk-filosofische impuls ontstaat, het vragen aanzet en verder drijft. Anders gezegd: vervreemding is specifiek voor het mens-zijn of de menselijke situatie, <em>la condition humaine</em> als spanning van feitelijkheid en ontwerp.</p>
+
+<p>In de literatuur erover zal men herhaaldelijk vermeld vinden, dat de vervreemdingsthematiek eigenlijk pas bij <span class="naam">Hegel</span> begint. Soms wordt de lijn wat verder doorgetrokken, tot <span class="naam">Rousseau</span> of tot de Franse encyclopedisten, voor zover die bezig waren met de vraag waarom de mens, als hij, zoals het natuurrecht leert, rationeel is, van die redelijkheid of rationaliteit vervreemd was en leefde in een daaraan niet beantwoordende maatschappij. Dat de vervreemding in het denken van Hegel zo'n centrale plaats inneemt is een ontdekking - maar allerminst een toevallige ontdekking - van een nieuwe interpretatie, die de laatste decennia vooral door marxistisch of existentialistisch georiënteerde schrijvers op het dialectisch idealisme is toegepast. Een interpretatie, die ons een zeker recht geeft te zeggen, dat wij er tegenwoordig weer een andere Hegel op nahouden dan vroegere generaties. In een van de oudere boeken over de verhouding Hegel-Marx, dat van de Amerikaan <span class="naam">Sidney Hook</span>, verschenen in 1936, zal men het begrip ‘Entfremdung’ evenmin tegenkomen als bij voorbeeld in het grote Hegellexikon van Glockner. Maar wanneer wij een boek nemen als <em>Der junge Hegel</em> (1948) van de begaafde marxist <span class="naam">Lukács</span>, dan vinden wij daarin uitvoerige uitweidingen over de begrippen ‘Entfremdung’ en ‘Entäußerung’, en <span class="naam">Jean Hyppolite</span> gaat zelfs zover, dat hij vervreemding het sleutelbegrip noemt van de hele <em>Phänomenologie des Geistes</em>. Hierin komt een beroemd hoofdstuk voor over cultuur of ‘Bildung’ onder het opschrift <em>Der sich entfremdete Geist</em>.</p>
+
+<p>De kern van de gedachte, die Hegel hier op de namiddeleeuwse beschaving in het algemeen en op de achttiende eeuw in het bijzonder toepast, vinden wij al duidelijk geformuleerd in een veel eerder werk: de verhandeling <em>Differenz des Fichteschen und Schellingschen Systems der Philosophie</em> van 1801. ‘In der Bildung’, lezen wij daar, ‘hat sich das, was Erscheinung des Absoluten ist, vom Absoluten isoliert und als ein Selbständiges fixiert. Zugleich kann aber die Erscheinung ihren Ursprung nicht verläugnen, und muß darauf ausgehen, die Mannigfaltigkeit ihrer Beschränkungen als ein Ganzes zu konstituieren.’ Hier ligt een taak voor de rede, die de door het verstand geproclameerde en vastgehouden zelfstandigheid der delen in de richting van een synthese moet overschrijden. ‘Dies ihr Interesse’, voegt Hegel er in dit verband tekenend aan toe, ‘hat nicht den Sinn, als ob sie sich gegen die Entgegensetzung und Beschränkung überhaupt setzte: denn die nothwendige Entzweiung ist Ein Faktor des Lebens, das ewig entgegengesetzt sich bildet: und die Totalität ist, in der höchsten Lebendigkeit, nur durch Wiederherstellung aus der höchsten Trennung möglich.’</p>
+
+<p>Hoewel de term vervreemding in deze tekst nog niet wordt gebruikt, is het duidelijk dat het probleem hier aan de orde is. Hegel, die behalve een groot idealist ook nog een groot realist was, had een open oog voor wat wij in hedendaagse termen gewoon zijn het gevaar van zijnsverlies te noemen, waaraan de mens in een steeds ingewikkelder wordende beschaving komt bloot te staan (vergelijk <span class="naam">Heideggers</span> ‘Seinsvergessenheit’). Zijn woorden ‘Je weiter die Bildung gedeiht... desto größer wird die Macht der Entzweiung’ wijzen daar met alle gewenste duidelijkheid op. En er loopt onmiskenbaar een lijn van de cultuurfilosofie, die Hegel hier presenteert en die bij hem, ondanks een onmiskenbaar tragische inslag, tot het eind toe onder de inspiratie van de verzoeningsgedachte is blijven staan, naar de revolutionaire kritiek van <span class="naam">Marx</span> op de burgerlijk-kapitalistische maatschappij en vandaar verder, via de wijsgerig geïnspireerde sociologie van <span class="naam">Simmel</span>, naar Freyers analyse van de zogenaamde secundaire systemen, Heideggers fenomenologie van het ‘men’-verschijnsel, de tegenoverstelling van ‘hebben’ en ‘zijn’ bij Marcel en het begrip ‘praktisch-inert veld’ in het laatste grote boek van <span class="naam">Sartre</span>, om maar een paar voorbeelden te noemen.</p>
+
+<p>Wat met name Hegel betreft, bij hem gaat het bewustzijn van de vervreemdings-problematiek ongetwijfeld nog verder terug dan de</p>
+
+<p>daareven genoemde verhandeling van 1801. De vroegste sporen zijn al te vinden in de zogenaamde theologische <em>Jugendschriften</em>. Hierin wordt in naam van de vrijheid een in veel opzichten merkwaardig modern aandoende kritiek geleverd op de zogenaamde positiviteit van het historisch geworden christendom, waarvoor eclatante parallellen te vinden zijn bij <span class="naam">Nietzsche</span>, die deze geschriften onmogelijk kan hebben gekend. Er blijkt meteen uit, dat de relevantie van het vervreemdingsprobleem wel tot de culturele of historisch-sociale sfeer kan worden beperkt of ingekort, maar dat het zijn religieus-metafysische wortels zodoende toch niet verliest. De leidende gedachte in de filosofie van Hegel is, dat zij het absolute als een proces van zelfverwerkelijking door zelfveruiterlijking interpreteert. Het eindige of de verbijzondering worden niet in de depreciërende zin van afval of afvalligheid, maar dialectisch als uitdrukking van de ‘substantie’ zelf opgevat en zodoende, platonisch gesproken, gered. Het opvallende daarbij is, dat Hegel van een transcendente godsopvatting en het door het christendom bevorderde contrast tussen de ons bekende wereld en een andere, hogere of toekomstige van het begin af niets heeft willen weten. Wanneer hij daartegen in zijn vroegste geschriften met humanistisch pathos en een voortdurend beroep op de voorbeeldige Grieken rebelleert dan lijdt het niet de minste twijfel of hij wordt daartoe aangespoord door de gedachte, dat heteronomie en dualisme de mens iets ontnemen wat hem eigen is en waarop hij aangewezen is en dat zij hem zodoende van zichzelf vervreemden. En wanneer hij later het christendom als ‘absolute godsdienst’ filosofisch rechtvaardigt dan past hij er een speculatieve operatie op toe, die misschien nog het beste met de door hemzelf ingevoerde term ‘aufheben’ kan worden gekarakteriseerd, als wij daarbij de delicate dubbelzinnigheid, die eraan eigen is, maar goed in het oog houden.</p>
+
+<p>Een Zwitsers geleerde heeft er onlangs op gewezen, dat de hele Hegelse ‘christologie’ wordt beheerst door het begrip ‘Entäußerung’ en dat men in dit verband heeft te denken aan de door <span class="naam">Augustinus</span> vaak geciteerde tekst Filipp. II: 6, 7, waarin van Christus wordt gezegd, dat hij zich heeft ‘ontledigd’ (ekkenoosen) en de gestalte van een dienstknecht heeft aangenomen. De Griekse term ekkenoosen wordt door <span class="naam">Luther</span> vertaald met ‘hat sich selbst geeußert’ en de hier bedoelde onderzoeker is ervan overtuigd, dat het Hegelse begrip ‘Entäußerung’, dat in zijn teksten met identieke of verwante termen als ‘Entfremdung’ en ‘Entwesung’ nogal eens dooreen wordt gebruikt, op die Lutherse vertaling teruggaat. De Hegelse godsdienstfilosofie kan dan ook worden opgevat als een extreme vorm van de zogenaamde kenosistheologie. Volgens deze theologie heeft God of het goddelijke zich in de incarnatie ontdaan, beperkt, ontledigd of veruiterlijkt en daardoor proceskarakter aangenomen. Dat is een gedachte, die de weg vrijmaakt voor Hegels transpositie van het scheppings- en heilsdrama naar het plan van een speculatieve dialectiek, die het goddelijke of absolute laat zien als niets anders dan het geheel of het systeem van zijn zelfbepalingen, dit is concretiseringen.</p>
+
+<p>Zonder enige twijfel hangt de opvallende rol die het begrip vervreemding bij Hegel speelt, samen met zijn antropologie en wel in het bijzonder met zijn opvatting van de mens als een wezen, dat zich via een proces van vereenzelviging en terugneming, identificering en overschrijding dialectisch of dialogisch heeft te produceren of, om het enigszins paradoxaal uit te drukken: heeft te maken tot wat hij heeft te zijn.</p>
+
+<p>De mens, kan men zeggen, is als het nog-niet-vastgestelde wezen in de scheppingsorde vrijgelaten om langs omwegen op zichzelf toe te komen. In al zijn mythische zelfinterpretaties vinden wij zowel de herinnering aan een oorspronkelijk maar later zoekgeraakt verband met de zijnsgrond als de verwachting van een uiteindelijk en integraal herstel daarvan terug. De hier bedoelde weg wordt gemarkeerd door de daden en werken, waarin de mens zich veruiterlijkt of objectiveert en waaraan hij zich bevestigt en herkent, maar nooit uiteindelijk en ten volle. Op de grensovergang van de ene etappe naar de volgende wenkt het mefistofelische ‘Verbleibe doch, du bist so schön!’ als zijn grootste verleiding. Als vervreemding zouden wij dus de toestand kunnen aanmerken, die intreedt, wanneer het proces van veruiterlijking en bemiddeling stagneert en de mens zich, overdrachtelijk gesproken, neerlegt bij het bereikte, verworvene of voorhandene om als <em>homo viator</em> de geest te geven.</p>
+
+<p>Ik wil hiermee volstrekt niet suggereren, dat het vervreemdings-</p>
+
+<p>dat zij zich in bepaalde perioden van de geschiedenis of in bepaalde maatschappijvormen enerzijds en bij individuele mensen met bepaalde taken, bestemmingen of roepingen anderzijds sterker voordoen dan bij andere.</p>
+
+<p>Het scheppende kunstenaarschap bij voorbeeld onderstelt voor zijn veruiterlijking onmiskenbaar een element van vervreemding. Dit wordt eenzelvigheid genoemd, wanneer het de overhand krijgt en de produktieve verwerking van sociale elementen blokkeert. Van de kunstenaars als groep kan men zeggen, dat zij van de negentiende-eeuwse burgerlijk-kapitalistische maatschappij waren vervreemd in deze zin, dat zij er niet in waren geïntegreerd, maar veroordeeld tot een bohémien-achtig randbestaan. Wanneer <span class="naam">Paulus</span> ergens verklaart dat de mensen het beeld Gods in afgodsbeelden hebben veranderd, dan zegt hij niet met zoveel woorden, maar bedoelt hij te zeggen, dat zij aan een vorm van religieuze vervreemding ten offer gevallen zijn. Wanneer Marx stelt, dat zowel de zogenaamde kapitalisten - eufemistischer uitgedrukt: de eigenaars der produktiemiddelen - als de zogenaamde proletariërs, die alleen hun arbeidskracht op de warenmarkt te verkopen hebben, vervreemd zijn, dan heeft dit te betekenen, dat een antagonistische, in klassentegenstellingen gefundeerde, op geld drijvende en door geld gedreven maatschappij aan het menselijke te kort doet en dat de weg van de geschiedenis voert van ‘aliénation’ naar ‘jouissance’, zoals de Franse marxist Naville in de titel van een groot boek tot uitdrukking heeft gebracht. Wanneer hedendaagse sociologen algemene problemen van maatschappelijke aanpassing of specifieke problemen van groepsinvoeging in termen van isolatie en communicatie bespreken, dan worden die hun ingegeven door een verschijnselencomplex, dat globaal als vervreemding kan worden gekarakteriseerd.</p>
+
+<p>Deze hangt ten diepste samen met de spanning of incongruentie tussen ontworpen volheid, eigenlijkheid, totaliteit of samenklank enerzijds en de gedeeltelijkheid, niet-authenticiteit, onvervuldheid en ontoereikendheid van het bewerkstelligde anderzijds. Het is deze spanning, die de mens stempelt tot het wezen dat altijd zijn ongenoegen kenbaar maakt en op zoek is naar zichzelf op de wijze der ontvluchting. Dat hij alléén kan vervreemden komt, omdat hij zich bij zijn plaatsbepaling altijd ergens tussen herinnering en verwachting, het (mythisch) aanvankelijke en het (eschatologisch) uiteindelijke in bevindt. Typerend voor deze situatie is de uitspraak ‘l'homme est encore dans la douleur de la naissance’ van de marxistische filosoof <span class="naam">Henri Lefèbvre</span>, wiens hele denken wordt beheerst door de idee of het ontwerp van de ‘homme total’ als ‘homme désaliéné’, gelukkige synthese van subject en object, individualiteit en socialiteit, natuur en vrijheid, ‘retour de l'homme à lui-même’ - alsof de mens al geweest is wat hij nog moet worden. Sterk geïnspireerd door de gedachten van de zogenaamde jonge Marx beschouwt hij het tegelijk als de missie van de filosofie en als het doel van het sociaal-historische proces ‘de démasquer et d'extirper l'aliénation dans toutes ses formes’ en zijn bezwaar tegen de opvattingen van <span class="naam">Jaspers</span> luidt, dat deze voor de menselijke contradicties en met name voor het conflict ‘solitude-communauté’ geen oplossing weet aan te geven.</p>
+
+<p>Men zou nu inderdaad al degenen die over de vervreemding min of meer filosofisch hebben nagedacht, in twee klassen kunnen verdelen. Enerzijds zijn daar zij die haar op de een of andere manier als een interim, een tussentoestand opvatten, bestemd om te eindigen. Anderzijds zijn er degenen voor wie zij als een fundamentele antropologische categorie fungeert, na aftrek waarvan er van het specifiek-menselijke niets herkenbaars overblijft. De eerste groep kan men als optimisten, maar ook als illusionisten kwalificeren, de tweede als pessimisten, maar ook als realisten. Maar in geen geval is het geoorloofd, dat de eersten de tweeden het verwijt maken het humanisme niet begrepen te hebben of het te verachten. Men kan de mens opvatten als wezenlijk bestemd zich, niet alléén of geïsoleerd, maar samen met anderen voort te brengen in een proces van veruiterlijking, bemiddeling of objectivering als de formele grondfiguur van de hele mensheidsgeschiedenis, waarvan de concrete inhoud bestaat uit variaties daarop. Dat de mens gegeven werkelijkheid tot ‘wereld’ stempelt wil zeggen, dat hij door gemeenschappelijke bewerking van de natuur en gedifferentieerde vormen van interactie zekere gewoonten, verbanden, inrichtingen en instellingen in het aanzijn roept, waaraan de groepsleden participeren en die, zoals men dat tegenwoordig graag uitdrukt, uit bepaalde bundels rollen bestaan, die erop wachten te</p>
+
+<p>worden gespeeld of vervuld. Van deze door de sociologen zo genoemde instituten kan men zeggen, dat zij de mens als individueel subject ontkennen om hem langs de weg van de bemiddeling met mede-subjecten sociaal gesproken te bevestigen. Of, zoals de socioloog-antropoloog <span class="naam">Gehlen</span> het formuleert: ‘Der Mensch kann zu sich und seinesgleichen ein dauerndes Verhältnis nur indirekt festhalten, er muß sich auf einem Umwege, sich entäußernd, wiederfinden, und da liegen die Institutionen.... Die Institutionen wie Ehe, Eigentum, Kirche, Staat entfremden zwar die Menschen von ihrer eigenen unmittelbaren Subjektivität... aber sie schützen sie auch vor sich selbst.’</p>
+
+<p>Ik ben het daar volkomen mee eens, zou er alleen aan willen toevoegen, dat de door Gehlen bedoelde instellingen - waartoe uiteraard ook grootheden als techniek, bureaucratie, bedrijf, staat, enz. dienen te worden gerekend - als bemiddelende en beschermende objectiveringen in het algemeen gesproken weliswaar onmisbaar zijn, maar in de concrete gestalten of vormen waarin zij zich historisch voordoen, altijd blootstaan aan het gevaar ‘dysfunctioneel’ te worden en dan te worden gecorrigeerd of omvergeworpen. Dit kan zich bij voorbeeld voordoen wanneer zij te statisch-traditionalistisch geworden zijn om plotselinge of snelle maatschappelijke ontwikkelingen en veranderende opvattingen bij te houden. Maar het kan zich, omgekeerd, eveneens voordoen wanneer zij door een aan henzelf inherente dynamiek en eigenwettelijkheid geen ruimte voor menselijke vrijheid meer laten en als dwangsystemen beginnen te opereren. Op het laatste doelt Marx wanneer hij van de mensen zegt: ‘Die Ausgeburten ihres Kopfes sind ihnen über den Kopf gewachsen. Vor ihren Geschöpfen haben sie, die Schöpfer, sich gebeugt.’ Maar ook in een hedendaags boek als <em>The organization man</em> van Whyte vindt men veel van het hier bedoelde terug, om van talrijke andere voorbeelden die te noemen zouden zijn, maar te zwijgen.</p>
+
+<p>Er valt in dit verband terloops aan te herinneren, dat Hegel niet alleen, vóór Marx, de eerste is geweest, die de vervreemdingsfunctie van het geld ontwaarde, maar ook de taal onder dit gezichtspunt in zijn cultuurfilosofische beschouwingen betrok (‘Die Sprache als die Wirklichkeit der Entfremdung oder der Bildung’). Inderdaad is de taal of het spraakgebruik misschien wel het subtielste medium dat kan dienen om menselijke zelfvervreemding zowel te verraden als te verbergen. Zij openbaart en onttrekt zich tegelijk, zowel wanneer wij bij voorbeeld zeggen dat ‘het drukke verkeer’ weer zo- of zoveel slachtoffers heeft geëist, als wanneer wij de vrees uitspreken dat straks de atoombom een einde zou maken aan alle leven op aarde. Men zou dit vervreemding in de vorm van hypostasering van abstracta kunnen noemen.</p>
+
+<p>Nog enige woorden ten slotte over het contrast van de twee opvattingen aangaande vervreemding, die ik onderscheidenlijk als de optimistische en de realistische heb aangeduid. De realistische opvatting beschouwt het proces van veruiterlijking en vervreemding als het menselijke grondpatroon en ziet er, om met Jean Hyppolite te spreken, een ‘tension inséparable de l'existence’ in. De optimistische versie poneert een, min of meer nabije, toekomst, waarin het althans met de vervreemding gedaan zou zijn. Dat kan bij voorbeeld zó zijn bedoeld, dat de maatschappij uiteindelijk zodanig zou zijn georganiseerd, dat iedereen zich daarin zou herkennen, thuis voelen en haar dus vrijelijk zou beamen. Is één bepaalde grondfactor of een complex van zodanige factoren als beslissende oorzaak der vervreemding eenmaal aangenomen, dan zal de wegruiming of opheffing daarvan de mens eerst eigenlijk geboren doen worden, om enigszins in de terminologie van Lefèbvre te spreken. Dus, om een voorbeeld te noemen: wanneer de kapitalistische produktiewijze eenmaal door de socialistische vervangen zal zijn, dan zal, in aanmerking genomen het basiskarakter van de economische voortbrenging voor heel het leven en samenleven, de grondoorzaak der vervreemding zijn weggenomen. Zij zal zich dan zelfs in die sferen van een hoog ontwikkelde maatschappij, die op de mens het meeste beslag leggen, zoals de politieke, de technische en de bureaucratische, niet langer voordoen.</p>
+
+<p>Deze visie - waarop natuurlijk allerlei varianten mogelijk zijn - is duidelijk in strijd met de opvatting dat, ongeacht welke maatschappijvorm ook, geen enkel tussenmenselijk verkeer, zoals zich dat afspeelt tussen de uiterste polen van de intieme persoonlijke ontmoeting enerzijds en de inschakeling in de meest gecompliceerde en onpersoonlijke systemen anderzijds, aan de dialectiek van de veruiterlijking en de vervreemding ontkomt. En wel om de even eenvoudige als elementaire reden, dat de mens om iets te bereiken of te bewerkstelligen zowel afstand te scheppen als te overwinnen heeft, omdat hij noch met zichzelf, noch met zijn omgeving solidair is en zonder meer samenvalt.</p>
+
+<p>Dat mensen in een huwelijk of als vrienden van elkaar vervreemden, blijft als permanente mogelijkheid volgens deze opvatting evengoed voortbestaan als dat zich in de geschiedenis altijd specifieke vervreemdingsverschijnselen zullen blijven voordoen, beantwoordend aan de concrete gestalten, vormen of belichamingen, waarin een cultuur zich objectiveert. Vervreemding als niet langer houdbare of aanvaardbare discrepantie van uiterlijk en innerlijk, individualiteit en algemeenheid, binding en vrijheid fungeert in die geschiedenis zo gezien als de bij uitstek dynamische grootheid, als aandrift van de door <span class="naam">Camus</span> zo genoemde ‘homme révolté’, als uitdrukking van de overweldigende macht van het negatieve in al het gebeuren, waarvan Hegel sprak, onder wiens vroegste fragmenten al een stuk te vinden is met de karakteristieke titel <em>Das entfremdete und das versöhnte Leben</em>.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a> · <a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 1 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

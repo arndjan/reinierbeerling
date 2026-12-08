@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wat is muziekfilosofie? — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a class="actief" href="./#e">Kunst</a> <span class="n">1</span><ul><li><a class="actief" aria-current="page" href="wat-is-muziekfilosofie.html">Wat is muziekfilosofie?</a></li></ul></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#e">Kunst</a></p>
+    <h1>Wat is muziekfilosofie?<span class="ondertitel">Over klank, betekenis en de vraag welke taal de muziek spreekt</span></h1>
+    <details class="inhoud"><summary>Inhoud · 10 secties</summary><ol><li><a href="#s1">§2 Afbakening: muziekfilosofie, esthetica en praktijk</a></li><li><a href="#s2">§3 Historische genealogie: van ethos tot ‘absolute muziek’</a></li><li><a href="#s3">§4 Ontologie: wat is muziek, wat is een werk?</a></li><li><a href="#s4">§5 Expressie, emotie en begrip</a></li><li><a href="#s5">§6 Welke taal spreekt de muziek?</a></li><li><a href="#s6">§7 Interpretatie, uitvoering en authenticiteit</a></li><li><a href="#s7">§8 Waarde, oordeel en normativiteit</a></li><li><a href="#s8">§9 Muziek, technologie en moderniteit</a></li><li><a href="#s9">§10 Conclusie</a></li><li><a href="#s10">Bibliografie (selectie)</a></li></ol></details>
+
+<p><em>Over klank, betekenis en de vraag: “Welke taal spreekt de muziek?”</em></p>
+
+<p>§1 Inleiding</p>
+
+<p>Muziekfilosofie is het filosofische onderzoek naar de aard, betekenis, ervaring en waarde van muziek. Zij vraagt niet in de eerste plaats hoe muziek technisch in elkaar zit (dat is het terrein van muziektheorie), of hoe muziek historisch tot stand kwam (musicologie), maar welke begrippen en normen ons spreken over muziek überhaupt mogelijk maken: wat noemen wij een muziekwerk, wat is ‘begrijpen’ bij luisteren, en waarom ervaren wij muziek als expressief, betekenisvol of zelfs noodzakelijk.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Andrew Kania, “The Philosophy of Music,” in The Stanford Encyclopedia of Philosophy, ed. Edward N. Zalta (Stanford: Metaphysics Research Lab, Stanford University), geraadpleegd 2026.</aside>
+<p>Dat muziekfilosofie een eigen discipline is, blijkt vooral waar de ogenschijnlijk eenvoudige vraag opduikt: ‘Welke taal spreekt de muziek?’ De vraag is verleidelijk, omdat muziek ons vaak toespreekt met de directheid van emotie, intonatie en gebaar. Tegelijk roept zij wantrouwen op: muziek lijkt zelden iets te ‘zeggen’ in de zin waarin taal proposities formuleert die waar of onwaar kunnen zijn. Muziekfilosofie onderzoekt precies dit spanningsveld: het spreken-zonder-woorden en de betekenis-zonder-propositie.</p>
+
+<p>In wat volgt worden (1) het domein en de kernproblemen afgebakend, (2) de historische genealogie van de belangrijkste posities geschetst, en (3) de taalvraag uitgewerkt aan de hand van vier families van antwoorden: formalisme en het ineffabele, expressieve symboliek, semiotiek, en pragmatische/praktijkgerichte benaderingen. Het doel is niet één definitie op te leggen, maar de conceptualiteit zichtbaar te maken waarmee we in de praktijk luisteren, uitvoeren en waarderen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">§2 Afbakening: muziekfilosofie, esthetica en praktijk</h2>
+<p>Muziekfilosofie overlapt met algemene esthetica, maar heeft eigen problemen. Algemene esthetica behandelt vragen over schoonheid, kunst, smaak en waardering. Muziekfilosofie specialiseert dit tot een kunstvorm die in de tijd verloopt, doorgaans niet representatief is zoals schilderkunst, en waarbij uitvoering en opname constitutief kunnen zijn. Daardoor komen ontologische en hermeneutische kwesties onvermijdelijk naar voren: wat ‘het werk’ is, hoe een uitvoering zich tot een partituur verhoudt, en welke rol conventies en instellingen spelen.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Roger Scruton, The Aesthetics of Music (Oxford: Oxford University Press, 1997).</aside>
+<p>Een bruikbare ordening van het veld onderscheidt vijf probleemclusters: (a) ontologie van muziek en werkbegrip, (b) expressie en emotie, (c) interpretatie en uitvoering, (d) waarde en normativiteit, en (e) muziek in samenleving en technologie. Deze clusters zijn geen losse hoofdstukken, maar grijpen in elkaar: een visie op ‘werk’ impliceert een visie op interpretatie; een emotietheorie impliceert een visie op betekenis; en elke waardetheorie veronderstelt een opvatting van het object dat wij waarderen.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Stephen Davies, Themes in the Philosophy of Music (Oxford: Oxford University Press, 2003).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">§3 Historische genealogie: van ethos tot ‘absolute muziek’</h2>
+<h3>§3.1 Oudheid: muziek, vorming en ordening</h3>
+<p>In de klassieke oudheid verschijnt muziek minder als autonome kunst dan als kracht in opvoeding en politiek. <span class="naam">Plato</span> en <span class="naam">Aristoteles</span> bespreken muziek binnen paideia: muziek vormt karakter, disciplineert begeerten en structureert het gemeenschappelijke leven. Het muziekfilosofische motief van ‘ethos’ (muziek die een houding of stemming vormt) is hier vroeg aanwezig: muziek communiceert niet allereerst inhoud, maar vormt een wijze van zijn.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Plato, Politeia (De staat) en Nomoi (Wetten); Aristoteles, Politica (boeken over muziek, opvoeding en ethos).</aside>
+<p>Naast de ethische lijn bestaat een speculatieve lijn: muziek wordt begrepen als verhouding en maat (logos), aansluitend bij getalsmatige structuren. Ook wanneer moderne theorieën afstand nemen van kosmologie, blijft het idee van een ‘muzikale orde’ invloedrijk: muziek is niet louter geluid, maar georganiseerd geluid dat zich laat begrijpen via relaties.</p>
+
+<h3>§3.2 Middeleeuwen: de drieslag van muziek en de plaats van klank</h3>
+<p>Boëthius’ invloedrijke indeling in musica mundana, humana en instrumentalis toont een hiërarchie: het hoorbare klinken is slechts één laag; daaronder en daarboven bevinden zich ordeningsprincipes en antropologische proporties. Deze traditie maakt zichtbaar dat muziekfilosofie vaak pendelt tussen hoorervaring en metafysica: muziek is klank, maar ook model van orde.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Boëthius, De institutione musica, in diverse edities; klassiek voor de driedeling musica mundana, humana en instrumentalis.</aside>
+<h3>§3.3 Vroegmodern en Verlichting: affect, retorica en smaak</h3>
+<p>In vroegmoderne en achttiende-eeuwse opvattingen verschuift de aandacht naar affect en retorische werking. Muziek kan ‘bewegen’ (movere) door spannings- en ontspanningspatronen, en componeerpraktijken ontwikkelen conventies om affecten op te roepen. Tegelijk wordt de vraag naar smaak en oordeel urgent: hoe rechtvaardigen we voorkeuren, en hoe kunnen we argumenteren over muzikale kwaliteit?</p>
+
+<h3>§3.4 Romantiek en idealisme: muziek als bevoorrecht medium</h3>
+<p>In de romantiek krijgt muziek de status van een bevoorrechte kunst: zij zou het innerlijk leven directer tonen dan taal. <span class="naam">Schopenhauer</span> radicaliseert dit door muziek te beschrijven als uitdrukking van een dieper beginsel dan representatie; muziek zou niet ‘afbeelden’, maar rechtstreeks corresponderen met dynamiek van willen. Zulke opvattingen versterken het intuïtieve gevoel dat muziek spreekt waar taal tekortschiet, maar zij roepen ook het probleem op dat precies deze ‘diepte’ moeilijk toetsbaar is.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Arthur Schopenhauer, Die Welt als Wille und Vorstellung (1818/1844), m.n. het deel over muziek als bijzondere kunstvorm.</aside>
+<p>In dezelfde eeuw ontstaat het debat over ‘absolute muziek’ versus programmamuziek. Is muziek in haar kern een autonoom spel van vormen, of ontleent zij betekenis aan buitenmuzikale verwijzingen (verhaal, natuur, idee)? Dit debat is beslissend voor de taalvraag, omdat het bepaalt of muziek ‘over’ iets kan zijn, dan wel alleen ‘in zichzelf’ betekenis bezit.</p>
+
+<h3>§3.5 Het formalisme van Hanslick en de moderniteit</h3>
+<p><span class="naam">Hanslicks</span> Vom Musikalisch-Schönen vormt een scharnier. Zijn stelling dat muzikale schoonheid bestaat in ‘tonend bewegende vormen’ is zowel een esthetische als een epistemologische claim: muziek is primair een object van vormbegrip, niet van gevoelsvertaling. Emotietermen kunnen het luisteren begeleiden, maar zijn volgens deze benadering niet de inhoud van het werk.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Eduard Hanslick, Vom Musikalisch-Schönen. Ein Beitrag zur Revision der Ästhetik der Tonkunst (Leipzig: Rudolph Weigel, 1854); Engelse vert. On the Musically Beautiful.</aside>
+<p>De twintigste eeuw erft deze tegenstelling. Enerzijds groeit de analytische precisie in het denken over werk, interpretatie en emotie; anderzijds ontstaan cultuurkritische analyses van muziek binnen media, industrie en macht. Muziekfilosofie wordt daarmee tegelijk formeler en maatschappelijker: de vraag wat muziek is, raakt aan de vraag welke instituties haar laten functioneren als kunst, ritueel of handelswaar.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">§4 Ontologie: wat is muziek, wat is een werk?</h2>
+<p>Ontologie in de muziekfilosofie onderzoekt wat voor soort entiteit muziek is. Muziek lijkt te bestaan als gebeurtenis in de tijd, maar we spreken ook over werken alsof het duurzame objecten zijn. Bij genoteerde muziek lijkt de partituur een normatief anker, maar de klankgebeurtenis (uitvoering/opname) is wat we feitelijk horen. Een ontologie moet dus zowel herhaalbaarheid als concreetheid verklaren.</p>
+
+<p>Een invloedrijk fenemenologisch model is dat van Ingarden, die het werk beschrijft als een gelaagd object met ‘open plaatsen’ die door uitvoering worden ingevuld. Het werk is niet identiek met papier, maar ook niet identiek met één uitvoering: het is een intentioneel object dat door realisaties wordt geactualiseerd.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Roman Ingarden, The Work of Music and the Problem of Its Identity, vert. Adam Czerniawski (London: Macmillan, 1986).</aside>
+<p>In de analytische traditie wordt vaak met type-token of platonistische modellen gewerkt, maar ook daar is het punt hetzelfde: de identiteit van het werk is niet vanzelfsprekend. Een bekende interventie is Levinsons analyse van wat een muzikaal werk is: een historisch gesitueerde structuur die afhankelijk is van componist, traditie en context. Daarmee wordt ‘het werk’ tegelijk abstract en historisch.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Jerrold Levinson, “What a Musical Work Is,” Journal of Philosophy 77, no. 1 (1980): 5–28 (invloedrijk in de hedendaagse werk-ontologie).</aside>
+<p>Goehr laat zien dat het ‘werkconcept’ historisch normatief is geworden binnen de klassieke muziekpraktijk. Dat betekent dat onze huidige vanzelfsprekendheden (canon, teksttrouw, museumachtige presentatie) niet simpelweg uit muziek zelf voortvloeien, maar uit instituties en idealen van kunstautonomie.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Lydia Goehr, The Imaginary Museum of Musical Works: An Essay in the Philosophy of Music (Oxford: Oxford University Press, 1992).</aside>
+<p>De ontologie wordt extra complex in genres waar improvisatie, studio-opname of elektronische productie centraal staan. Daar is de opname niet slechts documentatie, maar vaak het primaire ‘werk’. Gracyk heeft deze opname-ontologie uitvoerig verdedigd: in rock en pop is het kunstobject vaak de vastgelegde track, niet een ‘ideale’ uitvoering van een partituur.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Theodore Gracyk, Rhythm and Noise: An Aesthetics of Rock (Durham: Duke University Press, 1996), en latere teksten over opname-ontologie.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">§5 Expressie, emotie en begrip</h2>
+<p>Waarom ervaren we muziek als expressief? ‘Droefheid’, ‘triomf’ of ‘dreiging’ lijken in muziek aanwezig zonder dat er woorden worden uitgesproken. Filosofen onderscheiden hier doorgaans (1) het opwekken van emoties bij de luisteraar, (2) het uitdrukken van emoties door de muziek zelf, en (3) het representeren of presenteren van emotionele kwaliteiten zonder dat de luisteraar ze noodzakelijk voelt.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Malcolm Budd, Music and the Emotions: The Philosophical Theories (London/New York: Routledge, 1985; heruitg. 1992).</aside>
+<p>De discussie wordt vaak vertroebeld doordat dezelfde woorden zowel psychologisch (ik voel verdriet) als esthetisch (het klinkt treurig) gebruikt worden. Een belangrijk doel van muziekfilosofie is daarom begripsanalyse: wat bedoelen we wanneer we emotietermen muzikaal toepassen, en welke claims impliceren we daarmee? Kivy heeft het idee uitgewerkt dat muziek ‘emotionele contouren’ kan bezitten: de muziek lijkt op expressief gedrag (intonatie, tempo, accent), waardoor wij haar een karakter toeschrijven zonder een concrete emotionele episode te hoeven beleven.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Peter Kivy, Introduction to a Philosophy of Music (Oxford: Oxford University Press, 2002).</aside>
+<p>Meyer biedt een andere sleutel: muzikaal begrip is mede begrip van verwachtingen. In een stijl leren we anticiperen op harmonische wendingen, fraseringen en cadensen; wanneer verwachtingen worden uitgesteld of doorbroken ontstaat spanning en, vaak, affectieve intensiteit. In die zin is expressie niet een extra laag bovenop structuur, maar ingebouwd in de temporele logica van muziek.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Leonard B. Meyer, Emotion and Meaning in Music (Chicago: University of Chicago Press, 1956).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">§6 Welke taal spreekt de muziek?</h2>
+<p>De taalvraag kan op ten minste vier manieren worden begrepen. (1) Is muziek een taal in strikte zin, met semantiek en waarheidswaarde? (2) Is muziek een taal van emoties of innerlijk leven? (3) Is muziek een tekenstelsel dat via conventies betekenis produceert? (4) Is ‘spreken’ vooral een metafoor voor wat muziek in praktijken doet? Elk antwoord benadrukt andere kenmerken van muziek en corrigeert eenzijdigheid in de andere.</p>
+
+<h3>§6.1 Muziek spreekt geen taal in strikte zin</h3>
+<p>Wanneer ‘taal’ wordt opgevat als systeem van proposities, lijkt muziek geen taal te zijn. Muziek kan doorgaans niet zeggen dat ‘het regent’ of dat ‘A groter is dan B’. Zij mist vaste referentie en waarheidscondities. Vanuit die invalshoek is ‘muziek als taal’ hoogstens een metafoor: muziek is georganiseerd, maar niet discursief.</p>
+
+<p>Hanslicks formalisme kan als strenge variant worden gelezen: muzikale inhoud is vorm-in-beweging, en emotietaal is een projectie of begeleidend commentaar. De kracht van deze positie is dat zij recht doet aan de autonomie van het muzikale materiaal: luisteren is dan primair een vorm van structuurbegrip. De zwakte is dat zij moeilijk kan verklaren waarom expressieve overeenstemming tussen luisteraars zo vaak optreedt, ook buiten programmatische contexten.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Eduard Hanslick, Vom Musikalisch-Schönen. Ein Beitrag zur Revision der Ästhetik der Tonkunst (Leipzig: Rudolph Weigel, 1854); Engelse vert. On the Musically Beautiful.</aside>
+<p>Een andere strenge variant benadrukt niet vorm, maar het ineffabele: muziek raakt aan wat conceptueel niet uitputtend te verwoorden is. Jankélévitch beschrijft muziek als een ‘bijna-niets’ dat ons precies door zijn ongrijpbaarheid treft. In zulke benaderingen is de taalvraag eerder kritiek op taal: muziek ‘spreekt’ doordat zij aan taal ontsnapt.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Vladimir Jankélévitch, La musique et l’ineffable (Paris: Seuil, 1961); Engelse selectie/vert. Music and the Ineffable (Princeton: Princeton University Press, 2003).</aside>
+<h3>§6.2 Muziek als expressieve symboliek</h3>
+<p>Langer biedt een invloedrijke middenweg: muziek is geen discursieve taal, maar wel een symbolische vorm die vormen van gevoelsleven presenteert. Muziek is dan niet ‘over’ specifieke emoties (zoals een verhaal over verdriet), maar articuleert dynamische patronen die analoog zijn aan ervaren tijd, spanning en intensiteit. De betekenis is presentatief: zij toont structuur van gevoel zonder die in begrippen te vatten.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Susanne K. Langer, Philosophy in a New Key: A Study in the Symbolism of Reason, Rite and Art (Cambridge, MA: Harvard University Press, 1942).</aside>
+<p>Cooke gaat verder in de richting van een (relatief) lexicon: in de westerse tonaliteit zouden bepaalde melodische en harmonische gebaren een min of meer stabiele expressieve lading dragen. De aantrekkingskracht hiervan is duidelijk in onderwijs en analyse, maar het risico is dat men culturele conventies verabsoluteert. Wat als ‘treurig’ geldt in één stijl of periode, kan in een andere context anders functioneren.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Deryck Cooke, The Language of Music (London: Oxford University Press, 1959; latere herdrukken).</aside>
+<h3>§6.3 Muziek als tekenstelsel: semiotiek en symbolentheorie</h3>
+<p>Semiotische benaderingen stellen dat muziek betekenis genereert via tekens, codes en interpretatieve conventies. Nattiez’ driedeling (poïetisch proces, neutraal spoor, esthesische receptie) maakt duidelijk dat betekenis niet één ‘boodschap’ is die in de partituur ligt, maar ontstaat in de interactie tussen maken, materiaal en horen. Dit verklaart waarom interpretaties kunnen verschillen zonder dat ze willekeurig zijn: ze zijn gebonden aan stijlkennis, context en luisterpraktijken.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Jean-Jacques Nattiez, Music and Discourse: Toward a Semiology of Music, vert. Carolyn Abbate (Princeton: Princeton University Press, 1990).</aside>
+<p>Goodmans symbolentheorie helpt om het verschil tussen taal en kunst te preciseren. Kunst ‘denoteert’ zelden op de manier van woorden, maar werkt met exemplificatie, expressie en syntactische/semantische dichtheid. In dat licht kan men zeggen: muziek heeft een ‘taal’ in de zin dat ze een symbolisch systeem is, maar het is een ander type systeem dan alledaagse taal.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Nelson Goodman, Languages of Art: An Approach to a Theory of Symbols (Indianapolis: Hackett, 1976; orig. 1968).</aside>
+<h3>§6.4 Muziek als praktijk en ‘taalspel’</h3>
+<p>Een pragmatische benadering verschuift de vraag van semantiek naar gebruik: wat doet muziek in concrete situaties? Muziek structureert rituelen, bindt groepen, reguleert emoties en organiseert tijd. De analogie met <span class="naam">Wittgensteins</span> ‘taalspelen’ ligt voor de hand: betekenis is gebruik, en muziekbetekenis is dan de rol die muziek speelt in praktijken van luisteren, dansen, herdenken, vieren of protesteren.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Vgl. Ludwig Wittgenstein, Philosophische Untersuchungen (1953), over betekenis als gebruik en ‘taalspelen’ (toegepast als analogie in discussies over muziekpraktijken).</aside>
+<p>In cultuurkritische analyses verschijnt deze praktijk dimensie als een arena van macht en economie. <span class="naam">Adorno</span> beklemtoont de spanning tussen kunstautonomie en cultuurindustrie: muziek kan kritische negativiteit dragen, maar kan ook worden gestandaardiseerd en geconsumeerd. Attali accentueert hoe muziek en ‘ruis’ vooruitlopen op sociale en economische ordeningen: muziek is dan een laboratorium van maatschappelijke verandering.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a><a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Theodor W. Adorno, Philosophie der neuen Musik (Tübingen: Mohr Siebeck, 1949), en verwante essays over muziek en moderniteit.</aside>
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Jacques Attali, Noise: The Political Economy of Music, vert. Brian Massumi (Minneapolis: University of Minnesota Press, 1985; orig. 1977).</aside>
+<h3>§6.5 Synthese: meervoudig spreken</h3>
+<p>Een werkbare conclusie is pluralistisch. Muziek is geen taal in strikte, propositionele zin; toch ‘spreekt’ zij in meerdere registers: (a) structureel, als grammatica van relaties; (b) expressief, als gebaar en intonatie; (c) semiotisch, als code en conventie; en (d) pragmatisch, als handeling in sociale werelden. De taalmetafoor is dus niet één bewering, maar een bundel van vergelijkingen, elk met eigen bereik.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">§7 Interpretatie, uitvoering en authenticiteit</h2>
+<p>Omdat muziek doorgaans via uitvoering of opname verschijnt, is interpretatie geen bijkomstigheid maar constitutief. De uitvoerder moet keuzes maken over tempo, articulatie, dynamiek, frasering en klankkleur. Deze keuzes beïnvloeden zowel het structurele begrip als de expressieve ‘spraak’ van de muziek. Daarmee ontstaat een normatieve vraag: wat is een verantwoorde interpretatie?</p>
+
+<p>Discussies over historisch geïnformeerde uitvoeringspraktijk (HIP) maken dit zichtbaar. Enerzijds levert kennis van instrumentarium en stijlconventies een correctie op romantiserende tradities; anderzijds kan ‘authenticiteit’ tot een nieuwe orthodoxie worden. Taruskin heeft scherp laten zien hoe authenticiteitsdiscours zelf historisch en esthetisch beladen is: wat ‘authentiek’ heet, is vaak een moderne smaak voor helderheid, snelheid en textuur.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Richard Taruskin, Text and Act: Essays on Music and Performance (Oxford: Oxford University Press, 1995), over uitvoeringspraktijk en interpretatieve normativiteit.</aside>
+<p>Ook bij moderne muziek en jazz speelt interpretatie een andere rol: improvisatie en performatieve inventie zijn daar vaak geen afwijking van het werk, maar de kern ervan. Dit ondergraaft een te strikte werk-ontologie en laat zien dat muziekfilosofie altijd rekening moet houden met genre en praktijk.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">§8 Waarde, oordeel en normativiteit</h2>
+<p>Waarom is muziek waardevol? Een eerste antwoord verwijst naar esthetische ervaring: intensiteit, coherentie, verfijning en het vermogen om aandacht te vormen. Een tweede antwoord benadrukt expressie: muziek geeft ons toegang tot emotionele vormen en zelfbegrip. Een derde antwoord is sociaal: muziek sticht gemeenschap, geeft identiteit, en markeert tijd (feest, rouw, overgang).</p>
+
+<p>Muziekfilosofie probeert zulke waarden niet te reduceren tot één maatstaf. Zij vraagt naar criteria (originaliteit, ambacht, complexiteit, overtuigingskracht), maar ook naar de legitimiteit van criteria: wanneer zijn ze elitair, wanneer zijn ze domeinspecifiek, en wanneer drukken ze een bredere opvatting van mens en maatschappij uit?<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Theodore Gracyk en Andrew Kania (eds.), The Routledge Companion to Philosophy and Music (New York/London: Routledge, 2011).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">§9 Muziek, technologie en moderniteit</h2>
+<p>Technologie verandert niet alleen de distributie, maar ook de ontologie en esthetiek van muziek. De mogelijkheid van opname maakt herhaling en fixatie centraal: luisteren wordt minder afhankelijk van het unieke concertmoment. Dit verschuift de norm van interpretatie: men vergelijkt uitvoeringen niet alleen met een tekst, maar met andere opnames. Bovendien ontstaan genres die zonder studio niet denkbaar zijn (multitracking, sampling, elektronische klank).</p>
+
+<p>Deze verschuiving dwingt muziekfilosofie tot herijking van begrippen als werk, auteurschap en authenticiteit. Bij opnamekunst is ‘de uitvoering’ niet altijd een realisatie van een vooraf bestaand werk; zij is vaak het werk zelf. Dat maakt duidelijk dat de ‘taal’ van muziek mede technologisch is: microtiming, timbre, mix en ruimte-illusie kunnen semantisch relevant worden binnen een genrepraktijk.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Theodore Gracyk, Rhythm and Noise: An Aesthetics of Rock (Durham: Duke University Press, 1996), en latere teksten over opname-ontologie.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">§10 Conclusie</h2>
+<p>Muziekfilosofie onderzoekt de voorwaarden waaronder muziek voor ons betekenisvol is. Zij beweegt tussen analyse van vorm, fenomenologie van tijdservaring, theorieën van expressie, hermeneutiek van interpretatie en kritiek op instituties en media. De vraag ‘welke taal spreekt muziek?’ blijkt daarbij geen vraag naar één code, maar naar meerdere lagen van muzikaal ‘spreken’.</p>
+
+<p>Een adequate muziekfilosofie houdt daarom twee intuïties bijeen: (1) muziek is niet vertaalbaar in proposities zonder verlies, en (2) muziek communiceert toch, namelijk door structuur, expressieve gebaren, conventies en praktijken. Wie luistert, leert een vaardigheid: het leren horen van relaties, het herkennen van gestiek, het situeren van codes, en het begrijpen van functies. In die zin spreekt muziek geen enkele taal – en juist daarom kan zij in vele talen tegelijk spreken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Bibliografie (selectie)</h2>
+<p>Adorno, Theodor W. Philosophie der neuen Musik. Tübingen: Mohr Siebeck, 1949.</p>
+
+<p>Attali, Jacques. Noise: The Political Economy of Music. Vert. Brian Massumi. Minneapolis: University of Minnesota Press, 1985 (orig. 1977).</p>
+
+<p>Boëthius. De institutione musica. Diverse edities.</p>
+
+<p>Budd, Malcolm. Music and the Emotions: The Philosophical Theories. London/New York: Routledge, 1985/1992.</p>
+
+<p>Cooke, Deryck. The Language of Music. London: Oxford University Press, 1959.</p>
+
+<p>Davies, Stephen. Themes in the Philosophy of Music. Oxford: Oxford University Press, 2003.</p>
+
+<p>Goehr, Lydia. The Imaginary Museum of Musical Works: An Essay in the Philosophy of Music. Oxford: Oxford University Press, 1992.</p>
+
+<p>Goodman, Nelson. Languages of Art: An Approach to a Theory of Symbols. Indianapolis: Hackett, 1976 (orig. 1968).</p>
+
+<p>Gracyk, Theodore. Rhythm and Noise: An Aesthetics of Rock. Durham: Duke University Press, 1996.</p>
+
+<p>Hanslick, Eduard. Vom Musikalisch-Schönen. Leipzig: Rudolph Weigel, 1854.</p>
+
+<p>Ingarden, Roman. The Work of Music and the Problem of Its Identity. London: Macmillan, 1986.</p>
+
+<p>Jankélévitch, Vladimir. La musique et l’ineffable. Paris: Seuil, 1961; Eng. selectie Music and the Ineffable. Princeton: Princeton University Press, 2003.</p>
+
+<p>Kania, Andrew. “The Philosophy of Music.” In The Stanford Encyclopedia of Philosophy, ed. Edward N. Zalta.</p>
+
+<p>Kivy, Peter. Introduction to a Philosophy of Music. Oxford: Oxford University Press, 2002.</p>
+
+<p>Langer, Susanne K. Philosophy in a New Key. Cambridge, MA: Harvard University Press, 1942.</p>
+
+<p>Levinson, Jerrold. “What a Musical Work Is.” Journal of Philosophy 77, no. 1 (1980): 5–28.</p>
+
+<p>Meyer, Leonard B. Emotion and Meaning in Music. Chicago: University of Chicago Press, 1956.</p>
+
+<p>Nattiez, Jean-Jacques. Music and Discourse: Toward a Semiology of Music. Princeton: Princeton University Press, 1990.</p>
+
+<p>Plato. Politeia; Nomoi.</p>
+
+<p>Scruton, Roger. The Aesthetics of Music. Oxford: Oxford University Press, 1997.</p>
+
+<p>Taruskin, Richard. Text and Act: Essays on Music and Performance. Oxford: Oxford University Press, 1995.</p>
+
+<p>Wittgenstein, Ludwig. Philosophische Untersuchungen. Oxford: Blackwell, 1953.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a> · <a href="bibliografie-beerling.html">Bibliografie van R.F. Beerling</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 26 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

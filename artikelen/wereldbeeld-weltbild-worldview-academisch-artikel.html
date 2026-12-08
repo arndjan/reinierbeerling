@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wereldbeeld, Weltbild, worldview — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a class="actief" aria-current="page" href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Wereldbeeld, Weltbild, worldview</h1>
+    <details class="inhoud"><summary>Inhoud · 16 secties</summary><ol><li><a href="#s1">Samenvatting</a></li><li><a href="#s2">1. Inleiding: een alledaags woord met een filosofische geschiedenis</a></li><li><a href="#s3">2. Begripsveld: Weltbild, Weltanschauung, Weltansicht en worldview</a></li><li><a href="#s4">3. Van Kant via Humboldt naar Dilthey: wereldbeschouwing als levensstructuur</a></li><li><a href="#s5">4. Erich Rothacker: perspectiviteit, synthese en de plastische wereld</a></li><li><a href="#s6">5. Husserl: wereldbeschouwing tegenover filosofie als strenge wetenschap</a></li><li><a href="#s7">6. R.F. Beerling: de antinomie van wederzijdse omvatting</a></li><li><a href="#s8">7. Wereldbeschouwing als sociaal en cultureel patroon: Mannheim en de kennissociologie</a></li><li><a href="#s9">8. Wetenschappelijke wereldbeelden: van paradigma tot tacit framework</a></li><li><a href="#s10">9. Weltbild als filosofische diagnose: Heidegger en Wittgenstein</a></li><li><a href="#s11">10. Antropologie, leefwereld en culturele wereldbeelden</a></li><li><a href="#s12">11. Perspectivisme, relativisme en objectiviteit</a></li><li><a href="#s13">12. Zes betekenissen van wereldbeeld: een systematisch voorstel</a></li><li><a href="#s14">13. Wetenschap en wereldbeschouwing opnieuw bezien</a></li><li><a href="#s15">14. Conclusie</a></li><li><a href="#s16">Bibliografie</a></li></ol></details>
+
+<h2 id="s1">Samenvatting</h2>
+<p>Het begrip wereldbeeld behoort tot die filosofische termen waarvan de schijnbare vanzelfsprekendheid omgekeerd evenredig is aan hun begripsmatige precisie. In het Nederlands worden 'wereldbeeld', 'wereldbeschouwing' en 'levensbeschouwing' vaak door elkaar gebruikt; in het Engels bestrijkt 'world view' of 'worldview' een vergelijkbaar, maar eveneens beweeglijk semantisch veld; in het Duits bestaan bovendien relevante verschillen tussen <em>Weltbild</em>, <em>Weltansicht</em> en <em>Weltanschauung</em>. Dit artikel reconstrueert de belangrijkste betekenislagen van deze begrippen en onderzoekt hun verhouding tot wetenschap. Het historische vertrekpunt ligt bij <span class="naam">Kant</span>, <span class="naam">Humboldt</span> en vooral <span class="naam">Dilthey</span>. Het systematische zwaartepunt wordt gevormd door de confrontatie tussen <span class="naam">Erich Rothacker</span> en <span class="naam">Edmund Husserl</span>, zoals <span class="naam">R.F. Beerling</span> die in 1956 heeft uitgewerkt. Rothacker benadrukt het perspectivische, synthetische en praktisch-ethische karakter van wereldbeschouwingen; Husserl verdedigt daartegenover de idee van filosofie als strenge wetenschap en een principieel onderscheid tussen tijdelijke wereldbeschouwelijke wijsheid en boventijdelijke wetenschappelijke geldigheid. Beerling laat zien dat beide posities elkaar wederzijds problematiseren: wetenschap kan wereldbeschouwingen objectiveren, maar haar eigen begrip van objectiviteit, rationaliteit en wetenschappelijke functie ontstaat niet buiten geschiedenis en cultuur. De kernthese van dit artikel is daarom dat 'wereldbeeld' het best als een gelaagd begrip kan worden verstaan. Het omvat ten minste een cognitief-descriptieve, een pretheoretische-horizontale, een waarderende-normatieve, een praktische-existentiële en een sociaal-historische dimensie. Wetenschap is noch eenvoudigweg een onderdeel van een wereldbeschouwing, noch volledig wereldbeschouwingsvrij. Zij bezit eigen normen van bewijs en kritiek, maar functioneert binnen ruimere kaders van betekenis, selectie en waardering. Deze dubbele structuur verklaart zowel de mogelijkheid van objectieve kennis als de historische veranderlijkheid van wetenschappelijke en culturele wereldbeelden.</p>
+
+<p><strong>Trefwoorden:</strong> wereldbeeld; wereldbeschouwing; Weltbild; Weltanschauung; worldview; wetenschap; perspectivisme; objectiviteit; Rothacker; Husserl; Beerling; Dilthey; <span class="naam">Mannheim</span>.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">1. Inleiding: een alledaags woord met een filosofische geschiedenis</h2>
+<p>Wie zegt dat iemand een 'ander wereldbeeld' heeft, lijkt doorgaans te weten wat daarmee bedoeld wordt. Het woord kan slaan op opvattingen over kosmos en natuur, op religieuze overtuigingen, op politieke waarden, op een impliciet mensbeeld of eenvoudigweg op een karakteristieke manier van kijken. Juist deze brede toepasbaarheid maakt het begrip nuttig, maar ook theoretisch riskant. Een wereldbeeld kan een samenhangend stelsel van proposities zijn, een nauwelijks gearticuleerde achtergrond van vanzelfsprekendheden, een waarderende levenshouding, een cultureel patroon of een combinatie van deze elementen. In de geschiedenis van de filosofie heeft de term daarom nooit één stabiele betekenis gehad. De moderne geschiedenis van <em>worldview</em> is bovendien in hoge mate een geschiedenis van vertalingen en betekenisverschuivingen uit het Duits.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Zie voor een uitvoerige begrips- en receptiegeschiedenis David K. Naugle, <em>Worldview: The History of a Concept</em> (Grand Rapids, MI: Eerdmans, 2002).</aside>
+<p>Voor een academische analyse is het daarom zinvol om drie woorden aanvankelijk uit elkaar te houden. <em>Weltbild</em> - letterlijk wereldbeeld - suggereert een voorstelling of model van de wereld als geheel. <em>Weltanschauung</em> verwijst sterker naar de wijze waarop de wereld wordt aanschouwd en geïnterpreteerd en bevat in het Duitse gebruik vaak normatieve en existentiële connotaties. <em>Weltansicht</em>, vooral verbonden met Wilhelm von Humboldt, duidt eerder op een door taal en cultuur bemiddelde wijze van wereldontsluiting. Het Engelse <em>world view</em> en het later aaneengeschreven <em>worldview</em> hebben elementen uit al deze betekenissen opgenomen. Het Nederlandse 'wereldbeschouwing' ligt doorgaans dichter bij <em>Weltanschauung</em>, terwijl 'wereldbeeld' gemakkelijker descriptief of wetenschappelijk klinkt. Toch bestaan er geen harde taalgrenzen: men spreekt even goed van een 'christelijk wereldbeeld' als van een 'wetenschappelijke wereldbeschouwing'.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Voor de Duitse lexicale basis: Horst Thomé, 'Weltanschauung', in <em>Historisches Wörterbuch der Philosophie</em>, deel 12 (Basel: Schwabe, 2004), kol. 453-460; vgl. het lemma 'Weltbild' in hetzelfde deel.</aside>
+<p>De vraag naar de betekenis van wereldbeeld krijgt bijzondere scherpte zodra zij verbonden wordt met wetenschap. Is een wetenschappelijke theorie onderdeel van een ruimer wereldbeeld, of moet wetenschap zich juist losmaken van wereldbeschouwelijke vooronderstellingen? Kan wetenschap een wereldbeeld corrigeren, of is zelfs het ideaal van correctie afhankelijk van een historisch gegroeide opvatting van rationaliteit? Deze problemen stonden centraal in het debat dat R.F. Beerling in zijn tekst 'Wetenschap en wereldbeschouwing' uit 1956 reconstrueerde aan de hand van twee tegengestelde posities: Erich Rothackers perspectivistische wereldbeschouwingsleer en Edmund Husserls programma van filosofie als strenge wetenschap.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> R.F. Beerling, 'Wetenschap en wereldbeschouwing' (1956), tekstfragment zoals voor dit artikel aangeleverd. De bibliografische gegevens van de oorspronkelijke publicatie zijn in het aangeleverde materiaal niet gespecificeerd.</aside>
+<p>Beerling kiest niet eenvoudig partij. Zijn inzet is dialectisch: wetenschap en wereldbeschouwing kunnen elkaar wederzijds tot object maken. De wetenschap kan de historische, psychologische en sociologische voorwaarden van wereldbeschouwingen onderzoeken; omgekeerd kan een wereldbeschouwelijke kritiek aantonen dat wetenschap zichzelf steeds interpreteert vanuit opvattingen over werkelijkheid, kennis, mens en waarde. In Beerlings formulering ontstaat daardoor een antinomie van prioriteitsaanspraken. Wie wetenschap boven wereldbeschouwing plaatst, moet de mogelijkheid aannemen van een standpunt dat de eigen historische en sociale situering transcendeert. Wie daarentegen alle kennis volledig herleidt tot een wereldbeschouwelijke positie, dreigt de geldigheidsaanspraak van die eigen these eveneens te relativeren.</p>
+
+<p>De centrale these van dit artikel luidt dat deze antinomie niet hoeft te worden opgelost door één van beide polen te elimineren. Het begrip wereldbeeld is vruchtbaar wanneer het niet als een gesloten doctrinesysteem, maar als een gelaagde structuur wordt opgevat. Een wereldbeeld bevat descriptieve voorstellingen, categorieën en metaforen; het omvat ook pretheoretische vanzelfsprekendheden, waarderingen en handelingsoriëntaties; het wordt sociaal overgeleverd en historisch veranderd; en het kan in filosofie, religie, ideologie en wetenschap in verschillende graden worden geëxpliciteerd. Vanuit deze gelaagdheid kan men zowel Rothackers gelijk omtrent perspectiviteit als Husserls gelijk omtrent de eigen normatieve structuur van wetenschap erkennen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">2. Begripsveld: Weltbild, Weltanschauung, Weltansicht en worldview</h2>
+<p>Het Nederlandse woord 'wereldbeeld' heeft een sterke visuele metafoor. Het suggereert dat de totaliteit van de werkelijkheid als het ware in één beeld wordt samengebracht. Deze metafoor kan misleidend zijn wanneer zij doet vermoeden dat een wereldbeeld een statische afbeelding is. Historisch is juist het tegendeel het geval: wereldbeelden functioneren als selectieve schema's die bepalen wat opvalt, wat als relevant geldt, hoe feiten worden geordend en welke relaties als betekenisvol verschijnen. Een wereldbeeld is dus niet alleen iets dat men <em>heeft</em>, maar ook iets waarmee men waarneemt, interpreteert en handelt.</p>
+
+<p>In het Duits is <em>Weltanschauung</em> vanaf het einde van de achttiende eeuw een succeswoord geworden. Kant gebruikt het woord in de <em>Kritik der Urteilskraft</em> in een nog relatief letterlijke betekenis: de aanschouwing van de wereld als een zintuiglijk gegeven geheel confronteert de verbeeldingskracht met grootheid en totaliteit. Het latere begrip gaat veel verder dan deze oorsprong. Bij romantici, idealisten en levensfilosofen wordt <em>Weltanschauung</em> een aanduiding voor de wijze waarop een persoon, groep, tijdperk of cultuur de werkelijkheid als zinvol geheel beleeft en interpreteert.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Immanuel Kant, <em>Kritik der Urteilskraft</em> (1790), in het bijzonder § 26, waar het woord <em>Weltanschauung</em> in de context van de mathematische verhevenheid verschijnt. Over de vroegste begripsontwikkeling: Thomé, 'Weltanschauung'.</aside>
+<p>Bij Wilhelm von Humboldt verschijnt daarnaast <em>Weltansicht</em>. Het verschil is conceptueel belangrijk. Een taal is voor Humboldt niet een neutrale verzameling namen voor een reeds volledig geordende werkelijkheid. Zij werkt mee aan de articulatie van die werkelijkheid. Verschillende talen bieden daardoor verschillende 'wereldaanzichten': niet noodzakelijk tegenstrijdige doctrines, maar verschillende wijzen waarop de wereld in grammatica, lexicon en spreken wordt ontsloten. In hedendaagse terminologie zou men kunnen zeggen dat <em>Weltansicht</em> dichter bij een prereflexief, talig-cultureel kader ligt dan bij een expliciet geloofssysteem.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> James W. Underhill, <em>Humboldt, Worldview and Language</em> (Edinburgh: Edinburgh University Press, 2009), vooral hfst. 3, 'What Do We See in the Term Worldview?'.</aside>
+<p><em>Weltbild</em> heeft op zijn beurt vaak een sterker theoretisch-descriptieve kleur. Men kan spreken over het Ptolemeïsche of Copernicaanse wereldbeeld, over een mechanistisch wereldbeeld of over het natuurwetenschappelijke wereldbeeld van de negentiende eeuw. Dan gaat het niet primair om de vraag hoe men behoort te leven, maar om een globale voorstelling van de structuur van de werkelijkheid. Toch raakt een dergelijk wereldbeeld gemakkelijk normatieve en antropologische vragen. Het mechanistische beeld van natuur kan bijvoorbeeld gevolgen hebben voor ideeën over vrijheid en verantwoordelijkheid; een evolutionair wereldbeeld kan mens en cultuur opnieuw situeren in de natuurgeschiedenis. De grens tussen descriptie en oriëntatie blijft daardoor poreus.</p>
+
+<p>Het woord 'wereldbeschouwing' accentueert juist deze overgang van wereldmodel naar levensoriëntatie. Een wereldbeschouwing zegt niet alleen hoe de wereld vermoedelijk in elkaar zit, maar ook wat in haar belangrijk, wezenlijk of nastrevenswaardig is. Daarom raken wereldbeschouwingen aan metafysica, ethiek, religie en politiek. Men kan hun proposities niet zonder rest behandelen als empirische hypothesen. Een uitspraak als 'de mens is in wezen vrij' of 'de werkelijkheid is uiteindelijk zinvol' bevat wel cognitieve aanspraken, maar tegelijk interpretatieve en waarderende elementen die niet op dezelfde wijze worden getoetst als een natuurkundige hypothese.</p>
+
+<p>Het Engelse <em>worldview</em> heeft deze brede betekenis in de twintigste eeuw overgenomen. Het woord wordt gebruikt in filosofie, antropologie, godsdienstwetenschap, psychologie, onderwijs en politieke theorie. De keerzijde van dit succes is begripsinflatie: vrijwel elk patroon van overtuigingen kan als worldview worden aangeduid. Daarom is een analytische differentiatie nodig. In dit artikel wordt 'wereldbeeld' als overkoepelende Nederlandse term gebruikt wanneer het gehele semantische veld wordt bedoeld; 'wereldbeschouwing' reserveert men voor de normatief-existentiële variant; 'wereldbeeld' in engere zin voor cognitief-descriptieve voorstellingen; en <em>Weltansicht</em> voor de pretheoretische, talig-culturele ontsluitingsstructuur. Deze terminologische discipline is heuristisch, niet lexicografisch absoluut.</p>
+
+<h3>Tabel 1. Analytische betekenislagen van het begrip wereldbeeld</h3>
+<div class="tabel"><table style="width:99%;">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 36%">
+<col style="width: 17%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Term / laag</strong></th>
+<th style="text-align: left;"><strong>Kernvraag</strong></th>
+<th style="text-align: left;"><strong>Dominante functie</strong></th>
+<th style="text-align: left;"><strong>Voorbeelden</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Weltbild / wereldbeeld (eng)</td>
+<td style="text-align: left;">Hoe is de werkelijkheid geordend?</td>
+<td style="text-align: left;">Descriptief-cognitief</td>
+<td style="text-align: left;">Ptolemeïsch, mechanistisch, evolutionair</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weltansicht</td>
+<td style="text-align: left;">Hoe wordt de wereld talig ontsloten?</td>
+<td style="text-align: left;">Pretheoretisch-hermeneutisch</td>
+<td style="text-align: left;">Humboldt; taalgebonden categorisering</td>
+</tr>
+<tr>
+<td style="text-align: left;">Weltanschauung / wereldbeschouwing</td>
+<td style="text-align: left;">Wat is wezenlijk en hoe moet men leven?</td>
+<td style="text-align: left;">Normatief-existentiëel</td>
+<td style="text-align: left;">Naturalistisch, religieus, idealistisch</td>
+</tr>
+<tr>
+<td style="text-align: left;">Worldview (breed)</td>
+<td style="text-align: left;">Welk samenhangend kader oriënteert kennis en handelen?</td>
+<td style="text-align: left;">Integratief</td>
+<td style="text-align: left;">Filosofie, antropologie, psychologie</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wetenschappelijk wereldbeeld</td>
+<td style="text-align: left;">Welke globale werkelijkheid volgt uit wetenschappelijke kennis?</td>
+<td style="text-align: left;">Synthetisch-theoretisch</td>
+<td style="text-align: left;">Newtoniaans, evolutionair, kosmologisch</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">3. Van Kant via Humboldt naar Dilthey: wereldbeschouwing als levensstructuur</h2>
+<p>De beslissende stap in de moderne geschiedenis van het begrip wordt gezet wanneer 'wereldbeschouwing' niet langer alleen de voorstelling van het kosmische geheel aanduidt, maar de samenhang tussen kennen, waarderen en handelen. Wilhelm Dilthey is voor deze ontwikkeling de centrale figuur. Zijn filosofie van de geesteswetenschappen vertrekt vanuit het historische leven. De mens staat niet tegenover een neutrale wereld die vervolgens door zuiver denken wordt gerepresenteerd; hij bevindt zich altijd reeds in relaties van ervaring, betekenis, waarde en doel. Wereldbeschouwingen zijn daarom volgens Dilthey geen loutere producten van redenering. Zij ontstaan uit levensverhoudingen, levenservaring en de structuur van de psychische totaliteit.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Wilhelm Dilthey, 'Die Typen der Weltanschauung und ihre Ausbildung in den metaphysischen Systemen' (1911), in <em>Gesammelte Schriften</em>, deel VIII: <em>Weltanschauungslehre</em> (Stuttgart/Göttingen: Teubner/Vandenhoeck &amp; Ruprecht, diverse drukken), 75-118.</aside>
+<p>Deze formulering is belangrijk omdat zij een reductie naar 'meningen' verhindert. Een wereldbeschouwing is niet hetzelfde als een lijst van expliciete overtuigingen. Zij organiseert de verhouding tussen drie momenten: een beeld van de werkelijkheid, een waardering van het leven en een richting van de wil. De eenheid van een wereldbeschouwing is daarom dynamisch. Zij groeit uit de poging om de contingentie en veelheid van ervaringen in een min of meer samenhangende levensduiding onder te brengen. Filosofische systemen zijn voor Dilthey hoogontwikkelde articulaties van zulke levensduidingen, maar de grondstructuur ervan ligt dieper dan filosofische theorie.</p>
+
+<p>Bekend is Diltheys typologie van drie fundamentele wereldbeschouwingen. Het naturalisme ziet de mens in laatste instantie als deel van de natuur en benadrukt afhankelijkheid, causaliteit en zinnelijkheid. Het idealisme van de vrijheid beklemtoont de zelfstandigheid van geest, persoon en morele wil. Het objectieve idealisme tracht eenheid en veelheid te verzoenen door werkelijkheid als betekenisvol of geestelijk geheel te denken. Deze typen zijn geen strikt exclusieve classificatie van historische personen. Zij functioneren als idealtypische polen waarin terugkerende tendensen van metafysisch en levensbeschouwelijk denken zichtbaar worden.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Dilthey, 'Die Typen der Weltanschauung', vooral de passages over naturalisme, idealisme der vrijheid en objectief idealisme. De typologie werd later door Rothacker systematisch hernomen.</aside>
+<p>De kracht van Diltheys benadering ligt in de verbinding van historiciteit en structurele vergelijking. Wereldbeschouwingen zijn historisch ontstaan en ingebed, maar dat betekent niet dat zij volstrekt onvergelijkbaar zijn. Juist de terugkeer van bepaalde grondtypen maakt een vergelijkende wereldbeschouwingsleer mogelijk. Tegelijk ontstaat hier het probleem dat Husserl later scherp zal formuleren. Indien filosofische systemen uit levenssituaties voortkomen, hoe kan filosofie dan aanspraak maken op waarheid die meer is dan expressie van een tijd, klasse of persoonlijkheid? Het historisch bewustzijn lijkt een sceptische consequentie in zich te dragen: wie de veelheid en veranderlijkheid van wereldbeschouwingen doorziet, kan gaan twijfelen aan de geldigheid van ieder systeem.</p>
+
+<p>Dilthey wilde die conclusie niet zonder meer trekken. Zijn hermeneutische positie is geen simpel relativisme. Historische gesitueerdheid is voor hem juist de voorwaarde voor verstaan. De mens begrijpt zichzelf via objectiveringen van leven in taal, kunst, instellingen en geschiedenis. Toch blijft de spanning bestaan tussen de historische oorsprong van een wereldbeschouwing en haar mogelijke waarheidsaanspraak. Die spanning wordt in de eerste decennia van de twintigste eeuw een hoofdthema van de Duitse filosofie en geesteswetenschappen. <span class="naam">Karl Jaspers</span>, Erich Rothacker en Karl Mannheim nemen elk op eigen wijze Diltheys probleemstelling over.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Karl Jaspers, <em>Psychologie der Weltanschauungen</em> (Berlin: Springer, 1919), vooral 122-188 ('Weltbilder') en 189-407 ('Die Geistestypen').</aside>
+<p>Bij Jaspers krijgt het begrip een uitgesproken existentiële wending. Zijn <em>Psychologie der Weltanschauungen</em> wil niet voorschrijven welke wereldbeschouwing waar is, maar verhelderen welke 'houdingen', 'wereldbeelden' en geestestypen mensen aannemen. De feitelijke wereldbeschouwing blijft voor hem uiteindelijk zaak van het leven en van persoonlijke verantwoordelijkheid. Het filosofische onderzoek kan mogelijkheden zichtbaar maken, maar de concrete beslissing niet vervangen. Daarmee verschijnt een motief dat ook bij Rothacker centraal wordt: wereldbeschouwing wordt pas volledig begrijpelijk wanneer zij wordt verbonden met keuze, levenssituatie en handelen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">4. Erich Rothacker: perspectiviteit, synthese en de plastische wereld</h2>
+<p>Erich Rothackers <em>Logik und Systematik der Geisteswissenschaften</em> (1927) vormt een van de meest consequente pogingen om Diltheys wereldbeschouwingsleer methodologisch uit te werken. Rothacker begint, in de door Beerling aangehaalde passage, met een gedachte-experiment: stel dat men het volledige wereldbeeld van een ontwikkeld mens zou kunnen reconstrueren, niet alleen diens theoretische begrippen maar ook wetenschappelijke kennis, alledaags weten, vermoedens, geloof, vaardigheden, interesses, wensen, waarderingen en religieuze, esthetische, sociale en politieke houdingen. Het resultaat zou geen inventaris van losse gegevens zijn. Men zou stuiten op een 'macht van de synthese': de inhouden blijken vanuit bepaalde gezichtspunten geordend en geaccentueerd.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Erich Rothacker, <em>Logik und Systematik der Geisteswissenschaften</em> (München/Berlin: R. Oldenbourg, 1927), hfst. II, 'Die weltanschaulichen Kategorien', 36-78.</aside>
+<p>Rothackers kernbegrip is perspectiviteit. Een heuvelrug is, zoals hij illustreert, voor de boer, de militair, de dichter en de schilder niet hetzelfde object. Dat betekent niet dat ieder een verschillende fysieke heuvel voor zich heeft. Het betekent dat hetzelfde gegeven door verschillende belangen, vaardigheden, waarderingen en praktijken in verschillende relevante structuren verschijnt. Perspectiviteit is daarom niet simpelweg subjectieve vervorming van een volledig neutraal object. Zij is een voorwaarde waaronder de wereld überhaupt als betekenisvolle wereld verschijnt.</p>
+
+<p>Rothacker radicaliseert dit idee door te stellen dat ook de voorwetenschappelijke sfeer synthetisch is. Waarneming staat niet als onbemiddelde zuiverheid tegenover theorie. Wie meent dat conflicten tussen wereldbeschouwingen kunnen worden opgelost door eenvoudig 'naar de feiten zelf' te kijken, onderschat dat de selectie, benoeming en ordening van feiten reeds door aangeleerde gezichtspunten zijn gevormd. Taal speelt daarbij een bijzondere rol. In woorden zijn eeuwen van culturele sedimentatie aanwezig. Wie een taal leert, erft daardoor meer dan een lexicon: hij ontvangt reeds aangelegde denkwegen, onderscheidingen en impliciete waarderingen. Hier raakt Rothackers positie aan Humboldts <em>Weltansicht</em>, maar hij verbindt de talige bemiddeling sterker met levensvormen, beroepen en culturele strijd.</p>
+
+<p>Tegelijk verdedigt Rothacker geen monolithisch perspectivisme. Een concreet wereldbeeld is volgens hem zelf gelaagd. Begrippen en instellingen zijn historische afzettingen waarin verschillende, soms tegengestelde wereldbeschouwelijke motieven samenwerken. Een ogenschijnlijk idealistisch begrip kan een naturalistische onderlaag bevatten; een naturalistisch begrip kan op zijn beurt resultaten van idealistische conceptualisering incorporeren. De geschiedenis van begrippen is daardoor een geschiedenis van herinterpretatie, accentverschuiving en herschikking. De synthese van een wereldbeschouwing produceert zelden alle inhoud uit het niets; zij ordent en 'herstempelt' vooral wat historisch reeds beschikbaar is.</p>
+
+<p>Hieruit volgt Rothackers beroemde metafoor van de 'plastische' wereld. Een wereldbeschouwing brengt de wereld op één noemer en legt haar als het ware in één vlak. Maar onze feitelijke culturele ervaring is meerdimensionaal, omdat zij sporen draagt van uiteenlopende perspectieven. Wij kennen de andere kanten van dingen mede doordat taal, kunst, instituties en tradities perspectieven bewaren die niet samenvallen met onze huidige systematische overtuiging. Zoals een stereoscopisch beeld diepte krijgt door twee gezichtspunten, zo verschijnt de wereld als plastisch doordat culturele ervaring meerdere standpunten bevat.</p>
+
+<p>Deze gedachte heeft twee consequenties. Ten eerste wordt theoretische consistentie begrensd door de rijkdom van ervaring. Een systeem kan niet alles zonder verlies op één lijn brengen. Ten tweede is kritiek op een wereldbeschouwing mogelijk vanuit inhouden die in de eigen cultuur reeds aanwezig zijn maar door het dominante gezichtspunt worden gemarginaliseerd. Rothackers perspectivisme is daarom niet noodzakelijk relativistisch in de betekenis dat ieder perspectief even goed zou zijn. Perspectieven kunnen rijker of armer, productiever of sterieler, integrerender of reducerender zijn. Zijn vocabulaire van 'groot', 'diep', 'echt' en 'vruchtbaar' wijst erop dat hij wereldbeschouwingen ook kwalitatief beoordeelt.</p>
+
+<p>Het meest controversiële element in Rothackers theorie is echter de verbinding van wereldbeschouwing met wil en ethiek. Volgens hem dwingt handelen tot keuze. In beschouwing kan men meerdere zijden van een probleem erkennen, maar in concrete praxis moeten accenten worden gelegd. De kunstenaar schept, de opvoeder vormt, de politicus beslist. Een wereldbeschouwing bereikt daarom haar hoogste intensiteit niet in neutrale beschrijving maar in de vraag wat als wezenlijk moet gelden. Rothacker interpreteert metafysische uitspraken over 'het wezen' dan ook gedeeltelijk als vermomde productieve postulaten: de uitspraak dat iets het wezen van kunst, moraal of mens-zijn <em>is</em>, bevat vaak de eis dat het als wezenlijk <em>behoort</em> te gelden.</p>
+
+<p>Daarmee krijgt wereldbeschouwelijke waarheid een ander karakter dan empirische juistheid of formele geldigheid. Dat een tafel in de kamer staat, is een feitelijke constatering; dat de stelling van Pythagoras geldig is, behoort tot de theoretische sfeer. Maar de uitspraak dat vrijheid, zinnelijkheid of harmonie het wezen van de mens uitmaakt, selecteert en hiërarchiseert dimensies van een geheel. Zij is volgens Rothacker onlosmakelijk verbonden met een concrete geestelijk-ethische situatie. De wereldbeschouwing articuleert dus een positie in de wereld en niet slechts een beeld <em>van</em> de wereld.</p>
+
+<p>Juist op dit punt wordt begrijpelijk waarom Beerling Rothacker tegenover Husserl plaatst. Rothacker ontkent dat het leven kan worden gesplitst in een zuiver theoretische sfeer enerzijds en een wereldbeschouwelijke sfeer anderzijds. Het theoretische is zelf een menselijke activiteit die uit een cultureel veld opkomt, door taal wordt gedragen, bepaalde vragen prioriteit geeft en een bepaald ideaal van kennis huldigt. Dat betekent niet dat ieder wetenschappelijk resultaat rechtstreeks uit een wereldbeschouwing kan worden afgeleid, maar wel dat de plaats en betekenis die wetenschap in het geheel van het leven krijgt, wereldbeschouwelijk mede bepaald zijn.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Rothacker, <em>Logik und Systematik</em>, 107-113 ('Methoden, Weltanschauungen und Lebenskämpfe') en 139-160 ('Die Relativität der konkreten Vernunft').</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">5. Husserl: wereldbeschouwing tegenover filosofie als strenge wetenschap</h2>
+<p>Edmund Husserls positie lijkt op het eerste gezicht het spiegelbeeld van Rothackers perspectivisme. In <em>Philosophie als strenge Wissenschaft</em>, gepubliceerd in <em>Logos</em> in 1910/1911, richt Husserl zich zowel tegen naturalisme als tegen historicisme en wereldbeschouwingsfilosofie. De inzet is de autonomie van filosofische geldigheid. Filosofie mag volgens hem niet worden gereduceerd tot expressie van een tijdgeest of levenshouding, omdat zij dan haar eigen aanspraak op waarheid prijsgeeft.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Edmund Husserl, 'Philosophie als strenge Wissenschaft', <em>Logos</em> 1 (1910/1911): 289-341; herdrukt in <em>Husserliana</em> XXV, red. Thomas Nenon en Hans Rainer Sepp (Dordrecht: Martinus Nijhoff, 1987), 3-62.</aside>
+<p>Husserl maakt een principieel onderscheid tussen wereldbeschouwingsfilosofie en wetenschappelijke filosofie. Een wereldbeschouwing moet een mens of tijdperk oriëntatie bieden. Zij probeert de beschikbare kennis, waarden en levensvragen tot een bevredigend geheel samen te brengen. Precies daardoor is zij onvermijdelijk tijdgebonden. Zij moet beslissen op basis van een historisch beperkte stand van kennis en onder de druk van praktische levensvragen. Wetenschap daarentegen wordt door een andere idee geleid: zij streeft naar inzichten waarvan de geldigheid niet afhankelijk is van het moment waarop zij worden ontdekt.</p>
+
+<p>De beroemde formulering dat wereldbeschouwingen kunnen strijden maar wetenschap kan beslissen, moet tegen deze achtergrond worden begrepen. Husserl beweert niet dat alle feitelijke wetenschappen reeds volmaakt waar zijn. Integendeel, hij benadrukt de onvoltooidheid van filosofie als strenge wetenschap. Zijn punt is normatief: de <em>idee</em> van wetenschap is boventijdelijk. Een eenmaal werkelijk gerechtvaardigd inzicht behoort niet slechts aan de geest van een tijd. De historische genesis van een stelling beslist niet over haar geldigheid. Wie de stelling van Pythagoras sociologisch verklaart, heeft daarmee haar bewijs niet weerlegd.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Husserl, <em>Husserliana</em> XXV, 50-53. Vgl. K. Kuypers, 'De idee van filosofie als strenge wetenschap bij Husserl', <em>Tijdschrift voor Filosofie</em> 36, nr. 4 (1974): 673-706.</aside>
+<p>Husserls kritiek raakt daarom het zelfreferentieprobleem van het historicisme. Wanneer de historicist zegt dat alle filosofische waarheid tijdgebonden is, presenteert hij die uitspraak zelf kennelijk niet als slechts tijdelijk waar. Het relativisme lijkt een uitzondering voor zichzelf te moeten maken. Husserl wil deze tegenspraak vermijden door de geldigheidsvraag te scheiden van de vraag naar historische oorsprong. De psychologische of sociologische voorwaarden waaronder een inzicht ontstaat kunnen wetenschappelijk interessant zijn, maar zij vervangen geen logisch of fenomenologisch onderzoek naar de rechtvaardiging ervan.</p>
+
+<p>Toch is Husserls verhouding tot wereldbeschouwing subtieler dan een eenvoudig positivistisch 'feiten tegen waarden'. Hij bestrijdt juist het naturalisme dat bewustzijn en betekenis tot natuurfeiten reduceert. Zijn eigen fenomenologie vertrekt van intentionele ervaring en van de mogelijkheid van wezensinzicht. Bovendien zal de latere Husserl in de <em>Krisis</em> de moderne wetenschap verwijten haar oorsprong in de leefwereld te vergeten. De objectieve natuur van de mathematische natuurwetenschap is volgens hem een idealisatie die uit de voorwetenschappelijke ervaringswereld voortkomt en daarop blijft terugverwijzen.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Edmund Husserl, <em>Die Krisis der europäischen Wissenschaften und die transzendentale Phänomenologie</em>, <em>Husserliana</em> VI, red. Walter Biemel (Den Haag: Martinus Nijhoff, 1954), vooral §§ 8-9 en 33-38.</aside>
+<p>Deze latere ontwikkeling maakt duidelijk dat de tegenstelling met Rothacker niet volledig kan worden geformuleerd als 'historische wereld' versus 'tijdloze wetenschap'. Husserl erkent zelf een funderende leefwereld en een geschiedenis van betekenis. Het verschil ligt eerder in het niveau waarop geldigheidsclaims worden beoordeeld. Rothacker benadrukt dat de concrete ordening van relevanties nooit loskomt van levensverbanden; Husserl benadrukt dat de vraag of een bewering waar of gerechtvaardigd is niet kan worden vervangen door een verklaring van haar herkomst. Voor de analyse van wereldbeelden zijn beide inzichten noodzakelijk.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">6. R.F. Beerling: de antinomie van wederzijdse omvatting</h2>
+<p>Beerling gebruikt de tegenstelling Rothacker-Husserl om een fundamenteler probleem bloot te leggen. Het is volgens hem onjuist te veronderstellen dat wetenschap en wereldbeschouwing elkaar eenvoudig territoriaal verdelen: waar wetenschap spreekt, zou wereldbeschouwing zwijgen en omgekeerd. Evenmin kan men zonder meer zeggen dat wereldbeschouwing het grotere geheel is en wetenschap slechts één van haar onderdelen. Want zodra men vraagt <em>wat wetenschap is</em>, <em>wat zij vermag</em> en <em>welke plaats zij in het menselijk leven behoort in te nemen</em>, overschrijdt men reeds de grenzen van een afzonderlijke wetenschap. Zulke vragen zijn wetenschapsfilosofisch en tegelijk wereldbeschouwelijk geladen.</p>
+
+<p>Dit punt verdient nadruk. De verhouding tussen wetenschap en wereldbeschouwing hangt af van een voorafgaand begrip van werkelijkheid en rationaliteit. Wie de werkelijkheid volledig rationaliseerbaar acht, kan wetenschap opvatten als een in beginsel onbeperkte onderneming: er bestaan dan slechts het reeds gekende en het nog onbekende maar kenbare. Een 'wetenschappelijke wereldbeschouwing' kan onder die voorwaarden de rol overnemen die eerder door religie of metafysica werd vervuld. Wie daarentegen meent dat werkelijkheid ook dimensies bezit die niet in wetenschappelijke objectivering opgaan - bijvoorbeeld waarde, zin, existentie of eerste-persoonservaring - zal wetenschap begrenzen zonder haar daarom te ontkennen.</p>
+
+<p>Beerling noemt de verhouding dubbelzinnig omdat beide partijen elkaar beurtelings objectiveren. De wetenschappelijke filosofie kan wereldbeschouwingen beschrijven, classificeren en terugvoeren op psychologische, sociologische en historische voorwaarden. Zij presenteert zich daarbij als een hoger gelegen, objectiverend standpunt. Maar de wereldbeschouwelijke kritiek kan vervolgens vragen vanuit welk begrip van mens, kennis en werkelijkheid deze wetenschappelijke zelfplaatsing tot stand komt. De scheiding van theorie en praxis, denken en willen, is dan zelf geen neutrale vanzelfsprekendheid maar een bepaalde visie op menselijke rationaliteit.</p>
+
+<p>Het begrip 'wederzijdse omvatting' is hier bijzonder vruchtbaar. Wetenschap omvat wereldbeschouwing wanneer zij wereldbeschouwelijke overtuigingen tot onderzoeksobject maakt. Wereldbeschouwing omvat wetenschap wanneer zij wetenschap een plaats toekent binnen een ruimer geheel van levensmachten, waarden en werkelijkheidsopvattingen. Geen van beide bewegingen kan eenvoudig worden gestopt. Een sociologie van kennis kan het denken van filosofen en wetenschappers historiseren; een wetenschapsfilosofie kan op haar beurt de geldigheid van sociologische uitspraken onderzoeken.</p>
+
+<p>Beerling formuleert dit als een antinomie van prioriteitsaanspraken. Om te onderzoeken wat wereldbeschouwing is, moet wetenschap volgens haar eigen pretentie een zekere afstand kunnen nemen tot de concrete wereldbeschouwelijke bodem. Zij moet althans de mogelijkheid aannemen dat een oordeel vanuit een bepaalde tijd en plaats een geldigheid kan bezitten die niet tot die tijd en plaats beperkt blijft. Anders zou een wetenschappelijke wereldbeschouwingsleer zichzelf onmiddellijk reduceren tot één lokaal perspectief naast andere. Maar het wereldbeschouwelijke standpunt kan terecht antwoorden dat de keuze voor 'neutralisering van standplaatsgebondenheid' zelf historisch ontstaan is en door een specifieke intellectuele cultuur wordt gedragen.</p>
+
+<p>Beerlings oplossing is niet om objectiviteit te verwerpen. Integendeel, juist het inzicht in gesitueerdheid maakt een kritisch objectiviteitsbegrip noodzakelijk. Zijn argument is vooral gericht tegen de illusie van volstrekte zelftransparantie. Wetenschap kan methodisch vooroordelen reduceren, begrippen expliciteren, bewijsregels aanscherpen en resultaten intersubjectief controleerbaar maken. Maar zij kan niet vanuit een absoluut nulpunt beginnen. Zij erft problemen, categorieën, instrumenten en idealen. Dit is iets anders dan zeggen dat haar uitkomsten uitsluitend door die erfenis worden bepaald.</p>
+
+<p>De nuancering wordt duidelijk wanneer men onderscheid maakt tussen <em>context of discovery</em> en <em>context of justification</em>, hoewel Beerling die latere terminologie niet centraal stelt. De aanleiding om een vraag te stellen kan sociaal, existentieel of wereldbeschouwelijk zijn; de geldigheid van een antwoord moet vervolgens aan vakspecifieke criteria worden getoetst. Maar ook die scheiding is niet absoluut. Welke feiten relevant worden geacht, welke verklaringen bevredigend lijken en welke methoden legitiem zijn, is mede afhankelijk van bredere onderzoeksstijlen en ontologische aannames. Beerlings positie kan daarom worden gelezen als een pleidooi voor reflexieve objectiviteit: wetenschap moet haar eigen situering erkennen zonder haar waarheidspretentie op te geven.</p>
+
+<p>Deze interpretatie sluit aan bij Beerlings latere beschouwing 'Wijsheid en wijsbegeerte' uit 1958. Daar keert hij terug naar Husserls tegenstelling tussen wetenschappelijke filosofie en wereldbeschouwelijke wijsheid. Beerling waardeert het wetenschappelijke ethos, maar verzet zich tegen de gedachte dat filosofie tot specialistische methodologie kan worden gereduceerd. Filosoferen houdt ook een rekenschap in van de plaats die het denken in de wereld inneemt. De moderne filosofie raakt volgens hem juist in een dialectiek van betrokkenheid en distantie: zij staat in de wereld en tegenover de wereld, is erdoor gevormd en tracht haar tegelijk te overschrijden.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> R.F. Beerling, 'Wijsheid en wijsbegeerte', <em>De Gids</em> 121 (1958): 38-55, vooral 43-46 en 53-55.</aside>
+<p>Dit dialectische motief is reeds zichtbaar in Beerlings werk uit de jaren dertig. In 'De vraag naar den mensch' (1938) wijst hij de mythe af van een denken dat zich volledig kan losmaken van het concrete werkelijkheidsverband waarin het optreedt. Tegelijk verzet hij zich tegen reducties die denken geheel uit maatschappelijke of biologische voorwaarden afleiden. De mens is gesitueerd, maar niet volledig opgesloten in zijn situatie. Precies in die spanning krijgt objectiviteit betekenis als prestatie en opdracht, niet als oorspronkelijke toestand van een ontlichaamd subject.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> R.F. Beerling, 'De vraag naar den mensch', <em>Het Kouter</em> 3 (1938): 89 e.v. De tekst is digitaal beschikbaar via DBNL.</aside>
+<p>In dit opzicht staat Beerling dicht bij <span class="naam">Max Webers</span> methodologische onderscheid tussen waardebetrokkenheid en waardeoordeel. De cultuurwetenschapper kiest zijn onderwerp niet uit een waardeloze oneindigheid van feiten; culturele relevantie is selectief. Maar uit die waardebetrokken selectie volgt niet dat de analyse zelf in een praktisch waardeoordeel moet uitmonden. Weber probeert zo een middenpositie te formuleren tussen positivistische neutraliteitsmythe en normatief decisionisme.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Max Weber, 'Die "Objektivität" sozialwissenschaftlicher und sozialpolitischer Erkenntnis' (1904) en 'Der Sinn der "Wertfreiheit" der soziologischen und ökonomischen Wissenschaften' (1917), in <em>Gesammelte Aufsätze zur Wissenschaftslehre</em> (Tübingen: J.C.B. Mohr, 1922 en latere drukken).</aside>
+<p>Ook A.D. de Groots Nederlandse methodologie kan vanuit deze problematiek worden gelezen. De Groot verdedigde een streng empirisch-wetenschappelijk methodenideaal en maakte duidelijk onderscheid tussen empirische toetsing en waarderende of beleidsmatige beslissingen. Beerlings kritiek hoeft een dergelijk methodologisch onderscheid niet te ontkennen. Zij richt zich tegen de stap waarin een legitiem lokaal methodenideaal wordt verheven tot een volledige filosofie van mens en werkelijkheid. Strenge methodiek is iets anders dan de wereldbeschouwelijke stelling dat alleen wat volgens die methodiek kenbaar is werkelijk of rationeel relevant zou zijn.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> A.D. de Groot, <em>Methodologie. Grondslagen van onderzoek en denken in de gedragswetenschappen</em> (Den Haag: Mouton, 1961).</aside>
+<p>Daarmee verkrijgt Beerlings antinomie een blijvende actualiteit. Zij dwingt tot een dubbele afwijzing: enerzijds van scientisme, dat de grenzen tussen wetenschappelijke kennis en totale levensoriëntatie uitwist; anderzijds van een radicaal constructivisme waarin iedere geldigheidsclaim slechts een document van sociale positie of wereldbeschouwing zou zijn. Wetenschap is historisch en sociaal, maar niet alleen historisch en sociaal; wereldbeschouwingen bevatten cognitieve claims, maar zijn niet louter theorieën. De begripsmatige winst ligt juist in het onderscheiden van niveaus.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">7. Wereldbeschouwing als sociaal en cultureel patroon: Mannheim en de kennissociologie</h2>
+<p>Karl Mannheim maakt van de problematiek van wereldbeschouwing een expliciet sociologisch interpretatieprobleem. In zijn vroege essay over de interpretatie van <em>Weltanschauung</em> vraagt hij hoe culturele producten - kunstwerken, stijlen, handelingen, teksten - een wereldbeschouwing kunnen 'documenteren' zonder dat deze wereldbeschouwing noodzakelijk in proposities is geformuleerd. Een wereldbeschouwing kan volgens Mannheim op een pretheoretisch niveau bestaan als gemeenschappelijke structuur van ervaring. Zij is dan minder een leer dan een generatief patroon dat in verschillende uitingen herkenbaar wordt.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Karl Mannheim, 'Beiträge zur Theorie der Weltanschauungsinterpretation' (1921/22), later in <em>Wissenssoziologie</em> (Neuwied: Luchterhand, 1964), 91-154; Engelse vertaling: 'On the Interpretation of Weltanschauung', in <em>Essays on the Sociology of Knowledge</em>, red. Paul Kecskemeti (London: Routledge &amp; Kegan Paul, 1952), 33-83.</aside>
+<p>Mannheims 'documentaire methode' verplaatst het accent van wat een cultuurproduct expliciet beweert naar de wijze waarop het tot stand komt. Een schilderij, politieke rede of opvoedingspraktijk kan als document gelden van een onderliggende oriëntatie. Die oriëntatie hoeft voor de actor niet volledig bewust te zijn. In latere terminologie spreekt Mannheim over conjunctieve ervaringsruimten: groepen delen een praktisch weten en een stijl van ervaren die voorafgaat aan expliciete theorie. Hiermee wordt het wereldbeeldbegrip sociologisch verdiept. Het bevindt zich niet uitsluitend in het hoofd van individuen, maar is belichaamd in collectieve praktijken en symbolische vormen.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Voor een hedendaagse reconstructie van Mannheims documentaire methode: Wivian Weller, 'Karl Mannheim e o método documentário de interpretação', <em>Sociedade e Estado</em> 17, nr. 2 (2002): 375-396.</aside>
+<p>De kennissociologische consequentie is echter opnieuw dubbel. Enerzijds maakt de analyse van standplaatsgebondenheid een naïeve objectiviteitsopvatting onmogelijk. Ideeën hebben een sociale geschiedenis; probleemstellingen en categorieën worden gedragen door generaties, klassen, milieus en intellectuele velden. Anderzijds wil Mannheim niet in een totale relativering eindigen. In <em>Ideologie und Utopie</em> zoekt hij naar een relationistische positie: kennis is relationeel tot sociale en historische constellaties, maar relationeel betekent niet willekeurig. Juist vergelijking van perspectieven kan verborgen vooronderstellingen zichtbaar maken.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Karl Mannheim, <em>Ideologie und Utopie</em> (Bonn: Friedrich Cohen, 1929); Engelse editie <em>Ideology and Utopia</em> (London: Routledge &amp; Kegan Paul, 1936).</aside>
+<p>De verwantschap met Beerling is duidelijk. Ook bij Beerling wordt het standpunt niet door een magische sprong opgeheven; het wordt reflexief gemaakt. Het verschil is dat Beerling sterker vasthoudt aan de filosofische vraag naar geldigheid. Een sociologische verklaring van een waarheidsaanspraak is niet hetzelfde als een epistemologische beoordeling ervan. De fout van reductionistische ideologiekritiek bestaat erin dat zij het niveau van genesis en functie verwart met dat van waarheid en rechtvaardiging. Dit onderscheid vormt een rode draad in de discussie over wereldbeschouwing en wetenschap.</p>
+
+<p>Het begrip ideologie moet daarom eveneens van wereldbeschouwing worden onderscheiden. Een ideologie kan worden opgevat als een wereldbeschouwing met een specifieke politieke en legitimerende functie, maar niet elke wereldbeschouwing is ideologie. De term 'ideologie' bevat vaak een verdenking van vertekening, machtsfunctie of partijdigheid; 'wereldbeschouwing' kan neutraler verwijzen naar een omvattende oriëntatie. Toch overlappen de begrippen zodra wereldbeschouwingen maatschappelijke instellingen legitimeren of conflicterende groepsbelangen articuleren. De analytische taak is dan niet om één woord als essentieel juist te verklaren, maar om precies te specificeren op welk niveau de term wordt gebruikt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">8. Wetenschappelijke wereldbeelden: van paradigma tot tacit framework</h2>
+<p>De twintigste-eeuwse wetenschapsfilosofie heeft de tegenstelling tussen wetenschap en wereldbeschouwing verder gecompliceerd. <span class="naam">Thomas Kuhns</span> <em>The Structure of Scientific Revolutions</em> (1962) maakte beroemd dat wetenschappers niet voortdurend alle grondslagen van hun discipline ter discussie stellen. 'Normale wetenschap' functioneert binnen paradigma's: gedeelde voorbeelden, theoretische aannames, instrumentele standaarden en probleemoplossende gewoonten. Een paradigma bepaalt mede wat als een relevant probleem, een geldige oplossing en een anomalie geldt.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Thomas S. Kuhn, <em>The Structure of Scientific Revolutions</em> (Chicago: University of Chicago Press, 1962; 2e druk met postscript, 1970), vooral 10-22, 66-91 en 111-135.</aside>
+<p>Het is verleidelijk om een paradigma eenvoudig met een wereldbeeld gelijk te stellen, maar dat zou te grof zijn. Een Kuhniaans paradigma is disciplinespecifiek en omvat vaak technisch zeer precieze exemplaren en onderzoekspraktijken. Een wereldbeschouwing is doorgaans ruimer en omvat ook mensbeeld, waarden en levensoriëntatie. Toch is de analogie betekenisvol. Kuhn laat zien dat wetenschappelijke waarneming en probleemselectie niet volledig onafhankelijk zijn van conceptuele kaders. Tijdens wetenschappelijke revoluties verandert niet alleen één hypothese, maar een netwerk van categorieën en standaarden. Daardoor kunnen wetenschappers na een paradigmaverschuiving in zekere zin 'een andere wereld' zien, zonder dat de externe werkelijkheid letterlijk door de revolutie verandert.</p>
+
+<p>Deze gedachte ondersteunt Rothackers inzicht in de synthetische functie van perspectieven, maar zij hoeft niet tot relativisme te leiden. Kuhn zelf heeft zich tegen radicale relativistische lezingen verzet. Wetenschappelijke gemeenschappen beschikken over gedeelde waarden zoals empirische adequaatheid, consistentie, reikwijdte, eenvoud en vruchtbaarheid, ook al wegen zij die niet altijd identiek. Paradigmaverschuivingen zijn daarom noch pure logische deducties noch louter politieke machtswisselingen. Ze bevatten argumentatie, empirische druk, modelvergelijking en professionele overtuiging.</p>
+
+<p><span class="naam">Michael Polanyi</span> heeft een ander aspect van de wereldbeschouwelijke achtergrond van wetenschap benadrukt: het impliciete of 'tacit' weten. Wetenschappelijke competentie bestaat niet uitsluitend uit expliciete regels. Een onderzoeker leert ook zien wat relevant is, een goed experiment herkennen, instrumenten bedienen en resultaten beoordelen. 'We know more than we can tell' is de kernformule van deze gedachte. De impliciete achtergrond is niet irrationeel; zij vormt juist een noodzakelijke voorwaarde voor expliciete kennis.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a></p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Michael Polanyi, <em>Personal Knowledge: Towards a Post-Critical Philosophy</em> (Chicago: University of Chicago Press, 1958) en <em>The Tacit Dimension</em> (Garden City, NY: Doubleday, 1966).</aside>
+<p>Voor het wereldbeeldbegrip volgt hieruit dat wetenschappelijke rationaliteit twee lagen heeft. Er is een expliciete laag van theorieën, data, bewijsregels en argumenten. Daarnaast bestaat een impliciete laag van onderzoeksstijlen, probleemintuïties, metaforen, ontologische verwachtingen en professionele vaardigheden. De tweede laag mag niet automatisch 'wereldbeschouwing' worden genoemd, maar zij kan ermee verweven zijn. Wanneer bijvoorbeeld een reductionistisch onderzoeksprogramma wordt verbonden met de metafysische overtuiging dat alleen fundamenteel-fysische entiteiten werkelijk bestaan, verschuift men van methodologische reductie naar ontologisch wereldbeeld.</p>
+
+<p>Een verwante onderscheiding is <span class="naam">Wilfrid Sellars'</span> tegenstelling tussen de 'manifest image' en de 'scientific image' van de mens. De manifeste afbeelding is het kader waarin personen zichzelf en elkaar als handelende, normatieve wezens begrijpen; het wetenschappelijke beeld beschrijft de mens in termen van de beste natuurwetenschappelijke theorie. De filosofische opgave is volgens Sellars niet eenvoudig een keuze tussen beide, maar een synoptische visie waarin hun aanspraken worden begrepen.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Wilfrid Sellars, 'Philosophy and the Scientific Image of Man', in <em>Frontiers of Science and Philosophy</em>, red. Robert Colodny (Pittsburgh: University of Pittsburgh Press, 1962), 35-78.</aside>
+<p>Sellars' formulering laat zien waarom 'wetenschappelijk wereldbeeld' dubbelzinnig is. In één betekenis is het de zo nauwkeurig mogelijke synthese van wat wetenschappen over kosmos, leven en mens leren. In een andere betekenis is het een filosofische interpretatie volgens welke wetenschap de exclusieve of hoogste toegang tot werkelijkheid biedt. De eerste betekenis is een kennisproject; de tweede is scientisme of wetenschappelijk naturalisme in wereldbeschouwelijke zin. Het onderscheid is cruciaal. Uit het succes van een methode volgt niet zonder meer dat alle betekenisvolle vragen tot die methode reduceerbaar zijn.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">9. Weltbild als filosofische diagnose: Heidegger en Wittgenstein</h2>
+<p><span class="naam">Martin Heideggers</span> essay 'Die Zeit des Weltbildes' (1938) geeft <em>Weltbild</em> een andere, historisch-ontologische betekenis. Het moderne tijdperk wordt volgens Heidegger niet eenvoudig gekenmerkt door een bepaald beeld <em>van</em> de wereld; beslissend is dat de wereld überhaupt tot 'beeld' wordt. De werkelijkheid verschijnt als iets dat voor een representerend subject wordt gesteld, geordend en beschikbaar gemaakt. Het wereldbeeld is dan geen inhoud naast andere, maar een grondstructuur van moderniteit waarin subject en object op een specifieke wijze tegenover elkaar komen te staan.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Martin Heidegger, 'Die Zeit des Weltbildes' (1938), in <em>Holzwege</em> (Frankfurt am Main: Klostermann, 1950 en latere drukken); Engelse vertaling 'The Age of the World Picture', in <em>Off the Beaten Track</em>, vert. Julian Young en Kenneth Haynes (Cambridge: Cambridge University Press, 2002), 57-85.</aside>
+<p>Heideggers gebruik wijkt sterk af van het gewone 'iemand heeft een wereldbeeld'. Hij beschrijft een historisch regime van ontsluiting waarin de wereld als voorstelbaar en beheersbaar geheel verschijnt. Wetenschap is voor hem niet neutraal toegevoegd aan dit regime, maar behoort tot de metafysische configuratie van de moderne tijd. Deze diagnose radicaliseert Beerlings vraag naar de wereldbeschouwelijke bodem van wetenschap. Zij is echter minder methodologisch dan ontologisch: Heidegger wil niet primair de sociologische voorwaarden van een wetenschappelijke overtuiging blootleggen, maar het zijnsbegrip analyseren dat moderne objectivering mogelijk maakt.</p>
+
+<p><span class="naam">Ludwig Wittgenstein</span> gebruikt in <em>Über Gewißheit</em> het woord <em>Weltbild</em> opnieuw anders. Daar verwijst het naar een achtergrond van zekerheden die niet voortdurend als hypothesen worden getoetst, maar het spel van vragen, redenen en twijfels mogelijk maakt. Wat voor ons vaststaat, vormt als het ware het rivierbed waarbinnen empirisch onderzoek stroomt. Sommige delen van dat bed kunnen veranderen, maar niet alles kan tegelijk worden betwijfeld. Een wereldbeeld is hier een grammaticale en epistemische achtergrond van praktijken.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Ludwig Wittgenstein, <em>Über Gewißheit / On Certainty</em>, red. G.E.M. Anscombe en G.H. von Wright (Oxford: Blackwell, 1969), onder meer §§ 94-99, 167, 341-343.</aside>
+<p>Wittgensteins benadering is bijzonder relevant voor de wetenschap-weltbeeld-discussie. Wetenschappelijke toetsing veronderstelt zelf een context waarin meetinstrumenten, waarnemingspraktijken, geheugen, taalgebruik en basale feiten als betrouwbaar genoeg gelden. Dat betekent niet dat die achtergrond onfeilbaar is; wel dat rechtvaardiging niet oneindig regressief kan zijn. Op ieder moment rust onderzoek op een netwerk van niet tegelijk onderzochte zekerheden. Het wereldbeeldbegrip benoemt hier dus niet een ideologie, maar de praktische horizon van redelijkheid.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Michael Kober, 'Certainties of a World-Picture', in <em>The Cambridge Companion to Wittgenstein</em>, 2e dr., red. Hans Sluga en David G. Stern (Cambridge: Cambridge University Press, 2006), 411-441.</aside>
+<p>De vergelijking van Heidegger en Wittgenstein toont opnieuw de polysemie van <em>Weltbild</em>. Bij Heidegger is het een historisch-metafysische structuur van representatie; bij Wittgenstein een vaak impliciete achtergrond van epistemische praktijken. Beide betekenissen verschillen van Rothackers normatief-existentiële wereldbeschouwing, maar raken zijn inzicht dat afzonderlijke oordelen functioneren binnen ruimere samenhangen. Het begrip wereldbeeld wordt daardoor minder de naam voor één doctrine en meer voor de achtergrondstructuur die doctrines, waarnemingen en handelingen situeert.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">10. Antropologie, leefwereld en culturele wereldbeelden</h2>
+<p>In de culturele antropologie werd <em>world view</em> vanaf het midden van de twintigste eeuw een belangrijke term voor de karakteristieke wijze waarop leden van een cultuur de kosmos, mens, natuur en sociale orde begrijpen. <span class="naam">Robert Redfields</span> essay 'The Primitive World View' uit 1952 is een vroeg invloedrijk voorbeeld. De aantrekkelijkheid van het begrip lag in zijn integrerende kracht: religieuze classificaties, ruimtelijke oriëntaties, ideeën over persoon en natuur en morele verwachtingen konden als onderdelen van één culturele oriëntatie worden bestudeerd.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a></p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Robert Redfield, 'The Primitive World View', <em>Proceedings of the American Philosophical Society</em> 96, nr. 1 (1952): 30-36.</aside>
+<p>Deze antropologische toepassing heeft echter een klassiek gevaar. Wanneer een onderzoeker spreekt over 'het wereldbeeld' van een volk, cultuur of religie, kan interne pluraliteit verdwijnen. Culturen zijn geen personen met één coherent bewustzijn. Zij bevatten generaties, klassen, beroepen, regionale verschillen en conflicterende interpretaties. Rothackers beeld van gelaagdheid is hier behulpzaam: collectieve wereldbeelden zijn meestal geen gesloten systemen, maar historische sedimenten van verschillende perspectieven.</p>
+
+<p><span class="naam">Clifford Geertz</span> heeft de verhouding tussen <em>world view</em> en <em>ethos</em> in religieonderzoek scherp onderscheiden. Het wereldbeeld betreft de voorstelling van hoe de werkelijkheid werkelijk is; ethos betreft de toon, stijl en morele kwaliteit van het leven. Religieuze symbolen verbinden beide door een bepaalde levenswijze te laten verschijnen als passend bij een bepaalde orde van werkelijkheid. Daarmee wordt opnieuw zichtbaar dat descriptie en normativiteit in wereldbeschouwingen elkaar wederzijds ondersteunen.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a></p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Clifford Geertz, 'Religion as a Cultural System', in <em>The Interpretation of Cultures</em> (New York: Basic Books, 1973), 87-125.</aside>
+<p>De fenomenologische sociologie van <span class="naam">Alfred Schütz</span> biedt een verwant maar methodologisch voorzichtiger vocabulaire met het begrip leefwereld en de 'stock of knowledge at hand'. Mensen bewegen zich in een intersubjectieve wereld van typificaties en vanzelfsprekendheden die grotendeels geërfd is. Zij hoeven bij iedere handeling niet opnieuw een complete wereldtheorie op te bouwen. Deze achtergrondkennis lijkt op een wereldbeeld in zwakke zin: een repertoire van vertrouwde categorieën en verwachtingen, zonder noodzakelijke systematische eenheid.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a></p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Alfred Schütz en Thomas Luckmann, <em>The Structures of the Life-World</em>, 2 dln. (Evanston, IL: Northwestern University Press, 1973-1989).</aside>
+<p><span class="naam">Peter Berger</span> en <span class="naam">Thomas Luckmann</span> hebben dit perspectief verder sociologisch uitgewerkt door te laten zien hoe werkelijkheden institutioneel worden geproduceerd, geobjectiveerd en geïnternaliseerd. Ook hier is het nuttig om niet te zeggen dat werkelijkheid 'slechts' een wereldbeschouwing is. Hun constructivisme betreft in de eerste plaats de sociale organisatie van betekenissen en kennis. De wereld waarin mensen handelen is tegelijk objectief geïnstitutionaliseerd en subjectief geïnternaliseerd. Een wereldbeeld vormt een van de manieren waarop die wereld als samenhangend geheel wordt gelegitimeerd.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a></p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Peter L. Berger en Thomas Luckmann, <em>The Social Construction of Reality: A Treatise in the Sociology of Knowledge</em> (Garden City, NY: Anchor Books, 1966).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">11. Perspectivisme, relativisme en objectiviteit</h2>
+<p>De centrale epistemologische vraag blijft of de erkenning van wereldbeeldgebondenheid tot relativisme leidt. Een radicaal relativisme zou stellen dat iedere waarheid volledig afhankelijk is van een perspectief en dat er geen perspectiefoverschrijdende criteria bestaan. Zo'n positie ondermijnt echter haar eigen geldigheid. Wanneer 'alle waarheid perspectivisch' alleen binnen één perspectief geldt, heeft de uitspraak geen algemene kritische kracht; wanneer zij algemeen geldt, is ten minste één perspectiefoverschrijdende uitspraak mogelijk. Husserls bezwaar tegen historicisme behoudt hier zijn gewicht.</p>
+
+<p>Maar uit deze zelfreferentiekritiek volgt niet dat perspectiviteit irrelevant is. Men kan een onderscheid maken tussen <em>situering</em> en <em>determinering</em>. Kennis is gesitueerd omdat vragen, begrippen en waarnemingspraktijken in historische en sociale contexten ontstaan. Zij is niet volledig gedetermineerd wanneer methoden van kritiek, bewijs, vergelijking en herhaalbaarheid het mogelijk maken om aanvankelijke vooroordelen te corrigeren. Objectiviteit is dan geen standpuntloosheid, maar een procedurele en sociale prestatie van perspectiefkritiek.</p>
+
+<p>Deze opvatting maakt ook begrijpelijk waarom meerdere perspectieven epistemisch productief kunnen zijn. Rothackers stereoscoopmetafoor kan hier opnieuw worden gebruikt: diepte ontstaat niet door ieder gezichtspunt te annuleren, maar door verschillen gecontroleerd op elkaar te betrekken. In de wetenschap gebeurt iets vergelijkbaars wanneer verschillende methoden, datasets, disciplines of theoretische modellen convergeren. Perspectiefpluraliteit is dan geen bedreiging van objectiviteit, maar een middel om lokale blinde vlekken te ontdekken.</p>
+
+<p>De grens ligt bij de overgang van perspectivisme naar immunisering. Een wereldbeschouwing wordt epistemisch problematisch wanneer zij ieder tegenargument reeds zo herinterpreteert dat niets haar kan raken. Zij functioneert dan als gesloten systeem. Rothacker zelf zag dat wereldbeschouwingen naar consistentie streven, maar zijn idee van de plastische wereld impliceert dat volledige sluiting geweld doet aan de heterogeniteit van ervaring. Een vruchtbaar wereldbeeld moet daarom niet alleen samenhang bieden maar ook corrigeerbaarheid toelaten.</p>
+
+<p>Voor wetenschappelijke wereldbeelden geldt hetzelfde. Een evolutionair of kosmologisch wereldbeeld kan buitengewoon goed door empirische kennis worden ondersteund, maar zodra men daaruit zonder aanvullende argumentatie totale ethische of metafysische conclusies trekt, overschrijdt men het niveau van de wetenschap. De wetenschappelijke gegevens kunnen een wereldbeschouwing diepgaand veranderen, maar zij leveren niet automatisch alle normen voor een levensbeschouwing. Dit is precies het punt waarop Husserls onderscheid tussen theoretische geldigheid en praktische wereldoriëntatie opnieuw betekenis krijgt.</p>
+
+<p>Omgekeerd mogen waarden niet worden opgevat als willekeurige toevoegingen nadat de feiten zijn vastgesteld. Waarden bepalen mede welke problemen maatschappelijk urgent worden, welke risico's aanvaardbaar zijn en welke onderzoeksprogramma's worden gefinancierd. In zulke contexten moet men onderscheid maken tussen epistemische waarden - nauwkeurigheid, verklaringskracht, consistentie - en maatschappelijke of morele waarden. Beide kunnen in wetenschapspraktijken aanwezig zijn zonder dat hun functies samenvallen. Beerlings wederzijdse omvatting wordt zo vertaald in een hedendaagse eis van rolonderscheiding en transparantie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">12. Zes betekenissen van wereldbeeld: een systematisch voorstel</h2>
+<p>De historische analyse maakt het mogelijk om het begrip wereldbeeld systematisch te reconstrueren zonder de verschillende tradities tot één definitie te reduceren. Zes betekenissen kunnen worden onderscheiden. Zij zijn analytisch separabel, maar in concrete wereldbeelden vaak met elkaar verweven.</p>
+
+<p><strong>1. Het kosmologisch-descriptieve wereldbeeld.</strong> Dit is de voorstelling van de structuur van de werkelijkheid als geheel: aarde en kosmos, materie en leven, causaliteit, ruimte en tijd. Voorbeelden zijn het Aristotelisch-Ptolemeïsche, Newtoniaanse of evolutionaire wereldbeeld. De primaire vraag is wat er bestaat en hoe het geordend is.</p>
+
+<p><strong>2. Het categoriale of talige wereldbeeld.</strong> Hier gaat het om de onderscheidingen waarmee een werkelijkheid überhaupt voor ons verschijnt. Humboldts Weltansicht is het klassieke voorbeeld. Taal, symbolische vormen en culturele classificaties organiseren waarneming en betekenis zonder noodzakelijk een expliciete doctrine te vormen.</p>
+
+<p><strong>3. Het pretheoretische achtergrondwereldbeeld.</strong> Dit is de laag van vanzelfsprekendheden en praktische zekerheden die redeneren en handelen mogelijk maakt. Mannheim, Schütz en Wittgenstein leveren verschillende versies van dit motief. Het wereldbeeld is hier eerder een horizon of habitus dan een theorie.</p>
+
+<p><strong>4. De normatief-existentiële wereldbeschouwing.</strong> In deze betekenis worden werkelijkheid, waarde en handelen tot een levensoriëntatie verbonden. Diltheys typen en Rothackers wereldbeschouwingsleer behoren vooral tot deze laag. Een wereldbeschouwing zegt wat wezenlijk is, welke waarden prioriteit hebben en hoe een mens zich tot het geheel verhoudt.</p>
+
+<p><strong>5. Het sociaal-historische wereldbeeld.</strong> Een wereldbeeld kan het kenmerkende patroon van een groep, generatie of cultuur aanduiden. Mannheim en de antropologie maken zichtbaar dat zulke patronen collectief worden gedragen en in praktijken, kunst, instituties en taal worden gedocumenteerd. Deze betekenis vereist steeds aandacht voor interne diversiteit.</p>
+
+<p><strong>6. Het metawetenschappelijke wereldbeeld.</strong> Ten slotte kan 'wereldbeeld' slaan op filosofische aannames over wetenschap zelf: wat als werkelijk geldt, welke verklaringen fundamenteel zijn, hoe objectiviteit mogelijk is en welke plaats wetenschap in het leven heeft. Hier ligt het terrein waarop Beerling de wederzijdse omvatting van wetenschap en wereldbeschouwing analyseert.</p>
+
+<p>Deze zes betekenissen verklaren waarom discussies over wereldbeeld vaak langs elkaar heen lopen. Wanneer een natuurkundige beweert dat een theorie het 'wereldbeeld' verandert, bedoelt hij meestal betekenis 1 en soms 6. Wanneer een antropoloog over het wereldbeeld van een gemeenschap spreekt, bedoelt hij vooral 2, 3 en 5. Wanneer een filosoof of theoloog een christelijke, humanistische of naturalistische wereldbeschouwing bespreekt, staat betekenis 4 voorop. Een academisch betoog moet daarom steeds aangeven welke laag aan de orde is.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">13. Wetenschap en wereldbeschouwing opnieuw bezien</h2>
+<p>De tegenstelling waarmee Beerling begon, kan nu preciezer worden geformuleerd. Husserl heeft gelijk dat wetenschappelijke geldigheid niet mag worden verward met historische herkomst. Een bewijs wordt niet ongeldig omdat het door een onderzoeker met een bepaalde religie, klassepositie of politieke voorkeur is geleverd. Rothacker heeft gelijk dat wetenschap als menselijke praktijk nooit zonder perspectief, selectie en culturele sedimentatie functioneert. De fout ontstaat wanneer men van de ene waarheid naar een totale ontkenning van de andere springt.</p>
+
+<p>Wetenschap kan daarom in drie verschillende relaties tot wereldbeeld staan. Ten eerste kan zij <em>wereldbeeldcorrigerend</em> werken: heliocentrisme, evolutietheorie en relativiteitstheorie hebben vertrouwde kosmologische voorstellingen gewijzigd. Ten tweede kan zij <em>wereldbeeldafhankelijk</em> zijn in de zwakke zin dat onderzoek vanuit historisch ontwikkelde begrippen, instrumenten en relevanties begint. Ten derde kan wetenschap <em>wereldbeschouwelijk worden geïnterpreteerd</em> wanneer men aan haar resultaten uitspraken verbindt over de ultieme aard van werkelijkheid, zin of waarde. Alleen de tweede en derde relatie vormen de kern van Beerlings discussie; de eerste maakt duidelijk waarom wereldbeschouwingen niet immuun kunnen blijven voor wetenschap.</p>
+
+<p>Het ideaal van wereldbeschouwingsvrije wetenschap is dan verdedigbaar indien het beperkt wordt opgevat als methodische eis: empirische en logische beoordeling mag niet afhankelijk worden gemaakt van de vraag of een resultaat past bij een gewenste politieke, religieuze of morele conclusie. Het ideaal wordt problematisch wanneer het betekent dat wetenschap zonder historische, conceptuele of normatieve voorwaarden zou kunnen functioneren. De eerste interpretatie is een kritisch ethos; de tweede een metafysische fictie.</p>
+
+<p>Omgekeerd is de stelling 'alle wetenschap is wereldbeschouwelijk' alleen zinvol wanneer zij zorgvuldig wordt gedifferentieerd. Zij kan betekenen dat wetenschap sociaal-historisch gesitueerd is, dat zij pretheoretische kaders veronderstelt of dat haar maatschappelijke plaats normatief wordt geïnterpreteerd. Zij mag niet betekenen dat data, argumenten en methoden slechts uitdrukking zijn van groepsbelangen. Dat laatste zou het specifieke karakter van wetenschappelijke kritiek en intersubjectieve controle uitwissen.</p>
+
+<p>Beerlings concept van wederzijdse omvatting levert daarom geen eenvoudige synthese, maar een permanent reflexief programma. Wetenschap moet haar wereldbeschouwelijke inbedding onderzoeken zonder zichzelf tot ideologie te reduceren; wereldbeschouwingen moeten zich openstellen voor wetenschappelijke correctie zonder te doen alsof wetenschap alle vragen naar waarde en zin kan beslissen. De spanning is niet een tekort dat definitief moet worden opgeheven. Zij behoort tot de moderne verhouding van mens, kennis en wereld.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">14. Conclusie</h2>
+<p>Het begrip wereldbeeld heeft geen enkele, tijdloze betekenis. Het is een familiebegrip waarin verschillende intellectuele tradities elkaar kruisen. Vanuit Kant ontwikkelde <em>Weltanschauung</em> zich van een term voor wereld-aanschouwing tot een naam voor omvattende levensinterpretatie. Humboldt verbond wereldontsluiting met taal; Dilthey maakte van wereldbeschouwing een structuur waarin kennen, waarderen en willen samengaan; Jaspers benadrukte de existentiële beslissing; Rothacker werkte het perspectivische en synthetische karakter ervan uit; Mannheim maakte wereldbeschouwing tot object van sociologische interpretatie; Heidegger gebruikte <em>Weltbild</em> voor een metafysische structuur van moderniteit; Wittgenstein voor de achtergrondzekerheden van epistemische praktijken. Het Engelse <em>worldview</em> heeft deze betekenissen samengevoegd en verder verspreid.</p>
+
+<p>Binnen dit veelstemmige veld is de confrontatie tussen Rothacker en Husserl bijzonder instructief. Rothacker laat zien dat menselijke kennis vanuit perspectieven wordt georganiseerd en dat wereldbeschouwingen wortelen in levenspraktijken en waarderingen. Husserl bewaakt het onderscheid tussen genesis en geldigheid en verdedigt de idee dat waarheid niet mag worden opgelost in tijdgeest. Beerlings bijdrage bestaat erin dat hij de wederzijdse pretenties van beide posities zichtbaar maakt. Wetenschap en wereldbeschouwing proberen elkaar te omvatten, maar geen van beide kan de ander volledig absorberen zonder in theoretische moeilijkheden te raken.</p>
+
+<p>Daarom is een gelaagd wereldbeeldbegrip te verkiezen boven zowel een maximalistische als een minimalistische definitie. Maximalistisch opgevat wordt ieder denken wereldbeschouwing en verliest het begrip onderscheidend vermogen. Minimalistisch opgevat wordt wereldbeeld slechts een expliciete verzameling metafysische overtuigingen en verdwijnen de impliciete, talige, sociale en praktische lagen. Een adequaat begrip erkent de samenhang tussen wereldmodel, categorieën, achtergrondzekerheden, waarden, praktijken en sociale geschiedenis, maar houdt hun verschillende logische functies uit elkaar.</p>
+
+<p>Voor de wetenschapsfilosofie volgt daaruit een evenwichtige conclusie. Wetenschap is geen wereldbeschouwingsvrije activiteit in de zin van oorsprongsloos, waardeloos of contextloos denken. Zij is evenmin slechts een wereldbeschouwing naast andere. Haar bijzondere kracht ligt in methodisch georganiseerde zelfcorrectie, bewijsvoering en publieke controle. Juist omdat deze praktijken historisch zijn ontstaan, kunnen zij reflexief worden onderzocht; juist omdat zij eigen geldigheidsnormen bezitten, kunnen zij de wereldbeelden waaruit zij voortkomen corrigeren. In die dubbele beweging ligt de blijvende betekenis van Beerlings probleemstelling.</p>
+
+<p>'Wereldbeeld' benoemt dan uiteindelijk niet een afgesloten spiegel waarin de wereld eens en voor altijd wordt weergegeven, maar een veranderlijke orde van zien, denken, waarderen en handelen. De wereld is, om Rothackers metafoor te gebruiken, 'plastisch': zij laat meer perspectieven toe dan één systeem volledig kan bevatten. De taak van filosofie is niet die plasticiteit op te heffen, maar haar begripsmatig te articuleren en tegelijk de vraag naar waarheid open te houden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">Bibliografie</h2>
+<p>Beerling, R.F. 'De vraag naar den mensch.' <em>Het Kouter</em> 3 (1938): 89 e.v.</p>
+
+<p>Beerling, R.F. 'Wetenschap en wereldbeschouwing.' 1956. Tekstfragment aangeleverd voor dit artikel; oorspronkelijke publicatiegegevens niet gespecificeerd.</p>
+
+<p>Beerling, R.F. 'Wijsheid en wijsbegeerte.' <em>De Gids</em> 121 (1958): 38-55.</p>
+
+<p>Berger, Peter L., en Thomas Luckmann. <em>The Social Construction of Reality: A Treatise in the Sociology of Knowledge</em>. Garden City, NY: Anchor Books, 1966.</p>
+
+<p>De Groot, A.D. <em>Methodologie. Grondslagen van onderzoek en denken in de gedragswetenschappen</em>. Den Haag: Mouton, 1961.</p>
+
+<p>Dilthey, Wilhelm. 'Die Typen der Weltanschauung und ihre Ausbildung in den metaphysischen Systemen.' In <em>Gesammelte Schriften</em>, deel VIII: <em>Weltanschauungslehre</em>, 75-118. Stuttgart/Göttingen: Teubner/Vandenhoeck &amp; Ruprecht.</p>
+
+<p>Geertz, Clifford. 'Religion as a Cultural System.' In <em>The Interpretation of Cultures</em>, 87-125. New York: Basic Books, 1973.</p>
+
+<p>Heidegger, Martin. 'Die Zeit des Weltbildes.' In <em>Holzwege</em>. Frankfurt am Main: Vittorio Klostermann, 1950.</p>
+
+<p>Husserl, Edmund. 'Philosophie als strenge Wissenschaft.' <em>Logos</em> 1 (1910/1911): 289-341. Herdrukt in <em>Husserliana</em> XXV, 3-62.</p>
+
+<p>Husserl, Edmund. <em>Die Krisis der europäischen Wissenschaften und die transzendentale Phänomenologie</em>. Husserliana VI. Red. Walter Biemel. Den Haag: Martinus Nijhoff, 1954.</p>
+
+<p>Jaspers, Karl. <em>Psychologie der Weltanschauungen</em>. Berlin: Springer, 1919.</p>
+
+<p>Kant, Immanuel. <em>Kritik der Urteilskraft</em>. Berlin/Liebau, 1790.</p>
+
+<p>Kober, Michael. 'Certainties of a World-Picture.' In <em>The Cambridge Companion to Wittgenstein</em>, 2e dr., red. Hans Sluga en David G. Stern, 411-441. Cambridge: Cambridge University Press, 2006.</p>
+
+<p>Kuhn, Thomas S. <em>The Structure of Scientific Revolutions</em>. Chicago: University of Chicago Press, 1962; 2e dr. 1970.</p>
+
+<p>Kuypers, K. 'De idee van filosofie als strenge wetenschap bij Husserl.' <em>Tijdschrift voor Filosofie</em> 36, nr. 4 (1974): 673-706.</p>
+
+<p>Mannheim, Karl. 'Beiträge zur Theorie der Weltanschauungsinterpretation.' 1921/22. In <em>Wissenssoziologie</em>, 91-154. Neuwied: Luchterhand, 1964.</p>
+
+<p>Mannheim, Karl. <em>Ideologie und Utopie</em>. Bonn: Friedrich Cohen, 1929.</p>
+
+<p>Mannheim, Karl. 'On the Interpretation of Weltanschauung.' In <em>Essays on the Sociology of Knowledge</em>, red. Paul Kecskemeti, 33-83. London: Routledge &amp; Kegan Paul, 1952.</p>
+
+<p>Naugle, David K. <em>Worldview: The History of a Concept</em>. Grand Rapids, MI: Eerdmans, 2002.</p>
+
+<p>Polanyi, Michael. <em>Personal Knowledge: Towards a Post-Critical Philosophy</em>. Chicago: University of Chicago Press, 1958.</p>
+
+<p>Polanyi, Michael. <em>The Tacit Dimension</em>. Garden City, NY: Doubleday, 1966.</p>
+
+<p>Redfield, Robert. 'The Primitive World View.' <em>Proceedings of the American Philosophical Society</em> 96, nr. 1 (1952): 30-36.</p>
+
+<p>Rothacker, Erich. <em>Logik und Systematik der Geisteswissenschaften</em>. München/Berlin: R. Oldenbourg, 1927.</p>
+
+<p>Schütz, Alfred, en Thomas Luckmann. <em>The Structures of the Life-World</em>. 2 dln. Evanston, IL: Northwestern University Press, 1973-1989.</p>
+
+<p>Sellars, Wilfrid. 'Philosophy and the Scientific Image of Man.' In <em>Frontiers of Science and Philosophy</em>, red. Robert Colodny, 35-78. Pittsburgh: University of Pittsburgh Press, 1962.</p>
+
+<p>Thomé, Horst. 'Weltanschauung.' In <em>Historisches Wörterbuch der Philosophie</em>, deel 12, kol. 453-460. Basel: Schwabe, 2004.</p>
+
+<p>Underhill, James W. <em>Humboldt, Worldview and Language</em>. Edinburgh: Edinburgh University Press, 2009.</p>
+
+<p>Weber, Max. <em>Gesammelte Aufsätze zur Wissenschaftslehre</em>. Tübingen: J.C.B. Mohr (Paul Siebeck), 1922 en latere drukken.</p>
+
+<p>Weller, Wivian. 'Karl Mannheim e o método documentário de interpretação: uma forma de análise das visões de mundo.' <em>Sociedade e Estado</em> 17, nr. 2 (2002): 375-396.</p>
+
+<p>Wittgenstein, Ludwig. <em>Über Gewißheit / On Certainty</em>. Red. G.E.M. Anscombe en G.H. von Wright. Oxford: Blackwell, 1969.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a> · <a href="over-ideologie.html">Over ideologie</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 30 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

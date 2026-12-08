@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beerlings Rousseau-interpretatie — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a class="actief" aria-current="page" href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Beerlings Rousseau-interpretatie</h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 12 secties</summary><ol><li><a href="#s1">Samenvatting</a></li><li><a href="#s2">1. Inleiding</a></li><li><a href="#s3">2. De interpretatiegeschiedenis van Rousseau: tussen tegenstrijdigheid en eenheid</a></li><li><a href="#s4">3. Ernst Cassirer: Rousseau als grondlegger van de morele wereld</a></li><li><a href="#s5">4. Jean Starobinski: transparantie, obstakel en de blik van de ander</a></li><li><a href="#s6">5. Beerlings wijsgerig-antropologische horizon</a></li><li><a href="#s7">6. Beerling leest Rousseau: natuur, cultuur en de paradijsmythe</a></li><li><a href="#s8">7. De grenzen van Beerlings interpretatie</a></li><li><a href="#s9">8. Rousseau opnieuw gelezen: antropologie, politiek en moderniteitskritiek</a></li><li><a href="#s10">9. Beerling tussen Cassirer en Starobinski</a></li><li><a href="#s11">10. Conclusie</a></li><li><a href="#s12">Bibliografie</a></li></ol></details>
+
+<h2 id="s1">Samenvatting</h2>
+<p>Dit artikel reconstrueert de interpretatie van het oeuvre van <span class="naam">Jean-Jacques Rousseau</span> vanuit een dubbele invalshoek. Enerzijds wordt de bredere receptiegeschiedenis van Rousseau in kaart gebracht, met nadruk op de vraag waarom zijn werk zo vaak als tegenstrijdig, paradoxaal of zelfs incoherent is gelezen. Anderzijds wordt nagegaan welke plaats <span class="naam">Reinier Franciscus Beerling</span> inneemt binnen die interpretatiegeschiedenis. Uitgangspunt is dat Beerling Rousseau niet in de eerste plaats leest als literair zelfonthuller of als louter politiek theoreticus, maar als denker van de cultuurbreuk: de mens is bij Rousseau een wezen dat door socialisering van zichzelf verwijderd raakt en zich alleen via normatieve bemiddeling opnieuw tot zichzelf kan verhouden. In dat opzicht staat Beerling dicht bij <span class="naam">Ernst Cassirer</span>, die Rousseau uitlegde vanuit het primaat van de ethiek, terwijl hij tevens raakt aan thema's die <span class="naam">Jean Starobinski</span> later zou uitwerken onder het teken van transparantie en obstakel. Tegelijk laat een nadere analyse zien dat Beerling Rousseau sterk vanuit zijn eigen wijsgerig-antropologische vraagstelling benadert. Zijn lezing is daardoor productief maar ook selectief: ze werpt licht op de spanning tussen natuur en cultuur, tussen interioriteit en institutionele vorm, maar zij blijft achter bij de meest invloedrijke Rousseau-interpretaties waar het gaat om systematische nieuwheid. De centrale these van dit artikel luidt dat Beerlings Rousseau-boek niet primair als sluitstuk van Rousseau-onderzoek moet worden gelezen, maar als laat stadium in zijn eigen antropologische en cultuurfilosofische zelfinterpretatie.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Voor Beerlings late zelfinterpretatie, zie R.F. Beerling, Ideeen en idolen (1974) en Niet te geloven (1971).</aside>
+<p><strong>Trefwoorden:</strong> Rousseau; Beerling; Cassirer; Starobinski; filosofische antropologie; cultuurkritiek; algemene wil; transparantie; moderniteit</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">1. Inleiding</h2>
+<p>Weinig moderne denkers zijn zo vaak tegelijk bewonderd, gewantrouwd en misverstaan als Jean-Jacques Rousseau. Al vroeg werd hij gelezen als de profeet van de authenticiteit, de theoreticus van de volkssoevereiniteit, de sentimentalist van de natuur, de voorloper van de Romantiek, de criticus van de beschaving en - niet zelden - als een pathologische zelfbespiegelaar die zijn eigen leven tot filosofisch laboratorium maakte.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> Dat juist een en hetzelfde oeuvre zulke uiteenlopende interpretaties mogelijk maakte, is geen toevalligheid. Rousseau schrijft immers op het snijvlak van genres: verhandeling, roman, autobiografie, opvoedingsleer, politieke theorie, brief, polemiek en mijmering. Wie hem uitsluitend vanuit een enkel teksttype leest, ziet gemakkelijk over het hoofd dat zijn oeuvre niet uit losse standpunten bestaat, maar uit variaties op een beperkt aantal grondproblemen.</p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Zie voor een overzicht van invloedrijke moderne lezingen onder meer Judith N. Shklar, Men and Citizens: A Study of Rousseau's Social Theory (Cambridge: Cambridge University Press, 1969), en Robert Derathe, Jean-Jacques Rousseau et la science politique de son temps (Paris: J. Vrin, 1974).</aside>
+<p>Het eerste van die grondproblemen betreft de verhouding tussen natuur en cultuur. Rousseau beschrijft de mens nooit eenvoudigweg als goed in de natuur en slecht in de samenleving; hij onderzoekt hoe een natuurlijk wezen door taal, vergelijking, afhankelijkheid en erkenningsstrijd in een wereld terechtkomt waarin het niet langer onmiddellijk aan zichzelf toebehoort.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Het tweede probleem betreft de verhouding tussen vrijheid en wet. De mens kan slechts vrij worden binnen een normatieve orde, maar juist die orde dreigt hem te onderwerpen aan machten die hem van zichzelf vervreemden. Het derde probleem betreft de spanning tussen innerlijkheid en zichtbaarheid. Rousseau wil de mens verlossen uit de tirannie van het oordeel van anderen, maar hij zoekt tegelijk een publieke vorm waarin de enkeling zichzelf waarachtig kan tonen.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Jean-Jacques Rousseau, Discours sur l'origine et les fondements de l'inegalite parmi les hommes (1755).</aside>
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Jean-Jacques Rousseau, Les Confessions; idem, Les Reveries du promeneur solitaire.</aside>
+<p>Tegen deze achtergrond is het begrijpelijk dat de interpretatiegeschiedenis van Rousseau zo vaak laveert tussen twee uitersten. Ofwel men leest hem als een inconsistente schrijver van paradoxen, ofwel men postuleert een verborgen systematische eenheid die alle spanningen oplost. In de twintigste eeuw hebben vooral Ernst Cassirer, <span class="naam">Robert Derathe</span>, <span class="naam">Judith Shklar</span> en Jean Starobinski laten zien dat het vruchtbaarder is Rousseau te lezen als een denker van constitutieve spanningen: zijn begrippen zijn niet statisch, maar relationeel; zij krijgen betekenis in een dynamiek van verlies, compensatie, normatieve reconstructie en kritische zelfuitleg.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Cassirer, 'Das Problem Jean Jacques Rousseau'; Starobinski, la transparence et l'obstacle; Shklar, Men and Citizens; Derathe, Jean-Jacques Rousseau et la science politique de son temps.</aside>
+<p>Binnen de Nederlandse context verdient Reinier Franciscus Beerling bijzondere aandacht. Zijn boek Het cultuurprotest van Jean-Jacques Rousseau uit 1977 verscheen laat in zijn loopbaan en moet worden gelezen tegen de achtergrond van een oeuvre dat sinds de jaren dertig in het teken stond van menselijke dubbelzinnigheid, historiciteit en institutionele bemiddeling.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> Beerling kende de verlichtingsfilosofie uitstekend, maar voelde zich tegelijk aangetrokken tot de anti-verlichting, tot de romantische en existentiële kritiek op een louter rationalistische beschavingsopvatting. Rousseau kon daarom voor hem niet slechts een auteur uit de achttiende eeuw zijn; hij werd een bevoorrechte gesprekspartner in een bredere diagnose van de moderniteit. Het doel van dit artikel is te laten zien hoe Beerling Rousseau interpreteert, wat de kracht van die interpretatie is en waarom haar grenzen juist daar zichtbaar worden waar zij het meest oorspronkelijk lijkt.</p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">2. De interpretatiegeschiedenis van Rousseau: tussen tegenstrijdigheid en eenheid</h2>
+<p>De receptie van Rousseau wordt al sinds de achttiende eeuw beheerst door het vermoeden dat zijn werk intern gespleten is. Tegenstanders zagen in hem een gevaarlijke paradoxenmaker: iemand die de beschaving vervloekte terwijl hij zelf volledig van de cultuur leefde, die de vrijheid prees maar in Du contrat social een vrijwel totaliserende politieke gemeenschap leek te ontwerpen, en die in Emile de natuurlijke opvoeding verdedigde terwijl hij zijn eigen kinderen naar het vondelingenhuis liet brengen.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> Zulke biografische argumenten hebben de filosofische lezing van Rousseau vaak vertroebeld. Zij suggereren dat persoonlijke inconsistentie onmiddellijk theoretische incoherentie impliceert.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Over de hardnekkigheid van deze biografistische kritiek, zie Starobinski, Jean-Jacques Rousseau, inleiding.</aside>
+<p>In Nederland werd die ambiguiteit al vroeg zichtbaar in de pedagogische receptie. Philipp A. <span class="naam">Kohnstamm</span> stelde in zijn inaugurele rede Staatspaedagogiek of persoonlijkheidspaedagogiek uit 1919 de vraag of opvoeding primair in dienst van de staat dan wel van de persoon moest staan.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> Rousseau figureert bij hem als een sleutelfiguur in dit dilemma. Toch is de tegenstelling bij nadere beschouwing minder eenduidig dan de titel van Kohnstamms rede doet vermoeden. In Emile lijkt Rousseau inderdaad de vorming van de persoon te privilegieren boven vroegtijdige maatschappelijke disciplinering; tegelijkertijd is in de politieke geschriften duidelijk dat opvoeding voor hem een civiele dimensie bezit en dat de burger slechts vrij kan zijn wanneer hij geleerd heeft het algemene boven het particuliere te stellen.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Ph. A. Kohnstamm, Staatspaedagogiek of persoonlijkheidspaedagogiek (1919).</aside>
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Jean-Jacques Rousseau, Emile ou De l'education (1762); idem, Du contrat social (1762).</aside>
+<p>Juist om die reden is het inzicht van latere Nederlandse uitleggers van belang dat Rousseau niet adequaat kan worden begrepen vanuit een enkel deel van zijn oeuvre. In de pedagogische, politieke en religieuze geschriften keren dezelfde antropologische kernvragen terug: wat gebeurt er met de mens zodra hij niet meer eenvoudig samenvalt met zijn onmiddellijke behoefteleven, maar leeft in een netwerk van vergelijking, ambitie, taal en institutie? En hoe kan een wezen dat door socialisering verdeeld raakt, een vorm van morele en politieke eenheid hervinden zonder in pre-sociale onschuld terug te vallen?<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Vgl. I. van der Velde, Jean-Jacques Rousseau - pedagoog (1967).</aside>
+<p>Wanneer men van deze vraagstelling uitgaat, verliest het bekende schema 'de vroege Rousseau is cultuurkritisch, de latere Rousseau institutioneel of politiek' veel van zijn overtuigingskracht. De twee Discoursen, Julie, Emile, Du contrat social, de autobiografische geschriften en de Reveries behoren dan tot eenzelfde problematische samenhang. In al deze werken probeert Rousseau de voorwaarden te denken waaronder een mens in een gecorrumpeerde wereld zijn afhankelijkheid kan erkennen zonder zichzelf prijs te geven. De interpretatiegeschiedenis wordt daardoor minder een zoektocht naar een gesloten systeem dan een reconstructie van een voortdurende poging om door verlies heen normatieve vorm te vinden.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Shklar, Men and Citizens, vooral hfst. 1-2.</aside>
+<p>Naast Kohnstamm verdient ook de bredere Nederlandse receptie vermelding. Henriette Roland Holst las Rousseau vroeg in de twintigste eeuw vooral vanuit een moreel-socialistische gevoeligheid: niet als theoreticus van institutionele precisie, maar als profetische criticus van ongelijkheid en morele ontlediging.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a> Daarmee werd een interpretatieve lijn zichtbaar die Rousseau bovenal als inspirator van protest en vernieuwing zag. Later zou Isaac van der Velde sterker de pedagogische samenhang van het oeuvre benadrukken en erop wijzen dat de uiteenlopende Nederlandse beelden van Rousseau vaak steunden op partiele lectuur.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> Wie alleen Emile leest, krijgt een andere Rousseau dan wie uitsluitend het tweede Discours of het Contrat social voor ogen heeft; maar juist die partiele lectuur is methodisch problematisch wanneer men het grondmotief van het oeuvre wil vaststellen.</p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Henriette Roland Holst, Jean-Jacques Rousseau: een beeld van zijn leven en werken (ca. 1910).</aside>
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Van der Velde, Jean-Jacques Rousseau - pedagoog.</aside>
+<p>Deze Nederlandse ontvangstgeschiedenis is niet zonder belang voor Beerling. Zij laat zien dat Rousseau in Nederland vaak fungeerde als spiegel voor eigentijdse debatten: over opvoeding, democratie, socialisme, authenticiteit en cultuurkritiek. Beerling erfde dus geen neutraal tekstcorpus, maar een reeds beladen traditie van toe-eigening. Dat verklaart mede waarom hij zo sterk hamert op de eenheid van het werk. Zijn correctie van de nationale receptie bestaat hierin dat Rousseau volgens hem eerst begrijpelijk wordt wanneer men diens pedagogische, politieke, religieuze en autobiografische teksten onderling laat resoneren. Rousseau stelt overal dezelfde vraag: hoe kan een mens een moreel aanvaardbaar leven leiden wanneer de sociale wereld hem structureel van zichzelf verwijdert?<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Hier sluit Beerling aan bij de intuïtie dat Rousseau's ogenschijnlijk heterogene teksten variaties op een beperkt aantal antropologische vragen zijn.</aside>
+<p>Hier ligt tevens de reden waarom de grote Rousseau-interpretaties van de twintigste eeuw niet volstaan met historische contextualisering. Zij lezen Rousseau telkens vanuit een systematisch probleem: Cassirer vanuit de vraag naar de morele wet en de ethische grondslag van de samenleving; Starobinski vanuit de spanning tussen transparantie en opaciteit; Shklar vanuit de onmogelijkheid om buiten de samenleving te leven en tegelijk de vernederingen van de samenleving te verdragen; Derathe vanuit de politieke grammatica van soevereiniteit, wet en burgerlijke vrijheid.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a> Beerling sluit bij deze traditie aan, maar brengt een eigen accent aan: voor hem is Rousseau in de eerste plaats de denker van de cultuurwond, van het onvermogen van de mens om natuur en bemiddeling met elkaar te verzoenen.</p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Cassirer, Starobinski, Shklar en Derathe vormen hier vier klassieke ijkpunten van de twintigste-eeuwse Rousseau-literatuur.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">3. Ernst Cassirer: Rousseau als grondlegger van de morele wereld</h2>
+<p>De klassieke twintigste-eeuwse interpretatie van Rousseau is die van Ernst Cassirer. In Das Problem Jean Jacques Rousseau, oorspronkelijk verschenen in 1932, keert Cassirer zich uitdrukkelijk tegen het beeld van Rousseau als anti-rationalistische sentimentalist.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a> Volgens Cassirer bestaat Rousseaus originaliteit er niet in dat hij gevoel tegen rede uitspeelt, maar dat hij de morele autonomie ontdekt als het eigenlijke beginsel van menselijke waardigheid. De beroemde formulering dat Rousseau de '<span class="naam">Newton</span> van de zedelijke wereld' zou zijn, vat dit samen: zoals Newton in de natuurkunde de wetmatigheid van de beweging onthulde, zo zou Rousseau de wetmatigheid van de morele wereld hebben blootgelegd.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Cassirer, 'Das Problem Jean Jacques Rousseau'.</aside>
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Cassirer sluit hier aan bij een reeds door Kant befaamd gemaakte karakterisering van Rousseau als ontdekker van de morele orde.</aside>
+<p>Cassirer onderstreept daarmee een element dat in oppervlakkige recepties van Rousseau vaak verloren gaat. De natuurtoestand is bij Rousseau geen positief historisch verleden waartoe men kan terugkeren. Zij functioneert als een heuristisch en normatief spiegelbeeld waarmee de historiciteit van de menselijk-sociaal geworden mens zichtbaar wordt.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a> Door zich een mens voor te stellen die nog niet door ijdelheid, competitie en institutionele ongelijkheid is gevormd, kan Rousseau reconstrueren hoe juist deze secundaire eigenschappen ontstaan. De natuurtoestand is dus minder oorsprong dan methodische reductie.</p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Rousseau, Discours sur l'inegalite, eerste deel.</aside>
+<p>Vanuit dat perspectief leest Cassirer ook de algemene wil. Die is niet de willekeur van een collectief lichaam en evenmin het ideologische voorwendsel voor staatsabsolutisme. Zij benoemt de vorm waaronder de burger zich als medewetgever begrijpt en daarom slechts aan wetten gehoorzaamt die hij zichzelf in algemene zin heeft opgelegd.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a> Rousseau wordt dan de denker van de paradox dat ware vrijheid niet identiek is met het volgen van particuliere neigingen, maar met zelfwetgeving. De samenleving wordt niet ethisch door spontane goedheid, maar doordat zij zodanig wordt ingericht dat de mens zichzelf als burger kan willen.</p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Rousseau, Du contrat social, boek I, hfst. 6-8.</aside>
+<p>Voor Beerling is deze Cassireriaanse lezing van beslissend belang. Ook hij benadrukt dat Rousseau de maatschappij in laatste instantie op ethische grondslag wil stellen. Wanneer Rousseau de beschaving als ziekte diagnosticeert, dan is de therapie niet eenvoudigweg afbraak van cultuur, maar hervorming van de menselijke verhoudingen langs normatieve weg.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a> Toch is er een verschil in toon. Waar Cassirer Rousseau vooral redt voor de traditie van de Aufklarung, ziet Beerling scherper hoe sterk de morele reconstructie bij Rousseau gepaard gaat met verlieservaring, nostalgie en pathos. Cassirer leest de problematiek van de vervreemding vanuit de wet; Beerling leest haar vanuit de gebrokenheid van de mens.</p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau, hoofdstukken over cultuurprotest en algemene wil.</aside>
+<p>Dat verschil is niet louter accentuering. Bij Cassirer heeft Rousseaus werk uiteindelijk een duidelijk teleologisch profiel: de morele vrijheid vindt haar adequate uitdrukking in de burgerlijke rechtsorde. Bij Beerling daarentegen blijft de genezing principieel ambivalent. Ook wanneer de mens de sociale staat ethisch hervormt, wordt hij nooit opnieuw samenvallend met zichzelf. De wond van de socialisering kan worden omzwachteld, maar niet opgeheven. Juist deze gedachte zal Beerling later uitwerken in termen van menselijke dupliciteit, institutionele aanvullingsbehoefte en de tragische grootheid van een wezen dat slechts bemiddeld kan bestaan.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> R.F. Beerling, Wijsgerig-sociologische verkenningen (1964); idem, Niet te geloven.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">4. Jean Starobinski: transparantie, obstakel en de blik van de ander</h2>
+<p>Waar Cassirer Rousseau vooral onderbrengt binnen de geschiedenis van de ethische autonomie, opent Jean Starobinski een andere interpretatieve horizon. In Jean-Jacques Rousseau: la transparence et l'obstacle, voor het eerst verschenen in 1957, staat niet de wet maar de verhouding tussen innerlijkheid en uiterlijkheid centraal.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a> Rousseau verschijnt daar als een schrijver die hartstochtelijk verlangt naar transparantie - naar een bestaan waarin het innerlijke zich zonder vervorming zou kunnen tonen - maar die telkens weer stuit op obstakels: taal, institutie, opinie, sociale rol, zelfverberging en achterdocht.</p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Starobinski, Jean-Jacques Rousseau: la transparence et l'obstacle.</aside>
+<p>Het belang van Starobinski ligt hierin dat hij Rousseau niet reduceert tot psychologie. Transparantie is bij hem geen louter biografisch motief, maar een structureel filosofisch probleem. De mens verlangt naar onmiddellijke presentie bij zichzelf, maar leeft noodzakelijk in bemiddelingen. Juist daarom worden de autobiografische teksten, de politieke geschriften en de cultuurkritische verhandelingen onder eenzelfde noemer leesbaar. De vraag is telkens: hoe kan men zichtbaar zijn zonder te worden overgeleverd aan de vervalsende blik van de ander?<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Ibid.</aside>
+<p>Beerling raakt hier opvallend dicht in de buurt van Starobinski, vooral wanneer hij Rousseau typeert als iemand die ernaar haakt doorzichtig te worden en tegelijk vreest te worden doorzien. In die formule klinkt zowel het narcistische als het existentiele moment door. Rousseau wil erkenning, maar vreest het oordeel; hij wil een publieke waarheid van het zelf, maar ervaart de publieke sfeer als vervreemding.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a> Beerling interpreteert dit niet primair psychoanalytisch, al gebruikt hij soms verwante taal. Voor hem is het eerder een uiterste manifestatie van een algemene menselijke conditie: de mens leeft uit een breuk tussen binnen en buiten, tussen onmiddellijkheid en representatie.</p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau, passim.</aside>
+<p>Toch gaat Beerling ook hier een andere weg dan Starobinski. Laatstgenoemde toont hoe het verlangen naar transparantie juist door zijn radicaliteit nieuwe vormen van masker en obstakel produceert. De droom van totale openheid is zelf een bron van vertekening. Beerling neemt die gedachte wel over, maar integreert haar in een meer omvattende cultuurfilosofische diagnose. Transparantie wordt bij hem een variant van wat hij elders de dwangidee van volkomen doorzichtigheid noemt: de moderne neiging om alle opaciteit, alle indirectheid en alle institutionele vertraging als onrechtmatig te ervaren.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> R.F. Beerling, 'Rousseau, Sartre und die Zwangidee der vollkommenen Transparenz' (1977).</aside>
+<p>Daarmee wordt Rousseau voor Beerling tevens een diagnostisch type van de moderniteit. Hij is niet alleen een auteur van de achttiende eeuw, maar een vroegmoderne getuige van een structurele spanning die later in revolutionaire politiek, existentiële zelfanalyse en utopische cultuurkritiek telkens terugkeert. De vraag is dan niet meer slechts hoe Rousseau zichzelf verstond, maar hoe zijn werk als symptoom en als kritiek van de moderne transparantiedrift kan worden gelezen. In dat opzicht is Beerling het meest origineel waar hij Rousseau met zijn eigen analyses van instituties, ideologie en menselijke compensatiebehoefte verbindt.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Vergelijk Beerling, Argumenten septisch en antiseptisch (1972), voor de bredere achtergrond van zijn cultuurkritiek.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">5. Beerlings wijsgerig-antropologische horizon</h2>
+<p>Om Beerlings Rousseau-interpretatie adequaat te begrijpen, moet men haar plaatsen binnen zijn bredere antropologische project. Sinds Antithesen en Crisis van de mens staat bij Beerling de gedachte centraal dat de mens een wezen van dubbelzinnigheid is: begrensd en ontgrenzend, afhankelijk en transcenderend, op de werkelijkheid aangewezen en toch niet in staat eenvoudig met haar samen te vallen.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a> Deze spanning wordt niet opgeheven door cultuur; cultuur is veeleer de vorm waarin de mens met zijn constitutieve onvoltooidheid leert leven. Zij is supplement en symptoom tegelijk.</p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> R.F. Beerling, Antithesen (1935); idem, Crisis van de mens (1938).</aside>
+<p>Een sleutelrol speelt hier de invloed van <span class="naam">Helmuth Plessner</span>. In Die Stufen des Organischen und der Mensch had Plessner de mens beschreven als een wezen van excentrische positionaliteit: niet opgesloten in onmiddellijke centrumgebondenheid, maar in staat zichzelf tegelijk te zijn en tegenover zichzelf te staan.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a> Beerling herkent in deze structuur de basis van vrijwel al zijn hoofdthema's: dood, tijd, geschiedenis, religie, symboliek, mode, muziek en instituties. De mens moet zichzelf maken tot wat hij is; hij leeft bemiddeld, aanvullingsbehoeftig, uitgestrekt over tekens, rollen en culturele objectiveringen.</p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Helmuth Plessner, Die Stufen des Organischen und der Mensch. Einleitung in die philosophische Anthropologie (Berlin: de Gruyter, 1928).</aside>
+<p>Daarom ontwikkelt Beerling een realistische antropologie die zich zowel tegen cynisme als tegen romantische verheerlijking keert. In zijn autobiografische notities spreekt hij over de smalle richel tussen cynische ontgoocheling en romantische mensvergoding.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a> Deze beeldspraak is verhelderend voor zijn Rousseau-lectuur. Beerling voelt zich weliswaar sterk aangetrokken tot de diagnose van beschavingsziekte, maar wantrouwt iedere utopie die het kwaad, het tekort of de tragische structuur van menselijke bemiddeling zou willen opheffen. Paradijsnostalgie en paradijsprojectie zijn voor hem antropologisch begrijpelijk, maar filosofisch verdacht.</p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Beerling, Ideeen en idolen, 28.</aside>
+<p>Ook <span class="naam">Hegel</span> is hier van betekenis. Beerlings blijvende belangstelling voor de macht van het negatieve en voor het ongelukkige bewustzijn maakt dat hij cultuur nooit beschrijft als louter cumulatieve vooruitgang. De mens wint zijn waarheid niet door het negatieve te ontkennen, maar door het uit te houden.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a> In deze Hegeliaanse achtergrond ligt een van de redenen waarom Beerling geneigd is Rousseaus tegenstellingen dialectisch te lezen. Wat bij Rousseau soms verschijnt als onverzoenlijke antinomie, leest Beerling als noodzakelijke beweging van verlies, vervreemding en normatieve terugwinning.</p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> G.W.F. Hegel, Phanomenologie des Geistes, Vorrede.</aside>
+<p>Daarbij komt zijn sociologische aandacht voor instituties. De mens is voor Beerling geen naakte natuurkern die pas secundair door maatschappelijke vormen wordt bedekt. Hij is juist het wezen dat slechts kan bestaan door institutionele omheining, symbolische ordening en verbeeldende projectie.<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a> Vandaar dat Beerling, anders dan simplistische Rousseau-lezingen, niet gelooft in een reele terugkeer tot de natuur. De natuurmens is een idee, een contrastfiguur, een kritisch tegenbeeld. Dat hij Rousseau zo intensief kon lezen, hangt samen met het feit dat Rousseau precies de spanning thematiseert tussen noodzakelijke bemiddeling en het verlies van onmiddellijke eigenheid dat elke bemiddeling met zich meebrengt.</p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> Beerling, Wijsgerig-sociologische verkenningen.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">6. Beerling leest Rousseau: natuur, cultuur en de paradijsmythe</h2>
+<p>In Het cultuurprotest van Jean-Jacques Rousseau presenteert Beerling Rousseau als de grote criticus van een cultuurproces dat de mens uit zijn onmiddellijke bestaansgrond losmaakt en hem overlevert aan vergelijking, afhankelijkheid en secondariteit.<a class="ref" href="#noot-32" id="ref-32" aria-label="noot 32"><sup>32</sup></a> De natuurtoestand krijgt daarbij uitdrukkelijk de status van idee. Zij is geen empirisch verleden, maar een spiegel waardoor de feitelijke mens inzichtelijk wordt. Precies dit punt sluit nauw aan bij Cassirer: Rousseau construeert de natuurmens hypothetisch om de wording van de beschavingsmens zichtbaar te maken.<a class="ref" href="#noot-33" id="ref-33" aria-label="noot 33"><sup>33</sup></a></p>
+
+<aside class="kant" id="noot-32"><a class="nr" href="#ref-32" aria-label="terug naar de tekst">32</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau.</aside>
+<aside class="kant" id="noot-33"><a class="nr" href="#ref-33" aria-label="terug naar de tekst">33</a> Cassirer, 'Das Problem Jean Jacques Rousseau'.</aside>
+<p>Toch heeft Beerlings interpretatie een meer uitgesproken melancholische toon. Waar Cassirer de normatieve functie van de natuurtoestand benadrukt, accentueert Beerling haar pathische lading. Rousseaus natuurmens belichaamt niet slechts een methodisch beginpunt, maar ook een verliesbeeld. In de beschaving leeft de mens 'buiten zichzelf': hij ontleent zijn bestaan aan de opinie van anderen, aan afgeleide tekens en aan door instituties bemiddelde waarderingen.<a class="ref" href="#noot-34" id="ref-34" aria-label="noot 34"><sup>34</sup></a> De beroemde tegenstelling tussen de sauvage en de homme sociable is daarom voor Beerling vooral een diagnose van uitwendigheid.</p>
+
+<aside class="kant" id="noot-34"><a class="nr" href="#ref-34" aria-label="terug naar de tekst">34</a> Rousseau, Discours sur l'inegalite, tweede deel.</aside>
+<p>Hieruit verklaart hij ook het terugkerende motief van de paradijsmythe. Rousseau, zo stelt Beerling, leest de geschiedenis vanuit een negatief van het bestaande. Het paradijs heeft nooit als feit bestaan, maar het functioneert als projectie van een menselijk protest tegen verdeeldheid, schuld en afhankelijkheid.<a class="ref" href="#noot-35" id="ref-35" aria-label="noot 35"><sup>35</sup></a> Deze these is voor Beerling geen reden om Rousseau eenvoudigweg als reactionair of illusoir te diskwalificeren. Integendeel: juist omdat de mens zichzelf een onvoldoende geeft, produceert hij zulke tegenbeelden. De paradijsmythe behoort tot de constitutieve symboliek van een wezen dat zijn feitelijk bestaan ontoereikend vindt.</p>
+
+<aside class="kant" id="noot-35"><a class="nr" href="#ref-35" aria-label="terug naar de tekst">35</a> Beerling, Niet te geloven, slothoofdstukken over paradijsmythe en projectie.</aside>
+<p>In het verlengde daarvan leest Beerling Rousseaus kernprobleem als de verenigbaarheid van natuurlijke gelijkheid en vrijheid met sociale en politieke orde. De drie stellingen die hij bij Rousseau reconstrueert - de natuurstaat is goed, de sociale staat is slecht; terugkeer is onmogelijk; de sociale staat kan slechts worden verbeterd door hem aan de natuurtoestand te spiegelen - vatten dit scherp samen.<a class="ref" href="#noot-36" id="ref-36" aria-label="noot 36"><sup>36</sup></a> Zij maken duidelijk waarom Rousseau voor Beerling niet eenvoudig een romanticus van het verleden is, maar een theoreticus van normatieve benadering: de sociale orde kan niet worden opgeheven, slechts hervormd in het licht van een maatstaf die zelf niet historisch realiseerbaar is.</p>
+
+<aside class="kant" id="noot-36"><a class="nr" href="#ref-36" aria-label="terug naar de tekst">36</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau, synthesehoofdstukken.</aside>
+<p>Tegelijk leest Beerling Rousseaus politieke oplossing - de vereenzelviging van enkeling en algemene wil - met duidelijke reserve. Hij ziet in deze oplossing het ethische pathos van totale identificatie, maar hij ervaart ook het gevaar dat de individuele vrijheid alleen behouden lijkt te kunnen worden door zich volledig in de publieke wil op te heffen.<a class="ref" href="#noot-37" id="ref-37" aria-label="noot 37"><sup>37</sup></a> Daardoor verschijnt Rousseau als een denker bij wie de therapie gevaarlijk dicht tegen het symptoom aanligt: men geneest de vervreemding door een radicale vorm van collectieve normativiteit die zelf nieuwe vervreemding kan voortbrengen.</p>
+
+<aside class="kant" id="noot-37"><a class="nr" href="#ref-37" aria-label="terug naar de tekst">37</a> Rousseau, Du contrat social, boek II; vgl. Shklar, Men and Citizens.</aside>
+<p>Een bijzonder sterk punt van Beerlings lezing is dat hij de spanning tussen perfectibiliteit en corruptibiliteit niet banaliseert. Rousseau beschrijft de mens als het wezen dat zich kan vervolmaken, maar juist dat vermogen opent de weg naar jaloezie, luxe, competitie en onderwerping. Beerling verstaat deze dubbelzinnigheid vanuit zijn eigen antropologie van de begrensde ontgrenzer.<a class="ref" href="#noot-38" id="ref-38" aria-label="noot 38"><sup>38</sup></a> De mens moet zichzelf overschrijden om mens te zijn; maar precies in die zelfoverschrijding raakt hij verwijderd van de voorwaarden van zijn eigen innerlijke samenhang. De cultuur is dus zowel uitdrukking van menselijke grootheid als van menselijke ontsporing.</p>
+
+<aside class="kant" id="noot-38"><a class="nr" href="#ref-38" aria-label="terug naar de tekst">38</a> Beerling, Antithesen; idem, Crisis van de mens.</aside>
+<p>Voorts is betekenisvol dat Beerling Rousseau niet tot een louter politieke auteur reduceert. Hij betrekt Julie, Emile en de latere autobiografische teksten in zijn reconstructie, omdat juist daar zichtbaar wordt dat liefde, opvoeding, kunst en zelfverhouding alternatieve paden vormen waarop de mens met zijn verdeeldheid kan omgaan.<a class="ref" href="#noot-39" id="ref-39" aria-label="noot 39"><sup>39</sup></a> Rousseau zoekt niet alleen de rechtvaardige staat; hij zoekt vormen van bestaan waarin de enkeling niet geheel verloren raakt in de circulatie van publieke opinies. Daardoor krijgt het oeuvre bij Beerling een duidelijke thematische eenheid, ook wanneer geen sluitend systeem wordt gepostuleerd.</p>
+
+<aside class="kant" id="noot-39"><a class="nr" href="#ref-39" aria-label="terug naar de tekst">39</a> Rousseau, Julie ou la Nouvelle Heloise; Emile; Les Reveries du promeneur solitaire.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">7. De grenzen van Beerlings interpretatie</h2>
+<p>De kracht van Beerlings Rousseau-boek ligt zonder twijfel in de scherpe thematische inventarisatie en in het vermogen Rousseau aan een bredere cultuurfilosofische problematiek te relateren. Toch is de kritiek gerechtvaardigd dat deze lezing in belangrijke mate een zelfportret van Beerling wordt. Wanneer Beerling in de aanhef van zijn boek opmerkt dat de wijze waarop Rousseau ons denkend toespreekt afhangt van de wijze waarop wij hem denkend aanspreken, formuleert hij een hermeneutisch perspectivisme dat tegelijk methodische winst en methodisch risico inhoudt.<a class="ref" href="#noot-40" id="ref-40" aria-label="noot 40"><sup>40</sup></a> Het voorkomt de illusie van standpuntloze reconstructie, maar het kan er ook toe leiden dat de historische auteur vooral illustratiemateriaal wordt voor reeds eerder gevormde posities.</p>
+
+<aside class="kant" id="noot-40"><a class="nr" href="#ref-40" aria-label="terug naar de tekst">40</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau, inleiding.</aside>
+<p>Dat risico is bij Beerling reeel. Zijn analyses van menselijke dupliciteit, institutionele bemiddeling, paradijsprojectie en de gevaren van transparantiedwang zijn zo centraal in zijn eigen werk, dat Rousseau soms hoofdzakelijk fungeert als exemplarische casus. Daardoor wordt het specifieke van Rousseaus politieke denken minder zichtbaar. Vooral de subtiele architectuur van wet, soevereiniteit, burgerlijke religie en civiele vorming in Du contrat social blijft bij Beerling relatief onderbelicht vergeleken met de meer algemeen-antropologische problematiek.<a class="ref" href="#noot-41" id="ref-41" aria-label="noot 41"><sup>41</sup></a></p>
+
+<aside class="kant" id="noot-41"><a class="nr" href="#ref-41" aria-label="terug naar de tekst">41</a> Derathe, Jean-Jacques Rousseau et la science politique de son temps.</aside>
+<p>Een tweede beperking is dat Beerling Rousseaus tegenstellingen geregeld dialectiseert waar het misschien juister zou zijn van antinomie te spreken. Niet elke paradox bij Rousseau beweegt zich naar hogere verzoening. Soms blijven de spanningen hard. De opvoedingsleer van Emile staat niet eenvoudig in een dialectische verhouding tot de burgerlijke vorming van de citoyen; zij markeert ook een reele breuk in schaal, setting en normatief register.<a class="ref" href="#noot-42" id="ref-42" aria-label="noot 42"><sup>42</sup></a> Evenzo is de overgang van de solitaire wandelaar naar de burger van de republiek niet zonder rest te denken. Beerling is als Hegeliaans getint denker geneigd hier meer bemiddeling te zien dan Rousseaus teksten strikt genomen toestaan.</p>
+
+<aside class="kant" id="noot-42"><a class="nr" href="#ref-42" aria-label="terug naar de tekst">42</a> Shklar, Men and Citizens, over de spanning tussen Emile en de burgerlijke orde.</aside>
+<p>Een derde punt betreft de verhouding tussen pathologie en normativiteit. Beerling heeft een scherp oog voor Rousseaus achterdocht, narcistische gekwetstheid en vervolgingsfantasie, maar hij interpreteert deze trekken uiteindelijk als uitvergroting van een algemene menselijke structuur. Dat is inzichtelijk, maar het dreigt ook de historische singulariteit van Rousseaus schrijverschap te neutraliseren. Starobinski laat overtuigender zien hoe juist de stijl, de zelfscenografie en de literaire vorm constitutief zijn voor Rousseaus denken.<a class="ref" href="#noot-43" id="ref-43" aria-label="noot 43"><sup>43</sup></a> Bij Beerling blijft de literariteit van Rousseaus oeuvre vaak secundair ten opzichte van de thematiek.</p>
+
+<aside class="kant" id="noot-43"><a class="nr" href="#ref-43" aria-label="terug naar de tekst">43</a> Starobinski, Jean-Jacques Rousseau: la transparence et l'obstacle.</aside>
+<p>Ten slotte ontbreekt bij Beerling een expliciete confrontatie met enkele invloedrijke naoorlogse politieke interpretaties. Shklars analyse van Rousseau als denker van een onverdraaglijke maar onontkoombare samenleving, en Derathe's precieze reconstructie van de concepten soevereiniteit en wet, hadden zijn betoog kunnen aanscherpen.<a class="ref" href="#noot-44" id="ref-44" aria-label="noot 44"><sup>44</sup></a> Juist daardoor was het mogelijk geweest de door hem scherp onderkende spanning tussen natuurlijke vrijheid en algemene wil systematischer in termen van moderne politieke filosofie te bespreken. Nu blijft soms onbeslist of de algemene wil bij Beerling vooral als ethische vorm, als collectieve identificatie of als gevaarlijke absorptie van het individu moet worden verstaan.</p>
+
+<aside class="kant" id="noot-44"><a class="nr" href="#ref-44" aria-label="terug naar de tekst">44</a> Shklar, Men and Citizens; Derathe, Jean-Jacques Rousseau et la science politique de son temps.</aside>
+<p>Dit alles neemt niet weg dat het tekort van Beerling productief is. Het maakt zichtbaar hoe sterk iedere Rousseau-interpretatie bepaald wordt door de vragen van de interpretator. Cassirer zoekt in Rousseau de ethische grondslag van de moderne vrijheid; Starobinski leest hem vanuit de crisis van presentie en representatie; Beerling zoekt in hem de antropologische waarheid van de gecultiveerde, uit zichzelf geraakte mens. Geen van deze lezingen is neutraal; juist in hun selectiviteit tonen zij de rijkdom van het oeuvre.<a class="ref" href="#noot-45" id="ref-45" aria-label="noot 45"><sup>45</sup></a></p>
+
+<aside class="kant" id="noot-45"><a class="nr" href="#ref-45" aria-label="terug naar de tekst">45</a> Dit hermeneutisch inzicht geldt ook voor latere benaderingen waarin Rousseau respectievelijk als proto-romanticus, republikein of criticus van erkenning wordt gelezen.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">8. Rousseau opnieuw gelezen: antropologie, politiek en moderniteitskritiek</h2>
+<p>De vraag dringt zich dan op welke integrerende lezing vandaag uit Beerlings analyse gewonnen kan worden. Mijns inziens ligt haar blijvende betekenis in de koppeling van drie dimensies die in het Rousseau-onderzoek vaak gescheiden blijven: de antropologische, de politieke en de cultuurkritische. Rousseau is niet eerst antropoloog en vervolgens politiek filosoof, noch eerst autobiograaf en daarna moraaltheoreticus. Hij onderzoekt steeds dezelfde structurele breuk: de mens verliest in de samenleving zijn onmiddellijke zijnswijze, maar kan slechts in de samenleving een hogere vorm van vrijheid verwerven.<a class="ref" href="#noot-46" id="ref-46" aria-label="noot 46"><sup>46</sup></a></p>
+
+<aside class="kant" id="noot-46"><a class="nr" href="#ref-46" aria-label="terug naar de tekst">46</a> Zie voor deze onderlinge samenhang reeds Cassirer, 'Das Problem Jean Jacques Rousseau'.</aside>
+<p>Vanuit deze invalshoek wordt duidelijk waarom de natuurtoestand niet nostalgisch moet worden gelezen. Zij is de fictieve reductie waardoor de mens zichtbaar wordt als wezen van potentie, medelijden, zelfliefde en nog niet gemedieerde afhankelijkheid. Daartegenover staat de historische mens van amour-propre, vergelijking en symbolische strijd. De politieke filosofie heeft vervolgens tot taak een vorm te denken waarin juist deze secondair geworden mens een niet-louter destructieve verhouding tot zichzelf en anderen kan ontwikkelen.<a class="ref" href="#noot-47" id="ref-47" aria-label="noot 47"><sup>47</sup></a></p>
+
+<aside class="kant" id="noot-47"><a class="nr" href="#ref-47" aria-label="terug naar de tekst">47</a> Rousseau, Discours sur l'inegalite.</aside>
+<p>Beerling heeft gelijk dat men Rousseaus cultuurkritiek niet kan losmaken van zijn diagnose van menselijke verdeeldheid. Maar men moet daaraan toevoegen dat deze verdeeldheid bij Rousseau niet alleen verlies maar ook normatieve mogelijkheid opent. Omdat de mens niet in natuurlijke geslotenheid blijft, kan hij zich tot wet, moraal en burgerschap verhouden. Hier corrigeert Cassirer het melancholische accent van Beerling. Omgekeerd corrigeert Beerling de neiging om Rousseau uitsluitend als moraaltheoreticus van autonomie te lezen: de morele orde is bij Rousseau altijd reactie op een voorafgaande wonde van uitwendig geworden bestaan.<a class="ref" href="#noot-48" id="ref-48" aria-label="noot 48"><sup>48</sup></a></p>
+
+<aside class="kant" id="noot-48"><a class="nr" href="#ref-48" aria-label="terug naar de tekst">48</a> Cassirer en Beerling corrigeren elkaar juist op dit punt op vruchtbare wijze.</aside>
+<p>Eveneens vruchtbaar is Beerlings gevoel voor de noodzakelijkheid van instituties. Rousseau is geen anarchist van de onmiddelijkheid. De mens kan slechts door opvoeding, gewoonte, burgerlijke religie, taal en wet leren wat vrijheid in gemeenschappelijkheid betekent.<a class="ref" href="#noot-49" id="ref-49" aria-label="noot 49"><sup>49</sup></a> De vraag is niet of instituties vermijdbaar zijn, maar welke instituties de mens minder vervreemden en welke hem definitief aan opinie en macht uitleveren. In deze zin is Rousseau verrassend actueel: zijn analyse van afhankelijkheid, publieke erkenning en kunstmatig opgewekte behoeften laat zich zonder al te veel geweld verbinden met hedendaagse debatten over media, performativiteit en sociale vergelijking.</p>
+
+<aside class="kant" id="noot-49"><a class="nr" href="#ref-49" aria-label="terug naar de tekst">49</a> Rousseau, Emile; Du contrat social; Considérations sur le gouvernement de Pologne.</aside>
+<p>Ook Beerlings scepsis tegenover transparantie blijkt hier van actuele waarde. Moderne cultuurkritiek oscilleert dikwijls tussen de eis van totale zichtbaarheid en het verlangen naar ongerepte authenticiteit. Rousseau heeft beide impulsen mede gearticuleerd, maar hij heeft ook laten zien dat geen van beide op zichzelf houdbaar is. Wie volledig zichtbaar wil zijn, raakt gevangen in representatie; wie zich geheel aan de samenleving wil onttrekken, verliest de voorwaarden van publieke vrijheid.<a class="ref" href="#noot-50" id="ref-50" aria-label="noot 50"><sup>50</sup></a> De ware inzet van zijn denken ligt dan ook niet in restauratie van natuur, maar in vormgeving van een leven waarin innerlijkheid en publieke normativiteit niet volledig uiteenvallen.</p>
+
+<aside class="kant" id="noot-50"><a class="nr" href="#ref-50" aria-label="terug naar de tekst">50</a> Starobinski, Jean-Jacques Rousseau; Beerling, 'Rousseau, Sartre und die Zwangidee der vollkommenen Transparenz'.</aside>
+<p>Daarmee komt men bij een synthese die Beerling slechts ten dele heeft uitgewerkt. Rousseau kan vandaag het best worden gelezen als denker van een constitutieve dislocatie: de mens is uit zijn onmiddellijke centrum getreden en moet zich daarom langs indirecte weg tot zichzelf verhouden. Deze gedachte verbindt hem onverwacht met latere filosofische antropologie, in het bijzonder met Plessner. Waar Plessner de excentrische positionaliteit structureel beschrijft, dramatiseert Rousseau haar historisch en normatief.<a class="ref" href="#noot-51" id="ref-51" aria-label="noot 51"><sup>51</sup></a> Beerling heeft dit verband intuïtief zeer scherp aangevoeld. Juist daarom blijft zijn lezing waardevol, ook waar zij niet definitief overtuigt.</p>
+
+<aside class="kant" id="noot-51"><a class="nr" href="#ref-51" aria-label="terug naar de tekst">51</a> Plessner, Die Stufen des Organischen und der Mensch; Beerling, Wijsgerig-sociologische verkenningen.</aside>
+<p>Een bijkomend motief voor de actualiteit van Rousseau is zijn analyse van afhankelijkheid. Moderne samenlevingen presenteren zich graag als bevrijdend, maar organiseren tegelijk nieuwe vormen van onderlinge vergelijking, reputatie-economie en performatieve zichtbaarheid. Rousseaus onderscheid tussen amour de soi en amour-propre blijft hier heuristisch krachtig. Het eerste verwijst naar een elementaire zelfliefde die met zelfbehoud samenhangt; het tweede naar een door vergelijking bemiddelde zelfwaardering die voortdurend afhankelijk is van superioriteit of erkenning.<a class="ref" href="#noot-52" id="ref-52" aria-label="noot 52"><sup>52</sup></a> Beerling heeft goed gezien dat juist deze tweede vorm van zelfverhouding de mens 'buiten zichzelf' plaatst. Zijn lezing biedt daardoor een verrassend bruikbare toegang tot hedendaagse vragen rond publieke identiteit en de psychische kosten van permanente expositie.</p>
+
+<aside class="kant" id="noot-52"><a class="nr" href="#ref-52" aria-label="terug naar de tekst">52</a> Rousseau, Discours sur l'inegalite, tweede deel.</aside>
+<p>Daarmee wordt ook begrijpelijk waarom Rousseau zowel democratisch als anti-modern kan lijken. Hij wil de mens niet terugvoeren tot dierlijke onschuld, maar een maatschappelijke vorm denken waarin erkenning niet louter competitief en vernederend functioneert. Dat project is per definitie precair. Het veronderstelt een burgerlijke vorming die sterk genoeg is om particuliere hebzucht te matigen, maar niet zo sterk dat zij de singulariteit van de persoon vernietigt.<a class="ref" href="#noot-53" id="ref-53" aria-label="noot 53"><sup>53</sup></a> Juist op dit wankele evenwicht wijzen zowel Cassirer als Beerling, zij het in verschillende taal. De eerste benadrukt de morele autonomie, de tweede de antropologische wonde die door geen politieke vorm definitief wordt geheeld.</p>
+
+<aside class="kant" id="noot-53"><a class="nr" href="#ref-53" aria-label="terug naar de tekst">53</a> Shklar, Men and Citizens; Cassirer, 'Das Problem Jean Jacques Rousseau'.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">9. Beerling tussen Cassirer en Starobinski</h2>
+<p>Een vruchtbare manier om Beerlings plaats te bepalen is hem expliciet tussen Cassirer en Starobinski te positioneren. Met Cassirer deelt hij de overtuiging dat Rousseau slechts recht wordt gedaan wanneer men hem niet tot voorloper van irrationele gevoelscultus reduceert. Voor beiden is Rousseau een denker die de moderne samenleving vanuit een normatieve maatstaf beoordeelt en die vrijheid niet buiten, maar in een vorm van morele zelfwetgeving zoekt.<a class="ref" href="#noot-54" id="ref-54" aria-label="noot 54"><sup>54</sup></a> Tegelijk ontbreekt bij Beerling de optimistischere toon die Cassirers reconstructie kenmerkt. Cassirer leest Rousseau nog nadrukkelijk als een figuur van de Aufklarung; Beerling ziet veel scherper hoezeer dat morele project vergezeld gaat van nostalgie, ressentiment, pathos en onverzoende innerlijke verscheurdheid.</p>
+
+<aside class="kant" id="noot-54"><a class="nr" href="#ref-54" aria-label="terug naar de tekst">54</a> Cassirer, 'Das Problem Jean Jacques Rousseau'; Beerling, Het cultuurprotest van Jean-Jacques Rousseau.</aside>
+<p>Met Starobinski deelt Beerling op zijn beurt de aandacht voor innerlijkheid, opaciteit en de vervalsende werking van de publieke blik. Beiden zien dat Rousseaus werk niet alleen om instituties of normen draait, maar om de onmogelijkheid van een onbemiddelde zelfpresentie. Toch kiest Beerling opnieuw een andere nadruk. Waar Starobinski de taal, stijl en zelfenscenering van Rousseau tot integraal deel van de filosofische problematiek maakt, abstraheert Beerling sterker naar een algemene antropologische structuur. Daardoor wint hij aan systematische breedte, maar verliest hij iets van de concreet-literaire singulariteit van Rousseaus schrijven.<a class="ref" href="#noot-55" id="ref-55" aria-label="noot 55"><sup>55</sup></a></p>
+
+<aside class="kant" id="noot-55"><a class="nr" href="#ref-55" aria-label="terug naar de tekst">55</a> Starobinski, Jean-Jacques Rousseau: la transparence et l'obstacle.</aside>
+<p>Juist in deze dubbele tussenpositie ligt de eigen aard van Beerlings bijdrage. Hij verzoent Cassirer en Starobinski niet eenvoudig, maar houdt elementen van beide bijeen: Rousseau is bij hem zowel een ethisch denker van normatieve herordening als een pathische getuige van de crisis van transparantie. Daardoor krijgt zijn lezing een grote diagnostische waarde voor de moderne cultuurfilosofie. Zij laat zien dat de vraag naar de juiste politieke vorm niet kan worden losgemaakt van de vraag hoe de mens met zijn breuk tussen innerlijkheid en uiterlijke rol omgaat. Omgekeerd laat zij zien dat zelfverhouding nooit puur particulier is, omdat zij steeds mede door instituties, wet en publiek oordeel wordt gevormd.<a class="ref" href="#noot-56" id="ref-56" aria-label="noot 56"><sup>56</sup></a></p>
+
+<aside class="kant" id="noot-56"><a class="nr" href="#ref-56" aria-label="terug naar de tekst">56</a> Dit is de productieve kern van Beerlings perspectivische lezing van Rousseau.</aside>
+<p>Men kan daarom zeggen dat Beerling Rousseau minder leest als historicus van ideeen dan als gesprekspartner in een aanhoudend debat over de mens. Dat is precies de reden waarom zijn boek tegelijk sterk en beperkt is. Het is sterk, omdat het Rousseau met uitzonderlijke intensiteit in verband brengt met thema's als vervreemding, projectie, dood, symboliek en institutionele compensatie. Het is beperkt, omdat deze inzet hem minder gevoelig maakt voor de eigen contouren van Rousseaus republikeinse en literaire universum. Maar juist als men die beperking onderkent, verschijnt Beerling niet als mislukte Rousseau-geleerde, maar als originele Nederlandse cultuurfilosoof die Rousseau gebruikte om de moderne mens te begrijpen.<a class="ref" href="#noot-57" id="ref-57" aria-label="noot 57"><sup>57</sup></a></p>
+
+<aside class="kant" id="noot-57"><a class="nr" href="#ref-57" aria-label="terug naar de tekst">57</a> In die zin moet Het cultuurprotest van Jean-Jacques Rousseau evenzeer als bijdrage tot de zelfuitleg van Beerling worden gelezen.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">10. Conclusie</h2>
+<p>De interpretatiegeschiedenis van Rousseau is geen reeks vergissingen die uiteindelijk door een definitieve lezing kan worden gecorrigeerd. Zij is zelf deel van het probleem dat Rousseau aan de orde stelt: hoe verhoudt een modern subject zich tot oorsprong, normativiteit, zichtbaarheid en gemeenschap? Daarom zeggen grote Rousseau-interpretaties steeds ook iets over het tijdperk en het theoretische idioom waarin zij zijn geschreven. Cassirer leest Rousseau als ethisch fundament van de moderne vrijheid; Starobinski als schrijver van transparantie en obstakel; Beerling als denker van de cultuurwond en de menselijke dupliciteit.<a class="ref" href="#noot-58" id="ref-58" aria-label="noot 58"><sup>58</sup></a></p>
+
+<aside class="kant" id="noot-58"><a class="nr" href="#ref-58" aria-label="terug naar de tekst">58</a> Cassirer, Starobinski, Beerling.</aside>
+<p>Beerling levert geen nieuw canoniek paradigma van Rousseau-onderzoek op. Zijn boek mist de systematische scherpte van Cassirer en de stilistische-filosofische diepte van Starobinski. Toch verdient het een serieuze plaats in de geschiedenis van de Rousseau-interpretatie. Het doet dat niet ondanks, maar juist vanwege zijn perspectivische karakter. Door Rousseau te lezen vanuit de tragische dubbelzinnigheid van de mens, vanuit instituties, projecties en de onmogelijkheid van ongebroken transparantie, maakt Beerling zichtbaar waarom Rousseau meer is dan een politiek theoreticus of pedagogisch auteur.<a class="ref" href="#noot-59" id="ref-59" aria-label="noot 59"><sup>59</sup></a></p>
+
+<aside class="kant" id="noot-59"><a class="nr" href="#ref-59" aria-label="terug naar de tekst">59</a> Beerling, Het cultuurprotest van Jean-Jacques Rousseau.</aside>
+<p>Het belangrijkste resultaat van deze reconstructie is daarom tweeledig. Enerzijds blijkt dat Beerling terecht insisteert op de thematische eenheid van Rousseaus oeuvre: natuur, opvoeding, liefde, politiek, religie en autobiografie cirkelen om dezelfde antropologische breuk. Anderzijds blijkt dat die eenheid niet mag worden gekocht ten koste van de onopgeheven spanningen in Rousseaus denken. Rousseau blijft een schrijver van paradoxen, maar niet omdat hij slordig of incoherent zou zijn; hij is het omdat de moderne menselijke conditie die hij analyseert zelf paradoxaal is.<a class="ref" href="#noot-60" id="ref-60" aria-label="noot 60"><sup>60</sup></a></p>
+
+<aside class="kant" id="noot-60"><a class="nr" href="#ref-60" aria-label="terug naar de tekst">60</a> Shklar, Men and Citizens; Starobinski, Jean-Jacques Rousseau.</aside>
+<p>In die zin is Beerling uiteindelijk het meest overtuigend waar hij niet probeert Rousseau op te lossen, maar waar hij diens onrust serieus neemt. Rousseau haakt naar het oneindige en raakt verstrikt in het eindige; Beerling weet dat het oneindige onbereikbaar is en dat wijsheid eerder in begrenzing dan in opstandigheid ligt. Juist deze distantie maakt zijn lezing interessant. Zij toont dat Rousseau niet alleen een onderwerp van historische interpretatie is, maar een toetssteen voor elke filosofische antropologie die wil begrijpen hoe de mens tegelijk natuurwezen, cultuurwezen en normatief zelftranscenderend wezen kan zijn.<a class="ref" href="#noot-61" id="ref-61" aria-label="noot 61"><sup>61</sup></a></p>
+
+<aside class="kant" id="noot-61"><a class="nr" href="#ref-61" aria-label="terug naar de tekst">61</a> Vgl. Beerling, Onsocratische gesprekken (1954), en zijn latere reflecties op wijsheid en begrenzing.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">Bibliografie</h2>
+<h3>Primaire teksten van Rousseau</h3>
+<ul>
+<li><p>Rousseau, Jean-Jacques. Discours sur les sciences et les arts. 1750.</p></li>
+<li><p>Rousseau, Jean-Jacques. Discours sur l'origine et les fondements de l'inegalite parmi les hommes. 1755.</p></li>
+<li><p>Rousseau, Jean-Jacques. Julie ou la Nouvelle Heloise. 1761.</p></li>
+<li><p>Rousseau, Jean-Jacques. Emile ou De l'education. 1762.</p></li>
+<li><p>Rousseau, Jean-Jacques. Du contrat social. 1762.</p></li>
+<li><p>Rousseau, Jean-Jacques. Les Confessions. Postuum uitgegeven.</p></li>
+<li><p>Rousseau, Jean-Jacques. Les Reveries du promeneur solitaire. Postuum uitgegeven.</p></li>
+<li><p>Rousseau, Jean-Jacques. Considerations sur le gouvernement de Pologne. 1772.</p></li>
+</ul>
+
+<h3>Beerling</h3>
+<ul>
+<li><p>Beerling, Reinier Franciscus. Antithesen. Haarlem: Tjeenk Willink, 1935.</p></li>
+<li><p>Beerling, Reinier Franciscus. Crisis van de mens. 1938.</p></li>
+<li><p>Beerling, Reinier Franciscus. Moderne doodsproblematiek. 1945.</p></li>
+<li><p>Beerling, Reinier Franciscus. Onsocratische gesprekken. 1954.</p></li>
+<li><p>Beerling, Reinier Franciscus. Wijsgerig-sociologische verkenningen. 1964.</p></li>
+<li><p>Beerling, Reinier Franciscus. Niet te geloven. 1971.</p></li>
+<li><p>Beerling, Reinier Franciscus. Argumenten, septisch en antiseptisch. 1972.</p></li>
+<li><p>Beerling, Reinier Franciscus. Kleine mens- en tijdsbeeld. 1973.</p></li>
+<li><p>Beerling, Reinier Franciscus. Ideeen en idolen. 1974.</p></li>
+<li><p>Beerling, Reinier Franciscus. Het cultuurprotest van Jean-Jacques Rousseau: studies over het thema pathos en nostalgie. Deventer: Van Loghum Slaterus, 1977.</p></li>
+</ul>
+
+<h3>Secundaire literatuur</h3>
+<ul>
+<li><p>Cassirer, Ernst. 'Das Problem Jean Jacques Rousseau.' Archiv fur Geschichte der Philosophie 41 (1932): 177-213.</p></li>
+<li><p>Derathe, Robert. Jean-Jacques Rousseau et la science politique de son temps. Paris: J. Vrin, 1974.</p></li>
+<li><p>Kohnstamm, Ph.A. Staatspaedagogiek of persoonlijkheidspaedagogiek. 1919.</p></li>
+<li><p>Plessner, Helmuth. Die Stufen des Organischen und der Mensch. Einleitung in die philosophische Anthropologie. Berlin: de Gruyter, 1928.</p></li>
+<li><p>Shklar, Judith N. Men and Citizens: A Study of Rousseau's Social Theory. Cambridge: Cambridge University Press, 1969.</p></li>
+<li><p>Starobinski, Jean. Jean-Jacques Rousseau: la transparence et l'obstacle. Paris: Plon, 1957.</p></li>
+<li><p>Van der Velde, I. Jean-Jacques Rousseau - pedagoog. 1967.</p></li>
+<li><p>Roland Holst, Henriette. Jean-Jacques Rousseau: een beeld van zijn leven en werken. ca. 1910.</p></li>
+</ul>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a> · <a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 61 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

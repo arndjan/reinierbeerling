@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tussen toga en tropen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a class="actief" aria-current="page" href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Tussen toga en tropen<span class="ondertitel">R.F. Beerling als hoogleraar in de wijsgerige sociologie te Batavia (1946–1958)</span></h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 8 secties</summary><ol><li><a href="#s1">1. Inleiding: Een Filosoof op het Breukvlak van de Geschiedenis</a></li><li><a href="#s2">2. De Context van de Nooduniversiteit en de Universiteit van Indonesië</a></li><li><a href="#s3">3. Het Intellectuele Netwerk: Vriendschap, Dialoog en Polemiek</a></li><li><a href="#s4">4. Onderwijs en Wijsgerige Sociologie in de Praktijk</a></li><li><a href="#s5">5. De Indische Erfenis in Beerlings Latere Oeuvre</a></li><li><a href="#s6">6. Conclusie</a></li><li><a href="#s7">7. Voetnoten</a></li><li><a href="#s8">8. Bibliografie</a></li></ol></details>
+
+<h2 id="s1">1. Inleiding: Een Filosoof op het Breukvlak van de Geschiedenis</h2>
+<p>Toen dr. <span class="naam">Reinier Franciscus Beerling</span> (1905–1979) in november 1946 per besluit van de luitenant-gouverneur-generaal werd benoemd tot tijdelijk hoogleraar aan de Nooduniversiteit van Batavia, stapte hij niet louter in een nieuwe academische functie, maar in een intellectueel en politiek krachtenveld in volle transitie.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> Kort daarvoor, op 27 november 1945, was hij aan de Universiteit van Amsterdam gepromoveerd op het grensverleggende proefschrift 'Moderne doodsproblematiek', een vergelijkende studie over <span class="naam">Simmel</span>, <span class="naam">Heidegger</span> en <span class="naam">Jaspers</span> onder het toeziend oog van promotor <span class="naam">H.J. Pos</span>.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> Dit werk had in het naoorlogse Nederland direct de toon gezet voor het fundamentele debat omtrent het existentialisme. Met deze bagage van Europese crisisfilosofie reisde Beerling af naar het door revolutie en dekolonisatie geteisterde Indonesië.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Besluit van de Luitenant-Gouverneur-Generaal van Nederlands-Indië, 11 november 1946. Zie tevens de kwartierstaat en biografische data via het archief-Wijers.</aside>
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> R.F. Beerling, Moderne doodsproblematiek: een vergelijkende studie over Simmel, Heidegger en Jaspers (Amsterdam: UvA, 1945). Promotor: prof. dr. H.J. Pos.</aside>
+<p>Dit artikel beoogt een diepgaande reconstructie te bieden van Beerlings twaalfjarige hoogleraarschap in Batavia (later de Universiteit van Indonesië). Waar de bestaande historiografie zich vaak toespitst op zijn latere Leidse periode (1958–1973), bleek de Indische periode cruciaal voor de vorming van zijn cultuurkritische en wijsgerig-sociologische denkkader. In deze periode cureerde hij niet alleen de intellectuele overdracht van de Europese filosofie naar een postkoloniale elite, maar bewandelde hij tevens een complex pad te midden van prominente tijdgenoten zoals de rechtshistoricus <span class="naam">H.R. Hoetink</span> en de socioloog <span class="naam">W.F. Wertheim</span>. Dit artikel onderzoekt zijn aanstelling, zijn onderwijscurriculum, zijn intellectuele netwerken en de blijvende impact van de Indische crisis op zijn filosofische oeuvre.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">2. De Context van de Nooduniversiteit en de Universiteit van Indonesië</h2>
+<p>De academische infrastructuur waarin Beerling in 1946 terechtkwam, was provisorisch en politiek geladen. De vooroorlogse faculteiten in Batavia (Rechten, Geneeskunde en Letteren) waren door de Japanse bezetting en de daaropvolgende Indonesische onafhankelijkheidsverklaring in augustus 1945 ontwricht. Om het hoger onderwijs voor zowel achtergebleven Europese als Indonesische studenten te continueren, richtte het Nederlands-Indische gouvernement de Nooduniversiteit op.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Deze instelling diende enerzijds een pragmatisch doel — het opleiden van bestuursambtenaren en juristen voor de heropbouw —, maar fungeerde anderzijds als een ideologisch instrument om te bewijzen dat Nederland nog een constructieve, moderniserende rol kon spelen in de archipel.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Zie voor de geschiedenis en stambomen van hoogleraren in Batavia: Album Academicum Nederlands-Indië en de historische documentatie rondom de Nooduniversiteit (1946–1947).</aside>
+<p>Voor Beerling bood deze 'noodsetting' een unieke intellectuele vrijheid. Vrij van de rigide disciplinaire scheidingen die het Nederlandse universitaire landschap destijds kenmerkten, kon hij de filosofie rechtstreeks verbinden met maatschappelijke en sociologische vraagstukken. In zijn vroege colleges verbond hij de Europese tradities van het historisch materialisme en de kennissociologie met de acute realiteit van een uiteenvallend imperium. De overgang van de Nooduniversiteit naar de Universiteit van Indonesië (Universitas Indonesia) in 1950, na de formele soevereiniteitsoverdracht, dwong Beerling en zijn collega's tot een voortdurende heronderhandeling van hun positie als intellectuelen in dienst van een jonge, onafhankelijke republiek.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> A.M. Zuiderweg, Batavia berijmd: Een geschiedenis van de Compagniesliteratuur en het academische klimaat (Amsterdam: UvA-DARE, 2017).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">3. Het Intellectuele Netwerk: Vriendschap, Dialoog en Polemiek</h2>
+<p>Het academische leven in het naoorlogse Batavia werd gekenmerkt door een intense intellectuele kruisbestuiving binnen een relatief kleine kring van Europese geleerden. Twee figuren stonden hierin centraal met wie Beerling diepgaande, zij het soms ambivalente, relaties onderhield: prof. mr. H.R. (Hans) Hoetink en prof. dr. W.F. (Wim) Wertheim.</p>
+
+<h4>3.1. H.R. Hoetink: De Rechtsgeschiedenis en het Waardeoordeel</h4>
+<p>Hans Hoetink, hoogleraar <span class="naam">Romeins</span> recht en rechtshistoricus, deelde met Beerling een diepe passie voor de methodologie van de sociale wetenschappen. Waar Hoetink vanuit de rechtshistorie zocht naar de objectieve structuren van menselijke instituties, bracht Beerling een scherpe kennissociologische kritiek in. De discussies tussen beide geleerden concentreerden zich vaak rond het probleem van het 'waardeoordeel' in de wetenschap — een thema waarover Hoetink later in het Sociologisch Jaarboek zou publiceren.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a> Hun vriendschap was gestoeld op wederzijds intellectueel respect en een gedeelde afkeer van dogmatisme. In de verstikkende politieke sfeer van het toenmalige Batavia vonden zij in elkaar een gesprekspartner om de fundamenten van de westerse beschaving en haar koloniale neergang te ontleden.</p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> H.R. Hoetink, 'Het waardeoordeel in de sociale wetenschappen', Sociologisch Jaarboek, jrg. 5 (1953), p. 5-27.</aside>
+<h4>3.2. W.F. Wertheim: Sociologische Contrapunten</h4>
+<p>Een complexere, maar intellectueel uiterst productieve relatie onderhield Beerling met Wim Wertheim, de latere wegbereider van de niet-westerse sociologie in Nederland. Wertheim, die zich in deze jaren in radicaal-linkse en antiautoritaire richting ontwikkelde, vormde de perfecte dialoogpartner voor de meer cultuurfilosofisch en existentialistisch georiënteerde Beerling. Waar Wertheim zocht naar macro-sociologische wetmatigheden en de dynamiek van maatschappelijke verandering (zijn latere contrapunt-theorie), waarschuwde Beerling standvastig voor het gevaar van historisch determinisme.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> Hun intellectuele debatten over de richting die het onafhankelijke Indonesië diende in te slaan, zetten zich tot ver in de jaren vijftig en zestig voort in tijdschriften zoals 'De Nieuwe Stem', waarin zij openlijk polemiseerden over begrippen als vrede, vooruitgang en de rol van de intellectueel in de koude oorlog.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> W.F. Wertheim, Het contrapunt in de samenleving (Amsterdam, 1954); zie ook de intellectuele kruisbestuiving besproken in Chronique, Persée (1954).</aside>
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> O. Noordenbos, 'De Nieuwe Stem in tweeëntwintig jaren: Een historische reconstructie van debatten tussen Wertheim, Beerling en Donkersloot', De Nieuwe Stem, jrg. 22 (1967), p. 732-742.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">4. Onderwijs en Wijsgerige Sociologie in de Praktijk</h2>
+<p>Beerlings onderwijsopdracht in Batavia omvatte de brede waaier van de filosofie en de sociologie. Zijn studentenpopulatie was uiterst divers: van Nederlandse bestuursambtenaren in opleiding tot jonge Indonesische intellectuelen die de ideologische fundamenten van hun nieuwe staat trachtten te formuleren. In deze context doceerde Beerling niet louter abstracte doctrines, maar zette hij de filosofie in als een instrument voor kritische zelfreflectie.</p>
+
+<p>Kern van zijn curriculum vormde de geschiedenisfilosofie van <span class="naam">G.W.F. Hegel</span> en de kritische doorwerking daarvan in het marxisme en de Frankfurter Schule. Beerling introduceerde zijn studenten aan de 'list der rede' (die hij later in zijn bekende werk uit 1959 grondig zou uitwerken), waarmee hij hen hielp de schijnbare chaos van de dekolonisatie te begrijpen als onderdeel van een groter historisch proces.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> Tegelijkertijd bleef hij zijn studenten waarschuwen tegen de totalitaire verleidingen van rigide ideologieën, een standpunt dat hem zowel bij conservatieve koloniale bestuurders als bij radicale communistische studentenbewegingen in het vizier bracht.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> R.F. Beerling, De list der rede in de geschiedenisfilosofie van Hegel (Arnhem: Van Loghum Slaterus, 1959).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">5. De Indische Erfenis in Beerlings Latere Oeuvre</h2>
+<p>De twaalf jaar in Batavia lieten onuitwisbare sporen na in het filosofische en sociologische werk dat Beerling na zijn terugkeer naar Nederland in 1958 zou publiceren. Zijn benoeming tot hoogleraar wijsgerige sociologie en geschiedenisfilosofie aan de Universiteit Leiden was in feite de formalisering van het interdisciplinaire specialisme dat hij in de tropen had uitgevonden. Werken zoals 'Kratos. Studies over macht' (1965) en zijn diepgaande analyses van de ideologiekritiek vonden rechtstreeks hun oorsprong in de politieke dynamiek die hij in Jakarta van nabij had geobserveerd.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> R.F. Beerling, Kratos. Studies over macht (Haarlem: Volksuniversiteitsbibliotheek, 1965); zie tevens de recensie door J.H.W. Veenstra in Socialisme en Democratie.</aside>
+<p>De confrontatie met de niet-westerse werkelijkheid had Beerling verlost van elk eurocentrisch optimisme. Zijn existentialistische inslag — het besef van de fundamentele contingentie en wankelbaarheid van menselijke instituties — werd in Indonesië niet langer een theoretische exercitie, maar een geleefde realiteit. Het 'Wankelende Westen', de titel van zijn essaybundel uit 1950, was nergens tastbaarder dan aan de universiteitsfaculteiten van het dekoloniserende Batavia.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> R.F. Beerling, Het Wankelende Westen: Cultuurfilosofische essays (Haarlem: Tjeenk Willink, 1950).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">6. Conclusie</h2>
+<p>De periode 1946–1958 in Batavia representeert de intellectuele kraamkamer van R.F. Beerling. Temidden van de existentiële dreiging van een koloniale oorlog en de geboorte van een nieuwe natie, slaagde hij erin een synthese te smeden tussen de Europese filosofische traditie en de empirische sociologie. Zijn intensieve netwerken met intellectuelen als Hoetink en Wertheim scherpten zijn methodologische en ideologiekritische instrumentarium. R.F. Beerling in Batavia was niet louter een toeschouwer van de geschiedenis, maar een 'philosophus militans' die met de pen en vanaf de katheder de fundamenten legde voor de naoorlogse Nederlandse wijsgerige sociologie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">7. Voetnoten</h2>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">8. Bibliografie</h2>
+<blockquote>
+<p>Beerling, R.F. Moderne doodsproblematiek: een vergelijkende studie over Simmel, Heidegger en Jaspers. Amsterdam: Universiteit van Amsterdam, 1945.</p>
+<p>Beerling, R.F. Het Wankelende Westen: Cultuurfilosofische essays. Haarlem: H.D. Tjeenk Willink &amp; Zoon, 1950.</p>
+<p>Beerling, R.F. De list der rede in de geschiedenisfilosofie van Hegel. Arnhem: Van Loghum Slaterus, 1959.</p>
+<p>Beerling, R.F. Kratos. Studies over macht. Haarlem: Volksuniversiteitsbibliotheek, 1965.</p>
+<p>Hoetink, H.R. 'Het waardeoordeel in de sociale wetenschappen.' Sociologisch Jaarboek, vol. 5, 1953, pp. 5–27.</p>
+<p>Noordenbos, O. 'De Nieuwe Stem in tweeëntwintig jaren.' De Nieuwe Stem, vol. 22, no. 11, 1967, pp. 732–745.</p>
+<p>Wertheim, W.F. Het contrapunt in de samenleving. Amsterdam: Vrij Nederland, 1954.</p>
+<p>Zuiderweg, A.M. Batavia berijmd: Een geschiedenis van de Compagniesliteratuur en het academische klimaat te Batavia. Amsterdam: UvA-DARE, 2017.</p>
+</blockquote>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende"><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 10 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

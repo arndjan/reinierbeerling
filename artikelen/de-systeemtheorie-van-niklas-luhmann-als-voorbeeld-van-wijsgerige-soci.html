@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De systeemtheorie van Niklas Luhmann — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a class="actief" aria-current="page" href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>De systeemtheorie van Niklas Luhmann<span class="ondertitel">Als voorbeeld van wijsgerige sociologie</span></h1>
+    <details class="inhoud"><summary>Inhoud · 7 secties</summary><ol><li><a href="#s1">Selectieve literatuurlijst (primaire werken)</a></li><li><a href="#s2">Kernbegrippen in de systeemtheorie van Niklas Luhmann</a></li><li><a href="#s3">Complexiteit</a></li><li><a href="#s4">Systeem/omgeving en grens</a></li><li><a href="#s5">Autopoiesis</a></li><li><a href="#s6">Contingentie en “doppelte Kontingenz”</a></li><li><a href="#s7">Functionele differentiatie en functionele equivalentie</a></li></ol></details>
+
+<p><span class="naam">Niklas Luhmann</span> (1927–1998) geldt als de meest invloedrijke Duitstalige systeemtheoreticus van de twintigste eeuw. Zijn levenswerk was de uitwerking van een allesomvattende theorie van de moderne maatschappij, opgevat als een netwerk van zichzelf producerende (autopoietische) communicatiesystemen.Toen hij in 1968 in Bielefeld werd benoemd, omschreef hij zijn onderzoeksplan met de inmiddels beroemde formule: <em>‘Projekt: Theorie der Gesellschaft.</em> Het tweedelige hoofdwerk <em>Die Gesellschaft der Gesellschaft</em> (1997) markeert inderdaad de afronding van deze ambitie. In het volgende worden eerst kort leven en werk geschetst. Vervolgens worden de kernbegrippen van Luhmanns systeemtheorie besproken: complexiteit en complexiteitsreductie, de systeem/omgeving-grens, communicatie en Sinn, contingentie en (functionele) equivalentie, en tenslotte functionele differentiatie en codes.</p>
+
+<p>Niklas Luhmann werd in 1927 geboren in Lüneburg, studeerde rechten in Freiburg en werkte in de jaren vijftig als administratief jurist in Nedersaksen. In 1960 verbleef hij aan Harvard, waar hij <span class="naam">Talcott Parsons</span> leerde kennen, de toen toonaangevende systeemtheoreticus. Midden jaren zestig stapte Luhmann over naar de academie; in 1968 werd hij hoogleraar sociologie aan de nieuw opgerichte Universiteit Bielefeld, waar hij tot zijn emeritaat in 1993 bleef.</p>
+
+<p>Luhmann was buitengewoon productief: meer dan zestig boeken en honderden artikelen over uiteenlopende sociale deelgebieden – recht, politiek, economie, wetenschap, religie, kunst, massamedia, opvoeding en liefde. Het theoretische hart van dit oeuvre ligt in twee werken:</p>
+
+<ol type="a">
+<li><p><em>Soziale Systeme. Grundriß einer allgemeinen Theorie</em> (1984) – de systematische uitwerking van een algemene theorie van sociale systemen.</p></li>
+<li><p><strong>Die Gesellschaft der Gesellschaft</strong> (1997) – een duizend-plus pagina’s tellende maatschappijtheorie, waarin de moderne wereldmaatschappij wordt beschreven als een functioneel gedifferentieerd communicatiesysteem.</p></li>
+</ol>
+
+<p>Daarnaast publiceerde hij thematische monografieën, bijvoorbeeld <em>Das Recht der Gesellschaft</em> (recht), <em>Die Politik der Gesellschaft</em> (politiek), <em>Die Religion der Gesellschaft</em>, <em>Das Erziehungssystem der Gesellschaft</em> en <em>Die Kunst der Gesellschaft</em>, waarin hij telkens één functioneel subsysteem volgens dezelfde theoretische grammatica analyseert.</p>
+
+<p>Hoewel Luhmann voortbouwt op Parsons’ systeemtheorie, neemt hij radicaal afstand van een actie-gecentreerd en normatief geïntegreerd samenlevingsbeeld. Onder invloed van cybernetica, biologie (Maturana &amp; Varela) en Spencer-Browns <em>Laws of Form</em> reconstrueert hij sociale systemen als autopoietische, operationeel gesloten systemen van communicatie, niet van handelingen of personen. Sociale systemen zijn dus niet samenstellingen van handelende individuen, maar netwerken van communicatieve operaties (informatie – uiting – begrip). Individuen (psychische systemen) blijven voor Luhmann principieel <em>buiten</em>sociale systemen: zij zijn omgeving van het sociale, ook al zijn ze als ‘Alter’ en ‘Ego’ onmisbaar voor de voortgang van communicatie.</p>
+
+<p>De moderne maatschappij vat Luhmann op als een wereldmaatschappij die volledig uit communicatie bestaat. Deze maatschappij is intern gedifferentieerd in autonome functiesystemen (economie, recht, politiek, wetenschap, religie, enzovoort), die ieder volgens een eigen binair code opereren – bijvoorbeeld <em>Zahlung/Nichtzahlung</em> in de economie, <em>Recht/Unrecht</em> in het recht, <em>Regierung/Opposition</em> of <em>Macht/Keine Macht</em> in de politiek. De kernvraag van Luhmanns theorie luidt: hoe is het mogelijk dat in een uiterst complexe moderne wereld nog betekenisvolle sociale orde ontstaat? Zijn antwoord is: door de reductie en verwerking van complexiteit via communicatieve systemen die zichzelf in stand houden door hun eigen operaties – autopoiesis. Voor Luhmann is ‘complexiteit’ een formeel begrip. In <em>Soziale Systeme</em> definieert hij:</p>
+
+<p><em>‘Als komplex wollen wir eine zusammenhängende Menge von Elementen bezeichnen, wenn … nicht mehr jedes Element jederzeit mit jedem anderen verknüpft sein kann’.</em> Complexiteit betekent dus: er zijn meer mogelijke verbindingen dan feitelijk gerealiseerd kunnen worden. Daardoor ontstaat selectiedwang: niet alles kan met alles verbonden worden; er moeten keuzes gemaakt worden. Complexiteitsreductie is volgens Luhmann niet simpelweg vereenvoudiging, maar selectieve structurering: een complex relatiesysteem wordt gereconstrueerd door een tweede systeem met minder relaties. Hij formuleert dit programmatisch: <em>‘Nur Komplexität kann Komplexität reduzieren’</em> – alleen systemen met eigen complexiteit kunnen complexiteit reduceren. Sociale systemen ontstaan precies daar waar uit de ‘chaotische’ wereldselecties worden gemaakt, die duurzame verwachtingsstruc-turen vormen. Complexiteit is daarbij dubbel: ze is voorwaarde voor informatie en vrijheid (er zijn alternatieven), maar ook bron van onzekerheid en overbelasting. De sociologische vraag wordt dan: hoe organiseren systemen selecties zó dat ze hun autopoiesis kunnen voortzetten?</p>
+
+<p>Het fundamentele onderscheid in Luhmanns theorie is niet ‘deel en geheel’, maar ‘systeem en omgeving’. Een systeem ontstaat wanneer een grens wordt getrokken die sommige elementen en relaties <em>binnen</em> houdt en al het overige als <em>omgeving</em> markeert. Het is daarom misleidend, schrijft hij, om te denken dat het systeem een ding is; beslissend is de differentiële relatie:</p>
+
+<p><em>‘System ist … die Differenz von System und Umwelt’.</em> De grens is geen materiële muur, maar een <em>operationele</em> distinctie: binnen de grens herhalen systemen hun eigen type operatie (communicatie, gedachten, biologische processen), buiten de grens ligt een ongedifferentieerde overvloed van mogelijkheden. Deze grens maakt twee dingen mogelijk:</p>
+
+<ol type="a">
+<li><p>Eigen-complexiteit – systemen kunnen intern structuren opbouwen die hun operaties sturen.</p></li>
+<li><p>Structurele koppeling – hoewel operationeel gesloten, raken systemen via stabiele koppelingen met elkaar verweven (bijvoorbeeld recht en politiek, of massamedia en economie).</p></li>
+</ol>
+
+<p>De notie <em>Grenze</em> is dus cruciaal: zonder grens geen systeem, zonder systeem geen georganiseerde complexiteitsreductie. Een tweede centrale verschuiving bij Luhmann betreft de definitie van het element van sociale systemen. Waar de klassieke sociologie uitgaat van handeling, stelt Luhmann: de elementaire operatie van sociale systemen is communicatie.</p>
+
+<p>Communicatie is voor hem een drievoudige selectie:</p>
+
+<p>(a) selectie van informatie,</p>
+
+<p>(b) selectie van een uiting (Mitteilung), en</p>
+
+<p>(c) selectie van begrip (Verstehen).</p>
+
+<p>Alleen wanneer deze drie momenten op elkaar aansluiten, is er werkelijk communicatie. Dat dit lukt, is allerminst vanzelfsprekend. Luhmann formuleert dan ook:<em>‘Kommunikation ist unwahrscheinlich’.</em> Toch vindt communicatie voortdurend plaats. De sleutel ligt in het medium Sinn (betekenis). Sinn is de wijze waarop systemen mogelijkheden en actualiteiten verbinden: het verwijst altijd naar wat <em>anders mogelijk</em> zou zijn. Hierdoor wordt complexiteit niet vernietigd maar geregenereerd: elke actuele selectie opent nieuwe horizon van mogelijkheden. Luhmann onderscheidt psychische systemen (bewustzijn, gedachten) en sociale systemen (communicatie), die beide in het medium Sinn opereren maar verschillende basisoperaties kennen: gedachten vs. communicaties. De verhouding tussen beide is er een van structurele koppeling (bijvoorbeeld via rollen, verwachtingen, taal), niet van directe identiteit. Aan de oorsprong van sociale systemen situeert Luhmann het probleem van de dubbele contingentie: Ego en Alter zijn beiden vrij om van alles te doen, maar ieder rekent erop dat de ander zich <em>verwachtbaar</em> gedraagt. Dat wil zeggen: beide weten dat de ander ook anders zou kunnen handelen, en precies die ‘ook-anders-mogelijkheid’maakt coördinatie problematisch én interessant. Contingentie wordt door Luhmann pregnant getypeerd als de ervaring dat het ook anders had kunnen zijn. Een vaak aangehaalde formulering luidt: ‘<em>Hohe Kontingenz von Ereignissen bedeutet, daß alles, was ist, auch anders sein könnte’.</em> De moderne maatschappij wordt gekenmerkt door een hoge mate van zulke contingentie. Systemen moeten dus selectieve structuren ontwikkelen die deze contingentie behandelbaar maken – zonder haar te elimineren. Hier sluit het begrip funktionale Äquivalenz aan, dat Luhmann al vroeg ontwikkelt. In zijn <em>Zettelkasten</em> noteert hij: ‘<em>Die funktionale Äquivalenz ist eine Art der Gleichheit … der Funktion’.</em></p>
+
+<p>Functionele equivalentie betekent: verschillende structuren kunnen dezelfde functie vervullen. Voor de sociologische analyse betekent dit dat we niet vragen <em>wat</em> een structuur echt is, maar welke functie ze vervult en welke alternatieve structuren dezelfde functie <em>ook</em> hadden kunnen vervullen. Dit perspectief maakt het mogelijk om, bijvoorbeeld, verschillende vormen van rechtspraak, religieuze instituties of onderwijsstelsels te vergelijken als functioneel equivalente oplossingen voor vergelijkbare problemen van complexiteit en contingentie.</p>
+
+<p>In <em>Die Gesellschaft der Gesellschaft</em> werkt Luhmann de these uit dat de moderne wereldmaatschappij gekenmerkt wordt door functionele differentiatie. Waar vroegere samenlevingsvormen vooral segmentair (familie-, stamverbanden) of stratificatorisch (standen, klassen) gedifferentieerd waren, is de moderne maatschappij opgesplitst in functiesystemen die elk een specifieke maatschappelijke functie vervullen (recht, economie, wetenschap, religie, kunst, politiek, opvoeding etc.). Elk functiesysteem opereert volgens een binaire code (bijvoorbeeld <em>Recht/Unrecht</em> in het recht, <em>Wahr/Falsch</em> in de wetenschap), die als selectiemechanisme fungeert. De code is simplificerend – ze reduceert complexiteit door een oneindige variatie van gevallen te beoordelen in termen van één onderscheid – maar laat tegelijk ruimte voor programmatische variatie (wetten, doctrines, methoden).Functionele differentiatie betekent dus niet harmonie of hiërarchie, maar een polycentrisch landschap van systemen die elkaar wederzijds als omgeving waarnemen en via structurele koppelingen op elkaar inwerken. Dat er überhaupt samenhang ontstaat, is voor Luhmann geen gevolg van een moreel of rationeel consensusprincipe, maar van de interdependentie van complexiteitsreducties in verschillende systemen.</p>
+
+<p>Luhmanns theorie is berucht om haar abstractie en terminologische dichtheid; niet toevallig spreekt hij zelf over het creëren van ‘Distanz zu den Selbstverständlichkeiten des Alltags’. Critici – onder wie <span class="naam">Jürgen Habermas</span> – hebben hem verweten dat hij menselijke actoren, macht en conflict wegtheoretiseert en dat zijn functionalisme normatieve vragen (rechtvaardigheid, emancipatie) onvoldoende adresseert. Tegelijk heeft zijn benadering grote invloed gekregen, vooral in: Rechtssociologie en rechtstheorie – zijn analyse van het recht als autopoietisch communicatiesysteem dat via de code <em>Recht/Unrecht</em> opereert (<em>Das Recht der Gesellschaft</em>), Politieke sociologie – <em>Die Politik der Gesellschaft</em> herinterpreteert politiek als eigen type communicatiesysteem, niet als bovenbouw of instrument van een ander systeem,</p>
+
+<p>Organisatie- en onderwijssociologie – organisaties als Entscheidungssysteme en onderwijs als gespecialiseerd subsysteem, Sociologie van het recht en van de global governance, waar Luhmanns idee van functioneel gedifferentieerde wereldmaatschappij en autopoietische rechtssystemen intensief is toegepast.</p>
+
+<p>Luhmanns werk kan worden gelezen als een radicale poging om de moderne samenleving zonder nostalgie en zonder normatief fundamentalisme te beschrijven. Uitgangspunt is niet het autonome subject, niet de rationele actor, maar de autopoiesis van communicatieve systemen die hun eigen grenzen trekken, eigen complexiteit opbouwen en hun omgeving selectief waarnemen. De kernbegrippen die hier zijn besproken – complexiteit, systeem/omgeving-grens, Sinn, contingentie en (functionele) equivalentie – vormen samen een conceptueel apparaat waarmee sociale fenomenen in zeer uiteenlopende domeinen in één theoretische taal beschreven kunnen worden. Of men dit apparaat overtuigend vindt, blijft een kwestie van sociologisch en filosofisch oordeel.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Selectieve literatuurlijst (primaire werken)</h2>
+<p>Niklas Luhmann, <strong>Soziale Systeme. Grundriß einer allgemeinen Theorie</strong> (Frankfurt a.M.: Suhrkamp, 1984).<a href="https://books.google.com/books/about/Soziale_Systeme.html?id=13cSAQAAMAAJ&amp;utm_source=chatgpt.com"><u>Google Boeken+1</u></a></p>
+
+<p>Niklas Luhmann, <strong>Die Gesellschaft der Gesellschaft</strong> (Frankfurt a.M.: Suhrkamp, 1997).<a href="https://books.google.com/books/about/Die_Gesellschaft_der_Gesellschaft.html?hl=de&amp;id=gwG2AAAAIAAJ&amp;utm_source=chatgpt.com"><u>Google Boeken+1</u></a></p>
+
+<p>Niklas Luhmann, <strong>Soziologische Aufklärung 2. Aufsätze zur Theorie der Gesellschaft</strong> (Opladen: Westdeutscher Verlag, 1975).<a href="https://www.luhmann.ir/wp-content/uploads/2021/07/Soziologische-Aufklarung-Band-2-1991.pdf?utm_source=chatgpt.com"><u>luhmann.ir+1</u></a></p>
+
+<p>Niklas Luhmann, <strong>Aufsätze und Reden</strong>, hg. v. Oliver Jahraus (Stuttgart: Reclam, 2001).<a href="https://www.reclam.de/produktdetail/aufsaetze-und-reden-9783150181492?utm_source=chatgpt.com"><u>reclam.de+1</u></a></p>
+
+<p>Niklas Luhmann, <strong>Das Recht der Gesellschaft</strong> (Frankfurt a.M.: Suhrkamp, 1993).<a href="https://luhmann.ir/wp-content/uploads/2021/07/Das-Recht-der-Gesellschaft.pdf?utm_source=chatgpt.com"><u>luhmann.ir</u></a></p>
+
+<p>Niklas Luhmann, <strong>Die Politik der Gesellschaft</strong>, hg. v. André Kieserling (Frankfurt a.M.: Suhrkamp, 2000).<a href="https://www.unifr.ch/orthodoxia/de/assets/public/Lehre/HS2019%20-%20Ekklesiologie/Luhmann%2C%202000%2C%20Politik%20der%20Gesellschaft.pdf?utm_source=chatgpt.com"><u>unifr.ch+1</u></a></p>
+
+<p>Als u wilt, kan ik in een volgende stap een apart schema maken waarin de kernbegrippen (complexiteit, systeem/omgeving, autopoiesis, contingentie, functionele equivalentie) in tabelvorm naast elkaar worden gezet, met korte definities en tekstverwijzingen.</p>
+
+<p><strong>Je zei:</strong></p>
+
+<p>Ja, dat wil ik graag!</p>
+
+<p><strong>ChatGPT zei:</strong></p>
+
+<p>Nagedacht gedurende 20s</p>
+
+<p>Hier is het gevraagde schema. Je kunt het zo in een artikel of hand-out opnemen en eventueel uitbreiden met meer detail of voorbeelden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">Kernbegrippen in de systeemtheorie van Niklas Luhmann</h2>
+<div class="tabel"><table style="width:100%;">
+<colgroup>
+<col style="width: 3%">
+<col style="width: 31%">
+<col style="width: 34%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Begrip</strong></th>
+<th style="text-align: left;"><strong>Korte definitie</strong></th>
+<th style="text-align: left;"><strong>Functie in Luhmanns theorie</strong></th>
+<th style="text-align: left;"><strong>Hoofdbronnen (Luhmann)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Complexiteit</strong></td>
+<td style="text-align: left;">Situatie waarin er <strong>meer mogelijke verbindingen</strong> tussen elementen zijn dan feitelijk gerealiseerd kunnen worden; niet alles kan met alles verbonden worden, waardoor <strong>selectiedwang</strong>ontstaat.</td>
+<td style="text-align: left;">Vertrekpunt van de theorie: sociale systemen ontstaan en functioneren als <strong>mechanismen van complexiteitsreductie</strong>. Complexiteit is tegelijk voorwaarde voor vrijheid (alternatieven) én bron van onzekerheid (onbeslisbaarheid).</td>
+<td style="text-align: left;"><em>Soziale Systeme</em> (1984), inleidende hoofdstukken over Komplexität; diverse essays in <em>Soziologische Aufklärung</em>(reeks) over moderne Gesellschaft en Komplexitätssteigerung.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Systeem / omgeving &amp; grens</strong></td>
+<td style="text-align: left;">Een <strong>systeem</strong> is wat ontstaat door het trekken van een onderscheid tussen <em>systeem</em> en <em>omgeving</em>; de <strong>grens</strong> markeert het domein waarin het systeem zijn eigen operaties herhaalt. Alles buiten die grens geldt als omgeving. Systeem = <strong>de differentie systeem/omgeving</strong>.</td>
+<td style="text-align: left;">Basis-ontologie: geen ‘dingen’ maar <strong>onderscheidingen</strong>. Door de grens kan het systeem eigen complexiteit opbouwen en tegelijk selectief op de omgeving reageren (structurele koppeling). Alle verdere begrippen (functiesystemen, organisaties, interacties) zijn varianten van sociale systemen binnen een omgeving.</td>
+<td style="text-align: left;"><em>Soziale Systeme</em> (1984), vooral hfst. 1–2; <em>Die Gesellschaft der Gesellschaft</em> (1997), theoretisch deel over Gesellschaft als System/Umwelt-Differenz.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Autopoiesis</strong></td>
+<td style="text-align: left;">Letterlijk: <em>zelf-productie</em>. Sociale systemen bestaan uit <strong>communicaties</strong> die <strong>andere communicaties</strong> voortbrengen; het systeem reproduceert zijn eigen elementen door zijn eigen operaties. Daarbij is het <strong>operationeel gesloten</strong> (alle operaties worden door eerdere operaties van hetzelfde type mogelijk gemaakt).</td>
+<td style="text-align: left;">Veralgemening van een biologisch concept (Maturana &amp; Varela) naar sociale systemen. Autopoiesis verklaart hoe systemen <strong>identiteit en continuïteit</strong> behouden zonder centraal stuurorgaan of subject. Dit is de kern van Luhmanns breuk met klassieke handelingstheorie: niet actoren maar <strong>communicatieve zelfreproductie</strong>staat centraal.</td>
+<td style="text-align: left;"><em>Soziale Systeme</em> (1984), hfst. over Autopoiesis; <em>Die Gesellschaft der Gesellschaft</em>(1997), passages over Gesellschaft als autopoietisches Kommunikationssystem; thematische werken zoals <em>Das Recht der Gesellschaft</em> (1993) voor toepassing op deel­systemen.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Contingentie &amp; ‘doppelte Kontingenz’</strong></td>
+<td style="text-align: left;"><strong>Contingent</strong>: wat aanwezig is, maar ook anders had kunnen zijn. In sociale relaties betekent dit dat Ego en Alter weten dat beiden anders zouden kunnen handelen. <strong>Dubbele contingentie</strong>: coördinatieprobleem dat ontstaat wanneer beide partijen elkaars vrijheids- en onvoorspelbaarheidsruimte onderkennen.</td>
+<td style="text-align: left;">Startprobleem van sociale orde: hoe ontstaat stabiliteit uit radicale wederzijdse onbepaaldheid? Antwoord: door de vorming van <strong>verwachtingsstructuren, rollen, normen en symbolisch generaliseerde communicatiemedia</strong>(zoals geld, recht, macht), die het handelen/communiceren voorspelbaarder maken zonder contingentie op te heffen.</td>
+<td style="text-align: left;"><em>Soziale Systeme</em> (1984), secties over doppelte Kontingenz; vroege essays in <em>Soziologische Aufklärung</em>; verdere uitwerking in <em>Die Gesellschaft der Gesellschaft</em> (1997), vooral in de delen over sociale Evolution.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Functionele (Äquivalenz)</strong></td>
+<td style="text-align: left;"><strong>Functionele differentiatie</strong>: de moderne maatschappij is verdeeld in <strong>functiesystemen</strong> (economie, recht, politiek, wetenschap, religie, kunst, opvoeding, enz.) die elk een eigen functie vervullen en volgens een eigen <strong>binair code</strong> opereren (bijv. recht/unrecht, betaling/niet-betaling, waarheid/onwaarheid). <strong>Functionele equivalentie</strong>: verschillende structuren kunnen <strong>dezelfde functie</strong> vervullen.</td>
+<td style="text-align: left;">Maakt een <strong>niet-essentialistische</strong>benadering van sociale structuren mogelijk: het gaat niet om wat iets “in wezen” is, maar welke <strong>maatschappelijke functie</strong> het vervult en welke andere vormen diezelfde functie <em>ook</em> hadden kunnen uitoefenen. Hierdoor ontstaat een heuristiek voor vergelijkende analyse (verschillende rechtsstelsels, religies, onderwijs­systemen als alternatieve oplossingen voor vergelijkbare problemen van complexiteit).</td>
+<td style="text-align: left;">Functionele differentiatie: vooral <em>Die Gesellschaft der Gesellschaft</em> (1997), delen over Gesellschaftsstruktur; het begrip funktionale Äquivalenz: diverse essays in <em>Soziologische Aufklärung</em> en vroege systeemtheoretische teksten; concretisering in monografieën als <em>Das Recht der Gesellschaft</em>(1993), <em>Die Politik der Gesellschaft</em> (2000), <em>Die Religion der Gesellschaft</em>(2000).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Als je wilt, kan ik dit schema in een tweede stap omzetten in:</p>
+
+<p>een <strong>meer gedetailleerde tabel</strong> (met aparte definities, citaten en voorbeelden), of</p>
+
+<p>een <strong>korte paragraaf per begrip</strong> die je vrijwel direct als sectie in een artikel over Luhmann kunt invoegen.</p>
+
+<p><strong>Je zei:</strong></p>
+
+<p>Ja, graag deze tweede stap zetten!</p>
+
+<p><strong>ChatGPT zei:</strong></p>
+
+<p>Nagedacht gedurende 32s</p>
+
+<p>Hier zijn compacte paragrafen per begrip, zo geschreven dat je ze vrijwel direct als subparagrafen in een artikel over Luhmann kunt invoegen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">Complexiteit</h2>
+<p>Voor Luhmann vormt “complexiteit” het formele uitgangspunt van iedere systeemtheorie. Complexiteit betekent dat er <strong>meer mogelijke verbindingen tussen elementen</strong> bestaan dan feitelijk gerealiseerd kunnen worden; niet alles kan met alles in relatie treden, zodat er altijd <strong>selecties</strong> moeten worden gemaakt. In <em>Soziale Systeme</em> definieert hij sociale systemen daarom als mechanismen die ontstaan waar een omgeving met een overmaat aan mogelijkheden selectief wordt verwerkt. Complexiteitsreductie is daarbij geen simpele vereenvoudiging, maar een <strong>gestructureerde reductie</strong>: systemen construeren verwachtingspatronen, rollen, normen en communicatieve routines die het aantal feitelijk relevante mogelijkheden drastisch beperken én toch een horizon van alternatieven openhouden. Moderne, functioneel gedifferentieerde samenlevingen kenmerken zich volgens Luhmann juist door een ongekende toename van complexiteit; sociale systemen zijn dan niet zozeer remedies tégen complexiteit, maar vormen waarin complexiteit überhaupt <strong>hanteerbaar</strong> wordt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">Systeem/omgeving en grens</h2>
+<p>Het fundamentele onderscheid in Luhmanns theorie is dat tussen <strong>systeem</strong> en <strong>omgeving</strong>. Een systeem is niet primair een verzameling dingen, personen of instellingen, maar de <strong>differentiatie</strong> van een eigen domein tegenover een omgeving: systeem = de <em>differenz von System und Umwelt</em>. Die differentiatie wordt mogelijk gemaakt door een <strong>grens</strong> die bepaalt welke operaties tot het systeem behoren en welke niet. Binnen de grens herhaalt het systeem zijn eigen type operatie (bij sociale systemen: communicatie), buiten de grens ligt een ongedifferentiseerde veelheid van prikkels en mogelijkheden. De grens is daarmee geen materiële muur, maar een operationele onderscheidslijn die zowel <strong>operationele sluiting</strong> (alle operaties sluiten aan op eerdere operaties van hetzelfde type) als <strong>structurele koppeling</strong> met andere systemen mogelijk maakt. Door die grens kan een systeem eigen complexiteit opbouwen en zich toch selectief laten irriteren door een omgeving die het zelf niet controleert.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">Autopoiesis</h2>
+<p>Luhmann ontleent het begrip <strong>autopoiesis</strong> aan de biologische systeemtheorie van Maturana en Varela, maar radicaliseert het voor sociale systemen. Autopoietische systemen zijn systemen die hun eigen elementen <strong>zelf produceren en reproduceren</strong> door hun eigen operaties. Voor sociale systemen betekent dit: communicatie produceert opnieuw communicatie; er is geen extern subject dat het systeem “stuurt”, maar een circulatie van communicaties die op eerdere communicaties aansluiten en daarmee het systeem voortzetten. Autopoiesis impliceert <strong>operationele sluiting</strong> – alle communicaties van het systeem worden mogelijk gemaakt door eerdere communicaties van hetzelfde systeem – maar sluit cognitieve en structurele openheid naar de omgeving niet uit. Integendeel: juist omdat het systeem zijn eigen operaties organiseert, kan het externe prikkels selectief als informatie verwerken. Autopoiesis vormt zo het theoretische hart van Luhmanns breuk met handelingstheoretische en subjectfilosofische benaderingen: de eenheid van het sociale ligt niet in de actor, maar in de <strong>zelfreproductie van communicatieve processen</strong>.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Contingentie en “doppelte Kontingenz”</h2>
+<p>Het begrip <strong>contingentie</strong> duidt bij Luhmann op het feit dat wat is, ook anders had kunnen zijn: sociale gebeurtenissen zijn niet noodzakelijk, maar geselecteerde mogelijkheden. In intermenselijke relaties wordt deze ervaring op scherp gesteld in de situatie van <strong>dubbele contingentie</strong>: Ego en Alter weten beiden dat de ander anders zou kunnen handelen, en weten ook dat de ander dat van hén weet. Deze wederzijdse onbepaaldheid maakt sociale coördinatie principieel problematisch én vormt tegelijk de bron van alle sociale dynamiek. Dat communicatie desondanks meestal “werkt”, verklaart Luhmann door te wijzen op de vorming van <strong>verwachtingsstructuren</strong> (rollen, normen, institutionele regels) en <strong>symbolisch generaliseerde communicatiemedia</strong> (zoals geld, recht, macht, waarheid), die gedrag voorspelbaarder maken zonder de onderliggende contingentie weg te nemen. Sociale systemen zijn in die zin georganiseerde manieren om contingentie <strong>te verwerken</strong>: zij stabiliseren bepaalde selecties en maken daarmee voortzetbare communicatie mogelijk, terwijl alternatieven denkbaar en in principe herroepbaar blijven.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">Functionele differentiatie en functionele equivalentie</h2>
+<p>In zijn maatschappijtheorie beschrijft Luhmann de moderne samenleving als <strong>functioneel gedifferentieerd</strong>: zij bestaat uit relatief autonome functiesystemen (economie, recht, politiek, wetenschap, religie, kunst, opvoeding enz.) die elk een specifieke maatschappelijke functie vervullen en volgens een eigen <strong>binair code</strong> opereren (bijvoorbeeld betaling/niet-betaling, recht/onrecht, waarheid/onwaarheid). Er is geen centraal top-systeem dat de andere systemen hiërarchisch aanstuurt; de moderne maatschappij is veeleer <strong>polycentrisch</strong>, opgebouwd uit parallelle, deels onderling gekoppelde complexiteitsreducties. Binnen deze context speelt het idee van <strong>functionele equivalentie</strong> een methodologische sleutelrol: verschillende institutionele of structurele vormen kunnen dezelfde functie vervullen. Voor de sociologische analyse betekent dit dat men niet vraagt wat een bepaalde orde “wezenlijk” is, maar welke <strong>functie</strong> zij vervult en welke alternatieve vormen diezelfde functie ook hadden kunnen uitoefenen. Dit functionele perspectief maakt het mogelijk uiteenlopende religieuze instituties, rechtsstelsels, politieke regimes of onderwijsorganisaties te beschrijven als verschillende, functioneel equivalente oplossingen voor vergelijkbare problemen van maatschappelijke complexiteit en contingentie.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a> · <a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

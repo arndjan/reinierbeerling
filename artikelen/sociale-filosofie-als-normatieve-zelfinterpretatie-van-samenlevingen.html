@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sociale filosofie als normatieve zelfinterpretatie van samenlevingen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a class="actief" aria-current="page" href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</h1>
+    
+
+<p>Sociale filosofie bevindt zich op het grensvlak van (a) beschrijvende sociale wetenschap en (b) normatieve oordeelsvorming over de inrichting van het samenleven. Dit artikel reconstrueert sociale filosofie als een <em>reflexieve praktijk</em> waarin een samenleving haar eigen instituties, waarden en conflicten interpreteert, bekritiseert en legitimeert. Tegen die achtergrond bespreek ik vier klassieke overzichtswerken die—elk op eigen wijze—de verhouding tussen <em>individu, gemeenschap en maatschappij</em> centraal stellen: Charles A. <span class="naam">Ellwood</span>, <em>The Story of Social Philosophy</em> (1938), Emory S. <span class="naam">Bogardus</span>, <em>The Development of Social Thought</em> (1947), Kurt Schilling, <em>Geschichte der sozialen Ideen. Individuum, Gemeinschaft, Gesellschaft</em> (1957) en <span class="naam">John Plamenatz</span>, <em>Man and Society</em> (1963). De vergelijking laat zien hoe sociale filosofie (1) historisch-interpretatief kan zijn (Ellwood, Schilling), (2) sociaalwetenschappelijk-pragmatisch (Bogardus) en (3) analytisch-critisch (Plamenatz). Hun gezamenlijke inzet: begripsverheldering én oriëntatie op de voorwaarden van een redelijke, houdbare en rechtvaardig te verantwoorden sociale orde.</p>
+
+<p>Sociale filosofie is niet simpelweg filosofie over de samenleving. Ze betreft een specifieke vraagstelling: hoe zijn sociale verbanden mogelijk, hoe worden zij gerechtvaardigd, en aan welke maatstaven mogen zij worden gemeten? Daarmee verschilt sociale filosofie zowel van zuivere sociologische beschrijving (die primair verklaart <em>wat</em> er gebeurt) als van politieke ideologie (die vaak vóór alles wil mobiliseren). Sociale filosofie onderzoekt de <em>grondbegrippen</em> van het samenleven—macht, gezag, solidariteit, ongelijkheid, vrijheid, arbeid, eigendom, recht, cultuur—én de morele en rationele criteria waarmee samenlevingen zichzelf beoordelen. Drie spanningsvelden structureren het domein:</p>
+
+<ol type="a">
+<li><p>Descriptief vs normatief: beschrijven van sociale processen versus beoordelen/oriënteren.</p></li>
+<li><p>Individu vs gemeenschap: autonomie, rechten en waardigheid tegenover binding, traditie, instituties en gedeelde praktijken.</p></li>
+<li><p>Historisch vs analytisch: genealogie van sociale ideeën tegenover conceptuele helderheid en argumentatieve toetsing.</p></li>
+</ol>
+
+<p>De vier besproken auteurs zijn klassiek omdat zij precies langs deze assen hun materiaal ordenen, en omdat zij—ieder op eigen wijze—sociale filosofie opvatten als <em>zelfdiagnose van moderniteit</em>: hoe kan een samenleving tegelijk pluralistisch, dynamisch, vrijheidsgericht én coherent blijven?</p>
+
+<p>Een bruikbaar uitgangspunt is om sociale filosofie te begrijpen als tweede-orde reflectie:</p>
+
+<p>Eerste orde: sociale praktijken (arbeid, gezin, markt, staat, religie, wetenschap).</p>
+
+<p>Tweede orde: interpretaties en rechtvaardigingen (ideeën, theorieën, ideologieën, normen).</p>
+
+<p>Sociale filosofie analyseert niet alleen instituties, maar ook de <em>taal</em> waarin instituties zich legitimeren: ‘natuur”, ‘rede, ‘volk’, ‘vooruitgang”, ‘orde’, ‘rechten’, ‘algemeen belang’. Daarmee wordt sociale filosofie onvermijdelijk ook een kritiek op begripsmisbruik: veel sociale conflicten zijn mede conflicten over de betekenis van kernwoorden. Historisch gezien is sociale filosofie bovendien vaak een reactie op structurele transformaties: verstedelijking, staatsvorming, kapitalisme, oorlog, massademocratie, bureaucratisering, globalisering. Daarom zijn overzichtswerken (zoals bij Ellwood en Schilling) niet louter antiquarisch: zij tonen hoe sociale ideeën telkens opnieuw worden ingezet om crises te duiden en te sturen.</p>
+
+<p>Ellwood presenteert sociale filosofie primair als <em>geschiedenis</em>—als een verhaal van grote denkers en hun doctrines, ingebed in de omstandigheden van hun tijd. Zijn opzet is programmatisch-selectief: hij wil geen encyclopedie, maar een overzicht van representatieve posities. Dat blijkt al uit zijn methodeformule, die zich laat opdelen in drie korte kernzinnen:</p>
+
+<p>‘We shall select outstanding individuals in the history of social thought.’<br>
+‘(We shall) outline their doctrines …’<br>
+‘(and) describe the conditions under which their thinking took place.’</p>
+
+<p>Ellwoods sociale filosofie is dus tegelijk: (a) ideeënleer, (b) contextanalyse, (c) normatieve oriëntatie (wat is ‘outstanding’, en waarom?). Daarin is hij typisch voor een Angelsaksische traditie die sociale filosofie ziet als <em>wijsgerige synthese</em> van sociale wetenschap en morele evaluatie. Een tweede belangrijk accent is zijn nadruk op <em>cultuur</em> als interpretatiekader van het sociale. Ellwood formuleert (in een passage die in latere literatuur vaak wordt aangehaald) een cultuurbegrip dat zowel verklarend als waarderend werkt:‘This is the cultural view of human society …’ De pointe is dat maatschappij niet samenvalt met contract, macht of economie, maar dat sociale orde mede gedragen wordt door symbolen, moraal, opvoeding, religie, wetenschap en gedeelde verwachtingen—kortom: door <em>betekenisstructuren</em>. Daarmee staat Ellwood dichter bij de cultuursociologische lijnen (waaronder later ook interpretatieve sociologie) dan bij zuiver economisch reductionisme.</p>
+
+<p>Ellwood bespreekt moderniteit ook kritisch, onder meer via de receptie van <span class="naam">Darwin</span> en de radicalisering van evolutionistische schema’s. In een formulering over <span class="naam">Nietzsche</span> merkt hij op:</p>
+
+<p>‘This carried the Darwinian theory of human evolution … to its logical conclusion.’ Inhoudelijk ligt hier een kernvraag van sociale filosofie: wanneer wordt een verklarend model (evolutie/strijd) een normatief voorschrift (recht van de sterkste)? Ellwoods antwoord is niet alleen theoretisch, maar ook cultureel-moraal: sociale ideeën moeten worden getoetst op hun civiliserende en integrerende kracht, niet enkel op “hardheid” of retorische consequentie.</p>
+
+<p>Ellwood staat voor een sociale filosofie die historisch-interpretatief is, met cultuur als bemiddelend sleutelbegrip tussen individu en instituties. Zijn zwakte is tegelijk zijn kracht: selectie en storytelling bieden oriëntatie, maar blijven kwetsbaar voor canonvorming en normatieve vooringenomenheid.</p>
+
+<p>Bogardus gebruikt liever de term <em>social thought</em> dan social philosophy. Daarmee verschuift het zwaartepunt: minder metafysische grondslagen, meer historisch-pragmatische kennis die relevant is voor actuele problemen. Hij definieert zijn methode expliciet dubbel: ideeën weerspiegelen hun tijd én werken terug op de tijd. Die dubbele functie verwoordt hij kernachtig:’Social thought … (is) an expression of the times … and a stimulus to its day and age.’ Hier verschijnt sociale filosofie als een <em>circulair proces</em>: samenleving → ideeën → hervorming/legitimatie → veranderde samenleving. Bogardus koppelt sociale reflectie aan massademocratie: de “gewone” burger moet leren denken over sociale problemen; anders verwordt democratie tot bestuur zonder begrip. Hij schrijft: ‘Man faces a world of complex social problems;’ ‘Democratic adjustment … calls for democratic thinking …’</p>
+
+<p>De normatieve strekking is helder: sociale filosofie is mede publieke redelijkheid—het trainen van begripsvorming en oordeelskracht in een maatschappij waarin instituties niet langer vanzelf spreken.</p>
+
+<p>Bogardus behandelt ook de (toen zeer actuele) vraag naar ‘social planning’. Opvallend is zijn poging om planning te redden van ideologische karikaturen. In een korte definitie schrijft hij:</p>
+
+<p>‘In its essence social planning is … carefully thought-out procedures …’</p>
+
+<p>Sociale filosofie verschijnt hier als <em>bemiddelaar</em> tussen expertise en democratische legitimiteit: planning vraagt deskundigheid, maar moet ook publiek verantwoord worden.</p>
+
+<p>Tenslotte verdedigt Bogardus het historische overzicht als noodzakelijke achtergrond voor leiderschap in probleemoplossing: ‘Anyone … solving current social problems needs … the history of social thought.’ Bogardus levert een sociale filosofie in sociologische modus’: een grote genealogie van sociale denkvormen, gericht op vorming van democratisch oordeel en praktisch handelen. Zijn kracht ligt in toegankelijkheid en probleemgerichtheid; zijn risico is dat normatieve criteria soms impliciet blijven (wat is beter en waarom?).</p>
+
+<p>Schillings boek verschijnt in het naoorlogse Duitsland en draagt een karakteristieke titel: <em>Individuum, Gemeinschaft, Gesellschaft</em>—drie begrippen die sinds de negentiende eeuw (denk aan de Gemeinschaft/Gesellschaft-problematiek) het sociale denken structureren. Het werk is opgezet als <em>Geschichte der sozialen Ideen</em>: niet alleen politieke theorie, maar brede sociale semantiek (hoe samenlevingen zichzelf begrijpen via kernwoorden). In een passage over de ontwikkeling van centrale macht (Kurie en kerk) formuleert Schilling een stelling die moderniteit als institutionele rationalisering laat zien. Uit één kernpassage zijn vijf citabele zinnen te halen:</p>
+
+<p>‘Die Kurie hat … eine straff beamtenrechtlich durchorganisierte Zentralgewalt aufzubauen vermocht.’<br>
+‘(…) vor dessen Entstehung die alte Römerrepublik zersprengt wurde.’<br>
+‘(…) über das christliche Abendland … eine … Zentralgewalt auf.’<br>
+‘Sie bildete … den ersten modernen Staat.’<br>
+‘Sie überstand … die Zeit der Völkerwanderung …’</p>
+
+<p>De sociale-filosofische inzet is dubbel. Ten eerste: ‘maatschappij’ is niet alleen spontane gemeenschap, maar ook institutionele vorm, administratie, rechtsstructuur. Ten tweede: moderniteit is niet louter verlies van gemeenschap, maar ook winst aan stabiliteit, voorspelbaarheid en integratie—tegen de prijs van bureaucratische macht.</p>
+
+<p>Schillings triade dwingt tot kritiek op twee simplificaties: (a) romantisering van gemeenschap (alsof ‘Gemeinschaft’ per definitie warm en authentiek is) en (b) demonisering van maatschappij/staat (alsof ‘Gesellschaft’ slechts vervreemding is). Sociale filosofie moet hier onderscheiden: welke vormen van binding zijn emancipatoir, welke onderdrukkend? En welke vormen van rationalisering zijn bevrijdend, welke koloniserend? Schilling biedt een conceptueel-historische kaart waarop het moderne sociale denken zijn spanningen herkent. Zijn stijl is minder analytisch dan Plamenatz, maar zijn kracht ligt in de lange duur: instituties en begrippen vormen elkaar over eeuwen.</p>
+
+<p>Plamenatz positioneert zich expliciet als analyticus van politieke en sociale begrippen. In een programmatische formulering (aangehaald in methodologische literatuur) omschrijft hij het doel van <em>Man and Society</em> als:</p>
+
+<p>‘(Its aim is) ‘purely theoretical’ …’<br>
+‘(…) ‘to attempt definitions of … words … used in political discussion’ …’] <br>
+‘(…) ‘to discover … the facts … are related to each other.’</p>
+
+<p>Hier verschijnt sociale filosofie als begripsarbeid: het ontmijnen van verwarde debatten door definities, onderscheidingen en relationele analyse. Dit is sociale filosofie als <em>kritiek van politieke taal</em>. Plamenatz is tegelijk normatief waakzaam: hij wil aantonen wanneer een interpretatie extravagant wordt—dus retorisch overdreven en conceptueel misleidend. In zijn bespreking van <span class="naam">Hegel</span> noteert hij:</p>
+
+<p>‘He has been accused of glorifying war.’<br>
+‘The accusation seems to me … extravagant and misleading.’</p>
+
+<p>De sociale filosofie achter deze zinnen is exemplarisch: niet meebewegen met morele paniek of apologetiek, maar precies vaststellen <em>wat</em> een auteur zegt, <em>wat</em> daaruit volgt, en <em>welke normatieve sprongen</em> daarbij (onterecht) worden gemaakt. In zijn brede historische bereik (<span class="naam">Machiavelli</span>—<span class="naam">Hobbes</span>—<span class="naam">Locke</span>—<span class="naam">Rousseau</span>—Hegel—<span class="naam">Marx</span>, enz.) laat Plamenatz zien dat sociale en politieke theorieën telkens antwoorden formuleren op dezelfde structurele vragen: legitimiteit, gehoorzaamheid, eigendom, vrijheid, gelijkheid, historische ontwikkeling. Zijn methode is kritisch-exegetisch: reconstructie van argumenten, plus beoordeling van interne consistentie en plausibiliteit. Plamenatz vertegenwoordigt sociale filosofie als analytische <em>herordening</em> van het begrippenapparaat van modern politiek denken. Zijn kracht is helderheid en argumentatieve discipline; zijn risico is dat historische context soms instrumenteel wordt (als materiaal voor analyse, minder als zelfstandige factor).</p>
+
+<p>De vier werken representeren vier complementaire modellen:</p>
+
+<ol type="I">
+<li><p>Canoniserende geschiedenis (Ellwood): Doel: oriëntatie via grote denkers en cultuurdiagnose, Sterkte: synthese en betekenis voor morele zelfinterpretatie. Zwakte: selectie en normatieve canon.</p></li>
+<li><p>Democratisch-pragmatische genealogie (Bogardus): Doel: publieke oordeelsvorming over sociale problemen, Sterkte: koppeling van ideeëngeschiedenis aan democratische competentie, Zwakte: normatieve maatstaven soms impliciet.</p></li>
+<li><p>Semantische ideëngeschiedenis (Schilling): Doel: lange duur van kernbegrippen (individu—gemeenschap—maatschappij), Sterkte: institutionele en historische diepte, Zwakte: minder expliciete criteria voor normatieve kritiek.</p></li>
+<li><p>Analytisch-critische theoriegeschiedenis (Plamenatz): Doel: definities, onderscheidingen, relaties tussen sociale feiten en politieke begrippen, Sterkte: conceptuele helderheid en argumentatieve controle, Zwakte: gevaar van contextverlies door analytische reductie.</p></li>
+</ol>
+
+<p>Gezamenlijk tonen zij dat sociale filosofie niet één methode heeft, maar één <em>kernprobleem</em>: hoe kan samenleven tegelijk vrij, bindend, rechtvaardig en historisch houdbaar zijn? De moderne samenleving kan niet terug naar vanzelfsprekende gemeenschap, maar kan ook niet overleven op louter markt of louter macht. Sociale filosofie blijft daarom de discipline die—tussen sociologie en ethiek—de normatieve grammatica van sociale instituties expliciteert.</p>
+
+<p>Sociale filosofie is het denken dat een samenleving nodig heeft zodra zij haar eigen vanzelfsprekendheden verliest. Ellwood laat zien hoe sociale ideeën in hun culturele bedding ontstaan en richting geven; Bogardus maakt duidelijk dat democratie zonder sociaal denken fragiel is; Schilling toont hoe begrippen (individu, gemeenschap, maatschappij) historische dragers zijn van institutionele veranderingen; Plamenatz demonstreert dat conceptuele helderheid een morele deugd kan zijn—omdat zij misleidende beschuldigingen, overdrijvingen en valse tegenstellingen ontkracht. De blijvende actualiteit van deze vier klassiekers ligt niet in hun laatste woord, maar in hun gezamenlijke les: sociale filosofie is zelfkritiek van het samenleven, gericht op begripszuiverheid, historische bewustheid en normatieve oriëntatie.</p>
+
+<p>[E1]–[E3] Charles A. Ellwood, <em>A History of Social Philosophy</em> (New York: Prentice-Hall, 1938), voorwoord (p. x), programmatiche methodeformule. <br>
+[E4] Ellwood, <em>A History of Social Philosophy</em> (1938), 561, aangehaald als “cultural view of human society” in: James H. Cooperrider, “Charles Ellwood and the Idea of Progress,” <em>The Journal of General Education</em> 39, nr. 4 (1987): 259–275. <br>
+[E5] Ellwood, <em>A History of Social Philosophy</em> (1938), 451, aangehaald (via bespreking van Nietzsche en Darwinisme) in: Robert C. Bannister, “Nietzsche and Social Darwinism,” <em>Social Studies of Science</em> 9, nr. 2 (1979): 183–206. </p>
+
+<p>[B1]–[B5] Emory S. Bogardus, <em>The Development of Social Thought</em> (New York: David McKay, 1947 [copyrightvermeldingen in tekstbestand]), inleidende pagina’s over methode (expressie/stimulus), democratisch denken, sociale planning en het belang van historische achtergrond. </p>
+
+<p>[S1]–[S5] Kurt Schilling, <em>Geschichte der sozialen Ideen. Individuum, Gemeinschaft, Gesellschaft</em> (Stuttgart: Kohlhammer, 1957), 181 (passage over de Kurie en centrale macht), geciteerd in uitgeversexcerpt. </p>
+
+<p>[P1]–[P3] John Plamenatz, <em>Man and Society</em> (London: Longmans, 1963), I, p. xiv (doel: “purely theoretical”, definities, relaties tussen feiten), aangehaald in: David Miller, “Political Theory, Philosophy, and the Social Sciences” (Oxford/ORA document), met expliciete verwijzing naar Plamenatz. <br>
+[P4]–[P5] Plamenatz, <em>Man and Society</em> (1963), II, 261 (Hegel en de oorlogsbeschuldiging), geciteerd in: Marco Duichin, “Philosophy and War: Hegel versus <span class="naam">Kant</span>…” (online versie). </p>
+
+<p>Literatuuroverzicht</p>
+
+<p>Primaire werken (kernteksten)</p>
+
+<p>Bogardus, Emory S. <em>The Development of Social Thought</em>. New York: David McKay, 1947. </p>
+
+<p>Ellwood, Charles A. <em>The Story of Social Philosophy</em>. 1938. (In de besproken passages sluit dit aan bij Ellwoods uitwerking in <em>A History of Social Philosophy</em>, 1938). </p>
+
+<p>Plamenatz, John. <em>Man and Society: Political and Social Theories from Machiavelli to Marx</em>. 2 dln. London: Longmans, 1963. </p>
+
+<p>Schilling, Kurt. <em>Geschichte der sozialen Ideen. Individuum, Gemeinschaft, Gesellschaft</em>. Stuttgart: Kohlhammer, 1957. </p>
+
+<p>Secundaire werken (gebruikt voor verificatie van citaten / context)</p>
+
+<p>Bannister, Robert C. “Nietzsche and Social Darwinism.” <em>Social Studies of Science</em> 9, nr. 2 (1979): 183–206. </p>
+
+<p>Cooperrider, James H. “Charles Ellwood and the Idea of Progress.” <em>The Journal of General Education</em> 39, nr. 4 (1987): 259–275. </p>
+
+<p>Duichin, Marco. “Philosophy and War: Hegel versus Kant or Kant towards Hegel?” (online artikel/scan). </p>
+
+<p>Miller, David. “Political Theory, Philosophy, and the Social Sciences.” (Oxford/ORA document met verwijzing naar Plamenatz). </p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a> · <a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

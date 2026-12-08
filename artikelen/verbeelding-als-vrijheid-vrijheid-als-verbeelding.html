@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verbeelding als vrijheid, vrijheid als verbeelding — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a class="actief" aria-current="page" href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Verbeelding als vrijheid, vrijheid als verbeelding<span class="ondertitel">R.F. Beerling over de dubbelzinnigheid van de Einbildungskraft</span></h1>
+    <p class="auteur">Jan Gulmans</p><details class="inhoud"><summary>Inhoud · 16 secties</summary><ol><li><a href="#s1">De paradox van de verbeelding</a></li><li><a href="#s2">Tekst en context: een wijsgerige antropologie van het “niet samenvallen”</a></li><li><a href="#s3">Aristoteles: phantasia tussen waarneming en denken</a></li><li><a href="#s4">Hobbes, Hume en Schopenhauer: verbeelding als afgeleide van ervaring</a></li><li><a href="#s5">Kant: de Einbildungskraft als synthese en vrije schepping</a></li><li><a href="#s6">Heidegger: de “onbekende wortel” en de ontologische verdieping</a></li><li><a href="#s7">Sartre: irrealisering als bewustzijnsvrijheid</a></li><li><a href="#s8">Ryle, Wittgenstein en Price: bestaat het mentale beeld?</a></li><li><a href="#s9">Vrijheid kan in dwang omslaan: waan, escapisme en Einbildungszwang</a></li><li><a href="#s10">Esthetische vrijheid: Schiller, kunst en de speelruimte van het mogelijke</a></li><li><a href="#s11">Utopische en politieke verbeelding: Bloch, Marcuse en de schaduwzijde van 1968</a></li><li><a href="#s12">Ricoeur, Arendt en Castoriadis: productieve verbeelding en verantwoordelijke autonomie</a></li><li><a href="#s13">Een systematische reconstructie van Beerlings positie</a></li><li><a href="#s14">Kritische beoordeling: drie spanningen in Beerlings theorie</a></li><li><a href="#s15">Conclusie</a></li><li><a href="#s16">Bibliografie</a></li></ol></details>
+
+<p><span class="naam">R. F. Beerling</span> over de antropologische, epistemologische en politieke dubbelzinnigheid van de <em>Einbildungskraft</em></p>
+
+<p>In het essay<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> <em>Einbildung als Freiheit, Freiheit als Einbildung</em> onderzoekt Beerling de verbeeldingskracht als een paradoxale bron van menselijke vrijheid. De mens is volgens hem in fundamentele zin afhankelijk: geboorte en dood liggen buiten zijn wil en ook het dagelijkse handelen is ingebed in lichamelijke, sociale en feitelijke condities. Toch kan het bewustzijn zich imaginatief van het gegevene distantiëren. Juist in die mogelijkheid om het werkelijke te “irrealiseren”, andere werkelijkheden te ontwerpen en toekomstbeelden te vormen, verschijnt een eigen menselijke vrijheid. Die vrijheid is echter nooit absoluut. Verbeelding put uit waarneming en taal, kan ontsporen in waan en zelfdwang en kan in de politiek zowel emancipatoire als gewelddadige gevolgen krijgen. Dit hoofdstuk reconstrueert Beerlings argument en plaatst het in gesprek met <span class="naam">Aristoteles</span>, <span class="naam">Hobbes</span>, <span class="naam">Hume</span>, <span class="naam">Kant</span>, <span class="naam">Heidegger</span>, <span class="naam">Schopenhauer</span>, <span class="naam">Sartre</span>, <span class="naam">Wittgenstein</span>, <span class="naam">Ryle</span> en H. H. Price. Vervolgens wordt Beerlings positie vergeleken met <span class="naam">Schiller</span>, <span class="naam">Bloch</span>, <span class="naam">Marcuse</span>, <span class="naam">Ricoeur</span>, <span class="naam">Arendt</span> en <span class="naam">Castoriadis</span>. De hoofdthese luidt dat Beerling een dialectisch vrijheidsbegrip ontwikkelt: verbeelding is vrij voor zover zij de werkelijkheid kan overschrijden, maar vruchtbaar blijft zij alleen wanneer zij aan diezelfde werkelijkheid gebonden blijft. Daarmee vermijdt hij zowel naturalistisch reductionisme als existentialistische absolutering van vrijheid.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> R. F. Beerling, <em>Einbildung as Freiheit, Freiheit als Einbildung</em>, in S. Udin (red.), Spectrum: Essays Presented to Sutan Takdir Alisjahbana on His Seventieth Birthday (Jakarta: Dian Rakyat, 1978).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">De paradox van de verbeelding</h2>
+<p>Beerling opent zijn essay met een nuchtere antropologische correctie op de moderne neiging de menselijke vrijheid te overschatten. Geboorte en dood zijn geen gewilde handelingen; tussen beide grenzen beweegt zich een bestaan dat in hoge mate afhankelijk en bepaald is. Toch verschijnt juist binnen deze eindigheid een vermogen dat de afhankelijkheid niet opheft, maar haar tijdelijk en symbolisch kan overschrijden: de verbeelding. Beerling formuleert dit provocerend door te stellen dat de mens ‘het vrijst’ is krachtens zijn verbeelding. De titel van het essay is daarom geen woordspel. <em>Einbildung als Freiheit</em> en <em>Freiheit als Einbildung</em> verwijzen naar twee richtingen van dezelfde problematiek: verbeelding maakt vrijheid mogelijk, maar vrijheid kan tegelijk een verbeelding, een voorstelling of zelfs een illusie blijken te zijn.</p>
+
+<p>Dit dubbelperspectief maakt het essay filosofisch rijker dan een bijdrage aan de psychologie van mentale beelden. Beerling bespreekt weliswaar de status van ‘beelden’, de verhouding tussen waarneming en voorstelling en de strijd tussen imagistische en anti-imagistische theorieën, maar deze analyses staan in dienst van een antropologische vraag. Wat betekent het dat de mens niet volledig samenvalt met wat feitelijk het geval is? De mens kan het bestaande negeren zonder het te vernietigen, het afwezige tegenwoordig stellen, het onmogelijke combineren, het heden bekijken vanuit een nog niet gerealiseerde toekomst en zichzelf in een andere situatie voorstellen. De verbeelding is daarom niet alleen een innerlijke bioscoop; zij is een modus van afstand nemen. In hedendaagse termen kan men zeggen dat verbeelden representeren is zonder zich eraan te verplichten dat het voorgestelde actueel waar is.</p>
+
+<p>De vraag is vervolgens of deze afstand reeds vrijheid mag heten. Beerling antwoordt bevestigend, maar uitsluitend onder voorbehoud. De verbeelding schept geen wereld uit niets. Zij kan slechts transformeren wat op een of andere wijze uit ervaring, taal, herinnering en cultuur beschikbaar is. Ook een surrealistisch beeld blijft samengesteld uit elementen die hun herkomst uit de leefwereld niet volledig kunnen verloochenen. Beerlings vrijheid is dus geen soevereine onafhankelijkheid van de werkelijkheid; zij is een bewegingsruimte <em>ten opzichte van</em> de werkelijkheid. Precies daar ligt ook de mogelijkheid van ontsporing. Wanneer het imaginaire niet langer terugkeert naar de gedeelde wereld, kan het van vrijheid in dwang omslaan. Een mens kan dan niet meer met zijn beelden spelen maar wordt hun speelbal. Het essay beweegt voortdurend in deze clair-obscurzone tussen bevrijding en zelfmisleiding.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">Tekst en context: een wijsgerige antropologie van het “niet samenvallen”</h2>
+<p>Het essay verscheen in 1978 in de feestbundel <em>Spectrum</em>, aangeboden aan de Indonesische schrijver en cultuurfilosoof <span class="naam">Sutan Takdir Alisjahbana</span> ter gelegenheid van diens zeventigste verjaardag.</p>
+
+<p>Beerlings keuze voor de relatie tussen vrijheid en verbeelding past bij een bredere wijsgerig-sociologische belangstelling voor menselijke zelfoverschrijding. Het subject is bij hem nergens een onaantastbaar cartesiaans centrum. Het bevindt zich in een wereld die reeds vóór elke reflectie aanwezig is, maar kan tot die wereld een verhouding innemen. Deze structuur lijkt op wat in de filosofische antropologie met begrippen als excentriciteit, distantie of wereldopenheid wordt aangeduid, zonder dat Beerling in dit essay een systematische antropologische school volgt. Het specifieke accent ligt op het vermogen het feitelijke niet als laatste woord te aanvaarden.</p>
+
+<p>Daarmee wordt de verbeelding tevens een scharnier tussen antropologie en cultuurfilosofie. Dieren, schrijft Beerling, kunnen in de werkelijkheid spelen, maar de mens kan <em>met</em> de werkelijkheid spelen. Het verschil bestaat niet in de afwezigheid van lichamelijke of natuurlijke bepaaldheid, maar in een symbolische surplusfunctie: het feitelijke kan worden hergecombineerd, getransfigureerd en normatief beoordeeld vanuit een voorstelling van wat er nog niet is. In dit licht krijgt ook de leus van mei 1968, <em>L’imagination au pouvoir</em>, haar diepere betekenis. Zij maakt van verbeelding een politieke kracht: niet tevreden zijn met het bestaande, maar een andere orde denkbaar maken. Beerling neemt die kracht serieus, juist omdat hij haar gevaarlijk acht.</p>
+
+<p>De fundamentele beweging in het essay is daarom driedelig. Eerst is er de werkelijkheid als <em>terminus a quo</em>: zonder waarneming, taal en ervaring niets te verbeelden. Vervolgens is er de imaginatieve distantie: het bewustzijn kan het gegevene tijdelijk tussen haakjes zetten en afwezigheid, mogelijkheid of fictie presenteren. Ten slotte is er de terugkeer naar de werkelijkheid, waarin verbeelding creatief, theoretisch of politiek werkzaam kan worden. Vrijheid ontstaat in de overgang tussen deze momenten, niet in de definitieve vlucht uit de werkelijkheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">Aristoteles: <em>phantasia</em> tussen waarneming en denken</h2>
+<p>Beerling begint zijn historische lijn terecht bij Aristoteles, omdat deze als een van de eersten <em>phantasia</em> als een onderscheiden vermogen analyseerde. In <em>De anima</em> wordt de verbeelding onderscheiden van zowel zintuiglijke waarneming als intellect. Zij kan optreden wanneer het waargenomen object afwezig is, bijvoorbeeld in dromen, en zij kan onwaar zijn waar waarneming volgens Aristoteles in haar eigen zintuiglijke domein in beginsel waarheidsgericht blijft.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Aristoteles, <em>De anima</em> III, 3, 427b–429a. Vgl. Malcolm Schofield, <em>Aristotle on the Imagination</em>, in G. E. R. Lloyd en G. E. L. Owen (red.), <em>Aristotle on Mind and the Senses</em> (Cambridge: Cambridge University Press, 1978), 99–140.</aside>
+<p>Voor Beerling is vooral belangrijk dat Aristoteles de verbeelding niet tot passieve reproductie reduceert. Toch ontbreekt bij de Griek de moderne koppeling tussen verbeelding en autonome creativiteit. <em>Phantasia</em> is ingebed in een psychologie waarin waarneming, begeerte en beweging samenwerken. Zij maakt praktisch handelen mogelijk doordat het afwezige doel als beeld aanwezig kan zijn. Een handelend wezen hoeft dus niet louter door het onmiddellijk aanwezige te worden bepaald. In deze elementaire mogelijkheid ligt reeds een voorstadium van Beerlings vrijheidsmotief: het levende subject kan zich oriënteren op iets dat niet hier en nu gegeven is.</p>
+
+<p>Maar Aristoteles levert Beerling ook een grensbegrip. De verbeelding blijft afhankelijk van voorafgaande sensibiliteit. Zij is geen creatie <em>ex nihilo</em>. Zelfs wanneer zij combineert, vervormt of anticipeert, werkt zij met materiaal dat via de zintuigen en het geheugen beschikbaar is. Beerlings stelling dat hij zich niets kan inbeelden zonder eerder indrukken te hebben ontvangen, is in deze zin aristotelisch. Vrijheid betekent dan niet loskomen van causaliteit of zintuiglijkheid, maar een secundaire reorganisatie van wat de wereld heeft aangeleverd.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">Hobbes, Hume en Schopenhauer: verbeelding als afgeleide van ervaring</h2>
+<p>De vroegmoderne empiristische traditie radicaliseert juist deze afhankelijkheid. Hobbes noemt imagination in <em>Leviathan</em> ‘decaying sense’: een verzwakkende voortzetting van zintuiglijke indrukken nadat het object niet langer aanwezig is.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Thomas Hobbes, <em>Leviathan</em>, red. Richard Tuck (Cambridge: Cambridge University Press, 1991), hoofdstuk 2; oorspr. 1651</aside>
+<p>De formulering is reductionistischer dan Beerlings positie. Als verbeelding slechts verbleekte waarneming is, lijkt haar vrijheid minimaal. Toch erkent ook Hobbes dat deze resten kunnen worden geordend in reeksen, verwachtingen en ontwerpen. De afhankelijkheid van ervaring sluit dus een zekere bewegelijkheid niet uit. Beerlings kritiek zou zijn dat ‘afgeleid’ niet hetzelfde betekent als ‘onvrij’: een nieuwe combinatie kan uit oud materiaal een mogelijkheid vormen die als zodanig nooit is waargenomen.</p>
+
+<p>Hume geeft de imagination meer speelruimte. In <em>A Treatise of Human Nature</em> benadrukt hij haar vrijheid om ideeën te verplaatsen en te veranderen, maar juist die vrijheid is epistemologisch riskant.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> David Hume, <em>A Treatise of Human Nature</em>, red. David Fate Norton en Mary J. Norton (Oxford: Oxford University Press, 2000), I.i.3 en I.iv.7; oorspr. 1739–1740.</aside>
+<p>De verbeelding verbindt indrukken via associatie, creëert verwachtingen en ondersteunt zelfs de praktische continuïteit van de wereld die wij als vanzelfsprekend ervaren. Zij kan echter ook ficties produceren en de rede op sleeptouw nemen. Beerling neemt precies deze ambivalentie over: dezelfde faculteit die mogelijkheden opent, kan tot illusie en zelfbedrog leiden. Hume maakt daarmee zichtbaar dat de epistemische ongebondenheid van de verbeelding niet automatisch een normatieve vrijheid oplevert.</p>
+
+<p>Schopenhauer, op wie Beerling uitvoerig ingaat, beschouwt de verbeelding als een activiteit die sterker wordt wanneer de toevoer uit de buitenwereld vermindert: in afzondering, stilte, ziekte of duisternis.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a> Hier wordt de dialectiek bijna letterlijk voedingskundig: een verbeelding die niets uit de wereld ontvangt, raakt uitgeput of ontspoort; een bewustzijn dat uitsluitend door externe prikkels wordt bezet, mist de innerlijke vrije ruimte waarin nieuwe combinaties kunnen ontstaan. Voor Beerling is dit een model van eindige vrijheid. De verbeelding moet kunnen ‘vieren’, maar niet deserteren.</p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Schopenhauer, <em>Parerga und Paralipomena</em>; Beerling verwijst naar Schopenhauers vergelijking van de buitenwereld met de ‘Vorratskammer’ waaruit de fantasie haar voedsel betrekt.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">Kant: de <em>Einbildungskraft</em> als synthese en vrije schepping</h2>
+<p>Kant vormt het systematische middelpunt van Beerlings essay. Hij onderscheidt een reproductieve en een productieve verbeeldingskracht en geeft de <em>Einbildungskraft</em> een plaats die tegelijk onmisbaar en moeilijk bepaalbaar is. In de <em>Kritik der reinen Vernunft</em> bemiddelt zij tussen zintuiglijkheid en verstand. De veelheid van intuïties moet synthetisch worden samengebracht voordat zij als objectieve ervaring kan functioneren.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> Beerling ziet scherp dat Kant de status van dit vermogen niet volledig stabiliseert. Enerzijds lijkt de verbeeldingskracht een zelfstandige bemiddelaar, misschien zelfs een ‘grondvermogen’ van de ziel; anderzijds wordt zij in de tweede editie sterker onder de spontane activiteit van het verstand geplaatst. De vraag is dan of zij werkelijk een derde oorsprong vormt naast sensibiliteit en verstand, of slechts het instrument is waarmee het verstand zintuiglijk materiaal organiseert.Voor het vrijheidsprobleem is Kants derde <em>Kritik</em> echter nog belangrijker. Daar krijgt de verbeelding in de esthetische ervaring een vrije speelruimte. Zij kan, vooral in het genie en in de vorming van esthetische ideeën, het materiaal van de werkelijke natuur herordenen alsof zij ‘een andere natuur’ voortbrengt. Deze formulering ligt zeer dicht bij Beerling. De verbeelding is vrij omdat zij niet uitsluitend onder reeds gegeven begrippen valt; zij laat meer denken dan in een adequaat concept kan worden vastgelegd. Toch blijft zij, ook bij Kant, afhankelijk van materiaal dat de werkelijke natuur levert. Precies deze combinatie van afhankelijkheid en productiviteit maakt Kants positie voor Beerling vruchtbaar. Verbeeldingsvrijheid is geen schepping uit niets, maar het vermogen een ontvangen wereld anders te configureren.</p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Immanuel Kant, <em>Kritik der reinen Vernunft</em> (1781/1787), A78/B103, A100–102, A115–119 en A137–142/B176–181. Zie ook Paul Guyer en Allen W. Wood (vert.), <em>Critique of Pure Reason</em> (Cambridge: Cambridge University Press, 1998).</aside>
+<p>Men kan hier een eerste criterium formuleren voor Beerlings eigen theorie. Een verbeelding is des te vrijer naarmate zij zich verder van de feitelijke ordening kan verwijderen; zij blijft des te vruchtbaarder naarmate zij de verbinding met die ordening niet geheel verbreekt. Volledige gebondenheid levert geen verbeelding op, volledige ontbinding geen betekenisvolle vrijheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Heidegger: de “onbekende wortel” en de ontologische verdieping</h2>
+<p>Heidegger gebruikt Kants ambivalentie om de verbeelding ontologisch te verdiepen. In <em>Kant und das Problem der Metaphysik</em> interpreteert hij de transcendentale verbeeldingskracht als de mogelijk ‘onbekende wortel’ van zintuiglijkheid en verstand en verbindt hij haar met de temporaliteit van het eindige menselijke bestaan<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a>.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Martin Heidegger, <em>Kant und das Problem der Metaphysik</em> (Bonn: Friedrich Cohen, 1929), §§ 28–35; Engelse vertaling Richard Taft, <em>Kant and the Problem of Metaphysics</em>, 5e ed. (Bloomington: Indiana University Press, 1997).</aside>
+<p>Beerling verwijst naar Heideggers beroemde these dat Kant in de tweede editie van de <em>Kritik der reinen Vernunft</em> voor deze radicale consequentie zou zijn teruggeschrokken. De historische juistheid van die interpretatie is omstreden, maar filosofisch is zij belangrijk. Als de verbeeldingskracht werkelijk de oorsprong van de synthese vormt, is zij niet langer slechts een psychologisch vermogen om plaatjes te maken. Zij behoort tot de structuur waardoor überhaupt een wereld voor ons kan verschijnen.</p>
+
+<p>Voor Beerlings vrijheidsprobleem heeft deze ontologisering twee tegengestelde effecten. Zij verhoogt de status van de verbeelding: het menselijk bestaan is niet pas achteraf fantasierijk, maar staat van meet af aan in een horizon van mogelijkheden. Tegelijk wordt vrijheid minder voluntaristisch. De mogelijkheidshorizon is geen product van een willekeurig ego; zij ontspringt aan de eindige structuur van menselijk in-de-wereld-zijn. Daarmee komt Heidegger dichter bij Beerlings gedachte dat de vrijheid van het imaginaire juist uit gebondenheid voortkomt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">Sartre: irrealisering als bewustzijnsvrijheid</h2>
+<p>Geen filosoof is in Beerlings essay zo direct aanwezig als Sartre. In <em>L’Imaginaire</em> beschrijft Sartre het imaginerende bewustzijn niet als een opslagplaats van innerlijke afbeeldingen, maar als een intentionele verhouding tot een object dat als afwezig of irreëel wordt geponeerd<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a>.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Jean-Paul Sartre, L’Imaginaire. Psychologie phénoménologique de l’imagination (Paris: Gallimard, 1940); Engelse vertaling Jonathan Weber, The Imaginary (London: Routledge, 2004).</aside>
+<p>Dit is essentieel. Wanneer ik een afwezige vriend voorstel, bevindt zich volgens Sartre niet eerst een klein beeldobject in mijn hoofd waarnaar ik vervolgens kijk. Mijn bewustzijn richt zich op de vriend <em>als afwezig</em>. Het imaginaire object bestaat dus niet op dezelfde wijze als een waargenomen object; het verschijnt in de modus van onwerkelijkheid. Beerling neemt deze intentionalistische correctie over wanneer hij zegt dat een imaginair ding als onding bestaat en dat de verbeelding evokatief werkt.</p>
+
+<p>Sartres beslissende stap is de koppeling aan vrijheid. Om te kunnen verbeelden moet het bewustzijn afstand kunnen nemen van de totaliteit van de werkelijke wereld; het moet het gegevene kunnen nihileren. Daarom is verbeelding voor Sartre geen toevallige faculteit maar een manifestatie van de vrijheid van het bewustzijn.</p>
+
+<p>Beerling staat hier tegelijk dichtbij en veraf. Hij onderschrijft dat het bewustzijn niet in het gegevene kan zijn verzonken zonder dat vrijheid ondenkbaar wordt. Ook zijn eigen taal van uitschakeling, overvlucht en transcendering is Sartreaans. Maar hij verzet zich tegen elke suggestie van absolute losmaking. Het irreële kan slechts tegen de achtergrond van een wereld verschijnen. Juist de wereld die wordt genegeerd of overschreden blijft de achtergrond waartegen de verbeelding betekenis heeft. Beerlings formulering is daarom dialectischer: afstand is alleen mogelijk <em>van iets</em>; de negatie bewaart datgene wat zij negeert als vertrekpunt.</p>
+
+<p>Hierin ligt tevens een correctie op Sartres vroege vrijheidsbegrip. Wanneer vrijheid hoofdzakelijk als spontane negativiteit van bewustzijn wordt beschreven, dreigt de belichaamde, sociale en historische facticiteit tot louter aanleiding te worden. Beerling wil die facticiteit constitutief laten blijven. Verbeelding is vrij, maar haar vrijheid is gesitueerd en gevoed door het feitelijke.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">Ryle, Wittgenstein en Price: bestaat het mentale beeld?</h2>
+<p>Na de fenomenologische analyse verschuift Beerling naar de analytische filosofie. Gilbert Ryle bestrijdt in <em>The Concept of Mind</em> de gedachte dat verbeelden een soort intern waarnemen is. Wie iets voor zijn geestesoog ziet, hoeft geen innerlijk object te aanschouwen. Het spreken over beelden kan misleidend worden zodra men grammaticale uitdrukkingen ontologisch verdubbelt en naast het werkelijke object een tweede, innerlijke entiteit postuleert.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Gilbert Ryle, <em>The Concept of Mind</em> (London: Hutchinson, 1949), hoofdstuk VIII, <em>Imagination</em>.</aside>
+<p>Beerling waardeert deze ontmythologisering, maar vindt Ryles iconoclasme te radicaal. Er is volgens hem een fenomenologisch verschil tussen een hond zien en zich een lang overleden hond voorstellen. Het feit dat wij moeten oppassen met het zelfstandig naamwoord ‘beeld’ bewijst niet dat het imaginaire proces filosofisch zonder beeldtaal kan worden beschreven. In die zin kiest Beerling een tussenpositie: geen dingetjes in het hoofd, maar evenmin de eliminatie van de ervaringskwaliteit van voorstellen.</p>
+
+<p>Wittgenstein versterkt de taalfilosofische kritiek. Bij herkenning lijkt het alsof wij een huidig object met een opgeslagen beeld vergelijken, maar dat model kan volgens hem een kunstmatige verdubbeling introduceren. Het begrip ‘beeld’ krijgt zijn betekenis uit het gebruik binnen praktijken en taalspelen, niet uit een verborgen mentale inventaris.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a> H. H. Price verdedigt daartegenover een gematigde beeldtheorie. Mentale beelden zijn volgens hem niet zo eenvoudig weg te verklaren; zij spelen een daadwerkelijke rol in denken, herinneren en voorstellen, ook al moet hun status zorgvuldig worden onderscheiden van publieke, waarneembare objecten<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a>.Voor Beerlings hoofdthema is dit debat meer dan een terminologische excursie. Als het imaginaire wordt gereduceerd tot taalgedrag, verliest men gemakkelijk het element van innerlijke mogelijkheid dat aan vrijheid betekenis geeft. Als men beelden daarentegen hypostaseert tot zelfstandige innerlijke objecten, maakt men de verbeelding juist opnieuw tot een soort gedetermineerde waarnemingswereld. Beerlings tussenpositie beschermt het karakter van verbeelding als <em>activiteit</em>: zij is een doen, een oproepen, een omvormen en een zich-verplaatsen, niet het passief bekijken van een intern museum.</p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Ludwig Wittgenstein, <em>Philosophische Untersuchungen</em> (Oxford: Blackwell, 1953), passages over mentale beelden, herkennen en de grammatica van innerlijke processen; Beerling verwijst daarnaast naar Wittgensteins aantekeningen uit het begin van de jaren dertig.</aside>
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> H. H. Price, <em>Thinking and Experience</em> (London: Hutchinson, 1953), vooral hoofdstukken VIII–IX.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">Vrijheid kan in dwang omslaan: waan, escapisme en <em>Einbildungszwang</em></h2>
+<p>Het origineelste deel van Beerlings essay is wellicht zijn analyse van de omslag van verbeeldingsvrijheid in verbeeldingsdwang. Wie verbeeldt, is niet noodzakelijk meester over de voortgebrachte voorstellingen. Fantasie kan zich opdringen, obsessief worden, angstbeelden produceren of een alternatief leven bouwen dat de omgang met de gedeelde werkelijkheid steeds verder verdringt. Beerling illustreert dit met een macaber geval waarin een jonge man zijn omgeving jarenlang in de fictie betrok dat hij geneeskunde studeerde en uiteindelijk, op het moment dat de fictie onhoudbaar werd, zijn vrouw en zichzelf doodde. De anekdote is hard, maar filosofisch functioneert zij als grensgeval: het imaginaire kan een werkelijkheid structureren die voor de betrokkene dwingender wordt dan de intersubjectief controleerbare wereld.</p>
+
+<p>De paradox is dat juist het vermogen tot distantie hier de mogelijkheid tot verlies van distantie schept. De verbeelding begint als ‘alsof’, maar kan de aanhalingstekens uitwissen. Het voorgestelde wordt niet langer als voorgesteld beleefd. Dan verdwijnt het spelkarakter waarin de vrijheid lag. Een vrij imaginaire houding veronderstelt dat men zowel kan binnengaan in de fictie als eruit kan terugkeren. Vrijheid vraagt dus om een metaniveau: het vermogen de eigen verbeelding als verbeelding te herkennen. Deze gedachte heeft verwantschap met <span class="naam">Freuds</span> analyse van dagdromen en fantasieën. Fantasieën compenseren onbevredigde wensen en kunnen creatieve productie voeden, maar zij kunnen ook een toevlucht worden die de eisen van de werkelijkheid ontwijkt<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a>.</p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Sigmund Freud, <em>Der Dichter und das Phantasieren</em> (1908), in Gesammelte Werke, Bd. VII. Freud verbindt fantasie met wensvervulling en met de overgang van kinderspel naar volwassen dagdroom.</aside>
+<p>Beerling gaat echter verder doordat hij dit psychologische motief in een vrijheidsfilosofie integreert. Het criterium is niet simpelweg realiteitsconformiteit. Kunst, theorie en politiek zijn juist mogelijk doordat men zich tijdelijk van de feitelijkheid verwijdert. Het probleem ontstaat wanneer de terugkeer onmogelijk wordt. De verbeelding mag de werkelijkheid corrigeren, maar moet zich ook door haar laten corrigeren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Esthetische vrijheid: Schiller, kunst en de speelruimte van het mogelijke</h2>
+<p>Beerlings gedachte dat de mens met de werkelijkheid kan spelen sluit nauw aan bij Schillers esthetische vrijheidsfilosofie. In de <em>Briefe über die ästhetische Erziehung des Menschen</em> verschijnt de mens als volledig mens waar hij speelt: de ‘Spieltrieb’ bemiddelt tussen zinnelijke drang en vormdrang.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> Vrijheid is hier niet de afwezigheid van vorm, maar een toestand waarin zintuiglijke bepaaldheid en rationele wet niet meer als externe dwang tegenover elkaar staan. In het esthetische spel wordt de mens tijdelijk vrij van eenzijdigheid en oefent hij een mogelijkheid van zelfvorming.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Friedrich Schiller, <em>Über die ästhetische Erziehung des Menschen in einer Reihe von Briefen</em> (1795), vooral brief XV; zie Elizabeth M. Wilkinson en L. A. Willoughby (red. en vert.), On the Aesthetic Education of Man (Oxford: Clarendon Press, 1967).</aside>
+<p>Beerling is minder harmonisch dan Schiller. Voor hem blijft de spanning tussen werkelijkheid en verbeelding fundamenteel. Toch delen beiden de gedachte dat vrijheid niet uitsluitend een politieke of juridische toestand is. Zij vereist een vermogen alternatieven te ervaren voordat zij institutioneel verwezenlijkt kunnen worden. Kunst is bij Beerling het duidelijkste voorbeeld: geen kunstwerk verheft zich van de bodem wanneer de maker zich niet eerst van de gegeven werkelijkheid heeft afgezet. De esthetische verbeelding is daarmee een laboratorium van mogelijke vormen.</p>
+
+<p>Deze benadering voorkomt tegelijk een estheticistische vergissing. Dat kunst alternatieven kan laten zien betekent niet dat zij die alternatieven maatschappelijk realiseert. De afstand die haar bevrijdt, kan ook tot afzondering leiden. Beerlings formule van ‘mooie schijn, van het leven afgewend’ bewaart daarom een kritische reserve tegenover de verheffing van esthetische vrijheid tot politieke oplossing.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">Utopische en politieke verbeelding: Bloch, Marcuse en de schaduwzijde van 1968</h2>
+<p>Met de verwijzing naar <em>L’imagination au pouvoir</em> plaatst Beerling zijn analyse expliciet in het spanningsveld van utopie en politiek. Ernst Bloch biedt hiervoor een vruchtbare vergelijking. In <em>Das Prinzip Hoffnung</em> is de mens een wezen van het ‘nog-niet’: dagdromen, kunst, religie en politieke verwachtingen kunnen anticiperen op reële maar nog ongerealiseerde mogelijkheden.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a> Bloch wil abstracte fantasie onderscheiden van concrete utopie. Utopische verbeelding is niet waardevol omdat zij onbegrensd droomt, maar omdat zij tendensen en mogelijkheden in de werkelijkheid ontdekt die in praxis kunnen worden ontwikkeld. Hier ligt een opvallende verwantschap met Beerling: de verbeelding mag de feiten overschrijden, maar zij blijft vruchtbaar wanneer zij op mogelijke werkelijkheid betrokken is.</p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Ernst Bloch, <em>Das Prinzip Hoffnung</em>, 3 dln. (Frankfurt am Main: Suhrkamp, 1959; oorspr. 1954–1959); Engelse vertaling Neville Plaice, Stephen Plaice en Paul Knight, The Principle of Hope (Cambridge, MA: MIT Press, 1986).</aside>
+<p>Marcuse geeft de esthetisch-politieke verbeelding een bevrijdende functie. Kunst kan de vanzelfsprekendheid van het bestaande doorbreken en ervaringen, behoeften en levensvormen voorstelbaar maken die door de gevestigde orde worden onderdrukt.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a> In deze zin deelt Marcuse de geest van 1968 sterker dan Beerling. Waar Marcuse in de esthetische dimensie een anticipatie op bevrijding ziet, benadrukt Beerling dat de politieke verbeelding ook kan verharden tot ideologische fictie. Een toekomstbeeld dat zichzelf voor de enige mogelijke toekomst houdt, verliest precies de vrijheid die het pretendeert te realiseren.</p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Herbert Marcuse, <em>Eros and Civilization</em> (Boston: Beacon Press, 1955) en <em>The Aesthetic Dimension: Toward a Critique of Marxist Aesthetics</em> (Boston: Beacon Press, 1978).</aside>
+<p>Daarom is Beerlings waarschuwing tegen een ‘gewelddadige politiek die haar inbeeldingen eerst met bloed moet overgieten om ze werkelijkheid te maken’ van bijzondere betekenis. De politieke verbeelding heeft een noodzakelijke negatieve functie: zij weigert het bestaande als absoluut. Maar zij wordt totalitair zodra zij de pluraliteit van mogelijke werkelijkheden reduceert tot één verplicht toekomstbeeld. Vrijheid als verbeelding vraagt politieke zelfbeperking.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">Ricoeur, Arendt en Castoriadis: productieve verbeelding en verantwoordelijke autonomie</h2>
+<p>Paul Ricoeur biedt een verfijnde uitwerking van het punt waarop Beerling eindigt. In zijn analyses van metafoor, narrativiteit, ideologie en utopie spreekt Ricoeur over productieve verbeelding als het vermogen de werkelijkheid te ‘herbeschrijven’. Een levende metafoor zegt niet simpelweg iets onwaars; zij opent een nieuwe wijze van zien. Op politiek terrein vormt utopie de mogelijkheid om de bestaande orde vanuit een ‘nergens’ te bekijken en daardoor haar vanzelfsprekendheid te breken. Ricoeurs dialectiek van ideologie en utopie sluit vrijwel rechtstreeks aan bij Beerling. Ideologie integreert en stabiliseert, maar kan verstarren; utopie destabiliseert en opent mogelijkheden, maar kan onwerkelijk worden. Geen van beide polen kan eenvoudig worden afgeschaft. De politieke verbeelding blijft verantwoord wanneer zij alternatieven opent zonder zichzelf van alle realiteitscontrole te ontslaan.</p>
+
+<p>Hannah Arendt legt een ander accent. In haar lezing van Kants oordeelskracht is verbeelding nodig om afstand te creëren tot het onmiddellijk aanwezige en om zich andere standpunten tegenwoordig te stellen. Politiek oordelen vereist een “verruimde denkwijze”: kunnen denken vanuit perspectieven die niet het eigen perspectief zijn<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a>.</p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Hannah Arendt, <em>Lectures on Kant’s Political Philosophy</em>, red. Ronald Beiner (Chicago: University of Chicago Press, 1982), vooral de colleges over imagination en sensus communis.</aside>
+<p>Hier krijgt Beerlings verbeeldingsvrijheid een intersubjectieve correctie. Vrijheid bestaat niet alleen in het ontwerpen van een andere wereld, maar ook in het vermogen de bestaande wereld vanuit de positie van anderen te bekijken. De verbeelding is dan een voorwaarde van pluraliteit en oordeel, niet slechts van utopie.</p>
+
+<p>Cornelius Castoriadis radicaliseert ten slotte de sociale dimensie. Samenlevingen bestaan volgens hem door een instituerend imaginair: zij scheppen betekenissen, vormen en instellingen die niet uit natuurlijke noodzaak kunnen worden afgeleid. Autonomie ontstaat wanneer een samenleving haar eigen instituerende activiteit kan erkennen en haar instellingen expliciet ter discussie kan stellen<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a>.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Cornelius Castoriadis, <em>L’institution imaginaire de la société</em> (Paris: Seuil, 1975); Engelse vertaling Kathleen Blamey, <em>The Imaginary Institution of Society</em> (Cambridge: Polity, 1987), en <em>Radical Imagination and the Social Instituting Imaginary</em>, in The Castoriadis Reader (Oxford: Blackwell, 1997), 319–338.</aside>
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> </aside>
+<p>Castoriadis staat daardoor dicht bij de kern van Beerlings titel. Vrijheid vereist verbeelding omdat mensen en samenlevingen alleen autonoom kunnen zijn wanneer zij hun feitelijke orde niet als natuurwet behandelen. Maar Castoriadis voegt een institutioneel criterium toe: radicale creativiteit is niet identiek aan autonomie. Ook heteronome of gewelddadige regimes zijn menselijke creaties. Autonomie vraagt reflexiviteit en zelfbegrenzing. Daarmee wordt filosofisch expliciet wat Beerling in zijn waarschuwing voor politieke waan reeds suggereert.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">Een systematische reconstructie van Beerlings positie</h2>
+<p>Uit de voorgaande confrontaties kan Beerlings eigen positie scherper worden geformuleerd. Zij bestaat uit ten minste zes onderling verbonden theses.</p>
+
+<p>1. Ten eerste: antropologische eindigheid. Vrijheid is secundair ten opzichte van gegevenheid. De mens kiest niet dat hij geboren wordt, lichamelijk is, taal leert of in een bepaalde geschiedenis terechtkomt. Verbeelding heft deze gegevenheden niet op.</p>
+
+<p>2. Ten tweede: imaginatieve distantie. Het bewustzijn kan het gegevene niettemin opschorten, negeren, hercombineren en vanuit een afwezig of mogelijk perspectief bekijken. Deze afstand is de minimale vorm waarin vrijheid verschijnt.</p>
+
+<p>3. Ten derde: afhankelijkheid van de werkelijkheid. Geen verbeelding zonder een voorraad van waarnemingen, woorden, herinneringen en culturele vormen. Zelfs de meest fantastische chimaera gebruikt wereldmateriaal. Het imaginaire heeft altijd een <em>terminus a quo</em>.</p>
+
+<p>4. Ten vierde: productieve transformatie. Afhankelijkheid is niet hetzelfde als reproductie. Uit gegeven materiaal kunnen nieuwe constellaties, modellen, theorieën, kunstwerken en toekomstbeelden ontstaan. De verbeelding produceert werkelijk verschil.</p>
+
+<p>5. Ten vijfde: reflexieve terugkeer. Vrije verbeelding veronderstelt dat men het verschil tussen werkelijkheid en voorstelling kan bewaren. Waar het “alsof” verdwijnt, kan vrijheid omslaan in dwang, waan of ideologie.</p>
+
+<p>6. Ten zesde: praktische toetsing. Verbeelding krijgt menselijke en politieke betekenis doordat haar mogelijkheden in de gedeelde wereld worden beproefd. Een droom die principieel weigert zich door gevolgen, anderen of feiten te laten corrigeren, is geen hogere vrijheid maar een verlies van vrijheid.</p>
+
+<p>Deze zes theses plaatsen Beerling tussen twee uitersten. Tegen naturalistisch of behavioristisch reductionisme verdedigt hij een werkelijk verschil tussen feitelijkheid en mogelijkheid. Tegen een absoluut existentialisme verdedigt hij de onophefbare facticiteit van het menselijke bestaan. Zijn vrijheidsbegrip kan daarom het best relationeel of dialectisch worden genoemd. Vrijheid is geen substantie die de mens bezit, maar een verhouding waarin hij afstand kan nemen zonder de wereld te verliezen.</p>
+
+<p>Een dergelijke opvatting heeft ook epistemologische voordelen. Zij verklaart waarom wetenschappelijke modellen, gedachte-experimenten en theoretische hypothesen imaginatieve elementen bevatten zonder daardoor willekeurig te worden. Modellen zijn doelbewust vereenvoudigde en geconstrueerde ‘beelden’ die juist waarde hebben omdat zij zich vervolgens aan argumentatie en ervaring blootstellen. Beerlings slotpassages over paradigma’s en wetenschappelijke beeldspraak laten zien dat ook wetenschap niet zonder constructieve verbeelding kan, terwijl zij tegelijk procedures nodig heeft die de verbeelding disciplineren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">Kritische beoordeling: drie spanningen in Beerlings theorie</h2>
+<p>Beerlings essay is sterk in het formuleren van paradoxen, maar minder sterk in het systematisch oplossen ervan. Drie spanningen verdienen daarom een kritische bespreking.</p>
+
+<p>De eerste betreft de verhouding tussen verbeelding en normativiteit. Beerling laat overtuigend zien <em>dat</em> verbeelding alternatieven opent, maar minder duidelijk is wanneer een alternatief beter, rechtvaardiger of waarachtiger is. De overgang van ik kan mij een andere werkelijkheid voorstellen’ naar ‘deze werkelijkheid verdient verwezenlijking’ vereist een normatieve theorie die uit de verbeeldingskracht zelf niet volgt. Kant zou hier praktische rede en autonomie invoeren; Arendt publiek oordeel; Ricoeur hermeneutische toetsing; Castoriadis democratische zelfreflectie. Beerlings eigen waarschuwing tegen politiek geweld impliceert zulke normen, maar werkt ze niet uit.</p>
+
+<p>De tweede spanning betreft het criterium van werkelijkheid. Beerling spreekt vaak alsof de alledaagse werkelijkheid een betrekkelijk stabiele tegenpool van het imaginaire is. Zijn eigen analyses van taal, modellen en cultuur maken die tegenstelling echter poreus. Wat mensen als werkelijkheid ervaren is al geïnterpreteerd, benoemd en institutioneel gevormd. Hier gaat Castoriadis verder: sociale werkelijkheden zijn zelf imaginair geïnstitueerd. Dat betekent niet dat zij fictief zijn, maar wel dat de grens tussen werkelijkheid en verbeelding historisch productiever is dan Beerling soms suggereert.</p>
+
+<p>De derde spanning betreft de individualistische formulering. Veel voorbeelden gaan over ‘wat ik mij voorstel’. Maar de krachtigste verbeeldingen zijn dikwijls collectief: religieuze symbolen, nationale mythen, politieke ideologieën, wetenschappelijke paradigma’s en gedeelde toekomstverwachtingen. Beerling raakt dit aan wanneer hij over politiek en taal spreekt, maar een volwaardige sociologie van het imaginaire blijft achterwege. Juist voor een hoogleraar wijsgerige sociologie zou dit een logische vervolgstap zijn geweest.</p>
+
+<p>Deze kritiek vermindert de betekenis van het essay niet. Integendeel, zij laat zien dat de titel een onderzoeksprogramma bevat. ‘Vrijheid als verbeelding’ betekent niet dat vrijheid onwerkelijk is, maar dat geen concrete vrijheid mogelijk is zonder het vermogen een verschil te denken tussen het bestaande en het mogelijke. ‘Verbeelding als vrijheid’ betekent niet dat elke fantasie bevrijdend is, maar dat menselijke vrijheid begint waar het feitelijke zijn monopolie op het denkbare verliest.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">Conclusie</h2>
+<p>In <em>Einbildung als Freiheit, Freiheit als Einbildung</em> ontwikkelt Beerling geen klassieke leer van de vrije wil. Zijn onderwerp is fundamenteler: de mogelijkheid van een bewustzijn dat niet volledig samenvalt met het actuele. Verbeelding is de ervaring van dat niet-samenvallen. Zij stelt het afwezige present, combineert het onverbondene, projecteert toekomst, vormt kunst, hypothesen en politieke verwachtingen. In die zin is zij een elementaire vrijheid.</p>
+
+<p>Maar Beerling weigert deze vrijheid te romantiseren. De verbeelding wordt gevoed door de werkelijkheid die zij overschrijdt. Zij is gebonden aan lichamelijkheid, herinnering, taal en cultuur. Wanneer zij die herkomst ontkent, dreigt de overgang van <em>Einbildungsfreiheit</em> naar <em>Einbildungszwang</em>. De mens kan dankzij de verbeelding boven het feitelijke uitstijgen, maar juist daardoor kan hij ook gevangen raken in eigen projecties.</p>
+
+<p>De vergelijking met andere filosofen maakt de eigenheid van deze positie zichtbaar. Aristoteles, Hobbes en Hume herinneren aan de empirische bedding van het imaginaire; Kant verleent de <em>Einbildungskraft</em> een constitutieve en productieve functie; Heidegger verdiept haar tot een structuur van eindig wereldontwerp; Sartre maakt irrealisering tot manifestatie van bewustzijnsvrijheid; Ryle en Wittgenstein waarschuwen tegen de ontologisering van innerlijke beelden; Price verdedigt de fenomenologische relevantie van beeldvorming. Schiller, Bloch en Marcuse tonen de esthetische en utopische potentie, terwijl Ricoeur, Arendt en Castoriadis duidelijk maken dat productieve verbeelding slechts politiek bevrijdend wordt onder voorwaarden van reflectie, pluraliteit en zelfbegrenzing.</p>
+
+<p>Het meest houdbare resultaat is daarom een formule die Beerling zelf niet letterlijk gebruikt, maar die zijn essay samenvat: vrijheid is de gedisciplineerde macht van het mogelijke. Zonder verbeelding zou de mens opgesloten blijven in wat reeds is; zonder werkelijkheidstoetsing zou hij opgesloten raken in wat hij zich voorstelt. Tussen deze twee gevangenschappen bevindt zich de smalle, riskante ruimte waarin vrijheid menselijk wordt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">Bibliografie</h2>
+<p>Arendt, Hannah. <em>Lectures on Kant’s Political Philosophy</em>. Red. Ronald Beiner. Chicago: University of Chicago Press, 1982.</p>
+
+<p>Aristoteles. <em>De anima</em>. Diverse edities; voor de thematiek vooral boek III, hoofdstuk 3.</p>
+
+<p>Beerling, R. F. “Einbildung as Freiheit, Freiheit als Einbildung”. In S. Udin (red.), <em>Spectrum: Essays Presented to Sutan Takdir Alisjahbana on His Seventieth Birthday</em>. Jakarta: Dian Rakyat, 1978.</p>
+
+<p>Bloch, Ernst. <em>Das Prinzip Hoffnung</em>. 3 dln. Frankfurt am Main: Suhrkamp, 1959. Oorspronkelijk verschenen 1954–1959.</p>
+
+<p>Bloch, Ernst. <em>The Principle of Hope</em>. Vert. Neville Plaice, Stephen Plaice en Paul Knight. Cambridge, MA: MIT Press, 1986.</p>
+
+<p>Castoriadis, Cornelius. <em>L’institution imaginaire de la société</em>. Paris: Seuil, 1975.</p>
+
+<p>Castoriadis, Cornelius. <em>The Imaginary Institution of Society</em>. Vert. Kathleen Blamey. Cambridge: Polity, 1987.</p>
+
+<p>Castoriadis, Cornelius. “Radical Imagination and the Social Instituting Imaginary”. In <em>The Castoriadis Reader</em>, 319–338. Oxford: Blackwell, 1997.</p>
+
+<p>Freud, Sigmund. “Der Dichter und das Phantasieren”. 1908. In <em>Gesammelte Werke</em>, Bd. VII.</p>
+
+<p>Heidegger, Martin. <em>Kant und das Problem der Metaphysik</em>. Bonn: Friedrich Cohen, 1929.</p>
+
+<p>Heidegger, Martin. <em>Kant and the Problem of Metaphysics</em>. 5e ed. Vert. Richard Taft. Bloomington: Indiana University Press, 1997.</p>
+
+<p>Hobbes, Thomas. <em>Leviathan</em>. Red. Richard Tuck. Cambridge: Cambridge University Press, 1991 [1651].</p>
+
+<p>Hume, David. <em>A Treatise of Human Nature</em>. Red. David Fate Norton en Mary J. Norton. Oxford: Oxford University Press, 2000 [1739–1740].</p>
+
+<p>Kant, Immanuel. <em>Kritik der reinen Vernunft</em>. Riga, 1781; 2e ed. 1787.</p>
+
+<p>Kant, Immanuel. <em>Critique of Pure Reason</em>. Vert. Paul Guyer en Allen W. Wood. Cambridge: Cambridge University Press, 1998.</p>
+
+<p>Kant, Immanuel. <em>Kritik der Urteilskraft</em>. Berlin en Libau, 1790.</p>
+
+<p>Kant, Immanuel. <em>Critique of Judgment</em>. Vert. Werner S. Pluhar. Indianapolis: Hackett, 1987.</p>
+
+<p>Kind, Amy en Peter Kung (red.). <em>Knowledge Through Imagination</em>. Oxford: Oxford University Press, 2016.</p>
+
+<p>Marcuse, Herbert. <em>Eros and Civilization: A Philosophical Inquiry into Freud</em>. Boston: Beacon Press, 1955.</p>
+
+<p>Marcuse, Herbert. <em>The Aesthetic Dimension: Toward a Critique of Marxist Aesthetics</em>. Boston: Beacon Press, 1978.</p>
+
+<p>Price, H. H. <em>Thinking and Experience</em>. London: Hutchinson, 1953.</p>
+
+<p>Ricoeur, Paul. <em>The Rule of Metaphor: Multi-disciplinary Studies of the Creation of Meaning in Language</em>. Toronto: University of Toronto Press, 1977.</p>
+
+<p>Ricoeur, Paul. <em>Lectures on Ideology and Utopia</em>. Red. George H. Taylor. New York: Columbia University Press, 1986.</p>
+
+<p>Ryle, Gilbert. <em>The Concept of Mind</em>. London: Hutchinson, 1949.</p>
+
+<p>Sartre, Jean-Paul. <em>L’Imaginaire. Psychologie phénoménologique de l’imagination</em>. Paris: Gallimard, 1940.</p>
+
+<p>Sartre, Jean-Paul. <em>The Imaginary: A Phenomenological Psychology of the Imagination</em>. Vert. Jonathan Webber. London: Routledge, 2004.</p>
+
+<p>Schiller, Friedrich. <em>Über die ästhetische Erziehung des Menschen in einer Reihe von Briefen</em>. 1795.</p>
+
+<p>Schiller, Friedrich. <em>On the Aesthetic Education of Man in a Series of Letters</em>. Red. en vert. Elizabeth M. Wilkinson en L. A. Willoughby. Oxford: Clarendon Press, 1967.</p>
+
+<p>Schofield, Malcolm. “Aristotle on the Imagination”. In G. E. R. Lloyd en G. E. L. Owen (red.), <em>Aristotle on Mind and the Senses</em>, 99–140. Cambridge: Cambridge University Press, 1978.</p>
+
+<p>Schopenhauer, Arthur. <em>Parerga und Paralipomena</em>. Berlin: A. W. Hayn, 1851.</p>
+
+<p>Udin, S. (red.). <em>Spectrum: Essays Presented to Sutan Takdir Alisjahbana on His Seventieth Birthday</em>. Jakarta: Dian Rakyat, 1978.</p>
+
+<p>Wittgenstein, Ludwig. <em>Philosophische Untersuchungen / Philosophical Investigations</em>. Oxford: Blackwell, 1953.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a> · <a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 18 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

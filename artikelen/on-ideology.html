@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>On ideology — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a class="actief" aria-current="page" href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>On ideology<span class="ondertitel">Engelse versie van Over ideologie</span></h1>
+    
+
+<p>The circumstance that man in his behaviour as a social being allows himself to be controlled by certain ideas, opinions or viewpoints not derived from his own thinking but accepted because they are current in the world around him or within his own particular group has only comparatively recently attracted attention and given rise to a special problem. This is the problem of the origin and the validity or tenability of those particular ideas; in other words, it is the problem of ideology and the so-called ideological consciousness. This could only be a problem in a society which affords both the occasion and the scope for fundamental criticism. Criticism of this sort is lacking in so-called closed or homogeneous societies, founded as they are on certain hallowed or traditionally firmly-based values, though they usually provide a number of 'safety-valves' for letting off social discontent without endangering the societal structure. Beginning with <span class="naam">Bacon</span>, we may denote as ideologists all those who have ever engaged in a critical and analytical investigation of the human mind and its products in order to uncover its true foundations and proper usage. Gradually their attention began to turn towards society.</p>
+
+<p>Appealing to reason as a natural asset of all men, one in which all human institutions ought to be rooted, they voiced their criticism of the existing order. Both Church and State, being interested in keeping prejudices intact, tried to hold back man' s coming of age by claiming Divine sanction for all established authority. The line starting with Bacon progresses via <span class="naam">Bayle</span>, <span class="naam">Helvétius</span> and <span class="naam">Destutt de Tracy</span> to <span class="naam">Feuerbach</span> and <span class="naam">Marx</span>, and we find the critique of ideologies being used partly as a psychological, partly as a sociological démasque. Terms such as ideology and ideological consciousness have found their way into scientific and popular writings, more particularly under the influence of Marxism. But to claim that their meaning is quite free of ambiguity would be taking things too far. It would be futile to expect unanimous opinions on the causes of ideology and ideological consciousness, on the way in which they function, on the extent to which they can be identified and on the question of whether they can be expected to disappear or are even now in the process of disappearing. Usually a comparison is made between the subjectivity or relativity of an ideology and the objectivity of scientific knowledge, but dialectical materialism describes itself as a 'scientific ideology'.</p>
+
+<p>The term <em>ideology</em> is sometimes used in the sense of a set of ideas or opinions justifying the <em>status quo</em> in order to distinguish it from Utopianism, which is based on an image of the future. In contrast to this, however, we may read of representatives of newly-established nations meeting at a conference convened for the specific purpose of developing a common ideology.This is always a set of ideas, some perhaps going back to a pre-colonial past, chosen in the expectation that it will stimulate a sense of national pride among the peoples concerned. Taking indiscriminate note of ideologies and ideological consciousness without safeguarding a meta-ideological position which forms the point of departure is certain to lead to theoretical difficulties. ff consciousness is called ideological because and in so far as it holds itself to be some- thing which it is not <em>(e.g.</em> 'adequate to reality'), this can only be establish- ed as self-deception on the basis of a true or genuine consciousness. When Marx says in his <em>Deutsche Ideologie</em> that 'Die Menschen haben sich bisher stets falsche Vorstellungen uber sich selbst gemacht, von dem, was sie sind oder sein sollen', he is implying that these errors or mis- apprehensions can be corrected by an insight corresponding to the 'true essence' of man.</p>
+
+<p>Such an insight presupposes in turn a correct view of man as a social being and of the structure of the society of which he is a member. ff the social order is a wrong one -i.e. at variance with humanity, human dignity or human destiny -it will create a wrong consciousness that fails to perceive the fact that its various components are socially determined. Ideas which are in reality no more than ex- pressions or reflections of certain social positions or circumstances will be presented as being of a general or universal validity. Ideological consciousness is a necessary adjunct to a society in which various social positions are connected with opposing interests, and will remain so until such time as it can be drained of its antagonism. Ideological consciousness as a wrong consciousness is unknowingly the victim of a <em>pars pro toto</em> error whereby one particular aspect of reality is mistaken for the whole of reality or for reality as such. The question whether ideological consciousness should be regarded as fundamentally 'wrong' would, if we based ourselves on Marxist materialism, have to be answered in the affirmative. For according to this materialism all ideas claiming autonomy and universal validity are illusions or chimerae, and are in reality nothing but derivations of the given material relationships.</p>
+
+<p>On the other hand, if we were to take into account the fact that Marx's philosophy of history was inspired throughout by Hegelian thought, we should have to qualify that answer in at least one important respect. For in the perspective of this philosophy of history, ideological consciousness appears as incomplete, imperfect or tentative rather than as completely wrong. It is related to a specific, necessary stage in the total historical process. The meaning of thfs historical process is the disappearance or elimination of ideological consciousness through changes in the social structure inherent to the process itself. Even the materialist Marx is inspired in his critique of ideologies by idealist, or at least humanistic motives. For ideology and ideological consciousness are terms used to designate man ' s alienation from himself which, it is assumed, far from being destined to last forever, in fact preludes or precedes the emergence of man proper.</p>
+
+<p>Meanwhile, we shall have to manage with the ambiguities with which the term <em>ideology</em> has been burdened. It is sometimes used, for instance, in a polemical and critical sense to expose other people's errors or prejudices. Or it may be used in a neutral, 'value-free' sense in order to analyze ideas or 'categorial structures' in terms of logic, sociology or psychology.The one uses ideology in a partial sense, the other in a total sense. The rise of ideology and ideological consciousness may be attributed to certain social constellations and may, if consciousness as such is regarded as socially determined, be termed a temporary phenomenon which will no longer exist in the 'true society'. In that case, ideological consciousness is inadequate with regard to a reality which is historically-socially interpreted, because as long as that reality is still in the making it cannot yet be true to itself either. After the intro- duction of a total concept of ideology, one covering all man' s ideas and opinions, some protection against an all-disrupting relativism might be sought by confronting the sum total of those 'projections' with a dynamic rather than a static concept of absolute truth or realization of meaning. For a total concept of ideology would be removing the ground from under its own feet, as it were, by denouncing such a confrontation as an ideological escape as well. In other words, consciousness will have to come to a halt somewhere on the way towards its own general 'self-ideologization' if it is not to fall into its own trap. Even if it avoids this pitfall, it will have to contend with more difficulties in finding criteria clear enough to enable it to separate the ideological chaff from the non-ideological wheat in its own products. The whole of the critique of ideologies stands or falls with this.</p>
+
+<p>Ideologies are not systems of scientific knowledge but <em>weltanschauliche</em> systems of interpretation situated, as someone once said, somewhere between myth and science. 'Scientific ideology' is therefore a contra- diction in terms. 'True' or 'the only true' ideology is not a contra- diction in terms to its adherents. This, however, is a (group-) subjective criterion. Nor may 'ideology of science' be called a contradiction in so far as it refers to the conviction, one which cannot be scientifically proved or argued, that the whole of reality or all phenomena can be fully explained by science. Man is an <em>animal ideologicum</em> by reason of the fact that he cannot resign himself to reality as it is or as it appears to him. It is to him always a reality in one particular sense or form -geographical, historical, socio-cultural -and is thus of a fragmentary nature. Elsewhere reality is different, formerly it was different, and in future it will be different again. Myth is the first way of transcending the finite boundaries and the partial nature of man's immediate reality. Ideology may serve to help man to become reconciled to the factual situation by means of that transcendence, as may be seen from the Indian caste system as a metaphysically-sanctioned system related to the principles of <em>kharma</em> and reincarnation, which redeem man from factuality. It may also serve to incite him to rebel against existing social reality and to encourage him to set himself to changing the established order. An example is found in the bourgeois-liberal ideology, which is opposed to absolutism and government interference in the name of individual freedom as the highest good.</p>
+
+<p>It will primarily depend on the historical circumstances whether an ideology is to be used as a cloak or as a spearhead. But it can also happen that an ideology used as a spearhead (i.e. aimed at radical social change) inflicts such damage on an established 'cloak-ideology' that the latter can no longer be used and will, as a first result of the encounter and as the first stage in a continuing process of disintegration, resemble nothing so much as a patchwork quilt. The first example (the Indian caste system) may be assumed to have come into being some 3000 years ago through some dramatic circumstance such as the establishment of a new ruling class recruited from an invading race of horsemen. The elaboration of the ideology of the new system as metaphysically justified, that is, its permanent establishment, has to be attributed to the representatives of the new social upper class. Consequently we may, to use Ropke’s terminology (A. Röpke, <em>Ortsbestimmung der Gegenwart 1</em>, Our Present-Day Position; Zürich-Stuttgart, 1950), speak of a double 'overlaying' <em>(Überlagerung),</em> an actual and an ideological one, the latter rationalising the former on supra-factual grounds. New facts which may roughly be characterized as India's transformation from an object into a subject on the world political stage, accompanied, it need hardly be said, by hitherto unknown ideological tensions, are beginning to undermine the foundations of the traditional, deeply-internalized socio- religious system. The result cannot be predicted with accuracy. As <span class="naam">Kroeber</span> (See the section on 'Caste' in <em>Encyclopaedia of the Social Sciences;</em> New York) sees it, 'In the contact of the two idea-systems, caste will either be broken down or will keep India economically medieval or will hybridize into some new and unforeseeable cultural form'. The hybridisation of historically-rooted ideologies employing metaphysical categories by some external cause is a major sociological phenomenon.</p>
+
+<p>The situation with regard to our second example is different. For here we are dealing with an ideology originating in the social system itself and working within it as a ferment. It has a clear ' spearhead- function', i.e. it is directed toward the removal of the remaining barriers to the development of individual freedom, the prime mover of general social and intellectual progress. What then happens is that as the aims set by the adherents of the ideology are achieved in the form of solid acquisitions and the corresponding social-political positions, the point of the spear becomes increasingly blunt. Those positions in their turn will then have to be defended against programmes advocating revolutionary social change on behalf of the lowest, poorest social classes possessing practically no political rights. Once implemented, such a programme would give rise to a situation and to a social order in which an essentially individualistic ideology would no longer have any chance of success. The group responsible for its introduction and which thereby fulfilled an important historical task in establishing a constitutional state, parliamentary government, social legislation, etc., seeing its own position endangered by the consequent application of the very principle it advocated, the principle of emancipation, would withdraw to a position of defence. At the same time, through an intricate complex of political, social and technical changes, it would begin to lose those special characteristics that once distinguished it as a group. One profound difference between the two examples we have given is that the bourgeois-liberal ideology does not disintegrate as a result of some external impulse in a predominantly static society, but that by virtue of an inherent dialectic it becomes involved in the processes of social change which a dynamic society recognizes as being an essential part of itself.</p>
+
+<p>The definition of ideologies as a body of opinions or ideas concerning the world or an in-some-way-qualified reality that claims validity and inspires people to action is clearly at variance with that of <span class="naam">Mannheim</span>, who calls the idea of freedom, for instance, the 'Utopia' of the rising middle classes. He considers its ideological components to be every- thing that has not been turned into reality. In our view, however, the Utopian element, i.e. the element pointing to the future, should also be classified as ideology.This removes the difficulty of not being able to establish until afterwards which parts of a certain system of ideas etc. have to be characterized as ideological and be distinguished from what Mannheim termed the relatively-utopian, i.e. the non-ideological. We are thus also freed from the necessity to search for a criterion enabling us to separate the relatively-Utopian from the completely-Utopian. Some ideologies contain 'utopian references' running counter to and transcending everything which is <em>de facto</em> present in a historically- and socially-given reality. Other ideologies work with references which purport to be an extension of the factual reality, and that factual reality is here proclaimed to be on its way according to a pre-ordained direction. One of the differences between the two kinds of ideology is that the former tends to accept the existing order as unchangeable in principle, while the latter approaches it from an evolutionary or revolutionary point of view. But they agree in never doubting the truth, rightness or tenability of the alternatively vertical or horizontal, transcendent or imminent perspectives.</p>
+
+<p>An ideology is a complex of statements or opinions in the form of activating value judgments concerning reality which is adhered to by some power-possessing or power-seeking group (<span class="naam">R. F. Beerling</span>, <em>Kratos, studies over macht</em> (Kratos: Essays on Power; Amsterdam- Antwerp, 1956, p. 69). A definition of this sort is incompatible with the view that the essential or exclusive function of ideology is to justify and help to maintain the given social and power structure, where utopianism, on the other hand, would seek to change or overthrow it. The so-called utopian parts of ideologies in the sense of their teleological points of reference or ultimative horizons are not to be loosened from these ideologies. It is true, though, that various other elements may be distinguished within them.</p>
+
+<p>A statement made by two adherents of the Marxist-leninist ideology to the effect that the present-day Sovietunion embodies the entire nation and that classes have disappeared because the peasants and the intelligentsia have adopted the <em>Weltanschauung</em> and the ideals of the working classes, has to be classified as ideological, which means that the statement camouflages rather than corresponds to the real situation. Both my rational conviction that complete unanimity as regards <em>Lebensanschauungen</em> could never be found in a nation consisting of millions of people and my knowledge of what is actually happening in the Sovietunion oblige me to conclude that there is nothing here in the nature of a Mannheim <em>Deckung</em> (correspondence). We are in fáct dealing here with an ideological statement by a power-holding group (the party), i.e. an activating value judgment in pseudo-cognitive form. The question whether those propounding the view are personally convinced of its truth is of no relevance to our ideological diagnosis.</p>
+
+<p>The officially-accepted Marxist-leninist doctrine has not been reduced by this process to a mere 'cloak'-ideology. It is its 'spearhead- function' not to present the situation depicted as reality -'the State embodies the entire nation' -as the ultimate situation but as relative to a transcending perspective: popular self-government along communist lines. This in tum presupposes the gradual disappearance of the state as an instrument of force, the disappearance of the rule of law as we have known it up to now, observance of the rules or norms of society as the most natural way of life, and the spontaneous elimination of all deviant behaviour by the members of this homogeneous community themselves 'as simp I y and easily', in lenin's words, 'as every group of civilized people in our present society separates those who have come to blows and tolerates no violence against a woman '. And indeed, the writers of the pamphlet in question voice the expectation that in the distant future the affairs of state will 'probably' be conducted by an a-political scientific society. Though we are dealing with an extreme example of what we have just termed the teleological points of reference or ultimative horizon of an ideology, this does not prove that it is not valid. It could scarcely be called more extreme than the theory of reincarnation, nor can it be denied that it contains its own element of reincarnation. lts Utopian quality lies in the fact that it believes in the possibility of a future society which feels no need to provide scope for basic criticism and is entirely based on the energies generated by voluntary action, unanimity and natural impulses. It derives its force from the dynamic ideology of a historical process moving towards its culmination, viz., the final disappearance of the age-old antagonisms, inequalities of power and sanction systems by means of a dialectic inherent in the process itself. Whether or not those putting forward this idea are themselves convinced of its truth again makes no difference as far as establishing its ideological character is concerned. What interests us is the fact that the Utopian ingredient has to be 'imputed' to the ideology itself.</p>
+
+<p>Obviously we should start by making it quite clear that there is no point in speaking in terros of a wrong or invalid consciousness, or of the wrongness of the structure of consciousness (as does Mannheim, for one), before it has been decided what is to be understood by , consciousness-as-such ' .Moreover, it ought to be borne in mind that if it is posited that consciousness is of necessity either dependent on, linked to or bound up with reality , the specific nature of that relation still remains a problem, as does also the question of what precisely is meant by 'reality' and by 'being' .ff it were possible for everyone to grasp, immediately and intuitively, the 'essence' of consciousness, together with the 'essence' of reality, the problem of ideology and ideological consciousness would never have arisen.</p>
+
+<p>If we sum up all that has been said on the so-called wrong consciousness we can only conclude that it has led to tremendous confusion. It is a concept that is typical of a culture which has long occupied itself with a critique of consciousness, whereby the sight of riyal, mutually- contradictory <em>Weltanschauungen</em> has come to be taken for granted; a culture which accords precedence to science in determining what is true or false, legitimate or unjustifiable. This is the combination of factors which has given rise to the problem of ideology in Europe. The paradox of a critique of ideology undertaken for scientific purposes lies in the fact of its allowing consciousness to express the truth on its own erroneousness. Deeper, more general philosophical insights are at work under or behind those scientific intentions. Any statement to the effect that consciousness as such, or consciousness in itself, is wrong, is devoid of all meaning. It makes sense only when it is intended as an expression of the opinion that man is capable of putting his gift of consciousness to the wrong use, something which can only happen when he fails to understand or to realize what that consciousness actually consists of, and which at the same time can only be determined when he has reached the point of being considered capable of answering this question correctly.</p>
+
+<p>The notion, that we are obliged to speak of faulty consciousness whenever there is no recognition of the fact that consciousness is not centred on itself but is committed to reality and can become conscious of that reality only, is one that recurs with a certain persistence in the critique of ideology. Reality may comprise not only the sensory data, but also nature, society and history as potential contents of consciousness. What precisely we are to understand by 'committed to reality' is a far from futile question. The answer may be that the relation meant here pertains to consciousness as such. Neglecting this relation should thus be qualified as a subjective error or illusion to which both individuals and groups are prone. They lack the distance needed to arouse awareness of the fact that the ideas they adhere to are the consequences, functions, reflexes, sublimation, etc. of the historically- and socia1ly-determined reality , the 'pre-scientific lifeworld' (<span class="naam">Husserl</span>) which in fact they have to deal with.</p>
+
+<p>Any a1lusion to relations of production in this context should of course not be construed as an a1lusion to a complex of purely material data, but to the way in which what Marx described as the 'process of metabolism in nature as a whole' is regulated within a given society. This wi1l only be so if the members of that society also possess a number of practical, legal and moral norms or rules by which they are bound and which as a rule are respected by them. It wi1l scarcely be necessary to add that it would be pointless to describe these norms or rules, without which society could not exist as a 'going concern', as ideological or illusory, that is, as products of a faulty consciousness. It is true to say however, that those who observe the rules may develop deceptive ideas with regard to their future and their status either of their own accord or because they have been induced or forced to do so. In that case they wi1l consider the norms or rules they observe to be valid on their own account, forgetting that it is their function to supply the cement needed to hold the existing order together. We are justified in ca1ling this consciousness of the rules or norms il1usory, wrong or ideological, but that does not apply to the norms and rules themselves.</p>
+
+<p>History provides no example of a society, however, which would have restricted itself to the general rules or norms of social behaviour under discussion here. Societies have always been hedged around or supported by views and opinions of a more comprehensive sort, i.e. by general ideas on the nature of man, the world, society, good and evil, etc. It is from those ideas that the ultimate motives for obeying the concrete rules of everyday life are drawn. What one ought to do ought not to be done because it is necessary for the maintenance of a particular social system, but because it is in accordance with what is taken to be the essential, basic or true character of a social, historical, natural, Divine, cosmic, etc. reality and man's position within that reality. AII such fundamental ideas to which a social system appeals or refers in the process of legitimating itself may be termed an ideology in the more restricted sense. It encircles as a wreath or halo the factual norms and rules which the members of that society are required to observe. Those ideas do not derive from the logic of empirical science, but from <em>Weltanschauung</em> postulates. Marx tends to regard the protection or promotion of certain class interests as their sole function, one which remains concealed from those concened. It is obvious that these ideas, in so far as they are deliberately employed by interested parties for the promotion of their own interests, can hardly be called products of an illusory or faulty consciousness. That will only apply when they unwittingly employ such ideas for their own interests. Generally speaking, the situation is, as <span class="naam">Plamenatz</span> showed with such clarity, that 'theories' which are based on i1lusions and those which are not are equally useful in promoting class interests and that speculative or fantastic theories which may be said to correspond to certain interests therefore need not necessarily ta1ly with specific class interests. ( J.Plamenatz, <em>Man and Society;</em> London, 1963, p. 330). The word 'ideology' could easily be substituted for 'theory' in this context.</p>
+
+<p>Ideologies have been called 'altematives to truth' (W. Stark, <em>The Sociology of Knowledge;</em> London, 1958, p. 80). The question is, however, whether truth in the sense of everything that can be established scientifica1ly is not gradua1ly catching up with ideology.Then, and only then, we could speak of the end of ideology .Any pointers in this direction that have been noted up to now apply only to specific experiences and changes in specific parts of the world. Perhaps the situation there is such that their ideologies have lost much of their force as an expression of interna! antagonisms because the social system has largely progressed beyond them. Or perhaps their dramatic experience of totalitarian ideologies being used by cunning mass-murderers as a phraseological cloak for their activities has contributed to the emergence of something like a general scepticism or suspicion of ideology. Finally, it may be stated that civilisations or societies with long-established positions to defend gradually come to show less ideological <em>élan</em> than do the forces challenging those positions, or that they begin to attach greater weight to preserving the status quo than to changing it. The English historian Carr, for instance, points out that between the middle of the nineteenth century and 1914 historical changes were hailed by an English historians as changes for the better, but that af ter the Great War an changes were regarded as changes for the worse, an attitude which was combined with a certain fear of the future. A revival of conservative thinking was one of the consequences and the idea of progress began to give way to the cyclical concept of history , 'the characteristic ideology of a society in decline' (E. H. Carr, <em>What is History?;</em> London, 1961, p. 31).</p>
+
+<p>Truth and ideology are not alternatives in the sense that by choosing one, we irrevocably forego the other. Ideologies are situated between myth and knowledge or between belief and truth. They base themselves on both and they partake of both. The expectation that empirical science win permanently replace what ideology has represented up to now is itself a product of ideological thinking. Ideologies provide man with an answer to the question of how he is to behave both as an individual and as a member of society.Though that answer may be supported by scientific arguments, it is more than just a product thereof.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="over-ideologie.html">Over ideologie</a> · <a href="wetenschap-en-waarde.html">Wetenschap en waarde</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

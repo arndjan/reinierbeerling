@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Afrekening met Kant — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a class="actief" aria-current="page" href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Afrekening met Kant</h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p>Wanneer ooit de geschiedenis van de Kant-interpretatie in de twintigste eeuw wordt geschreven, zal het boek van <span class="naam">Magdalena Aebi</span><a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> ongetwijfeld een opvallende plaats innemen. <span class="naam">Beerling</span> opent zijn bespreking met de suggestie dat Aebi’s studie als een mijlpaal en keerpunt kan gelden, juist omdat zij niet slechts nuanceert of corrigeert, maar een radicale conclusie trekt: het kantianisme zou een stelsel zijn dat bij nader inzien op schijnproblemen en begripsverwisselingen berust. Hij citeert haar eigen, provocerende diagnose dat <span class="naam">Kants</span> roem ‘wezenlijk op de onbegrijpelijkheid’ van de Kritik der reinen Vernunft zou rusten, en dat daarmee ook die roem gedoemd is te verdwijnen zodra de mist optrekt. Die inzet is programmatisch: Aebi wil niet alleen een lezing aanbieden, maar het dossier sluiten. Tegelijk, merkt Beerling op, is haar boek een merkwaardige combinatie van eruditie en overdrijving: het staat enerzijds op de hoogte van veel recente literatuur, maar is anderzijds doortrokken van pretenties die de vraag oproepen of het werkelijk het laatste woord over Kant kan zijn.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> M. Aebi, <em>Kants Begründung der deutschen Philosophie</em>, Basel,1947.</aside>
+<p>Beerling kiest daarbij een dubbel perspectief. Enerzijds neemt hij Aebi’s argumentatie uiterst serieus en reconstrueert hij nauwgezet de logische stappen waarmee zij Kants transcendentaal project onder druk zet. Anderzijds bewaart hij een methodische reserve: een aanval die zich concentreert op een beperkt tekstcorpus en die bovendien Kant meet met een hedendaags positivistisch ervaringsbegrip, kan wel vernietigend zijn voor een bepaalde interpretatie van Kant, maar hoeft daarmee nog niet de gehele historische betekenis en draagwijdte van Kants filosofie te hebben uitgeput.</p>
+
+<p>Aebi richt haar pijlen op een zeer specifieke kern van Kants systeem: de Kritik der reinen Vernunft, en daarbinnen vooral de transcendentale deductie. Beerling benadrukt meteen dat dit een methodische beperking is. Wie Kant uitsluitend langs deze ene doorgang binnengaat, mist zowel de interne ontwikkeling van Kants denken als de samenhang met de andere Kritiken en het postume werk. <sup>5</sup>Voor Aebi is dit echter geen zwakte maar een strategie: als de transcendentale logica kan worden opgeblazen, stort het bouwwerk in. Zij formuleert dat zelf met een triomfantelijke bewoording: ‘Es ist somit von diesem System nichts übrig...’. Wat Kant met dat bouwwerk wilde bereiken, vat Aebi - en Beerling volgt haar hier in de reconstructie - samen als het klassieke probleem van de mogelijkheid van synthetische kennis a priori. Met die vraag meent Kant de mogelijkheid van metafysica als wetenschap te openen, bij voorkeur als 'metafysica der natuur' en als grondslag van een zuivere natuurwetenschap.</p>
+
+<p>Beerling noteert daarbij een belangrijke lacune: Aebi verwaarloost systematisch de 'latere Kant' en de bredere definitie van metafysica die Kant elders geeft (als voortgang van zinnelijke naar bovenzinnelijke kennis door de rede). Door die ontwikkeling weg te snijden, wordt de Kritik der reinen Vernunft bijna gedwongen gelezen als een theorie over wetenschappelijke ervaringskennis. Dat is precies het punt waar <span class="naam">Heidegger</span> zich tegen verzette - en dat Aebi, volgens Beerling, onvoldoende serieus neemt.</p>
+
+<p>In de transcendentale esthetiek ziet Aebi weinig dat nog te redden valt. De neokantiaanse systemen hebben, aldus Beerling in weergave van haar positie, het leerstuk al grotendeels gemarginaliseerd; bovendien ontbreekt een overtuigend principe om de zuivere aanschouwingsvormen af te leiden. De echte inzet ligt daarom bij de transcendentale logica: daar is volgens Aebi tot nu toe het 'ondoordringbare oerwoud' gebleven, waarin slechts hier en daar een bres is geslagen. <sup>9</sup>Aebi presenteert zich als de eerste die werkelijk in dat oerwoud doordringt - om vervolgens te verklaren dat het in feite een warwinkel is. Het is een harde diagnose, en Beerling erkent dat de scherpte indruk maakt: de argumentatie is logisch gearticuleerd en de toon is die van een requisitoir.</p>
+
+<p>Aebi’s centrale these is dat in de transcendentale deductie niet slechts de legitimatie van de categorieen wordt beslist, maar de grondslag van het gehele systeem. Kant zou, in haar reconstructie, uiteindelijk een rechtvaardiging hebben gezocht van de euclidische meetkunde en de Newtonse natuurwetenschap. Daarom verabsoluteert hij de categorieen: als de verstandfuncties onveranderlijk zijn, zouden ook de fundamentele stellingen van de daarmee verbonden wetenschappen niet kunnen veranderen. Kant wilde de principia van de natuurwetenschap uit de 'natuur van het menselijk verstand' afleiden.</p>
+
+<p>Aebi’s kritiek begint bij de zogenaamde metafysische deductie: Kant wil aantonen dat wij zuivere begrippen bezitten die niet uit de ervaring stammen. Het oordeel fungeert daarbij als scharnier tussen metafysische en transcendentale deductie. Maar juist hier, zegt Aebi, wordt een beslissende fout gemaakt: de functie die Kant aan het oordeel toekent (subsumptie) valt niet samen met de constructieve functie van de categorieen als synthetische eenheden waarmee voorwerpen worden opgebouwd. Daarom kan uit het systeem van oordelen het systeem van categorieen niet worden afgeleid. <sup>12</sup>In haar lezing komt daar nog een verdergaande beschuldiging bij: Kant zou de tafel van oordelen hebben ingericht naar de categorieen die hij er al in wilde aantreffen. De deductie wordt zo omgekeerd: niet de categorieen volgen uit de logische vormen, maar de logische vormen worden achteraf passend gemaakt.</p>
+
+<p>De vraag luidt dan: hoe komt Kant aan zijn categorieenstelsel? Op dit punt sluit Aebi zich (ironisch genoeg) aan bij een inzicht uit de Marburgse traditie: bij <span class="naam">Hermann Cohen</span>. Cohen wees erop dat Kants weg niet van categorieen naar grondbeginselen liep, maar omgekeerd van 'Grundsätze' naar categorieen. Beerling neemt dit als plausibele hypothese: Kant analyseerde de grondslagen van het Newtonse bouwwerk waarvan hij de noodzakelijkheid wilde aantonen, en stelde zijn categorieenstelsel vervolgens in volgens beginselen die in feite empirisch-constructief zijn.</p>
+
+<p>Hier verschijnt een typisch Beerlingiaanse observatie: Aebi’s aanval treft niet alleen een interpretatieve traditie, maar ook een bepaald beeld van filosofische grondlegging. Kant wordt bij haar de architect van een wetenschapsleer, die met logische middelen de noodzakelijkheid van het Newtonse bouwwerk wil garanderen. Maar juist omdat die wetenschapshistorische horizon intussen is verschoven, wordt de vraag urgent of Kant niet van meet af aan met een te beperkte agenda wordt geidentificeerd. Met andere woorden: men kan Kant verwijten dat hij <span class="naam">Newton</span> wilde redden, maar men moet ook vragen of men Kant daarmee volledig heeft begrepen.</p>
+
+<p>De transcendentale deductie moet bewijzen dat categorieen, hoewel a priori, tegelijk kennis van voorwerpen mogelijk maken. Zij voltrekt daarmee de 'Copernicaanse wending': het voorwerp wordt niet eenvoudig gegeven, maar in zijn eenheid door het subject opgebouwd. In het hoofdstuk over het schematisme ziet Aebi echter een bijzonder zwak punt. Op Kants eigen bodem, stelt zij, kan het probleem van schematisering eigenlijk niet eens opkomen. De categorie wordt immers nooit anders gegeven dan via een aesthesis speciosa of een empirische synthese die in de tijd plaatsvindt, zodat tijdelijkheid al in het spel is. Daarbij komt, aldus Beerling in haar spoor, dat Kants poging hier niet alleen problematisch maar ook praktisch onuitvoerbaar wordt: het schema moet tegelijk brug en garantie zijn, maar blijft in de tekst dubbelzinnig tussen logische regel en temporele voorstelling.</p>
+
+<p>Beerling plaatst Aebi’s onderneming nadrukkelijk in een filosofisch klimaat: het moderne positivisme. Hij spreekt zelfs van een hedendaagse vorm van 'wijsgerig bijgeloof' wanneer het positivisme meent, na ontmaskering van het idealisme, alle grondproblemen tot evidente oplossingen te kunnen herleiden. <sup>18</sup>Dat kader verklaart de energie van de aanval, maar roept ook een kritische vraag op: is de maat van het positivisme wel de maat die zonder reductie op Kant kan worden aangelegd? Met andere woorden: zelfs als Aebi aantoont dat bepaalde deducties falen, volgt daaruit dan dat 'de hele Kant' valt? Beerling laat die mogelijkheid open.</p>
+
+<p>Hier formuleert Beerling een onderscheid dat voor zijn eigen filosofische stijl kenmerkend is: de strenge, soms 'pneumatische' logica van de positivist kan een systeem ontmantelen, maar zij verklaart nog niet wat dat systeem historisch en existentieel heeft betekend. Kant is niet alleen een leverancier van argumenten, maar ook een ordenaar van problemen: hij geeft aan waar de grenzen van kennis liggen, hoe vrijheid en natuur zich tot elkaar verhouden, en waarom de rede zichzelf steeds opnieuw tot kritiek moet aanzetten. Een lezing die Kant reduceert tot een mislukt fundament voor natuurwetenschap, riskeert die bredere problematiek te verliezen.</p>
+
+<p>Juist daarom klinkt in Beerling’s tekst ook een retorisch signaal van auteurschap door. Over Aebi’s boek noteert hij: "Er is over Kant zelden of nooit een boek met zulke destructieve bedoelingen geschreven" - een zin die tegelijk waardering (voor de consequentie) en waarschuwing (voor de reductie) bevat.</p>
+
+<p>Om Aebi’s polemiek te wegen, helpt het haar plaats te bepalen tussen drie perspectieven die in Beerling’s bespreking impliciet meespelen. Ten eerste het neokantianisme (vooral Marburg), dat Kant leest als grondlegger van wetenschappelijkheid en de psychologische trekjes van de deductie zoveel mogelijk neutraliseert. Ten tweede de existentie- en ontologie-interpretatie (zoals bij Heidegger), die Kant niet primair als epistemoloog maar als denker van eindigheid en temporaliteit benadert. En ten derde het positivisme, dat de legitimiteit van synthetische oordelen a priori betwist en Kants transcendentaal apparaat als een historisch misverstand beschouwt. <sup>22</sup>Aebi sluit, ondanks haar gebruik van Cohen, in hoofdzaak bij dit derde perspectief aan. Dat verklaart waarom zij de 'mogelijke ervaring' van Kant niet als normatieve structuur aanvaardt, maar als een arbitraire constructie die door de feitelijke wetenschap niet wordt herkend. De vraag die Beerling daarbij opwerpt is subtiel: wanneer men Kants ervaringsbegrip verworpen heeft, heeft men dan Kant weerlegd, of alleen een interpretatie van Kant die reeds vooraf een bepaald wetenschapsbegrip heeft geprivilegieerd?</p>
+
+<p>Deze vraag is des te relevanter omdat Kant zelf - zeker in de context van de Kritiek van de praktische rede en de Kritiek van het oordeelsvermogen - niet uitsluitend op natuurwetenschap is gericht. Als Aebi de latere Kant vrijwel geheel laat liggen, dan is dat niet louter een bibliografisch detail, maar een filosofische keuze: zij construeert een 'Kant' die kan worden neergehaald door een aanval op de transcendentale logica. Beerling benadrukt dat dit methodisch begrijpelijk is, maar dat het de horizon van het oordeel vernauwt.</p>
+
+<p>Een van Beerling’s scherpste punten betreft niet Aebi’s logica, maar haar bibliografische selectiviteit. Zij verwijst wel naar eerdere kritiek, maar haar kennis van de Kant-literatuur vertoont opvallende lacunes. Het meest in het oog springend is dat zij H. J. <span class="naam">de Vleeschauwer</span> volledig negeert, terwijl die met drie omvangrijke delen over de transcendentale deductie uit hetzelfde 'oerwoud' was teruggekeerd. Beerling acht het moeilijk te geloven dat dit toeval is. De Vleeschauwer had niet alleen bezwaren tegen esthetiek en schematisme, maar wees ook precies aan waar een positivistische kritiek haar aangrijpingspunt kan vinden: het begrip 'ervaring' zoals Kant dat construeert.</p>
+
+<p>De Vleeschauwer formuleert het kernprobleem aldus: Kant rechtvaardigt de ervaring niet, maar verklaart haar mogelijkheid; die verklaring zegt dat ervaring zonder categorieen niet mogelijk is, en daarmee lijken de categorieen verzekerd. Maar dat geldt slechts onder de voorwaarde dat men 'mogelijke ervaring' precies zo aanvaardt als Kant haar begrijpt. Verwerpt men die vooronderstelling, dan valt de deductie weg. <sup>27</sup>Beerling merkt op dat dit precies het programma is dat Aebi uitvoert: zij accepteert niet de kantiaanse constructie van ervaring als criterium, maar houdt zich - in positivistische geest - aan het empirische en aan een analytisch-a-priorisch element.</p>
+
+<p>Naast De Vleeschauwer noemt Beerling nog een tweede omissie die inhoudelijk gewicht heeft: <span class="naam">Ernst Cassirer</span>. Cassirer had in zijn Kant-interpretatie juist benadrukt dat 'subjectiviteit' bij Kant niet te vereenzelvigen valt met psychologische processen van het individu. Dat onderscheid raakt de zenuw van Aebi’s beschuldiging van begripsverwisseling tussen psychologisch en logisch. Door Cassirer te negeren, maakt Aebi het zichzelf te gemakkelijk: zij kan de psychologische lezing bekritiseren zonder de meest uitgewerkte neokantiaanse tegenpositie werkelijk te confronteren.</p>
+
+<p>Aebi’s aanval is niet alleen historisch-tekstueel, maar ook conceptueel: zij veronderstelt een verschuiving in het begrip a priori sinds Kant. Beerling citeert in dit verband de formulering van H. Scholz, die het kantiaanse a priori (afleidbaar uit reine aanschouwing, niet afleidbaar uit ervaring, en niet weerlegbaar door ervaring) contrasteert met een modern a priori dat juist uit 'rein denken' afleidbaar is en eventueel door ervaring weerlegd kan worden. Als dit kader wordt aanvaard, verliest Kants moeizame deductie een deel van haar noodzaak: ervaring in moderne wetenschappelijke zin lijkt ook zonder transcendentaal fundament verzekerd, omdat het verstand als analytisch-combinatorisch instrument kan functioneren zonder aanspraak op synthetische oordelen a priori als voorwaarden van mogelijkheid.</p>
+
+<p>Toch ligt Aebi’s sterkste punt, volgens Beerling, elders: zij beweert dat Kant in zijn toch al overbodig geworden deducties noodlottige denkfouten maakt. Zij leest de tekst met een bijna forensische nauwgezetheid en giet wat in Kants wijdlopige formuleringen dooreenloopt in expliciete syllogistische schema’s. Dat levert, ongeacht het uiteindelijke oordeel, een uitzonderlijk scherp beeld op van de plekken waar dubbelzinnigheden en verschuivende termen ('vereniging', 'synthese', 'eenheid') de argumentatie dragen.</p>
+
+<p>Een van de kernpunten die Beerling uit Aebi’s analyse naar voren haalt is haar gebruik van Kants eigen onderscheid tussen subjectieve en objectieve eenheid van apperceptie. Objectieve eenheid is gegeven wanneer de synthetische eenheid volgens een regel of begrip wordt gevormd; subjectieve eenheid verwijst naar empirische, toevallige samenhang van bewustzijnstoestanden. <sup>33</sup>Aebi’s beschuldiging luidt dat Kant in de deductie deze niveaus verwisselt: hij suggereert dat de eenheid van het subject als zodanig een synthese 'volgens een regel' veronderstelt, en smokkelt zo de categorieen binnen waar slechts een feitelijk zelfbewustzijn wordt vastgesteld. Aebi vat dit in een lapidaire tegenzin samen: "Die Bildung eines Ich setzt eine solche Synthesis nicht voraus".</p>
+
+<p>Beerling plaatst hier een contextuele kanttekening: eerdere commentatoren kenden de spanning tussen psychologische en logische gezichtspunten al, maar trachtten vaak te 'redden' wat Aebi als een kloof ziet. Vooral de Marburgse neokantianen deden dat door het psychologische aspect te minimaliseren. Dat Aebi hier een aanval opent, is dus niet volkomen nieuw; haar originaliteit ligt in de streng geformaliseerde ontleding.</p>
+
+<p>Beerling besluit met een zorgvuldig geformuleerde terughoudendheid. Wie nog niet volledig met Kant heeft afgerekend, zal door Aebi’s boek een schok ondergaan: de bewijslast is indrukwekkend en de aanval is zonder mededogen. Maar de vraag blijft of hiermee het hele kantianisme wordt opgeheven, of slechts dat deel dat een moderne wetenschapsleer of kenniskritiek zou moeten dragen. Misschien, suggereert Beerling, blijft er na het opruimen van het puin nog een fundament over dat aan de explosie weerstand biedt, al zal het nooit meer het gehele gebouw kunnen schragen. Dat Aebi de zaken op de spits drijft, erkent zij zelf: soms is scherpte nodig om een eeuwenoude nevel te doorbreken. Beerling laat haar met die zin bijna het laatste woord, maar niet zonder impliciet voorbehoud: scherpte is een instrument, geen garantie dat men het object volledig recht doet.</p>
+
+<p>Aebi, Magdalena. Kants Begründung der deutschen Philosophie. Basel, 1947.</p>
+
+<p>Kant, Immanuel. Kritik der reinen Vernunft (A- en B-uitgave).</p>
+
+<p>Cohen, Hermann. Kants Theorie der Erfahrung.</p>
+
+<p>Cassirer, Ernst. Kants Leben und Lehre.</p>
+
+<p>Cassirer, Ernst. Das Erkenntnisproblem in der Philosophie und Wissenschaft der neueren Zeit (m.n. deel II).</p>
+
+<p>De Vleeschauwer, H. J. La déduction transcendentale dans l’oeuvre de Kant. 3 delen. 1936.</p>
+
+<p>Scholz, Heinrich. Formulering over de verschuiving van het aprioriteitsbegrip (geciteerd door Beerling).</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a> · <a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 1 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

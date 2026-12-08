@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Vestdijk over Heidegger en Beerling — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a class="actief" href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span><ul><li><a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a></li><li><a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a></li><li><a href="vervreemding.html">Vervreemding</a></li><li><a href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a></li><li><a href="een-russisch-denker.html">Een Russisch denker</a></li><li><a class="actief" aria-current="page" href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a></li><li><a href="tekst-en-uitleg.html">Tekst en uitleg</a></li><li><a href="aforismen.html">Aforismen</a></li></ul></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#b">Wijsgerige teksten van Beerling</a></p>
+    <h1>Vestdijk over Heidegger en Beerling</h1>
+    <p class="auteur">R.F. Beerling</p>
+
+<p>Vestdijk over Heidegger en Beerling<br>
+R.F. Beerling</p>
+
+<p>N.a.v. <span class="naam">Vestdijk</span> en <span class="naam">Beerling</span>, door N. Beets in de Vestdijkkroniek van Juni 1976</p>
+
+<p>Merkwaardige ervaring, om na dertig jaar weer te worden geconfronteerd met een tekst, die je al die tijd niet meer onder ogen hebt gehad. Er stond mij nauwelijks meer iets van voor de geest, behalve die ene frappante zin, waarin Vestdijk naar aanleiding van <span class="naam">Heideggers</span> denken opmerkt, dat een aardworm zo zou filosoferen, indien hij hersens had. Voor het overige had zich in mijn herinnering de voorstelling vastgezet, dat het essay Existentie en Eros mijn dissertatie over moderne doodsproblematiek alleen maar als aanleiding genomen had, zonder er verder veel aandacht aan te besteden. Dat beeld blijkt na herlezing van</p>
+
+<p>de tekst foutief te zijn.</p>
+
+<p>Het stuk is van begin tot eind een ‘echte’ boekbespreking, maar dan, zoals bij Vestdijk niet anders te verwachten viel, van het ‘creatieve’ soort, dus eigen denkbeelden spuiend. Interessant om te vernemen hoe je als schrijver bij zo'n man overkomt. Als ‘objectiverend idealist’, die ‘de lichtere perspectieven prefereert’, als iemand, ‘die nog nooit bang is geweest’ en die onvoldoende beseft hoe volstrekt abnormaal en neurotisch het filosoferen is in de ogen van het ‘overgrote merendeel’ der mensen; een figuur, die de ‘geest’ uitspeelt tegen de overheersende rol, die Heidegger aan de angst heeft toebedeeld. Dat je jezelf niet herkent in wat een ander van je denkt is de doodgewoonste zaak. Van de man van het boek naar de man achter het boek is meer dan één stap. Ik zou mij in Moderne Doodsproblematiek tegen de filosofische relevantie van de angst juist teweer hebben kunnen stellen, omdat zij mij als ‘ervaring’ of ‘existentieel’ zo vertrouwd was. Om mij tegen Heidegger af te zetten zou ik geest of rede meer lof toegezwaaid kunnen hebben dan zij naar mijn toenmalige overtuiging eigenlijk al verdienden. De zaak wordt ingewikkelder wanneer ik erop let, dat ik mij nu niet (meer) herkend in hetgeen Vestdijk toen over mij zei. Het is waar - zoals ik het in een met mijn aard strijdige, dus tot mislukking gedoemde autobiografische poging ongeveer heb uitgedrukt - dat ik als jongeling idealistisch hoog te paard heb gezeten, om vervolgens sceptisch en realistisch te gaan dauwtrappen. Maar dat idealisme dateert van ver voor mijn eerste boek en was, toen ik daaraan begon, allang bekoeld. De dissertatie is in bezettingstijd geschreven, soms bij kaarslicht onder de vloer, waarheen ik afdaalde wanneer er een mannenrazzia aan de gang was. Zulke omstandigheden kunnen de neiging versterken om in de ziekte van de filosofie (<span class="naam">Nietzsche</span>) genezing te zoeken voor de kwalen van de tijd. De Heidegger van Sein und Zeit moet ik mede hebben aangezien als een vertolker of spreekbuis van die laatste. Vandaar, dat ik zo tegen de irrationalistische, subjectivistische en ‘chaotiserende’ strekkingen van zijn angst-, doods- en eindigheidsfilosofie ben uitgevaren. Zo kan het geweest zijn, maar heel precies weet ik het niet meer.</p>
+
+<p>Om alles nauwkeuriger na te gaan wat Vestdijk over (en deels tegen) de dissertatie in het midden brengt zou ik haar eigenlijk moeten herlezen. Maar dat kan ik niet opbrengen, misschien óók uit... angst! Eenmaal geschreven boeken moet je achter je laten. Het terugwaartse spoorvolgen is alleen maar belastend. Ook zonder herlezing ben ik er zeker van, dat mijn eerste kijk op Heidegger (zowel in Antithesen van 1935 als in Moderne Doodsproblematiek van 1946) aanvechtbaar, subjectief en eenzijdig is geweest. Het was bovendien een kijk op de ‘eerste’ Heidegger, die met Sein und Zeit een soort bomexplosie in het filosofische kamp - en ver daaruiten - veroorzaakte, waarvan de knal ook tot Vestdijk was doorgedrongen, - al had hij hem, volgens mijn indruk van zijn stuk, niet zelf gelezen. Ik ben hem ook na zijn veelbesproken ‘Kehre’ blijven volgen, zonder de ambivalentie, waarmee dit ‘fenomeen’ mij van het begin af heeft aangestoken, helemaal kwijt te kunnen raken. Na meer dan dertig jaar ben ik weer uitvoeriger tot hem teruggekeerd in een groot essay over zijn Nietzscheinterpretatie, dat in een boek over de Zarathustrafilosoof staat te verschijnen.</p>
+
+<p>Vestdijk begint met Heidegger een ‘existentiaalfilosoof’ te noemen. De titel van mijn eigen verhandeling over hem in Antithesen luidde: ‘De existentie filosofie van Martin Heidegger’.</p>
+
+<p>Tegen die betiteling (niet de mijne natuurlijk!) heeft hij zich altijd verzet, evenals tegen de opvatting, dat hij zoiets als filosofische anthropologie zou bedrijven. Wat hij in Sein und Zeit opnieuw aanboorde was de lang vergeten vraag naar de zin van het Zijn, dus was zijn aanzet ontologisch. Hij heeft er nooit van willen weten met ‘echte’ existentiefilosofen als <span class="naam">Jaspers</span> of <span class="naam">Sartre</span> te worden vergeleken of gelijkgesteld. Desondanks is die rubricering door allerlei schrijvers over hem in stand gehouden, het laatst (voorzover mij bekend) door <span class="naam">Mary Warnock</span> in haar boek Existentialism van 1970, dat - wonderlijk genoeg - ook <span class="naam">Husserl</span> erbij inlijft.</p>
+
+<p>Vestdijk beschouwt, kennelijk onder de indruk van mijn presentatie, Heideggers filosofie als een ‘in strenge objectiviteit verkleed subjectivisme’. Uit hetgeen ik over angst, stemming, eindigheid, enz. in het midden bracht leidt hij af, dat zich volgens mij op die manier niet liet filosoferen, om daartegen het aardige argument uit te spelen, dat uit het voorbeeld van Heidegger toch het tegendeel blijkt. Natuurlijk, - maar dat zich zo niet laat filosoferen staat er dan ook niet en Vestdijk zegt alleen maar, dat de ‘verontruste auteur’ dat zijn lezers ‘schijnt’ toe te roepen. Zo was het inderdaad. Mijn verontrusting en gealarmeerdheid golden de ontbindende krachten, die naar mijn toenmalige oordeel wat wij nu maar de vormkrachten zullen noemen dreigden te overspoelen.</p>
+
+<p>Vestdijk houdt blijkens zijn betoog de hele filosofie voor een absurde ontmoeting tussen ‘Geest’ en ‘chaos’, tussen het filosoferende intellect en de ‘brute gegevens der werkelijkheid’. Dat is een opvatting, die velen waarschijnlijk zal aanspreken. De vraag is alleen óf geest of intellect ooit iets (kunnen) ontmoeten, dat chaos kan worden genoemd. Daaraan heeft Heidegger in zijn grote Nietzscheboek van 1961 uitvoerige beschouwingen gewijd, waarop ik in mijn aanstaande boek over de man, die de wereld ‘in alle eeuwigheid chaos’ noemde, omstandig inga.</p>
+
+<p>Groot gelijk had Vestdijk toen hij vaststelde dat Heideggers beklemtoning van de fundamentele betekenis van de angst voor de onderkenning van de eindigheid van het menselijke bestaan ertoe kon strekken die angst zodoende te erkennen en te overwinnen. Men kan gerust stellen, dat de angst in Heideggers bestaansanalyse een metafysische rol speelt, omdat zij de schijnzekerheden, die de z.g. zijnden (‘alles wat er is’, in onderscheid van het Zijn) bieden als zodanig zichtbaar maakt en aldus de blik opent op wat <span class="naam">Plato</span> ‘to timiotaton’ noemt, dat, waarop eigenlijk moet worden gelet omdat het daarop uiteindelijk aankomt. Vestdijk zegt van Heideggers ‘pessimisme’ dat dat van <span class="naam">Schopenhauer</span> er een idylle naast lijkt en van mij zegt hij, dat ik een ‘existentiaalfilosofie’ opgetrokken zou wensen te zien op de uitgelatenheid. Op dat laatste zou ik, zoals ik er nu over denk, antwoorden, dat angstervaring en uitgelatenheid dialectisch met elkaar te maken hebben. En wel voorzover de ‘uit het niets opkomende’, door niets in het bijzonder veroorzaakte angst de mens vervolgens ‘uit-laat’ en wel uit de vanzelfsprekendheid en beklemming van het ‘binnenwerelds’ zijnde, aldus verwijzend naar wat dit teboven gaat of mogelijk maakt (ook angst en mystiek onderhouden dit dialectische verband). Het bestaan als term voor de specifiek-menselijke zijnswijze als ‘zijnde onder de zijnden’ en het transcenderen zijn door Heidegger van het begin af samengedacht. ‘Alle rennen wir ständig nach dem Seiendem; kaum einer bedenkt je das Sein’. Dat is zijn filosofie in a nutshell.</p>
+
+<p>Op blz. 456 van zijn essay voerde Vestdijk tegen mijn betoog over de angst bij Heidegger aan, dat er blijkens diens eigen voorbeeld op deze grondslag wel degelijk kan worden gefilosofeerd. Op blz. 460 stelt hij, dat de angst niét geschikt is als uitgangspunt van ‘serieus filosoferen’, evenmin als het leven, de materie, de zintuigelijke indruk, de ril, het tijdsbesef, het Ik, het Onbewuste ‘en al dergelijke subjectiviteiten meer’, om daaraan vervolgens toe te voegen, dat zij ‘in feite het uitgangspunt vormen van iedere bestaande en denkbare filosofie’. Maar indien alles wat hij hier opsomt ‘subjectiviteiten’ zijn en die subjectiviteiten tegelijk het uitgangspunt heten van iedere ‘denkbare’ filosofie, - waar blijven wij met die laatste dan eigenlijk of liever: waar blijft zij? De conclusie zou òf moeten luiden, dat filosofie alleen op subjectieve grondslag mogelijk óf dat zij innerlijk of ‘wezenlijk’ onmogelijk is. Misschien is - zoals <span class="naam">Wittgenstein</span> zou zeggen źowel het ene als het andere waar en wordt daardoor de absurditeit van het filosoferen juist het duidelijkst belicht.</p>
+
+<p>In plaats van zulke conclusies uit zijn constateringen te trekken gaat Vestdijk nader in op de subjectieve en de objectieve betekenis van de angst, - deze laatste dus als ‘eigen ervaring’ en als mogelijk object van kennis, analyse of beschrijving. Het hele Heideggerse systeem staat of valt z.i. met het antwoord op de vraag of de ‘vervaardiger’ ervan het begrip in de eerste dan wel in de tweede betekenis heeft opgevat. Hij verwijt mij dat in het onzekere te hebben gelaten (‘geslepen tacticus’ als ik heet te zijn) en neigt zelf tot de hypothese dat de auteur van Sein und Zeit ‘in een overwegend aantal gevallen’ de angst als object heeft opgevat. Dat zal wel waar zijn, wanneer men er rekening mee houdt, dat Heidegger van ontische gegevens een ontologie maakt en over wat existentieel bekend is in termen van existentialen of ‘bestaanscategorieën’ spreekt.</p>
+
+<p>Wat ik met het creatieve aspect van Vestdijks kritiek bedoelde begint op blz. 462, waar hij zegt, dat er met Heidegger als ‘geharnast specialist’ (of ‘angstabsolutist’, zoals hij ook had kunnen zeggen) niet, maar met zijn filosofie misschien wel te praten valt. Hij claimt de grondige betekenis van de angst ‘aannemelijk te kunnen maken op geheel andere en objectievere gronden dan Heidegger zelf’. Daartoe voert hij het begrip verenkeling in als karakteristiek van het hoger gedifferentieerde organische leven (te denken valt in dit verband aan <span class="naam">Simmels</span> ‘individualisering’). Het ‘verloren gaan in een grote menigte’ voegt hij er bij wijze van verduidelijking bij. Hij bedoelt er niet eens iets specifiek- of exclusief-menselijks mee, maar een fenomeen, dat ook voor de tijger of de alligator zou opgaan (en voor de mier, niet te vergeten!) hierop neerkomend, ‘dat het ene individu gesloten blijft voor het andere, en nooit rechtstreeks zal kunnen ervaren of weten wat er in een ander omgaat’.</p>
+
+<p>Maar, kan men daarop weer antwoorden, dat hoeven de hier bedoelde ‘hogere diersoorten’ ook niet te weten. Het komt bij hen ook niet op het te willen weten. Het wordt uitsluitend door de ‘hoogst georganiseerde diersoort’, de mens, als zodanig ondervonden en filosofisch of psychologisch aanhangig gemaakt als het probleem van opaciteit en transparantie (zoals dat bijv. bij <span class="naam">Rousseau</span>, Sartre en Buber een beslissende rol speelt). Het klassieke voorbeeld is dat van <span class="naam">Descartes</span>, die in Amsterdam uit het raam hing en zich afvroeg of er binnen in de mensen op straat iets omging en wat dan wel en zo ja, of dat voor hem toegankelijk was. Subjectiviteit of individualiteit en intersubjectiviteit zijn alleen voor homo sapiens problematische zaken (met eventuele ‘voorafschaduwingen’ bij de hem meest verwante primaten).</p>
+
+<p>De tijger en de alligator vallen voor het verdere betoog van Vestdijk dan ook uit. Het gaat alleen nog over het verband tussen de ‘paradoxale verenkeling’ en de angst, zoals dat uit menselijke ervaring en bewustwording enigermate bekend is. Vestdijk gooit het geheel over de boeg van de intersubjectiviteit, die de filosofen altijd zoveel hoofdbrekens heeft gekost (Husserl, om een der laatsten onder hen te noemen).</p>
+
+<p>Wat is het paradoxale aan de verenkeling? Dat zij uitnodigt of dringt tot haar eigen opheffing, die vervolgens (en steeds weer) onmogelijk blijkt te zijn. Wij willen onze naaste leren kennen, maar wij kunnen hem niet leren kennen zoals wij hem zouden willen leren kennen. Vestdijk noemt dat het ‘kardinale kenmerk’ van ons bestaan. In de maatschappij (het door Heidegger zo genoemde ‘Men’) blijft het verborgen en leven de mensen er overheen of uit de illusie, dat wederzijds contact en verstandhouding mogelijk zijn. Vestdijk oppert de gedachte, dat wat Heidegger geworpenheid, schuld en niet-thuis-zijn noemt met dit alles rechtstreeks samenhangt.</p>
+
+<p>De door de paradoxale verenkeling opgewekte angst heeft uiteraard eveneens met de dood te maken, waaraan Heidegger in zijn boek zulke beroemde beschouwingen (‘neutraal bedoeld’) heeft gewijd. Over die beschouwingen maakt Vestdijk enige kritische opmerkingen, die hem doen betwijfelen of de dood inderdaad als ‘wezenskenmerk’ van het leven kan worden beschouwd. Maar hij zegt zelf, dat ‘leven zonder dood niet denkbaar is’. Waarom is de aanwijzing van de dood als wezenskenmerk van het leven dan zo'n ‘bijzonder stoutmoedige sprong’? En levert het feit, dat de dood in de eerste levensjaren van het kind nog geen rol speelt, een argument op tegen de stelling (geen ‘kinderlijke stelling’!), dat alle leven wezenlijk op de dood is aangelegd? Vestdijk is van oordeel, dat Heidegger, door zijn ‘theoretische verwaarlozing’ der verenkeling, ten onrechte de koppeling angst-dood voor fundamenteel heeft aangezien. Hij meent dat de dood existentieel niet als een primair gegeven kan worden beschouwd, aangezien hij pas later dan de verenkeling wordt ontdekt. Maar de hele empirische vraag ‘eerder of later’ is voor Heideggers ‘Fundamentalontologie’ uiteraard van geen enkel belang, zomin als de vraag of een historicus ooit tot de ontdekking komt van wat hij de ‘Geschichtlichkeit’ en ‘Zeitlichkeit’ van het bestaan als eigenlijke ‘mogelijkheidsvoorwaarde’ der geschiedeniswetenschap noemt.</p>
+
+<p>Voor de ‘ware en onherstelbare eenzijdigheid’ van Heideggers filosofie moet evenwel een ander punt worden aangewezen. Beerling heeft Heideggers eenzijdigheid ongetwijfeld ‘juist aangevoeld’, maar die eensdeels met ontoereikende middelen gedemonstreerd en anderzijds als enig mogelijk antidotum de geest als ‘lichte objectiviteit’ in het geweer geroepen. Met dit laatste valt tegen iemand, die aan de geest zo'n voorwaardelijke betekenis toekent, niets te beginnen. Er valt ook met een confrontatie van geest en angst, affect en intelligentie, subject en norm niets te beginnen. Die zijn onderling te heterogeen en kunnen elkaar niet bevruchten. Alleen de Eros kan van de angst (en dus van de verenkeling) genezen. Zij bewerkstelligt het wonder van de volstrekte eenwording door de ‘vensterloze monaden’ van <span class="naam">Leibniz</span> open te gooien, ‘al is dit óók maar “subjectief”’, zoals Vestdijk eraan toevoegt. Daarmee zou Eros dus moeten worden toegevoegd aan het rijtje leven, materie, ik, tijdsbesef, enz., die als grondslag van ‘serieus filosoferen’ ongeschikt bevonden waren.</p>
+
+<p>Aldus - het laatste natuurlijk niet! - de hoofdstrekking van Vestdijks essay, dat daaraan ook zijn titel ontleent. Aangezien Eros teweeg brengt wat de geest niet vermag moeten beide nadrukkelijk onderscheiden worden. Maar hoe wil Vestdijk dit onderscheid nader aangebracht zien? Introduceert hij een geestloos Erosbegrip, zoals uit zijn kwalificatie ‘principe van afgrondelijk-affectieve (chtonische, demonische) betekenis’ zou kunnen worden afgeleid? Indien affect en geest of intelligentie te heterogeen zijn en elkaar ‘nooit en te nimmer’ kunnen ontmoeten en bevruchten, wat moeten wij dan onder de specifieke affectiviteit der liefde verstaan? Valt er na Plato's Symposium over liefde onder aftrek van geest, hoe ook nader opgevat, überhaupt te spreken? Vestdijk wijst zelf op de ‘innige relaties tussen Eros en geest, zoals die zich b.v. bijzonder indrukwekkend documenteren in de Platonische wijsbegeerte’. Dan ware het dus toch weer de geest, die van angst en verenkeling geneest en was het minder ‘onterecht’ om die, aan het slot van mijn verhandeling over Heidegger, tegen hem uit te spelen dan Vestdijk suggereerde. En hoef ik mij zijn verwijt, te hebben verzuimd Heideggers leer op de door hem bedoelde wijze te hebben aangetast, ook minder aan te trekken.</p>
+
+<p>Dat de liefde bij Heidegger ‘afgrondig’ wordt verzwegen, daarin kan ik Vestdijk geen ongelijk geven. Binswanger heeft geprobeerd dit tekort in zijn op de psychoanalyse, de fenomenologie van Husserl en de fundamentele ontologie van Heidegger geënte bestaansanalyse goed te maken. Dat uit mijn eerste reactie op Heidegger de indruk ontstaat ‘zonder voorbehoud’ voor de geest en tegen de affecten partij te hebben gekozen kan ik achteraf moeilijk betwisten. Maar door voor de Eros als ‘chtonisch-demonisch affect’ te kiezen haalde Vestdijk blijkens zijn beroep op Plato toch tegelijk de geest weer binnen. En dat ik wat ik zag ‘misvormd zag’ kan best waar zijn. Maar wat dat betreft troost ik mij dan weer met de gedachte, dat elke interpretatie een soort misvorming is.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="een-russisch-denker.html">Een Russisch denker</a> · <a href="tekst-en-uitleg.html">Tekst en uitleg</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

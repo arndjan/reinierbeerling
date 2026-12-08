@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dood en moderniteit — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a class="actief" href="./#d">Leven en dood</a> <span class="n">2</span><ul><li><a class="actief" aria-current="page" href="dood-en-moderniteit.html">Dood en moderniteit</a></li><li><a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a></li></ul></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#d">Leven en dood</a></p>
+    <h1>Dood en moderniteit</h1>
+    <details class="inhoud"><summary>Inhoud · 10 secties</summary><ol><li><a href="#s1">1 Dood als grens van individu en samenleving</a></li><li><a href="#s2">2 Vier manieren om van de dood te weten</a></li><li><a href="#s3">3 Historische vormen van gedeelde eindigheid</a></li><li><a href="#s4">4 Drie mechanismen in de wording van moderniteit</a></li><li><a href="#s5">5 De moderne praktijk van sterven en rouwen</a></li><li><a href="#s6">6 De draagwijdte van de verdringingsthese</a></li><li><a href="#s7">7 Een modern memento mori</a></li><li><a href="#s8">8 De vergelijking met R F Beerling</a></li><li><a href="#s9">9 Conclusie</a></li><li><a href="#s10">Bibliografie</a></li></ol></details>
+
+<h3>Samenvatting</h3>
+<p>Waarom kan een samenleving de dood nauwkeurig registreren en er uitvoerig over spreken, terwijl het eigen sterven of het verlies van een naaste moeilijk bespreekbaar blijft? Dit artikel reconstrueert de theorie van de doodsverdringing die <span class="naam">Armin Nassehi</span> en Georg <span class="naam">Weber</span> in <em>Tod, Modernität und Gesellschaft</em> (1989) ontwikkelden. Het onderscheidt vier vormen van doodskennis, bespreekt de historische individualisering van de sterfelijkheid en onderzoekt hoe medische organisaties, rouwpraktijken en publieke communicatie met eindigheid omgaan. De vergelijking met <span class="naam">Max Scheler</span>, <span class="naam">Martin Heidegger</span>, <span class="naam">Paul-Louis Landsberg</span>, <span class="naam">Bernhard Groethuysen</span>, Max Weber en <span class="naam">Norbert Elias</span> laat zien welke vragen de theorie aan verschillende disciplines ontleent. De inzet is de these van verdringing scherper te formuleren. Moderniteit verwijdert de dood niet uit de samenleving, maar verdeelt de bevoegdheden om erover te spreken en maakt de verbinding tussen institutionele kennis en persoonlijke betekenis minder vanzelfsprekend. Die verdeling kan mensen beschermen én aan hun lot overlaten. Een modern <em>memento mori</em> vraagt daarom niet om herstel van één wereldbeeld, maar om vormen van communicatie die deze spanning kunnen dragen.</p>
+
+<p><strong>Trefwoorden</strong> doodsbesef, moderniteit, doodsverdringing, functionele differentiatie, rouw, Nassehi, Weber</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">1 Dood als grens van individu en samenleving</h2>
+<p>Op dezelfde dag kan een sterfgeval twee heel verschillende reeksen handelingen in gang zetten. Een medische overdracht wordt afgesloten, een overlijden wordt geregistreerd en taken gaan over op anderen. In het leven van de nabestaanden kan intussen juist iets tot stilstand komen. Een voorgenomen telefoongesprek zal niet meer plaatsvinden. Feestdagen die maanden in het verschiet liggen, krijgen een andere betekenis. Het zou onjuist zijn te zeggen dat de eerste reeks handelingen alleen over feiten gaat en de tweede alleen over gevoelens. De manier waarop een overlijden wordt vastgesteld en meegedeeld, heeft voor nabestaanden gevolgen. Omgekeerd rusten veel praktische handelingen op verwachtingen over wat familieleden nog willen zeggen of doen. Toch drukken beide reeksen iets verschillends uit. Instellingen worden geacht te blijven functioneren, terwijl een specifieke menselijke betrekking niet door een opvolger kan worden voortgezet.</p>
+
+<p>Deze spanning vormt het onderwerp van <em>Tod, Modernität und Gesellschaft. Entwurf einer Theorie der Todesverdrängung</em>, in 1989 gepubliceerd door Armin Nassehi en Georg Weber. Hun onderwerp is het einde van een leven voor zover levenden daarmee moeten omgaan. Een samenleving hoeft niet te beslissen wat iemand na de dood ervaart om regels te ontwikkelen voor de omgang met een lichaam, de verdeling van bezit en de herinnering aan wie is overleden. Het vraagstuk is volgens de auteurs hoe de eindigheid van individuele levens in een gedeelde wereld betekenis krijgt, of juist nauwelijks daarin kan worden opgenomen. Zij ontlenen aan <span class="naam">Christian von Ferber</span> de gedachte, dat de dood de naad blootlegt waar individu en samenleving elkaar onvermijdelijk ontmoeten. Die metafoor drukt de afhankelijkheid in beide richtingen uit. De persoon kan zijn sterfelijkheid niet uitbesteden, maar de betekenissen en handelingsmogelijkheden waarmee hij haar tegemoet treedt, zijn evenmin zijn alleenbezit.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Armin Nassehi en Georg Weber, <em>Tod, Modernität und Gesellschaft. Entwurf einer Theorie der Todesverdrängung</em> (Opladen: Westdeutscher Verlag, 1989), 11–17, https://doi.org/10.1007/978-3-322-99833-0. Christian von Ferber, ‘Soziologische Aspekte des Todes. Ein Versuch über einige Beziehungen der Soziologie zur Philosophischen Anthropologie’, <em>Zeitschrift für evangelische Ethik</em> 7 (1963), 338–360, in het bijzonder 338–339.</aside>
+<p>Het betoog doorloopt vijf delen. Een kennistheorie van het doodsbesef opent het onderzoek. Daarop volgen een selectieve geschiedenis van doodsvoorstellingen, een analyse van de moderne praktijken rond sterven en rouw en een verklaring van de historische wording van verdringing. Het slot onderzoekt de voorwaarden van een modern <em>memento mori</em>. Het boek presenteert geen eigen dataverzameling. Nassehi en Weber lezen filosofische begrippen, historische bronnen en sociaalwetenschappelijke studies in samenhang. Hun opzet is daardoor sterker in het onderscheiden van vragen dan in het aantonen van de verspreiding van één houding in een hele bevolking. Het verschil is belangrijk bij de toetsing van hun hoofdthese. Wat een arts, een predikant of een nabestaande in een specifieke situatie doet, kan een theoretisch mechanisme aanschouwelijk maken, maar vormt op zichzelf geen bewijs dat dit mechanisme een volledige samenleving kenmerkt.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 11–17. De delen beslaan in volgorde 19–52, 53–155, 157–276, 277–325 en 327–432. De meegeleverde <em>Armin Nassehi–Dood, moderniteit, maatschappij</em>, onuitgegeven aantekeningen, bevatten de inleiding, het eerste deel en het begin van het tweede. De bespreking van de latere delen sluit aan bij de programmatekst van het boek en wordt onderscheiden van toepassingen uit latere literatuur.</aside>
+<p>Onder ‘modern’ verstaan de auteurs niet eenvoudig wat vandaag tegenover gisteren staat. Zij denken aan een maatschappelijk bestel waarin geen enkele levensbeschouwing alle institutionele beslissingen en persoonlijke betekenissen kan sturen. Voor een beoordeling van veranderingen in zo’n bestel sluiten zij aan bij <span class="naam">Jürgen Habermas</span>. De moderniteit moet volgens hem haar maatstaven voor kritiek aan haar eigen mogelijkheden ontlenen. Men hoeft dus niet eerst uit te gaan van een verondersteld tijdperk waarin ieder sterven vanzelfsprekend zin had. Dat voorbehoud bepaalt de toon van het onderzoek. De vraag is wat een samenleving kan doen met haar eigen mogelijkheden tot openbare kritiek, institutionele correctie en persoonlijke zelfbepaling. Zij kan niet bepalen hoe iedereen moet sterven om vrijheid over het sterven te vergroten.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Jürgen Habermas, <em>Der philosophische Diskurs der Moderne. Zwölf Vorlesungen</em> (Frankfurt am Main: Suhrkamp, 1985), 16 en 31. Zie Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 11–17, voor het methodische beroep op Habermas.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">2 Vier manieren om van de dood te weten</h2>
+<h3>2.1 Scheler en het tijdsverloop van het geleefde leven</h3>
+<p>Dat ieder mens sterft kan men aan een kind meedelen als een algemeen feit. Die mededeling zegt nog weinig over hoe het kind de onherroepelijkheid van een overlijden begrijpt of wanneer het die kennis op zichzelf betrekt. Nassehi en Weber maken daarom eerst verschil tussen waarheidsaanspraak en betekenis. Een gevolgtrekking uit het feit dat mensen sterven kan geldig zijn zonder te verklaren hoe iemand er zeker van kan raken dat zijn eigen leven eindig is. Het te kennen einde verschilt hier van de voorwerpen waarvan wij gewoonlijk via het waarnemen kennis krijgen. Een persoon kan zijn eigen sterven ondergaan en terwijl hij leeft erover berichten. Dat is niet hetzelfde als een eigen voltooid niet-meer-bestaan ervaren. Ieder bericht veronderstelt immers nog iemand die het kan uitbrengen.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 19–52, in het bijzonder de kennistheoretische inleiding en de eerste tussenbalans.</aside>
+<p>Max Scheler plaatst tegenover kennis door waarneming van andere sterfgevallen een intuïtieve doodszekerheid. Hij zoekt haar in de aard van het vitale bewustzijn, niet in een steeds beter onderbouwde voorspelling. Het leven vertoont een temporele richting. Wat iemand heeft geleefd blijft als verleden op zijn mogelijkheden inwerken, terwijl de toekomst niet dezelfde onbeperktheid behoudt die zij eerder leek te bezitten. Scheler onderscheidt tegenwoordigheid, verleden en toekomst als aspecten van het geleefde tijdsverloop. Zijn analyse betreft niet in de eerste plaats een biologische klok die iemand van binnenuit zou kunnen aflezen. Zij betreft de ervaring dat het mogelijke en het gerealiseerde in de loop van een leven telkens anders op elkaar betrokken raken. Eindigheid verschijnt dan niet pas als externe onderbreking van een verder onbegrensd bestaan.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Max Scheler, <em>Tod und Fortleben</em>, in <em>Schriften aus dem Nachlaß</em>, deel I, <em>Zur Ethik und Erkenntnislehre</em>, red. Maria Scheler (Berlijn: Der Neue Geist, 1933), 9–32 voor de eerste argumentatie, locators volgens de editie die Nassehi en Weber aanhalen. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, § 2.</aside>
+<p>Dit inzicht laat zich beproeven zonder Schelers sterkste voorstelling van de afnemende toekomst letterlijk over te nemen. Iemand kan op hoge leeftijd nieuwe verwachtingen vormen en pas dan voor het eerst een onderneming beginnen die weinig ruimte liet in eerdere levensfasen. Een jong persoon kan door omstandigheden eerder op het verlies van mogelijkheden worden gestuit dan Schelers beschrijving van jeugd doet vermoeden. Het verschil tussen beide gevallen spreekt niet tegen dat de geleefde toekomst van een mens kwalitatief iets anders is dan het aantal statistisch te verwachten jaren. Het maakt wel duidelijk dat het tempo en de inhoud van deze ervaring niet uit de structuur van het leven alleen volgen. Wat voor een persoon als verlies of nieuw begin telt, hangt mede af van banden, verplichtingen en maatschappelijke mogelijkheden.</p>
+
+<p>De kritiek van Elisabeth Ströker krijgt zo een scherp omlijnde functie. Een fenomenologische reductie mag individuele reacties tijdelijk buiten beschouwing laten om een structuurelement aan te wijzen. Daaruit volgt niet dat de betrekking waarin een mens daadwerkelijk tot zijn eindigheid staat een bijkomstige invulling is. Nassehi en Weber verdedigen Scheler op het eerste punt. Hij wilde een grondvorm van kennis beschrijven en niet meteen de historisch verschillende reacties op sterven verklaren. Zij moeten Ströker op het tweede punt tegemoetkomen. De gevonden grondvorm verklaart niet hoe iemand de dood als zijn eigen mogelijkheid in een beslissing betrekt of hoe de dood van een ander zijn leven herschikt. De stap naar Heidegger en Landsberg is dus geen herhaling in andere woorden.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, § 2c, met hun bespreking van Elisabeth Ströker (1975), 207–211. Zie ook de bijlage, passage ‘Grenzen des Schelerschen Ansatzes’.</aside>
+<h3>2.2 Heidegger en de niet overdraagbare mogelijkheid</h3>
+<p>In <em>Sein und Zeit</em> is de dood niet primair een toekomstig feit waartoe iemand zich voorbereidt zoals tot een verhuizing. Het <em>Sein zum Tode</em> is de wijze waarop het bestaan reeds nu door zijn uiterste mogelijkheid bepaald is. Heidegger noemt die mogelijkheid eigen, niet op een andere betrekking te herleiden en niet te boven te komen. Een ander kan een taak overnemen, zorg verlenen of voor iemand een gevaar op zich nemen. Hij kan het sterven van die specifieke ander niet in diens plaats voltrekken. Daarmee verkrijgt het woord <em>Jemeinigkeit</em> zijn betekenis. Het gaat niet over een voorrecht op een originele levensstijl, maar over het feit dat het hier in laatste instantie telkens om dit bestaan gaat.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Martin Heidegger, <em>Sein und Zeit</em> (Halle an der Saale: Max Niemeyer, 1927), §§ 46–53, in het bijzonder § 47 over het sterven van de ander en §§ 50–53 over mogelijkheid, ontwijking en anticipatie. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, § 3.</aside>
+<p>Het alledaagse ‘men sterft’ hoeft geen leugen te zijn om de dood af te weren. Iedereen kan de waarheid van de uitspraak aanvaarden. De spreekwijze maakt het tegelijk mogelijk haar op anderen te betrekken en de eigen betrokkenheid uit te stellen. De winst van Heideggers analyse is dus niet de ontdekking van onwetendheid, maar die van een manier van weten die de betekenis van het gewetene kan neutraliseren. ‘Eigenlijkheid’ betekent in dit verband dat iemand die mogelijkheid niet in het algemene laat opgaan. Dat maakt normaal maatschappelijk handelen niet bij voorbaat oneigenlijk. Het vooruitlopen hoeft iemand niet van de wereld af te keren. Omgekeerd is iemand die vaak over de dood spreekt daarmee nog niet in staat zijn eindigheid als de zijne te erkennen.</p>
+
+<p>Nassehi en Weber bewaren de onderscheidingen van Heidegger, maar betwisten dat zij rechtstreeks een bovenhistorische diagnose opleveren. Hun terughoudende lezing behandelt de radicale nadruk op het eigen bestaan mede als zelfbeschrijving van een historisch individu. Zij wijzen bovendien op een sprong in het argument. Uit het feit dat iemand niet in mijn plaats kan sterven volgt niet dat zijn sterven weinig betekenis heeft voor mijn doodsbesef. Wat niet overdraagbaar is als gebeurtenis, kan via betrekkingen wel kenbaar en voelbaar worden. De twee uitspraken hebben verschillende onderwerpen. De eerste betreft wie sterft. De tweede betreft langs welke weg een nog levende persoon het besef verkrijgt dat ook zijn wereld eindig is.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, §§ 3e en 4. Hun historische lezing gebruikt onder meer Habermas’ kritiek op Heidegger in <em>Der philosophische Diskurs der Moderne</em>, 164 e.v.</aside>
+<h3>2.3 Landsberg en Jaspers over de dood van de naaste</h3>
+<p>Paul-Louis Landsberg zoekt de aanvang van concreet doodsbesef in de ervaring dat een naaste wegvalt. Als iemand overlijdt die deel uitmaakte van een gedeeld leven, verdwijnt niet alleen een exemplaar van de menselijke soort. Bepaalde gewoonten, woorden en plannen verliezen hun wederpartij. Het sterfbed kan deze overgang aanschouwelijk maken, maar de ervaring is niet tot kijken naar een lichaam te herleiden. Ook een bericht nadat iemand ver van huis is gestorven kan het samen beleefde verleden en de verwachte toekomst veranderen. Wat wegvalt is een verhouding die niet door één van beide deelnemers alleen in stand werd gehouden. Daarin komt een dimensie van doodsbesef naar voren die aan een zuiver egologische analyse ontgaat.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Paul-Louis Landsberg, <em>Essai sur l’expérience de la mort</em> (Parijs: Éditions du Seuil, 1951). Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, § 4a, met verwijzingen naar de Duitse uitgave van Landsberg (1973), in het bijzonder 22–24.</aside>
+<p>De betekenis van die ervaring voor de eigen sterfelijkheid laat zich evenmin tot een gevolgtrekking herleiden. Het is niet de hoeveelheid gevallen die telt. Het verlies verandert wat iemand onder een menselijk einde verstaat. In plaats van een uitkomst die van buitenaf wordt vastgesteld, wordt de dood kenbaar als breuk in een wereld waaraan men zelf deelneemt. <span class="naam">Karl Jaspers</span> laat in zijn analyse van de dood als grenssituatie ruimte voor de dood van een onvervangbare naaste, terwijl hij de eigen dood daarvan blijft onderscheiden. De dood van de naaste wordt dus geen manier om de eigen dood bij voorbaat te beleven. Het is een ervaring die doet begrijpen wat er met een gedeelde wereld kan gebeuren en wat daarmee ook het eigen bestaan betreft.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Karl Jaspers, <em>Philosophie</em>, deel II, <em>Existenzerhellung</em>, 3e druk (Berlijn, Göttingen en Heidelberg: Springer, 1956), vooral 206 en 222. Zie ook Nassehi en Weber, deel I, § 4a. Voor een latere uitwerking van het relationele vertrekpunt, zie Stephan Moebius, ‘Der Tod als Knotenpunkt zwischen Philosophie und Religionssoziologie’, https://stephanmoebius.de/wp-content/uploads/2019/07/TODKnotenpunkt.pdf.</aside>
+<p>Landsberg geeft aan de ervaring uiteindelijk een eigen christelijke richting. Nassehi en Weber maken zijn interpersoonlijke analyse daarvan los zonder te hoeven ontkennen dat hoop en geloof voor hem wezenlijk zijn. Die les geldt ook in omgekeerde richting. Een sociologie kan beschrijven hoe iemand na een verlies steun zoekt in het vertrouwen op een voortgezet leven. Zij kan niet uit de maatschappelijke werkzaamheid van die verwachting besluiten dat de geloofsinhoud waar of onwaar is. De werking van een overtuiging in het leven van mensen en haar waarheid beantwoorden aan verschillende vragen.</p>
+
+<h3>2.4 Maatschappelijk bemiddelde kennis</h3>
+<p>Een vierde dimensie bestaat uit kennis die iemand via opvoeding, religieuze praktijken, gesprekken, medische mededelingen en publieke berichtgeving verwerft. Een kind hoeft niet voor het eerst een sterfgeval te beleven om het woord ‘dood’ te horen. Omgekeerd kan een familie pas na een sterfgeval merken dat haar woorden helemaal niet dezelfde betekenis hebben voor kinderen, volwassenen en oudere familieleden. <span class="naam">Alois Hahn</span> benadrukte in zijn onderzoek hoe sterk het begrip van de dood van sociale ervaring afhangt. Dat geldt niet alleen voor algemene kennis. Het sterven van mensen aan wie iemand gehecht is kan maken dat een eerder aanvaard feit ook affectief zekerheid krijgt. Nassehi en Weber zien in die observatie een reden om de onderscheiden kennisvormen niet als geïsoleerde lagen op te vatten.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Alois Hahn, <em>Einstellungen zum Tod und ihre soziale Bedingtheit. Eine soziologische Untersuchung</em> (Stuttgart: Ferdinand Enke, 1968), 59–60, zoals besproken bij Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, § 4b.</aside>
+<p><span class="naam">Berger</span> en <span class="naam">Luckmann</span> laten zien waarom zo’n kennisbestand niet uitsluitend in afzonderlijke hoofden ligt. Sommige betekenissen bestaan doordat zij herhaald, doorgegeven en institutioneel geloofwaardig worden gemaakt. Daardoor kan iemand een sterfgeval benoemen zonder alles wat daarbij gezegd en gedaan wordt zelf te moeten bedenken. Tegelijk kan een vertrouwde formulering tekortschieten wanneer zij een als uniek beleefde verhouding in een algemeen schema trekt. De vier vormen van kennis die de auteurs onderscheiden, namelijk intuïtief, existentiaal, interpersoonlijk en maatschappelijk bemiddeld, vormen dus geen volgorde waarin een hogere kennis de lagere vervangt. Zij verschillen in onmiddellijkheid, persoonlijke betekenis en overdraagbaarheid. Een overlijdensadvertentie kan voor een onbekende weinig meer dan een mededeling zijn, terwijl dezelfde woorden voor een naaste een persoonlijk verlies openbaar bevestigen. Het onderscheid ligt niet in de tekst alleen, maar in de betrekking waarin de lezer ertoe staat.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Peter L. Berger en Thomas Luckmann, <em>The Social Construction of Reality. A Treatise in the Sociology of Knowledge</em> (Garden City, NY: Doubleday, 1966), deel II, ‘Legitimation’, en deel III over internalisering. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, § 5.</aside>
+<p>Deze vierdeling helpt ook om een punt uit de fenomenologische sociologie van <span class="naam">Alfred Schütz</span> en Thomas Luckmann te behouden. In het gewone handelen gaan mensen er doorgaans vanuit dat zij hun bezigheden kunnen hervatten en dat anderen ook morgen ongeveer zullen begrijpen wat vandaag werd afgesproken. De dood doorbreekt deze verwachting op twee niveaus tegelijk. Hij markeert de grens van iemands eigen mogelijkheid om nog te handelen, en hij verandert de mogelijkheden van anderen om verder te gaan in een wereld die zij met die persoon deelden. De twee grenzen worden niet op dezelfde manier overschreden. Ik kan mij door een ander laten vertellen hoe mijn afwezige vriend zijn jeugd beleefde. Geen verhaal geeft mij op overeenkomstige wijze toegang tot mijn eigen niet-meer-bestaan. Het vergelijken van zulke gevallen voorkomt dat ‘onkenbaarheid’ een al te ruime categorie wordt. Een grens waar geen eigen ervaring meer mogelijk is, hoeft geen grens te zijn waar elk verstaan en elk handelen ophoudt.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Alfred Schütz en Thomas Luckmann, <em>Strukturen der Lebenswelt</em>, deel II (Frankfurt am Main: Suhrkamp, 1984), hfdst. VI, ‘Grenzen der Erfahrung und Grenzüberschreitungen’.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">3 Historische vormen van gedeelde eindigheid</h2>
+<h3>3.1 De doden in de wereld van de levenden</h3>
+<p>Nassehi en Weber beginnen hun geschiedenis niet bij een verklaring van de Griekse filosofie. Zij kiezen een etnografisch geval dat laat zien hoe een samenleving sterven kan verbinden met de voortzetting van een gemeenschap. In Bronisław <span class="naam">Malinowski’s</span> beschrijving van de Trobriand-eilanden komt de <em>baloma</em>, de geest van een overledene, terecht in Tuma. Daar houdt de overledene betrekkingen met anderen. De doden kunnen in de voorstelling van de levenden terugkeren, in dromen verschijnen of op bepaalde momenten collectief worden ontvangen. Tijdens het <em>milamala</em> worden gaven klaargezet. Het gaat Nassehi en Weber niet alleen om het geloof dat een mens in een andere gedaante voortbestaat. Het voornaamste is dat de aanwezigheid van de doden een erkende plaats in de ordening van het jaar en in relaties tussen mensen heeft. De levenden hoeven deze omgang niet telkens na een verlies opnieuw uit te vinden.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Bronisław Malinowski, ‘Baloma: The Spirits of the Dead in the Trobriand Islands’, <em>Journal of the Royal Anthropological Institute of Great Britain and Ireland</em> 46 (1916), 353–430, https://doi.org/10.2307/2843398. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel II, § 1, citeren de Duitse uitgave van 1973. De aangeleverde passages over <em>baloma</em>, Tuma en <em>milamala</em> volgen deze bespreking.</aside>
+<p>De casus brengt bij de auteurs drie manieren van continuïteit aan het licht. De samenleving van de doden behoudt herkenbare sociale betrekkingen. De doden kunnen door handelingen en verwachtingen in het actuele leven worden betrokken. Zij kunnen bovendien worden voorgesteld als betrokken bij het in stand houden van gebruiken. Het voortbestaan van iemand is zo niet uitsluitend een persoonlijke opvatting buiten de waarneembare orde. Het heeft gevolgen voor wat mensen op gezette tijden doen. De bijlage merkt echter ook een grens van die continuïteit op. Het voortbestaan van de herkenbare dode is niet hetzelfde als de gedachte dat één en dezelfde ziel in alle eeuwigheid een unieke identiteit bewaart. Als een nieuwe levenscyclus begint of de herinnering aan iemand verdwijnt, kan de band met de vroeger herkenbare persoon veranderen. Een geschiedenis van doodsvoorstellingen moet het begrip ‘onsterfelijkheid’ op dit punt nader bepalen. Het omvat uiteenlopende antwoorden op de vraag wat of wie geacht wordt te blijven bestaan.</p>
+
+<p>De beperking van het voorbeeld is even belangrijk als zijn verklarende kracht. Malinowski’s verslag documenteert een specifieke etnografische ontmoeting uit de vroege twintigste eeuw. Het is geen foto van de oorsprong van de mensheid. Nassehi en Weber spreken over ‘mythische samenlevingen’ en gebruiken het geval als contrast met een functioneel gedifferentieerde maatschappij. Dat kan alleen onder de voorwaarde dat men het contrast idealtypisch leest. Uit het feit dat rituelen over een publiek erkende taal beschikken, volgt niet dat iedereen die taal op dezelfde manier gebruikte, dat individuele rouw onbekend was of dat interne machtsverschillen verwaarloosbaar waren. <span class="naam">Annette Weiner</span> laat in haar heronderzoek van de Trobriand-eilanden zien hoeveel buiten beeld blijft wanneer de ruil, de verdeling van goederen bij rouw en het handelen van vrouwen niet in de analyse worden betrokken. Een schriftelijk verslag over een gedeelde voorstellingswereld behoort daarom niet als volledig beeld van een samenleving te worden gelezen.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Annette B. Weiner, <em>Women of Value, Men of Renown. New Perspectives in Trobriand Exchange</em> (Austin: University of Texas Press, 1976).</aside>
+<h3>3.2 De breuken in het verhaal van de individuering</h3>
+<p>De gang naar de antieke metafysica wordt bij Nassehi en Weber een geschiedenis van grotere afstand tot collectief overgeleverde verhalen. De filosoof kan redenen aanvoeren voor een bepaling van het sterfelijke en het onsterfelijke die niet uitsluitend gelden op gezag van plaatselijk gebruik. In <span class="naam">Plato’s</span> <em>Phaedo</em> krijgt de vraag wat er met de ziel gebeurt de vorm van argumenten in een gesprek op <span class="naam">Socrates’</span> laatste dag. Daaraan wordt iets anders zichtbaar dan in de etnografische casus. De mogelijkheid van voortbestaan wordt verbonden met vragen over wat iemand is en over de verhouding van ziel en lichaam. Dat betekent niet dat de filosofie zonder verhalen kan. De <em>Phaedo</em> laat argument, dramatische handeling en mythisch beeld samen optreden. De grens tussen mythe en filosofie is dus niet identiek met die tussen een tijd zonder reflectie en een tijd waarin iedereen op eigen gezag oordeelt.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Plato, <em>Phaedo</em>, 63e–69e, 78b–84b en 107c–115a, naar de Stephanusnummering. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel II, §§ 1–2, 53 e.v.</aside>
+<p>Ook de plaats van het christendom laat zich niet met één stap van collectiviteit naar individualiteit bepalen. Een verwachting die aan het unieke lot van een persoon groot gewicht geeft, kan institutioneel sterk met een kerk en haar rituelen verbonden zijn. De singularisering van het oordeel impliceert nog geen privatisering van de betekenis. Omgekeerd veronderstelt een collectief voltrokken ritueel niet dat het individuele leven inwisselbaar is. Dit zijn afzonderlijke historische vragen. Men kan onderzoeken wie als unieke drager van een lot verschijnt, wie bevoegd is dat lot te duiden, en hoe sterk iemands feitelijke omgeving de toepassing van de duiding bepaalt. De geschiedenis wordt preciezer als men die vragen uiteenhoudt. Een verschuiving langs de ene as hoeft niet onmiddellijk een overeenkomstige verschuiving langs de andere te veroorzaken.</p>
+
+<p><span class="naam">Philippe Ariès’</span> historische typologieën helpen verklaren waarom het sterven in verschillende tijden anders zichtbaar is en door andere personen wordt begeleid. Toch mag de contrastwerking van zijn beschrijvingen niet worden opgevat als een direct bewijs voor een algemeen proces van verdringing. Dat een normatieve bron voor een goed sterfbed een uitgebreide kring van omstanders toont, vertelt nog niet onder welke lichamelijke en sociale omstandigheden mensen feitelijk stierven. Omgekeerd zegt een moderne afscheidsplechtigheid waarin weinig over een hiernamaals wordt gezegd niet noodzakelijk dat de dood wordt ontkend. Zij kan de eindigheid van een bijzonder leven juist door de woorden en stilte rond dat leven erkennen. Historische bronnen maken een verandering van betekenis waarschijnlijk. Zij rechtvaardigen niet zonder aanvullende gegevens een vergelijking van de intensiteit waarmee uiteenlopende groepen hun verliezen beleefden.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Philippe Ariès, <em>L’homme devant la mort</em> (Parijs: Seuil, 1977). Zie Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 11–17 en 53–155, voor de functie van de geistesgeschichtliche reconstructie en hun voorbehoud over de verhouding tussen ideeëngeschiedenis en sociale verandering.</aside>
+<h3>3.3 Groethuysen en de burgerlijke omgang met de dood</h3>
+<p>Een veel preciezer historisch mechanisme wordt zichtbaar bij Bernhard Groethuysen. In zijn studie over het Franse burgerlijke wereldbeeld laat hij zien hoe katholieke prediking en de opvattingen van burgerlijke groepen uit elkaar konden gaan lopen, ook waar een breuk met kerk of geloof nog niet openlijk werd uitgesproken. De prediker stelt de dood voor als moment dat de waarde van wereldlijke bedrijvigheid beoordeelt. De burger kan die voorstelling aanhoren en intussen zijn beslissingen over werk, gezin en bezit langs andere maatstaven ordenen. De dood verliest in dit geval niet noodzakelijk alle religieuze betekenis. Hij verliest de kracht om de dagelijkse tijd en het handelen te ordenen op de manier die de prediking veronderstelt. Het resultaat is geen vooraf geplande overwinning van ongeloof. Een ander praktisch leven maakt een andere verhouding tot de oude leer mogelijk.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Bernhard Groethuysen, <em>Die Entstehung der bürgerlichen Welt- und Lebensanschauung in Frankreich</em>, 2 dln. (Frankfurt am Main: Suhrkamp, 1978, oorspronkelijk 1927 en 1930), vooral deel I, <em>Das Bürgertum und die katholische Weltanschauung</em>. In het tweede deel behandelt Groethuysen de sociale leer van de kerk en het burgerdom. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 11–17 en deel IV, 277–325.</aside>
+<p>De methode van Groethuysen is hier onderdeel van het argument. Predikaties geven geen directe toegang tot wat iedere toehoorder vond. Zij laten wel zien op welke bezwaren geestelijken reageerden en welke wereldlijke gedragingen zij kennelijk onvoldoende met hun eigen leer in overeenstemming vonden. Daardoor wordt de prediking een indirecte bron voor verandering, juist waar zij de verandering probeert te bestrijden. Het onderscheid tussen de stem van de prediker en die van de toehoorder voorkomt dat de eerste als document van een volledig gedeeld wereldbeeld wordt beschouwd. Groethuysens verwantschap met <span class="naam">Diltheys</span> aandacht voor historische levensuitingen en met <span class="naam">Simmels</span> aandacht voor de vorm van het moderne leven helpt dit procédé begrijpen. De prediking wordt gelezen als een historisch gevormde uitdrukking waarin een conflict over een wijze van leven herkenbaar wordt. De toehoorder is daarin niet volledig aanwezig, maar ook niet spoorloos.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> ‘Groethuysen, Bernhard’, <em>Deutsche Biographie</em>, https://www.deutsche-biographie.de/dbo057628.html. Zie voor het door Groethuysen bewerkte hermeneutische kader Wilhelm Dilthey, <em>Der Aufbau der geschichtlichen Welt in den Geisteswissenschaften</em>, red. Bernhard Groethuysen, <em>Gesammelte Schriften</em> VII (Leipzig en Berlijn: B. G. Teubner, 1927).</aside>
+<p>Voor Nassehi en Weber is Groethuysen vooral belangrijk omdat hij de verplaatsing van doodsbetekenis in een praktijk laat zien. De stelling dat mensen vroeger geloofden en later ophielden te geloven verklaart niet hoe rouw, bezit, werk en hoop in dezelfde biografie anders werden gekoppeld. Groethuysen maakt aannemelijk dat de veranderingen niet gelijktijdig hoefden te lopen. Iemand kon de kerkelijke rite blijven volgen zonder de dood nog te beschouwen als dagelijkse maatstaf voor wat hij behoorde te doen. Het betoog heeft daarmee een bijzondere waarde voor de theorie van verdringing. Het toont een manier waarop een taal beschikbaar kan blijven maar haar greep op verschillende praktijken verliest. Dat is een andere historische vaststelling dan dat er nauwelijks meer over de dood wordt gesproken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">4 Drie mechanismen in de wording van moderniteit</h2>
+<h3>4.1 Max Weber en de voortgang zonder voltooiing</h3>
+<p>Nassehi en Weber plaatsen Groethuysens burger naast Max Webers analyse van rationalisering en onttovering. <em>Wissenschaft als Beruf</em> maakt duidelijk waarom de wetenschappelijke vooruitgang geen antwoord verschuldigd kan zijn op de vraag naar de zin van sterven. Wetenschappelijke kennis is corrigeerbaar en haar resultaten kunnen worden opgenomen in onderzoek dat verdergaat. Het leven van de afzonderlijke onderzoeker houdt echter op zonder dat het proces waarin hij heeft gewerkt wordt voltooid. Max Weber gebruikt met Tolstoj dit verschil om te vragen hoe de dood betekenis kan hebben voor iemand die zich in een eindeloze voortgang geplaatst weet. Een persoon kan iets duurzaam bijdragen en toch niet meer meemaken wat met die bijdrage gebeurt. De voorlopigheid die in wetenschap een deugd is, geeft aan een biografie geen voltooiing.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a>, 1988), 582–613, hier vooral 593–595. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel IV, 277–325.]</p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Max Weber, ‘Wissenschaft als Beruf’ (1919), in <em>Gesammelte Aufsätze zur Wissenschaftslehre</em>, red. Johannes Winckelmann, 7e druk (Tübingen: J. C. B. Mohr [Paul Siebeck</aside>
+<p>Dit argument moet niet worden herleid tot de bewering dat rationele mensen geen betekenis meer kunnen geven aan een overlijden. Het maakt een verschil in tijdsstructuur zichtbaar. Voor een organisatie kunnen inspanningen worden overgedragen of voortgezet. Voor iemand die sterft worden eerdere verwachtingen begrensd door een einde dat niet kan worden uitgesteld totdat de instelling haar doel heeft bereikt. Er kan een begrijpelijke wens zijn om in een organisatie te blijven functioneren tot men niet meer kan. Even begrijpelijk is de beslissing om werk neer te leggen omdat een ontmoeting niet kan worden herhaald. De twee redenen spreken elkaar niet op logisch niveau tegen. Zij wegen verschillende vormen van continuïteit. De aan Max Weber ontleende vraag is hoe een samenleving dat verschil behandelt wanneer haar instellingen er doorgaans op zijn ingericht na het wegvallen van mensen door te gaan.</p>
+
+<h3>4.2 Elias en de veranderende omgang met nabijheid</h3>
+<p>Norbert Elias verklaart het moderne sterven niet vanuit een wereldbeeld alleen. Hij verbindt de omgang met stervenden met langere veranderingen in gedragsnormen en onderlinge afhankelijkheden. Zijn beschrijving van het civilisatieproces onderzoekt hoe gedragingen die vroeger met minder terughoudendheid in gezelschap konden worden uitgevoerd, vaker uit het openbare verkeer worden teruggetrokken. De onderlinge afhankelijkheden verdwijnen daardoor niet. Wel verandert wat men anderen rechtstreeks kan laten zien en zeggen. In <em>Über die Einsamkeit der Sterbenden in unseren Tagen</em> trekt Elias deze lijn door naar een probleem van nabijheid. Een stervende kan uitstekend door een organisatie worden verzorgd en niettemin in een situatie terechtkomen waarin anderen niet goed weten hoe zij bij hem aanwezig kunnen zijn.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Norbert Elias, <em>Über den Prozeß der Zivilisation. Soziogenetische und psychogenetische Untersuchungen</em>, 2 dln. (Bazel: Haus zum Falken, 1939), en <em>Über die Einsamkeit der Sterbenden in unseren Tagen</em> (Frankfurt am Main: Suhrkamp, 1982). Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel IV, 277–325.</aside>
+<p>Elias’ argument is sterker wanneer het wordt opgevat als analyse van de omgangsvormen dan wanneer het een oordeel moet dragen over het verschil in hartelijkheid tussen perioden. Vroeger zichtbaar sterven was niet noodzakelijk rustig of zonder pijn. Een patiënt die om rust of bescherming vraagt hoeft niet tegen zijn voorkeuren te worden afgeschermd voor een probleem dat anderen ‘eenzaamheid’ noemen. Omgekeerd kan een bezoekrijke omgeving weinig ruimte bieden voor wat iemand zelf wil zeggen. Voor de these van verdringing telt dus niet uitsluitend of het sterfbed achter een deur ligt. Van belang is wie die grens mag bepalen en hoe instellingen en bezoekers omgaan met wensen die niet in hun gewone omgangsvormen passen.</p>
+
+<p>De drie auteurs hebben bij Nassehi en Weber verschillende functies. Max Weber beschrijft een structuur waarin het institutionele werk verder kan worden verfijnd zonder dat een leven het einde van die voortgang bereikt. Groethuysen reconstrueert hoe een godsdienstige taal aanwezig kan blijven terwijl de praktijk zich deels aan haar gezag onttrekt. Elias richt zich op de houdingen die mensen tegenover het onomkeerbare einde in elkaars aanwezigheid nog kunnen aannemen. Hun argumenten bewijzen niet dezelfde historische gebeurtenis met andere woorden. Zij wijzen op drie manieren waarop een veranderde verhouding tussen individu en samenleving kan ontstaan. De overtuigingskracht van de reconstructie berust juist op hun onderlinge onderscheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">5 De moderne praktijk van sterven en rouwen</h2>
+<h3>5.1 Wie mag benoemen wat er gebeurt</h3>
+<p>Nassehi en Weber gebruiken in het derde deel het woord <em>thanatopraxis</em> voor de manier waarop mensen en instellingen met sterven, begraven en rouw omgaan. De inzet is niet om alle praktijken onder één motief te brengen. In een ziekenhuis kunnen verschillende vragen binnen korte tijd aan de orde komen. Kan de ingezette behandeling nog het beoogde doel bereiken? Wie begrijpt wat er verandert? Wie kan aanwezig zijn? En wie beslist wanneer een bepaalde vorm van begeleiding uitgaat van een naderend einde? De vragen zijn verbonden, maar het antwoord op de ene is niet automatisch het antwoord op de andere. Iemand kan een prognose begrijpen en er tegelijk moeite mee hebben een kind te vertellen wat die prognose voor hun gezamenlijke toekomst betekent. Juist omdat het om dezelfde tijd gaat, kan het verschil tussen de antwoorden zwaar wegen.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a></p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel III, 157–276. Voor een latere formulering van de verhouding tussen organisatorische praktijk en communicatie over eindigheid, zie Armin Nassehi, ‘Formen der Vergesellschaftung des Sterbeprozesses’, in <em>Wie wir sterben. Selbstbestimmung am Lebensende</em>, verslag van de bijeenkomsten van de Nationaler Ethikrat (Berlijn: Nationaler Ethikrat, 2006), 81–92, bijdrage aan de bijeenkomst van 24 november 2004 in Münster.</aside>
+<p>Verdringing zou hier een onvoldoende precieze diagnose zijn als het woord betekende dat niemand weet wat er aan de hand is. <span class="naam">Barney Glaser</span> en <span class="naam">Anselm Strauss</span> onderzochten juist hoe deelnemers aan het sterfbed op verschillende manieren op kennis over een naderend einde betrokken zijn. Iemand kan niet weten wat anderen weten, een vermoeden hebben waarop hij geen bevestiging krijgt, meedoen aan een gezamenlijk volgehouden schijn, of met anderen openlijk erkennen dat de dood nabij kan zijn. Deze <em>awareness contexts</em> beschrijven relaties, geen vaste typen mensen. Een gesprek kan de situatie veranderen en verschillende personen kunnen er anders in zijn geplaatst. De sociologische vraag is daarom niet uitsluitend hoeveel informatie beschikbaar is. Zij is welke kennis als gedeeld mag gelden en welke consequenties deelnemers eraan kunnen verbinden. Een dossier dat duidelijkheid bevat heeft in die zin nog geen open gesprek voortgebracht.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Barney G. Glaser en Anselm L. Strauss, <em>Awareness of Dying</em> (Chicago: Aldine, 1965), deel II, ‘Types of Awareness Contexts’. Zie ook Clive Seale, <em>Constructing Death. The Sociology of Dying and Bereavement</em> (Cambridge: Cambridge University Press, 1998), hfdst. 8.</aside>
+<p>Daarmee is ook de grens van een program van openheid gegeven. De stervende hoeft een gesprek over zijn einde niet te voeren op het moment waarop anderen dat nodig vinden. Hij hoeft al evenmin elke verwachting van beterschap los te laten om als redelijk gesprekspartner te worden behandeld. Een professional heeft redenen om over een vermoedelijk verloop te spreken en onterechte zekerheid te vermijden. Geen van beide redenen rechtvaardigt de veronderstelling dat persoonlijke aanvaarding een rechtstreekse uitkomst is van voldoende informatie. De vraag is of iemand over zijn wensen en onzekerheden kan spreken zonder dat één formulier, diagnose of gesprek de uitkomst alvast bepaalt. Zimmermann en Rodin hebben tegen de ruime ontkenningsthese ingebracht dat verbetering van zorg en bestrijding van vermeende maatschappelijke ontkenning niet vanzelf hetzelfde project zijn.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Camilla Zimmermann en Gary Rodin, ‘The Denial of Death Thesis: Sociological Critique and Implications for Palliative Care’, <em>Palliative Medicine</em> 18, nr. 2 (2004), 121–128, https://doi.org/10.1191/0269216304pm858oa.</aside>
+<h3>5.2 Rouw tussen biografie en publieke erkenning</h3>
+<p>De verplaatsing van praktische taken naar professionals hoeft het verlies niet van betekenis te ontdoen. Een uitvaart kan zorgvuldig bemiddeld zijn en nabestaanden juist gelegenheid geven een eigen herinnering te delen. Zij kunnen ook merken dat hun belangrijkste verhouding moeilijk in de beschikbare plechtigheid is onder te brengen. Het verschil laat zich niet tot de tegenstelling tussen commercieel en authentiek herleiden. Wie helpt bij het organiseren van een ritueel kan een persoonlijke betekenis hoorbaar maken. Wie een persoonlijk verhaal probeert af te dwingen, kan de aanwezigen juist tot een ongewilde vorm van openbaarheid brengen. De beslissende vraag is wie aan de voorbereiding kan deelnemen en welke plaats verschillende herinneringen tijdens het afscheid krijgen.</p>
+
+<p>Een theorie die rouw gelijkstelt met definitief afscheid stuit bovendien op tegenvoorbeelden. Tony Walter beschrijft hoe nabestaanden door gesprekken met anderen een beeld van de overledene in hun verdere biografie opnemen. Ieder kende een ander deel van het leven dat hen niet langer rechtstreeks ter beschikking staat. De verhalen vullen elkaar soms aan en kunnen ook botsen. Juist daarom is hun voortzetting sociaal. Zij hangt niet alleen af van een innerlijke bewerking van emoties. Deze voorstelling is niet hetzelfde als Malinowski’s beschrijving van de omgang met <em>baloma</em>. Bij Walter kan een relatie voortbestaan als biografische oriëntatie zonder dat men de dode als zelf handelende aanwezige beschouwt. Wel stellen beide gevallen een vergelijkbare vraag. Welke handelingen geven aan de afwezige een plaats die niet opgaat in het einde van de praktische organisatie van de uitvaart?<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Tony Walter, ‘A New Model of Grief: Bereavement and Biography’, <em>Mortality</em> 1, nr. 1 (1996), 7–25, https://doi.org/10.1080/713685822. Zie ook Dennis Klass, Phyllis R. Silverman en Steven L. Nickman, red., <em>Continuing Bonds. New Understandings of Grief</em> (Washington, DC: Taylor &amp; Francis, 1996).</aside>
+<p>Een prominente overledene kan een druk bezocht gedenkteken krijgen terwijl nauwelijks iemand opmerkt dat een bewoner van een straat of flat is weggevallen. Beiden behoren tot dezelfde samenleving. Het verschil zegt daarom meer dan een vermeende voorkeur van de tijdgeest voor zwijgen of spreken. Erkenning berust op bepaalde betrekkingen en mogelijkheden om ze openbaar te maken. Een persoon kan weinig zichtbaar zijn omdat er bijna niemand is die zijn afwezigheid onmiddellijk opmerkt. Een ander kan juist veel zichtbaar zijn, maar alleen in de rol waarvoor hij bekendstond. De aanwezigheid of afwezigheid van publieke rouw is daarom een uitkomst die sociologisch moet worden verklaard en geen onafhankelijke maat voor hoeveel een samenleving om haar doden geeft.</p>
+
+<h3>5.3 Functionele differentiatie en de vertaling tussen praktijken</h3>
+<p>In een functioneel gedifferentieerde samenleving ontwikkelen wetenschap, geneeskunde, recht, religie en andere domeinen eigen criteria voor wat als relevante vraag of geldig antwoord geldt. Het overlijden van een persoon laat zich in verschillende praktijken tegelijkertijd vaststellen, duiden, betreuren of gebruiken om verandering te eisen. Die praktijken vormen geen standen of bevolkingsgroepen die mensen voor hun hele leven opsluiten. Dezelfde persoon kan als patiënt, rechtssubject, familielid en deelnemer aan een geloofsgemeenschap worden aangesproken. Elk verband maakt iets bespreekbaar dat elders minder gemakkelijk aan bod komt. Geen ervan kan zijn eigen vaststelling zonder omzetting als afdoende antwoord voor de andere laten gelden.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Niklas Luhmann, <em>Soziale Systeme. Grundriß einer allgemeinen Theorie</em> (Frankfurt am Main: Suhrkamp, 1984), in het bijzonder hfdst. 4 over communicatie. Voor de latere systematische uitwerking van functionele differentiatie zie Luhmann, <em>Die Gesellschaft der Gesellschaft</em>, 2 dln. (Frankfurt am Main: Suhrkamp, 1997), deel II, hfdst. 4. Dit tweede werk wordt hier gebruikt om de terminologie te verduidelijken, niet als een bron die Nassehi en Weber in 1989 al konden gebruiken.</aside>
+<p>Een arts en een familielid kunnen beiden zeggen dat er ‘niets meer te doen’ is en daarmee iets verschillends bedoelen. De eerste bedoelt wellicht dat verdere behandeling een bepaald resultaat niet meer zal bereiken. De tweede kan daarin horen dat aanwezigheid en zorg overbodig zijn geworden. Waar hun uitspraken uiteenlopen, is het probleem niet op te lossen met een hogere algemeenheid die beide onder hetzelfde woord brengt. Nodig is dat de betrokkenen kunnen nagaan welke vraag beantwoord werd en welke open blijft. Organisaties waarin een overdracht tegelijk het einde van een behandeltaak en het begin van een andere relatie kan markeren, hebben hier een concrete taak. Zij kunnen zorgen dat wat voor de ene praktijk buiten haar formele opdracht valt, niet daarom voor alle andere buiten beeld verdwijnt.</p>
+
+<p>De winst van het systeemtheoretische perspectief is dat die situatie niet aan een tekort aan goede bedoelingen hoeft te worden toegeschreven. Differentiatie heeft functionele redenen. Juist omdat een arts zijn oordeel niet alleen baseert op de overtuiging van een familie, kan die familie een handeling of uitleg aan professionele en openbare maatstaven toetsen. Het onderscheid tussen institutionele verantwoordelijkheden kan daarmee ook een bescherming bieden tegen bevoogding. De maatschappelijke kosten worden zichtbaar waar procedures de gevolgen van dat onderscheid ten laste brengen van wie het minst in staat is ertussen te bemiddelen. Het begrip verdringing krijgt dan een toetsbare inhoud. Men kan vaststellen of er herhaaldelijk vragen blijven liggen omdat elk verband ze toeschrijft aan een ander, of omdat de betrokkene in geen van die verbanden als gesprekspartner wordt gehoord.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">6 De draagwijdte van de verdringingsthese</h2>
+<h3>6.1 Van een taboe naar selectieve uitsluiting</h3>
+<p><span class="naam">Werner Fuchs</span> onderscheidt in zijn onderzoek naar moderne doodsvoorstellingen een naturalistische interpretatie van het sterven van oudere mythische of metafysische verklaringen. Voor hem is de afwijzing van dergelijke verklaringen niet voldoende reden om van verdringing te spreken. Zij kan juist betekenen dat de dood als werkelijk einde onder ogen wordt gezien. Daarmee richt hij zich tegen een stijl van kritiek die de moderniteit al bij voorbaat aan een vroeger wereldbeeld ondergeschikt maakt. Nassehi en Weber nemen dat bezwaar serieus. Zij bestrijden dat de natuurlijke verklaring de hele zaak beslist. Weten dat iemands leven definitief eindigt, zegt nog niet welke plaats die persoon na zijn overlijden in sociale betrekkingen heeft of hoe het eigen einde in het praktisch handelen telt. Fuchs benadrukt de erkenning van een feit. Nassehi en Weber vragen naar de maatschappelijke verwerking ervan.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a></p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Werner Fuchs, <em>Todesbilder in der modernen Gesellschaft</em> (Frankfurt am Main: Suhrkamp, 1969), 7–25, en ‘Die These von der Verdrängung des Todes’, <em>Frankfurter Hefte</em> 26, nr. 3 (1971), 177–184. Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 11–17.</aside>
+<p>De term ‘verdringing’ roept ten minste drie verschillende verklaringen op. Hij kan op een psychisch proces slaan waarin iemand een bedreigend besef weert. Hij kan een omgangsnorm aanduiden waardoor spreken over sterfelijkheid in bepaalde situaties wordt ontmoedigd. Ten slotte kan hij een structureel effect benoemen waarbij institutionele routines slechts dat deel van een gebeurtenis behandelen dat voor hun opdracht relevant is. De drie processen kunnen elkaar versterken, maar men kan niet zonder meer van het ene naar het andere besluiten. Een verlegen gesprekspartner maakt nog geen zwijgende samenleving. Een medisch dossier dat bepaalde gevoelens niet beschrijft wijst niet op psychische afweer van degene die het schreef. De kracht van de structurele verklaring is juist dat zij geen verborgen gemoedstoestand aan een hele samenleving toeschrijft.</p>
+
+<p><span class="naam">Geoffrey Gorer</span> maakte het probleem vroeg zichtbaar door de zichtbaarheid van gewelddadige fictieve dood naast de veranderde etiquette rond natuurlijk sterven en verdriet te plaatsen. Zijn these over de pornografie van de dood werkt vooral als een waarschuwing tegen een eenvoudige telling van doodsbeelden. De inhoud en de maatschappelijke plaats van wat men waarneemt doen ertoe. Daaruit volgt echter niet dat fictie of een nieuwsbericht nooit gelegenheid biedt om over eigen verlies te spreken. Een publieke gebeurtenis kan een gesprek openen en tegelijk een vorm aannemen die het onpersoonlijke karakter ervan versterkt. De doorslaggevende variabele is niet het medium alleen, maar wat een waarnemer ermee kan doen en welke reacties in zijn omgeving als passend gelden.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a></p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Geoffrey Gorer, ‘The Pornography of Death’, <em>Encounter</em> 5, nr. 4 (1955), 49–52. Zie ook Gorer, <em>Death, Grief, and Mourning in Contemporary Britain</em> (Londen: Cresset Press, 1965).</aside>
+<h3>6.2 De latere Nassehi en de spraakzaamheid van de dood</h3>
+<p>In een essay uit 2004 spreekt Nassehi over de <em>Geschwätzigkeit</em> van de dood in onze tijd. Het woord treft de zwakke plek van iedere algemene zwijgthese. De samenleving produceert veel uitspraken over verlies, zorg, zelfbeschikking en herinnering. Die uitspraken vormen niet tezamen één gedeelde duiding van sterfelijkheid. In zijn bijdrage over de vermaatschappelijking van het sterven onderscheidt Nassehi de empirische praktijk van sterven van de manier waarop zij wordt becommentarieerd en georganiseerd. Hij noemt het sterven sociologisch interessant omdat mensen een gesprek anders gaan behandelen zodra het hun laatste gesprek kan zijn. Dat verandert de betekenis van een antwoord zonder dat men daarvoor een leer over de dood na het sterven hoeft te delen.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a></p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Armin Nassehi, ‘„Worüber man nicht sprechen kann, darüber muss man schweigen.“ Über die Geschwätzigkeit des Todes in unserer Zeit’, in <em>Ruhm, Tod und Unsterblichkeit. Über den Umgang mit der Endlichkeit</em>, red. Konrad Paul Liessmann (Wenen: Paul Zsolnay, 2004), 118–145. Zie ook Nassehi, ‘Formen der Vergesellschaftung des Sterbeprozesses’, 81–85.</aside>
+<p>De latere formulering kan zowel als correctie als als precisering worden gelezen. Zij corrigeert de suggestie dat een thematisch afwezige dood kenmerkend is voor de moderniteit. Zij preciseert het oudere boek voor zover het daar al ging om verspreide vormen van publieke en private betekenisgeving. Dat twee latere teksten van één auteur anders spreken dan het gezamenlijke boek betekent niet dat Georg Weber die correctie deelde. Wel helpt de verschuiving één bewering uit 1989 te isoleren. De afwezigheid van een samenbindend wereldbeeld moet worden onderscheiden van de afwezigheid van publiek gesprek. Het eerste is in een plurale samenleving voorstelbaar terwijl het tweede aantoonbaar onjuist kan zijn.</p>
+
+<p>Daarbij komt dat veel spreken rond het levenseinde ook een verwachting kan opleggen. Van iemand kan worden verlangd dat hij zijn dood in een duidelijke keus en een persoonlijk verhaal omzet. Die norm staat op gespannen voet met de bedoeling de stem van de betrokkene meer gewicht te geven. Wie kan kiezen, moet nog kunnen aarzelen. Wie geen samenhangend verhaal vertelt of zijn hoop in bekende religieuze bewoordingen uitdrukt, spreekt niet daarom minder uit eigen naam. Openheid is alleen verenigbaar met de door het boek verdedigde moderniteit wanneer zij ruimte geeft aan zulke uiteenlopende houdingen. Anders verandert de aansporing tot spreken zelf in een nieuwe code van gewenst gedrag.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">7 Een modern memento mori</h2>
+<h3>7.1 Spreken over wat iemand niet voor een ander kan ervaren</h3>
+<p>In het slotdeel vragen Nassehi en Weber of een <em>memento mori</em> mogelijk is onder de maatschappelijke voorwaarden die de verdringing mede voortbrengen. Zij keren terug naar het onderscheid tussen de onoverdraagbaarheid van de dood en de bespreekbaarheid van sterfelijkheid. De eigen dood is niet toegankelijk als ervaring die iemand na afloop aan anderen kan meedelen. Toch kan een stervende spreken over onzekerheid, afhankelijkheid en verwachtingen. Naasten kunnen antwoorden op wat iemand tot uitdrukking brengt zonder te beweren dat zij dezelfde ervaring bezitten. De communicatie bereikt dus niet het onmogelijke. Zij maakt wel verschil voor wat mensen tot het einde met elkaar kunnen doen. Het inzicht van Landsberg in een gedeelde wereld krijgt daarmee een toepassing die Heideggers inzicht in de niet-overdraagbaarheid intact laat.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a></p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel V, ‘Überwindungsversuche – Zur Rekonstruktion des Memento mori’, 327–432. Hier zijn de aanknopingspunten de in de boekinleiding aangekondigde vragen naar kritiek, communicabiliteit en religieuze zingeving, 15–17.</aside>
+<p>Een <em>memento mori</em> kan kritisch werken wanneer het de tijdsaanspraken van instituties relativeert. Het maakt verschil of iemand uitsluitend moet wachten tot de beurt komt, of dat de betrokken organisatie rekening kan houden met de omstandigheid dat voor deze persoon geen later tijdstip meer beschikbaar zal zijn. Het perspectief van eindigheid maakt een routine niet automatisch onrechtvaardig. Het biedt wel een reden haar doel opnieuw te bepalen. Dezelfde gedachte verzet zich tegen de verheerlijking van de dood. Sterfelijkheid erkennen is verenigbaar met inspanning om een vermijdbaar overlijden te voorkomen. De inleiding van Nassehi en Weber stelt die combinatie expliciet tegenover een houding die de geproduceerde dood als noodlot zou beschouwen. Een beroep op algemene menselijke eindigheid ontslaat niemand van de vraag wie door veranderlijke omstandigheden eerder sterft of onvoldoende wordt bijgestaan.<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a></p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, 16–17. Voor een vergelijkende sociaalwetenschappelijke behandeling van maatschappelijke verschillen en van geproduceerde sterfte, zie Klaus Feldmann, <em>Tod und Gesellschaft. Sozialwissenschaftliche Thanatologie im Überblick</em>, 2e, herziene druk (Wiesbaden: VS Verlag für Sozialwissenschaften, 2010), https://doi.org/10.1007/978-3-531-92506-6.</aside>
+<p>De beperking ligt in het gevaar een kritisch begrip tot algemeen voorschrift te verheffen. Een samenleving kan personen tijd, zorg en gelegenheid bieden om al dan niet over hun einde te spreken. Zij kan niet voor iedereen vastleggen dat bewust gedenken beter is dan afleiding of dat een verzoenend afscheid de norm vormt. Ook religieuze woorden behoren niet tot een enkel publiek ritueel dat iedereen zou moeten erkennen. Zij kunnen voor concrete deelnemers een onmisbaar deel van de situatie blijven. Habermas en <span class="naam">Luhmann</span> vervullen hier verschillende rollen. De differentiatietheorie legt uit waarom een inhoudelijk alomvattende stem niet meer vanzelf spreekt. Habermas’ nadruk op kritische zelftoetsing helpt vragen welke vormen van inspraak mensen in concrete verhoudingen behoren te krijgen. Een beschrijving van systemen levert die tweede maatstaf niet op eigen kracht. Een norm van inspraak krijgt op haar beurt pas effect als de betrokken organisatie het gesprek daadwerkelijk kan opnemen.</p>
+
+<h3>7.2 Een proefgeval uit de digitale herinneringscultuur</h3>
+<p>Digitale gedenkpagina’s maken de afstand tussen afwezigheid en publieke aanwezigheid bijzonder goed zichtbaar. Vrienden kunnen iemand na zijn dood rechtstreeks blijven aanspreken. Verre bekenden en onbekenden kunnen die boodschappen lezen. Dezelfde pagina kan voor sommigen aanvoelen als een halfbesloten ruimte en voor anderen als een publieke mededeling. Alice Marwick en Nicole Ellison laten zien hoe deelnemers aan zulke pagina’s omgaan met een publiek waarvan de grenzen niet vanzelf duidelijk zijn. De overledene kan niet langer bepalen welke delen van zijn leven aan welk gezelschap werden getoond. Personen die elkaar in zijn leven zelden ontmoetten, kunnen nu verschillende opvattingen hebben over wat passend is om te delen.<a class="ref" href="#noot-32" id="ref-32" aria-label="noot 32"><sup>32</sup></a></p>
+
+<aside class="kant" id="noot-32"><a class="nr" href="#ref-32" aria-label="terug naar de tekst">32</a> Alice Marwick en Nicole B. Ellison, ‘“There Isn’t Wifi in Heaven!” Negotiating Visibility on Facebook Memorial Pages’, <em>Journal of Broadcasting &amp; Electronic Media</em> 56, nr. 3 (2012), 378–400, https://doi.org/10.1080/08838151.2012.705197.</aside>
+<p>Als latere toets voor de verdringingsthese levert dit geval twee resultaten op. Het weerlegt de gedachte dat persoonlijke rouw principieel uit het publieke verkeer is verdwenen. Tegelijk laat het zien waarom zichtbaarheid geen betrouwbare maat is voor gedeelde betekenis. Een zichtbare boodschap kan aan één persoon zijn gericht, andere lezers kunnen haar verschillend uitleggen en iemand kan zich gedwongen voelen meer te delen dan hij wil. Het platform maakt de betrokkenheid van mensen toegankelijk en stelt haar aan een andere kring bloot. Op dit punt is de analogie met de Trobriand-casus beperkt maar vruchtbaar. Beide gevallen hebben vormen om de doden aan te spreken. Alleen in de etnografische beschrijving van Nassehi en Weber is dat aanspreken ingebed in een voor de betrokken gemeenschap als vanzelfsprekend voorgestelde kosmologie. De gedeelde techniek van het recente geval levert nog geen gedeeld antwoord op de vraag wie aangesproken wordt of over wat het aanspreken betekent.</p>
+
+<h3>7.3 Wat een empirische toets zou vergen</h3>
+<p>De these dat doodsbetekenis selectief wordt verwerkt, kan alleen vruchtbaar blijven als ook duidelijk is wat ertegen zou tellen. Een eerste onderzoek zou situaties vergelijken waarin de betekenis van een mededeling aan het levenseinde tussen verzorgers, artsen en naasten wordt overgedragen. De vraag zou niet zijn wie in een enquête zegt open te zijn, maar of vragen die op één plek opkomen op een andere plek aanwijsbaar worden gehoord en beantwoord. Daarvoor zijn observaties van overdracht, verslagen van betrokkenen en gegevens over de organisatie van de zorg nodig. Een gesprek dat wel degelijk ruimte laat voor persoonlijke vragen is dan een tegengeval voor een te absolute these van institutionele uitsluiting. Het maakt tegelijk vergelijking mogelijk met situaties waarin die ruimte ontbreekt.</p>
+
+<p>Een tweede onderzoek zou de verschillen in beschikbare middelen en zeggenschap centraal stellen. Wie heeft een kring die kan optreden wanneer de zorg persoonlijker moet worden ingericht? Wie beschikt over tijd om aanwezig te zijn? Van wie wordt een verlies door een instelling, werkgever of sociale kring herkend als verlies waar aandacht voor nodig is? Zulke verschillen kunnen niet uit het begrip functionele differentiatie alleen worden afgeleid. Zij brengen de verdeling van hulpbronnen in beeld. Twee mensen die op dezelfde afdeling sterven, kunnen daardoor aan zeer uiteenlopende verwachtingen blootstaan. Een theorie waarin dat verschil slechts als ‘modern’ wordt benoemd, verklaart precies datgene niet wat voor de betrokkenen het verschil uitmaakt. De historische diagnose geeft richting aan de vraagstelling, maar staat niet in de plaats van onderzoek naar ongelijkheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">8 De vergelijking met R F Beerling</h2>
+<p><span class="naam">R. F. Beerling</span> opent met zijn dissertatie <em>Moderne doodsproblematiek</em> uit 1945 een verwante, anders gerichte vraag. Hij vergelijkt Simmel, Heidegger en Jaspers. De moderniteit van de doodsproblematiek verschijnt daar allereerst in de wijsgerige wijze waarop eindigheid, individualiteit en bestaan worden bepaald. De overeenkomst met Nassehi en Weber ligt niet in een aantoonbare lijn van invloed. Zij ligt in de weigering de dood als uitsluitend medisch vaststelbaar einde te beschouwen. De twee projecten verschillen in de richting van hun vraag. Beerling volgt de verhouding tussen het leven en de dood in de argumenten van verschillende denkers. Nassehi en Weber vragen bovendien hoe de voorwaarden waaronder zulke argumenten aannemelijk klinken, met veranderende maatschappelijke praktijken samenhangen.<a class="ref" href="#noot-33" id="ref-33" aria-label="noot 33"><sup>33</sup></a></p>
+
+<aside class="kant" id="noot-33"><a class="nr" href="#ref-33" aria-label="terug naar de tekst">33</a> R. F. Beerling, <em>Moderne doodsproblematiek. Een vergelijkende studie over Simmel, Heidegger en Jaspers</em> (Delft: Delftsche Uitgeversmaatschappij, 1945). Voor het uitgewerkte argument in dit artikel is vooral zijn later toegankelijke essay gebruikt, ‘Denken over de dood’, <em>De Gids</em> 129, nr. 4–5 (1966), 201–210, https://www.dbnl.org/tekst/_gid001196601_01/_gid001196601_01_0051.php.</aside>
+<p>In ‘Denken over de dood’ stelt Beerling via <span class="naam">Sartre</span> en Heidegger de vraag of eindigheid en dood hetzelfde verschijnsel zijn. Een ontwerp is eindig doordat een persoon niet alle tegengestelde mogelijkheden tegelijk kan realiseren. De dood kan een ontwerp bovendien afbreken zonder de vervulling of voltooiing ervan te zijn. Beerling houdt daarmee een tegenwerping in het oog die voor de sociologische discussie van belang is. Wanneer een organisatie aan een sterven de betekenis van afgeronde biografie toeschrijft, volgt daaruit niet dat de persoon zijn leven als afgerond ervaart. Een persoonlijke dood kan mede daarom moeilijk worden opgenomen in een algemeen verhaal over voltooiing. Ook waar een ritueel het verlies draaglijker maakt, kan het onvoltooide een eigen plaats in de ervaring houden.<a class="ref" href="#noot-34" id="ref-34" aria-label="noot 34"><sup>34</sup></a></p>
+
+<aside class="kant" id="noot-34"><a class="nr" href="#ref-34" aria-label="terug naar de tekst">34</a> Beerling, ‘Denken over de dood’, 203–206. Vergelijk Georg Simmel, ‘Tod und Unsterblichkeit’, in <em>Lebensanschauung. Vier metaphysische Kapitel</em> (München en Leipzig: Duncker &amp; Humblot, 1918), hfdst. III.</aside>
+<p>Nog een aansluiting ligt in Beerlings onderscheid tussen het biologische en het biografische. Een persoon kan als sociaal handelend centrum meer voor anderen betekenen dan zijn biologische aanwezigheid alleen verklaart. Na zijn dood blijft aan anderen over hoe zij zijn handelen beschrijven en aan welke gebeurtenissen zij het verbinden. Tegelijk valt dit voortbestaan niet met de voortzetting van de eigen werkzaamheid samen. Dat onderscheid voorkomt twee fouten. Men behandelt herinnering niet als een metafysisch bewijs voor persoonlijke onsterfelijkheid en hoeft haar evenmin als een onbeduidend restant van een beëindigde relatie af te doen. Voor de interpretatie van Beerlings intellectuele biografie biedt het gesprek met Nassehi en Weber zo een precieze onderzoeksvraag. Wanneer behandelt Beerling de verenkeling door de dood als een structuur van bestaan, en wanneer krijgt die verenkeling mede betekenis door de maatschappelijke organisatie van individualiteit? Die vraag houdt de overeenkomst tussen beide projecten open voor tekstonderzoek zonder haar met een ontlening te verwarren.<a class="ref" href="#noot-35" id="ref-35" aria-label="noot 35"><sup>35</sup></a></p>
+
+<aside class="kant" id="noot-35"><a class="nr" href="#ref-35" aria-label="terug naar de tekst">35</a> Beerling, ‘Denken over de dood’, 205–210, over het biografische karakter van het leven, het individualiteitsbeginsel en de verschillende vormen van voortbestaan. Zie Nassehi en Weber, <em>Tod, Modernität und Gesellschaft</em>, deel I, §§ 3–5, voor hun overgang van verenkeling naar interpersoonlijke en maatschappelijke bemiddeling.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">9 Conclusie</h2>
+<p>De dood markeert bij Nassehi en Weber een grens waar het voortbestaan van de samenleving niet samenvalt met de voortzetting van een persoonlijke wereld. Het boek maakt die grens eerst kennistheoretisch zichtbaar. Intuïtief tijdsbesef, anticipatie van de eigen mogelijkheid, verlies van een naaste en maatschappelijk beschikbare kennis verlenen geen van alle op zichzelf een volledig begrip van sterfelijkheid. Pas wanneer men ze onderscheidt, kan men verklaren waarom een persoon de feitelijke waarheid van het eigen einde kan kennen zonder te weten wat die waarheid voor hem of zijn naasten zal betekenen. De filosofische analyses vormen daarom geen ballast vóór de sociologie. Zij helpen preciseren wat in een ziekenhuis, een uitvaart of een openbaar gesprek wel en niet voor een ander kan worden overgenomen.</p>
+
+<p>Historisch heeft modernisering niet ieder gemeenschappelijk spreken over de dood weggenomen. Zij heeft veranderd wie er op welke grond over mag spreken en met welke gevolgen. De naturalistische verklaring van het sterven kan samengaan met aanhoudende religieuze hoop. Institutionele specialisering kan zorg toegankelijk maken en tegelijk een vraag tussen verschillende verantwoordelijkheden laten vallen. Publieke zichtbaarheid kan persoonlijke rouw erkennen zonder die rouw volledig te begrijpen. De sterkste versie van de verdringingsthese ligt daarom niet in een verondersteld algemeen taboe, maar in de analyse van selectieve uitsluiting. Die versie kan aan concrete situaties worden getoetst. Zij erkent ook tegenvoorbeelden, bijvoorbeeld waar gespecialiseerde instellingen samenhangende begeleiding organiseren of waar collectieve vormen een unieke biografie zichtbaar maken.</p>
+
+<p>Het moderne <em>memento mori</em> dat daaruit volgt belooft geen nieuwe vorm van algemene zekerheid. Het vraagt ruimte voor vragen waarop geen instelling of levensbeschouwing alleen het antwoord kan geven. Die ruimte bestaat pas werkelijk wanneer wie wil spreken gehoord kan worden en wie wil zwijgen niet van betrokkenheid wordt uitgesloten. De klassieke herinnering aan het sterven wordt dan een kritiek op praktijken die alleen met vervangbare functies rekenen. Zij is tegelijk een kritiek op het verlangen de laatste tijd van een ander al bij voorbaat van een betekenis te voorzien.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Bibliografie</h2>
+<h3>Hoofdbron en vervolgteksten</h3>
+<p>Nassehi, Armin, en Georg Weber. <em>Tod, Modernität und Gesellschaft. Entwurf einer Theorie der Todesverdrängung</em>. Opladen: Westdeutscher Verlag, 1989. <a href="https://doi.org/10.1007/978-3-322-99833-0" class="uri">https://doi.org/10.1007/978-3-322-99833-0</a>.</p>
+
+<p><em>Armin Nassehi–Dood, moderniteit, maatschappij</em>. Onuitgegeven aantekeningen en tekstfragmenten, z.j.</p>
+
+<p>Nassehi, Armin. ‘„Worüber man nicht sprechen kann, darüber muss man schweigen.“ Über die Geschwätzigkeit des Todes in unserer Zeit’. In <em>Ruhm, Tod und Unsterblichkeit. Über den Umgang mit der Endlichkeit</em>, red. Konrad Paul Liessmann, 118–145. Wenen: Paul Zsolnay, 2004.</p>
+
+<p>Nassehi, Armin. ‘Formen der Vergesellschaftung des Sterbeprozesses’. In <em>Wie wir sterben. Selbstbestimmung am Lebensende</em>, red. Nationaler Ethikrat, 81–92. Berlijn: Nationaler Ethikrat, 2006.</p>
+
+<h3>Filosofische en historische bronnen</h3>
+<p>Ariès, Philippe. <em>L’homme devant la mort</em>. Parijs: Seuil, 1977.</p>
+
+<p>Beerling, R. F. <em>Moderne doodsproblematiek. Een vergelijkende studie over Simmel, Heidegger en Jaspers</em>. Delft: Delftsche Uitgeversmaatschappij, 1945.</p>
+
+<p>Beerling, R. F. ‘Denken over de dood’. <em>De Gids</em> 129, nr. 4–5 (1966), 201–210. <a href="https://www.dbnl.org/tekst/_gid001196601_01/_gid001196601_01_0051.php" class="uri">https://www.dbnl.org/tekst/_gid001196601_01/_gid001196601_01_0051.php</a>.</p>
+
+<p>Dilthey, Wilhelm. <em>Der Aufbau der geschichtlichen Welt in den Geisteswissenschaften</em>. Red. Bernhard Groethuysen. <em>Gesammelte Schriften</em> VII. Leipzig en Berlijn: B. G. Teubner, 1927.</p>
+
+<p>Groethuysen, Bernhard. <em>Die Entstehung der bürgerlichen Welt- und Lebensanschauung in Frankreich</em>. 2 dln. Frankfurt am Main: Suhrkamp, 1978. Oorspronkelijk 1927 en 1930.</p>
+
+<p>Habermas, Jürgen. <em>Der philosophische Diskurs der Moderne. Zwölf Vorlesungen</em>. Frankfurt am Main: Suhrkamp, 1985.</p>
+
+<p>Heidegger, Martin. <em>Sein und Zeit</em>. Halle an der Saale: Max Niemeyer, 1927.</p>
+
+<p>Jaspers, Karl. <em>Philosophie</em>. Deel II, <em>Existenzerhellung</em>. 3e druk. Berlijn, Göttingen en Heidelberg: Springer, 1956.</p>
+
+<p>Landsberg, Paul-Louis. <em>Essai sur l’expérience de la mort</em>. Parijs: Éditions du Seuil, 1951.</p>
+
+<p>Plato. <em>Phaedo</em>. Verwijzingen volgens de Stephanusnummering.</p>
+
+<p>Scheler, Max. ‘Tod und Fortleben’. In <em>Zur Ethik und Erkenntnislehre</em>, <em>Schriften aus dem Nachlaß</em> I, red. Maria Scheler. Berlijn: Der Neue Geist, 1933.</p>
+
+<p>Simmel, Georg. ‘Tod und Unsterblichkeit’. In <em>Lebensanschauung. Vier metaphysische Kapitel</em>, hfdst. III. München en Leipzig: Duncker &amp; Humblot, 1918.</p>
+
+<p>Weber, Max. ‘Wissenschaft als Beruf’ (1919). In <em>Gesammelte Aufsätze zur Wissenschaftslehre</em>, red. Johannes Winckelmann, 7e druk, 582–613. Tübingen: J. C. B. Mohr (Paul Siebeck), 1988.</p>
+
+<h3>Sociaalwetenschappelijke literatuur</h3>
+<p>Berger, Peter L., en Thomas Luckmann. <em>The Social Construction of Reality. A Treatise in the Sociology of Knowledge</em>. Garden City, NY: Doubleday, 1966.</p>
+
+<p>Elias, Norbert. <em>Über den Prozeß der Zivilisation. Soziogenetische und psychogenetische Untersuchungen</em>. 2 dln. Bazel: Haus zum Falken, 1939.</p>
+
+<p>Elias, Norbert. <em>Über die Einsamkeit der Sterbenden in unseren Tagen</em>. Frankfurt am Main: Suhrkamp, 1982.</p>
+
+<p>Feldmann, Klaus. <em>Tod und Gesellschaft. Sozialwissenschaftliche Thanatologie im Überblick</em>. 2e, herziene druk. Wiesbaden: VS Verlag für Sozialwissenschaften, 2010. <a href="https://doi.org/10.1007/978-3-531-92506-6" class="uri">https://doi.org/10.1007/978-3-531-92506-6</a>.</p>
+
+<p>Ferber, Christian von. ‘Soziologische Aspekte des Todes. Ein Versuch über einige Beziehungen der Soziologie zur Philosophischen Anthropologie’. <em>Zeitschrift für evangelische Ethik</em> 7 (1963), 338–360.</p>
+
+<p>Fuchs, Werner. <em>Todesbilder in der modernen Gesellschaft</em>. Frankfurt am Main: Suhrkamp, 1969.</p>
+
+<p>Fuchs, Werner. ‘Die These von der Verdrängung des Todes’. <em>Frankfurter Hefte</em> 26, nr. 3 (1971), 177–184.</p>
+
+<p>Glaser, Barney G., en Anselm L. Strauss. <em>Awareness of Dying</em>. Chicago: Aldine, 1965.</p>
+
+<p>Gorer, Geoffrey. ‘The Pornography of Death’. <em>Encounter</em> 5, nr. 4 (1955), 49–52.</p>
+
+<p>Gorer, Geoffrey. <em>Death, Grief, and Mourning in Contemporary Britain</em>. Londen: Cresset Press, 1965.</p>
+
+<p>Hahn, Alois. <em>Einstellungen zum Tod und ihre soziale Bedingtheit. Eine soziologische Untersuchung</em>. Stuttgart: Ferdinand Enke, 1968.</p>
+
+<p>Klass, Dennis, Phyllis R. Silverman en Steven L. Nickman, red. <em>Continuing Bonds. New Understandings of Grief</em>. Washington, DC: Taylor &amp; Francis, 1996.</p>
+
+<p>Luhmann, Niklas. <em>Soziale Systeme. Grundriß einer allgemeinen Theorie</em>. Frankfurt am Main: Suhrkamp, 1984.</p>
+
+<p>Luhmann, Niklas. <em>Die Gesellschaft der Gesellschaft</em>. 2 dln. Frankfurt am Main: Suhrkamp, 1997.</p>
+
+<p>Malinowski, Bronisław. ‘Baloma: The Spirits of the Dead in the Trobriand Islands’. <em>Journal of the Royal Anthropological Institute of Great Britain and Ireland</em> 46 (1916), 353–430. <a href="https://doi.org/10.2307/2843398" class="uri">https://doi.org/10.2307/2843398</a>.</p>
+
+<p>Marwick, Alice, en Nicole B. Ellison. ‘“There Isn’t Wifi in Heaven!” Negotiating Visibility on Facebook Memorial Pages’. <em>Journal of Broadcasting &amp; Electronic Media</em> 56, nr. 3 (2012), 378–400. <a href="https://doi.org/10.1080/08838151.2012.705197" class="uri">https://doi.org/10.1080/08838151.2012.705197</a>.</p>
+
+<p>Moebius, Stephan. ‘Der Tod als Knotenpunkt zwischen Philosophie und Religionssoziologie’. <a href="https://stephanmoebius.de/wp-content/uploads/2019/07/TODKnotenpunkt.pdf" class="uri">https://stephanmoebius.de/wp-content/uploads/2019/07/TODKnotenpunkt.pdf</a>.</p>
+
+<p>Schütz, Alfred, en Thomas Luckmann. <em>Strukturen der Lebenswelt</em>. Deel II. Frankfurt am Main: Suhrkamp, 1984.</p>
+
+<p>Seale, Clive. <em>Constructing Death. The Sociology of Dying and Bereavement</em>. Cambridge: Cambridge University Press, 1998.</p>
+
+<p>Walter, Tony. ‘A New Model of Grief: Bereavement and Biography’. <em>Mortality</em> 1, nr. 1 (1996), 7–25. <a href="https://doi.org/10.1080/713685822" class="uri">https://doi.org/10.1080/713685822</a>.</p>
+
+<p>Weiner, Annette B. <em>Women of Value, Men of Renown. New Perspectives in Trobriand Exchange</em>. Austin: University of Texas Press, 1976.</p>
+
+<p>Zimmermann, Camilla, en Gary Rodin. ‘The Denial of Death Thesis: Sociological Critique and Implications for Palliative Care’. <em>Palliative Medicine</em> 18, nr. 2 (2004), 121–128. <a href="https://doi.org/10.1191/0269216304pm858oa" class="uri">https://doi.org/10.1191/0269216304pm858oa</a>.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a> · <a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 35 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

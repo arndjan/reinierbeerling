@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Georg Simmel, Metafysica van de dood — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a class="actief" href="./#d">Leven en dood</a> <span class="n">2</span><ul><li><a href="dood-en-moderniteit.html">Dood en moderniteit</a></li><li><a class="actief" aria-current="page" href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a></li></ul></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#d">Leven en dood</a></p>
+    <h1>Georg Simmel, Metafysica van de dood<span class="ondertitel">Vertaling van Zur Metaphysik des Todes (Logos, 1910)</span></h1>
+    <details class="inhoud"><summary>Inhoud · 9 secties</summary><ol><li><a href="#s1">I</a></li><li><a href="#s2">II</a></li><li><a href="#s3">III</a></li><li><a href="#s4">I</a></li><li><a href="#s5">II</a></li><li><a href="#s6">III</a></li><li><a href="#s7">I</a></li><li><a href="#s8">II</a></li><li><a href="#s9">III</a></li></ol></details>
+
+<p>Bron: ex: LOGOS. Internationale Zeitschrift für Philosophie der Kultur, herausgegeben von Georg Mehlis, Band I, 1910/ II, I. Heft (April), S. 57-70 (Tübingen)</p>
+
+<p>De cultuur van het innerlijkste leven staat in ieder tijdperk in nauwe wisselwerking met de betekenis die men aan de dood toekent. Hoe wij het leven begrijpen en hoe wij de dood begrijpen – dat zijn slechts twee aspecten van één en dezelfde fundamentele levenshouding.</p>
+
+<p>De hier geboden overwegingen, al zijn zij erop gericht hun abstracties uit zeer verschillende doodsbegrippen te winnen, mogen in de methode van deze poging een voorbeeld zijn van de wijze waarop een uit de huidige cultuurlage voortgekomen denkstijl zich tot deze problemen verhoudt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">I</h2>
+<p>Het onorganische lichaam onderscheidt zich vooral hierin van het levende: dat zijn begrenzende vorm van buitenaf wordt bepaald – hetzij in de meest uiterlijke zin, doordat het ophoudt omdat een ander begint, zijn expansie tegenhoudt, het buigt of breekt; hetzij door moleculaire, chemische of fysische invloeden, zoals bijvoorbeeld de vorm van een rots door verwering, of die van lava door stolling wordt vastgelegd.</p>
+
+<p>Het organische lichaam daarentegen geeft zichzelf zijn gestalte van binnenuit; het houdt op te groeien zodra de met hem geboren vormkrachten hun grens hebben bereikt; en blijvend bepalen deze de bijzondere aard van zijn omvang. De voorwaarden van zijn wezen zijn tegelijk die van zijn verschijnende vorm, terwijl bij het onorganische lichaam de vormvoorwaarden buiten hemzelf gelegen zijn.</p>
+
+<p>Het geheim van de vorm ligt hierin, dat zij grens is: zij is het ding zelf en tegelijk het ophouden van het ding, het gebied waarin het zijn en het niet-meer-zijn van het ding één zijn. En het organische wezen heeft, anders dan het levenloze, voor die grensstelling geen tweede nodig.</p>
+
+<p>Maar nu is zijn grens niet alleen ruimtelijk, maar ook tijdelijk. Doordat het levende sterft, doordat het sterven met zijn natuur zelf (of dit nu uit begrepen of nog niet begrepen noodzakelijkheid voortvloeit) gesteld is, krijgt zijn leven een vorm – waarin weliswaar de kwantitatieve en de kwalitatieve betekenis zich anders mengen dan in de ruimtelijke vorm.</p>
+
+<p>Het inzicht in de betekenis van de dood hangt er geheel van af dat men zich bevrijdt van de "Parzen"-voorstelling, waarin zijn gewone aanblik tot uitdrukking komt: alsof op een bepaald tijdstip de levensdraad, die zich tot dan toe als leven en uitsluitend als leven heeft voortgesponnen, plotseling wordt "afgesneden"; alsof de dood aan het leven zijn grens stelt in dezelfde zin waarin een onorganisch lichaam ruimtelijk eindigt doordat een ander, waarmee het uit zichzelf niets te maken heeft, tegen hem opschuift en hem zijn vorm – als ophouden van zijn zijn – bepaalt.</p>
+
+<p>Voor de meeste mensen verschijnt de dood zo als een duistere voorspelling die boven hun leven zweeft, maar pas op het ogenblik van haar verwezenlijking iets met het leven te maken zal hebben – zoals boven het leven van Oedipus de voorspelling hing dat hij ooit zijn vader zou doden.</p>
+
+<p>In werkelijkheid echter is de dood van meet af aan en van binnenuit met het leven verbonden.</p>
+
+<p>Ik laat hier het biologische twistpunt rusten: of eencellige wezens onsterfelijk zijn, omdat zij zich slechts in meerdere, opnieuw geheel levende wezens delen en nooit, zonder inwerking van uiterlijke geweld, een lijk achterlaten, zodat de dood slechts een verschijnsel zou zijn dat bij meercellige organismen aan het leven is toegevoegd – of dat ook bij hen een deel of zelfs de hele lichaamssubstantie uiteindelijk te gronde gaat.</p>
+
+<p>Hier gaat het ons alleen om die wezens die werkelijk sterven, en wier leven daarom niet minder innig met de dood verbonden is, omdat de levensvorm van andere wezens die voorwaardelijkheid van meet af aan niet bezit.</p>
+
+<p>Evenmin wordt de afstemming van ons leven op de dood en zijn alomvattende bepaaldheid daardoor weerlegd dat het normale leven een tijdlang opwaarts gaat, steeds meer en als het ware steeds levendiger leven wordt; pas na een hoogste punt van ontwikkeling – dat in zekere zin verder van de dood schijnt af te staan dan elk eerder stadium – beginnen de eerste tekenen van achteruitgang. Toch staat ook dat vollere en krachtiger wordende leven in een totaalverband dat op de dood is aangelegd. Zelfs als men niet, zoals vanaf de beginnende verharding van de vaten, de dood als het ware pro rata in het leven zou kunnen vaststellen, zou het leven toch een ander zijn wanneer het niet in die eenduidig naar de dood toegaande reeks stond.</p>
+
+<p>Zoals de oorzaak van een succes daarin niet substantieel hoeft voort te bestaan – een eerste gestalte kan veeleer de werking hebben dat een tweede, kwalitatief geheel andere bepaaldheid ontstaat – zo kan, in een andere richting gezien, de dood het leven van meet af aan inwonen zonder dat hij, of als het ware een deeltje van hem, in elk afzonderlijk moment reeds als werkelijkheid vaststelbaar zou zijn. Maar in elk afzonderlijk moment van het leven zijn wij wezens die zullen sterven, en dat moment zou anders zijn als dit niet onze meegegeven, in hem op de een of andere wijze werkzame bestemming was.</p>
+
+<p>Zoals wij niet reeds in het ogenblik van onze geboorte volledig "daar" zijn, maar veeleer voortdurend iets van ons geboren wordt, zo sterven wij ook niet pas in ons laatste ogenblik. Juist dit maakt de vormgevende betekenis van de dood duidelijk. Hij begrenst, dat wil zeggen: hij vormt ons leven niet pas in het stervensuur, maar hij is een formeel moment van ons leven, dat al zijn inhouden kleurt: de begrensdheid van het levensgeheel door de dood werkt op elk van zijn inhouden en momenten vooruit; de kwaliteit en vorm van elk afzonderlijk moment zouden anders zijn als het zich voorbij deze immanente grens zou kunnen uitstrekken.</p>
+
+<p>Tot de geweldige paradoxen van het christendom behoort het, de dood deze apriorische betekenis te ontnemen en het leven van meet af aan onder het gezichtspunt van zijn eigen eeuwigheid te plaatsen. En wel niet alleen als een verlenging van het leven die op het laatste aardse ogenblik volgt; maar het eeuwige lot van de ziel hangt af van de gehele reeks levensinhouden: ieder afzonderlijk zet zijn ethische betekenis als bepalingsgrond van onze transcendente toekomst in het oneindige voort en doorbreekt daarmee de begrenzing die hem inwoont.</p>
+
+<p>De dood kan hier als overwonnen gelden – niet alleen omdat het leven, als een door de tijd uitgestrekte lijn, voorbij de vormgrens van zijn einde reikt, maar ook omdat het, door de eeuwige consequenties van juist die afzonderlijke levensmomenten, de dood ontkent die door alle momenten heen werkt en ze innerlijk begrenst.</p>
+
+<p>En ook voor de omgekeerd gerichte blik verschijnt de dood als de vormgever van het leven. De gegeven positie van organismen in hun wereld is zo, dat zij zich op elk ogenblik slechts door een of andere aanpassing – in de ruimste zin van het woord – in leven kunnen houden. Het falen van die aanpassing betekent de dood.</p>
+
+<p>Zoals elke automatische of willekeurige beweging als drang naar leven, naar meer-leven kan worden geduid, zo kan zij ook worden opgevat als vlucht voor de dood. Elke beweging vindt in dit opzicht haar symbool in een rekenkundige grootheid die zowel door optelling van onderaf als door aftrekking van bovenaf tot stand kan komen.</p>
+
+<p>Of misschien is het wezen van onze activiteit een voor onszelf geheimzinnige eenheid, die wij – zoals zoveel andere – slechts door ontleding in levensverovering en doodsvlucht kunnen begrijpen. Elke stap van het leven toont zich niet alleen als een tijdsgewijze nadering tot de dood, maar als door hem – die een reëel element van het leven is – positief en a priori gevormd.</p>
+
+<p>En deze vorming wordt dan juist mede bepaald door de afwending van de dood: doordat verwerving en genot, arbeid en rust, en al onze andere gedragswijzen – natuurmatig beschouwd – instinctieve of bewuste doodsvlucht zijn. Het leven dat wij verbruiken om ons de dood te naderen, verbruiken wij om hem te ontvluchten.</p>
+
+<p>Wij zijn als mensen die op een schip in de richting lopen die tegengesteld is aan de vaart: terwijl zij naar het zuiden gaan, wordt de bodem waarop zij lopen, met henzelf naar het noorden gedragen. En deze dubbele richting van hun beweging bepaalt hun telkens actuele plaats in de ruimte.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">II</h2>
+<p>Deze vorming van het leven in zijn gehele verloop door de dood is tot dusver, zogezegd, nog iets beeldmatigs; het ging er alleen om de gewone voorstelling – die de dood slechts als de leven-beëindigende Parzensnede ziet – te vervangen door een meer organische, waarin hij van meet af aan een vormend moment van het continue levensverloop is. Zonder de dood zou het leven, zelfs afgezien van zijn onvermengde zichtbaarheid in het stervensuur, geheel en ondenkbaar anders zijn.</p>
+
+<p>Maar of men deze in-het-leven verspreide werking nu ziet als een voorafwerking of voorafschaduwing van het eenmalige doodsgebeuren, of als een autochtone vorming of kleuring van elk levensmoment op zichzelf: in elk geval vormt juist zij, samen met de acuutheid van het doodsmoment, de grondslag van bepaalde reeksen metafysische voorstellingen over het wezen en lot van de ziel.</p>
+
+<p>De Hegeliaanse formulering dat elk "iets" zijn tegendeel eist en met dit tegendeel tot een hogere synthese samengaat, waarin het weliswaar is opgeheven maar daardoor juist tot zichzelf komt, doet haar diepgang wellicht nergens sterker uitkomen dan in de verhouding tussen leven en dood.</p>
+
+<p>Het leven eist uit zichzelf de dood, als zijn tegendeel, als het andere waartoe het iets wordt – en zonder hetwelk dit iets in het geheel geen specifieke zin en vorm zou hebben. In zoverre staan leven en dood op één trede van het zijn, als these en antithese.</p>
+
+<p>Maar daarmee verheft zich boven hen iets hogers: waarden en spanningen van ons bestaan die boven leven en dood uitgaan, die door hun tegenstelling niet meer worden geraakt – en waarin het leven eigenlijk pas tot zichzelf komt, tot de hoogste zin van zichzelf.</p>
+
+<p>De grondgedachte is dat het leven, zoals het onmiddellijk gegeven is, zijn proces in volledige ononderscheidenheid van zijn inhouden afwikkelt. Deze feitelijke eenheid kan alleen geleefd worden en is als zodanig intellectueel niet te beheersen. Pas de analytische werkzaamheid van het verstand splitst haar in die twee elementen.</p>
+
+<p>Als wij eeuwig leefden, zou het leven vermoedelijk ongedifferentieerd met zijn waarden en inhouden versmolten blijven; er zou geen reële aanleiding bestaan om deze buiten de enige vorm waarin wij ze kennen en onbeperkt vaak kunnen beleven, te denken. Nu echter sterven wij – en daardoor ervaren wij het leven als iets toevalligs, vergankelijks, als iets dat als het ware ook anders kan zijn.</p>
+
+<p>Pas de ervaring van de dood heeft die versmelting, die solidariteit van de levensinhouden met het leven, losgemaakt. Maar juist met tijdloos betekenisvolle inhouden bereikt het tijdelijke leven zijn eigen zuiverste hoogte: doordat het deze – die meer zijn dan het zelf – in zich opneemt of zich in hen uitstort, gaat het leven boven zichzelf uit zonder zichzelf te verliezen.</p>
+
+<p>Het moet deze inhouden eerst ideëel van zichzelf kunnen scheiden om zich bewust tot hen te verheffen, en het volbrengt deze scheiding met het oog op de dood, die wel het levensproces kan annuleren, maar de betekenis van zijn inhouden niet kan aantasten.</p>
+
+<p>Wanneer deze scheiding tussen leven en inhoud de inhouden doet overleven, treedt hetzelfde accent echter ook aan de andere kant van de scheidslijn op. Het zielelijke levensproces als geheel brengt, bij toenemende ontwikkeling, het bouwwerk steeds duidelijker en sterker naar voren dat men het Ik kan noemen.</p>
+
+<p>Hoe meer wij hebben beleefd, des te beslister markeert zich het Ik als het ene en voortdurende in alle slingerbewegingen van het lot; en niet alleen in psychologische zin, maar ook in objectieve zin: zo, dat het Ik zich zuiverder in zichzelf verzamelt, zich uitwerkt uit de toevalligheden van beleefde inhouden, en zich onafhankelijker naar zijn eigen zin en idee toe ontwikkelt.</p>
+
+<p>Hier zet de onsterfelijkheidsgedachte in. De dood beëindigt de ervaringsreeks van bepaalde inhouden zonder dat daarmee de eis van het Ik om zich eeuwig te voltooien of verder te bestaan wordt afgesneden.</p>
+
+<p>De onsterfelijkheid, zoals zij de wens van menige diepere mens is, heeft deze zin: dat het Ik zijn losmaking van de toevalligheid der afzonderlijke inhouden geheel zou kunnen volbrengen.</p>
+
+<p>Waar men aan onsterfelijkheid gelooft en elke materiële inhoud die haar tot doel zou dienen, afwijst, daar zal de dood verschijnen als de grens voorbij welke alle aanduidbare afzonderlijke inhouden van het leven van het Ik afvallen, en waar zijn zijn een louter bij-zichzelf-horen is, een zuivere bepaaldheid door zichzelf.</p>
+
+<p>Religieus krijgt de onsterfelijkheid meestal een andere betekenis. Dan gaat het om een bezit: de ziel verlangt zaligheid, het aanschouwen van God, of misschien slechts voortbestaan op zichzelf; of, in een sterker ethisch gesublimeerde vorm, verlangt zij een kwaliteit van zichzelf: verlost, gerechtvaardigd of gereinigd te zijn. Maar dat alles treedt hier terug tegenover de huidige zin van onsterfelijkheid: als een toestand van de ziel waarin zij niets meer beleeft, waarin haar zijn zich niet meer voltrekt aan een inhoud die in een of andere zin buiten haarzelf zou liggen.</p>
+
+<p>Zolang wij leven, beleven wij objecten. Het Ik verheft zich wel, met het voortschrijden van de jaren en hun verdieping, steeds meer als het zuivere proces, als het invariante en volhoudende uit alle veelheid van voorbijstromende inhouden; maar toch blijft het op de een of andere wijze met deze versmolten. Het zich-afheffen, het zichzelf-zijn van de ziel betekent slechts een asymptotische nadering tot een Ik dat niet aan enig "iets", maar alleen aan zichzelf zou bestaan. Waar men aan onsterfelijkheid gelooft en elke materiële inhoud als doel daarvan afwijst – hetzij als ethisch niet diep genoeg, hetzij als volstrekt onkenbaar – waar men dus de zuivere vorm van onsterfelijkheid zoekt, daar verschijnt de dood als de grens voorbij welke alle aanduidbare afzonderlijke inhouden van het leven van het Ik afvallen, en waar zijn zijn of zijn proces een louter bij-zichzelf-horen is, een zuivere bepaaldheid door zichzelf.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">III</h2>
+<p>Wanneer het eerste van de hier behandelde motieven de functie van de dood aan en in het leven toonde, en het tweede zijn ontledende rol liet zien – doordat hij enerzijds de objectieve inhouden, anderzijds het subjectieve Ik de zuiverheid van het op-zichzelf-zijn gunt – dan staat nu een derde motief als het ware tussen beide: de zielsverhuizing (metempsychose). Deze plaatst de dood in de grenzeloze existentie van de ziel, en maakt hem toch tot de cesuur waarop telkens geheel nieuwe inhoudsreeksen – ja, een ander Ik – beginnen.</p>
+
+<p>In de zielsverhuizing lijkt de onsterfelijkheid een begripsmatig noodzakelijke aanvulling te vinden. Want onsterfelijkheid verlangt eigenlijk pre-existentie: dat een ziel, louter omdat zij toevallig is ontstaan, ook meteen tot in het oneindige zou voortleven, heeft weinig zin. De onverwoestbaarheid is veeleer het passende correlaat van het niet-ontstaan-zijn.</p>
+
+<p>Het is zoals met de "onsterfelijkheid" van gedachten: een werkelijk grote gedachte lijkt vaak slechts het actualiseren en bewust worden van iets wat de mensheid altijd al bezeten heeft, wat tot de erfenis van haar wezen behoort. Daarin ligt het overtuigende van grote gedachten, ook en juist van die welke zich niet wetenschappelijk laten bewijzen: zij werken alsof men het altijd al wist en het nu slechts wordt uitgesproken.</p>
+
+<p>Alleen wanneer het leven principieel niet rust op de vorm van empirische begrensdheid – niet als iets enkelvoudigs aards is ontstaan, maar slechts een uitsnede is uit een eeuwige existentie – verliest de onsterfelijkheid haar karakter van een ondraaglijke sprong naar een geheel heterogene orde. De zielsverhuizing stelt deze eeuwigheid van het leven als het ware prismatisch gebroken voor in ontelbare, verschillend gekleurde, individueel begrensde existenties. De dood is dan slechts het einde van de individualiteit, niet van het leven.</p>
+
+<p>Daarmee begint echter de moeilijkheid van de gedachte van zielsverhuizing. Welk leven eindigt met de dood? Het persoonlijk-individuele? Dan is het onbegrijpelijk dat de volgende existentie als die van hetzelfde, onvernietigde subject zou mogen gelden. Blijft daarentegen de persoonlijkheid in alle wisselingen bewaard, dan is moeilijk aan te geven wat in die gelijkheid precies behouden blijft wanneer iemand nu als vorst, dan als tijger, dan als bedelaar, dan als jakhals wordt herboren.</p>
+
+<p>Historisch overgeleverde voorstellingswijzen tonen deze alternatieven in scherpe tegenstellingen. Bij zeer verschillende "primitieve" volken leeft de overtuiging dat een pasgeboren kind een teruggekeerde eerder gestorvene is. Soms laat men het kind voorwerpen zien die aan overleden familieleden toebehoorden; reageert het kind op een bepaald voorwerp, dan geldt het als de teruggekeerde eigenaar. Bij de Maori noemt de priester de namen van de voorouders; bij welke naam het kind niest of huilt, die is in hem herboren. Dit is een uiterst ruwe en uiterlijke vorm van terugkeer, nauwelijks zielsverhuizing te noemen, omdat het om een herhaling van de gestorvene in zijn volledige lichamelijk-zielkundige werkelijkheid gaat.</p>
+
+<p>Het andere uiterste wordt door bepaalde boeddhistische opvattingen gemarkeerd. Op de ethische bedenkelijkheid van een straf waarmee de zonden van een vroeger Ik aan een nieuw Ik zouden worden bezocht, luidt het antwoord: de vraag is verkeerd gesteld, omdat er überhaupt geen Ik bestaat. Er zijn slechts gedachten en daden die zich op een bepaald moment tot een aggregaat samenvoegen; in een later aggregaat, door causale overdrachten met het eerdere verbonden, verschijnen de voortgezette werkingen van vroegere elementen. Zonde en straf verhouden zich dan als gebeurtenis en gevolg, niet als handelingen van één en dezelfde persoon.</p>
+
+<p>Tussen deze polen liggen alle mogelijke vormen van zielsverhuizing, en hun aard hangt samen met het begrip "persoonlijkheid". Die persoonlijkheid moet zich, om als identiek in verschillende lichamen te wonen, hebben teruggetrokken uit alle bepalingen die uit de verbondenheid van ziel en lichaam voortkomen.</p>
+
+<p><span class="naam">Aristoteles</span> bespot de leer die willekeurige zielen willekeurige lichamen laat binnengaan: even goed zou de timmermanskunst in fluiten kunnen "overgaan". In werkelijkheid is, zo meent hij, deze bepaalde ziel slechts met dit bepaalde lichaam verbonden en verbindbaar. Toch is zijn uitgangspunt – dat de ziel de levendigheid van het levende wezen is – nog niet per se onverenigbaar met elke gedachte van overdraagbaarheid, vooral niet wanneer men "ziel" met "individualiteit" identificeert.</p>
+
+<p>Men kan individualiteit verstaan als een formele structuur van het zieleleven die onafhankelijk is van afzonderlijke inhouden, en zich daarom in de inhoudelijk meest verschillende psychische totaliteiten als dezelfde kan herhalen. Hoe dit bijzondere ritme, deze georganiseerdheid, deze "kleuring" van het ene wezen op het andere wordt overgedragen, moet hier in het midden blijven. Individualiteit is een categorie die noch in het louter lichamelijke noch in het louter zielelijke opgaat: een hoger derde, een gemeenschappelijke noemer voor hun dualisme.</p>
+
+<p>Zelfs als Aristoteles gelijk heeft dat dezelfde ziel (in existentiële zin) niet in verschillende lichamen kan wonen, dan nog kunnen zeer verschillende totaliteiten – elk lichamelijk én zielelijk – de bepaling delen om dezelfde individualiteit te zijn. Zo paradoxaal het klinkt: een vorst en een tijger, een bedelaar en een jakhals kunnen dezelfde "individualiteit" hebben.</p>
+
+<p>Geen enkele afzonderlijke inhoud van hun bestaan hoeft identiek te zijn; toch kan een totale grondkleur, een grondverhouding tussen wezens-elementen, overeenstemmen. De individualiteit verhoudt zich tot die elementen zoals de waarde van een breuk identiek kan zijn, ook wanneer teller en noemer in niets gelijk zijn.</p>
+
+<p>Wat de dood in deze visie zou doen voortbestaan, is dan niet de ziel in haar historisch-reële substantie, maar een tijdloze wetmatigheid van het wezen die zich nu eens in dit, dan weer in dat werkelijkheid-complex uitdrukt. Deze complexen zouden een reeks vormen die in de tijd verloopt en door de dood van afzonderlijke werkelijkheden in perioden wordt geleding.</p>
+
+<p>Ook in onze empirisch-psychologische ervaring vindt deze gedachte een analogie. Ieder mens "wandelt" tussen geboorte en dood door ontelbaar vele stemmingen, lotgevallen en zelfs tegenstrijdige tijdperken, die naar hun inhoud beschouwd totaal vreemde gehelen bieden. Toch brengt de individualiteit van het subject ze tot één beeld samen: zoals de stemklank van iemand dezelfde en onmiskenbare blijft welke woorden hij ook spreekt, zo blijft er een grondritme en grondkleur in alles wat een leven beleeft.</p>
+
+<p>Van hieruit kan men de zielsverhuizing zien als een groteske verbreding van ervaringen die ieder bewogen leven kent: tussen geboorte en dood voelen wij ons ontelbare malen "anders geworden" – lichamelijk, psychisch, lotsmatig – en toch ervaren wij eenzelfde ziel die door dit alles heen gaat. Een mechanisch ding is een ander zodra een van zijn bepalingen verandert; een bezield wezen daarentegen denken wij ons in staat anders te kunnen handelen of zijn zonder zijn identiteit te verliezen, omdat het gedragen wordt door een blijvend Ik.</p>
+
+<p>Hier raakt de vrijheidsgedachte aan de Ik-gedachte: de polaire en soms vreemde veelheid van stemmingen en beslissingen lijken slingerbewegingen van een pendel die uiteindelijk aan een onbeweeglijk punt hangt. Vanuit dit beeld verschijnt de zielsverhuizing als een vergrotende spiegel van een reeds aanwezige raadselachtige grondtatsache: dat een wezen altijd een ander en toch altijd hetzelfde is.</p>
+
+<p>Wordt de mythe zo opgevat, dan ligt haar diepere zin hierin dat zij de absolutheid van leven en dood tot een relativiteit opheft. In plaats van de eenmalige harde tegenstelling treedt een oneindige existentie waarin leven en dood zich als schakels van een keten verstrengelen: elk begin en einde van de ander; de dood die de existentie voortdurend verdeelt, vormt en overleidt.</p>
+
+<p>In haar plompere, bijna materialistische vorm voert de zielsverhuizing in twee richtingen voorbij de voorstelling van de "Parzensnede": zij neemt enerzijds de absolutheid van de dood uit het leven weg, en zij laat anderzijds de dood in de levensloop zelf neerdalen als een positief moment dat het leven onafgebroken doortrekt en vormgeeft.</p>
+
+<p>Zoals ruwe symbolen waarmee primitieve volken de diepste metafysische inzichten vooruitlopen, zo wijst de zielsverhuizing erop dat het wellicht een stap is om de dood tot een moment van het leven zelf te maken en hem daardoor te overwinnen: een stap die de dood vóór de Parzensnede plaatst en het leven nog achter haar voortzet.</p>
+
+<p>De cultuur van het innerlijkste leven staat in ieder tijdperk in nauwe wisselwerking met de betekenis die men aan de dood toekent. Hoe wij het leven begrijpen en hoe wij de dood begrijpen – dat zijn slechts twee aspecten van één en dezelfde fundamentele levenshouding.</p>
+
+<p>De hier geboden overwegingen, al zijn zij erop gericht hun abstracties uit zeer verschillende doodsbegrippen te winnen, mogen in de methode van deze poging een voorbeeld zijn van de wijze waarop een uit de huidige cultuurlage voortgekomen denkstijl zich tot deze problemen verhoudt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">I</h2>
+<p>Het onorganische lichaam onderscheidt zich vooral hierin van het levende: dat zijn begrenzende vorm van buitenaf wordt bepaald – hetzij in de meest uiterlijke zin, doordat het ophoudt omdat een ander begint, zijn expansie tegenhoudt, het buigt of breekt; hetzij door moleculaire, chemische of fysische invloeden, zoals bijvoorbeeld de vorm van een rots door verwering, of die van lava door stolling wordt vastgelegd.</p>
+
+<p>Het organische lichaam daarentegen geeft zichzelf zijn gestalte van binnenuit; het houdt op te groeien zodra de met hem geboren vormkrachten hun grens hebben bereikt; en blijvend bepalen deze de bijzondere aard van zijn omvang. De voorwaarden van zijn wezen zijn tegelijk die van zijn verschijnende vorm, terwijl bij het onorganische lichaam de vormvoorwaarden buiten hemzelf gelegen zijn.</p>
+
+<p>Het geheim van de vorm ligt hierin, dat zij grens is: zij is het ding zelf en tegelijk het ophouden van het ding, het gebied waarin het zijn en het niet-meer-zijn van het ding één zijn. En het organische wezen heeft, anders dan het levenloze, voor die grensstelling geen tweede nodig.</p>
+
+<p>Maar nu is zijn grens niet alleen ruimtelijk, maar ook tijdelijk. Doordat het levende sterft, doordat het sterven met zijn natuur zelf (of dit nu uit begrepen of nog niet begrepen noodzakelijkheid voortvloeit) gesteld is, krijgt zijn leven een vorm – waarin weliswaar de kwantitatieve en de kwalitatieve betekenis zich anders mengen dan in de ruimtelijke vorm.</p>
+
+<p>Het inzicht in de betekenis van de dood hangt er geheel van af dat men zich bevrijdt van de "Parzen"-voorstelling, waarin zijn gewone aanblik tot uitdrukking komt: alsof op een bepaald tijdstip de levensdraad, die zich tot dan toe als leven en uitsluitend als leven heeft voortgesponnen, plotseling wordt "afgesneden"; alsof de dood aan het leven zijn grens stelt in dezelfde zin waarin een onorganisch lichaam ruimtelijk eindigt doordat een ander, waarmee het uit zichzelf niets te maken heeft, tegen hem opschuift en hem zijn vorm – als ophouden van zijn zijn – bepaalt.</p>
+
+<p>Voor de meeste mensen verschijnt de dood zo als een duistere voorspelling die boven hun leven zweeft, maar pas op het ogenblik van haar verwezenlijking iets met het leven te maken zal hebben – zoals boven het leven van Oedipus de voorspelling hing dat hij ooit zijn vader zou doden.</p>
+
+<p>In werkelijkheid echter is de dood van meet af aan en van binnenuit met het leven verbonden.</p>
+
+<p>Ik laat hier het biologische twistpunt rusten: of eencellige wezens onsterfelijk zijn, omdat zij zich slechts in meerdere, opnieuw geheel levende wezens delen en nooit, zonder inwerking van uiterlijke geweld, een lijk achterlaten, zodat de dood slechts een verschijnsel zou zijn dat bij meercellige organismen aan het leven is toegevoegd – of dat ook bij hen een deel of zelfs de hele lichaamssubstantie uiteindelijk te gronde gaat.</p>
+
+<p>Hier gaat het ons alleen om die wezens die werkelijk sterven, en wier leven daarom niet minder innig met de dood verbonden is, omdat de levensvorm van andere wezens die voorwaardelijkheid van meet af aan niet bezit.</p>
+
+<p>Evenmin wordt de afstemming van ons leven op de dood en zijn alomvattende bepaaldheid daardoor weerlegd dat het normale leven een tijdlang opwaarts gaat, steeds meer en als het ware steeds levendiger leven wordt; pas na een hoogste punt van ontwikkeling – dat in zekere zin verder van de dood schijnt af te staan dan elk eerder stadium – beginnen de eerste tekenen van achteruitgang. Toch staat ook dat vollere en krachtiger wordende leven in een totaalverband dat op de dood is aangelegd. Zelfs als men niet, zoals vanaf de beginnende verharding van de vaten, de dood als het ware pro rata in het leven zou kunnen vaststellen, zou het leven toch een ander zijn wanneer het niet in die eenduidig naar de dood toegaande reeks stond.</p>
+
+<p>Zoals de oorzaak van een succes daarin niet substantieel hoeft voort te bestaan – een eerste gestalte kan veeleer de werking hebben dat een tweede, kwalitatief geheel andere bepaaldheid ontstaat – zo kan, in een andere richting gezien, de dood het leven van meet af aan inwonen zonder dat hij, of als het ware een deeltje van hem, in elk afzonderlijk moment reeds als werkelijkheid vaststelbaar zou zijn. Maar in elk afzonderlijk moment van het leven zijn wij wezens die zullen sterven, en dat moment zou anders zijn als dit niet onze meegegeven, in hem op de een of andere wijze werkzame bestemming was.</p>
+
+<p>Zoals wij niet reeds in het ogenblik van onze geboorte volledig "daar" zijn, maar veeleer voortdurend iets van ons geboren wordt, zo sterven wij ook niet pas in ons laatste ogenblik. Juist dit maakt de vormgevende betekenis van de dood duidelijk. Hij begrenst, dat wil zeggen: hij vormt ons leven niet pas in het stervensuur, maar hij is een formeel moment van ons leven, dat al zijn inhouden kleurt: de begrensdheid van het levensgeheel door de dood werkt op elk van zijn inhouden en momenten vooruit; de kwaliteit en vorm van elk afzonderlijk moment zouden anders zijn als het zich voorbij deze immanente grens zou kunnen uitstrekken.</p>
+
+<p>Tot de geweldige paradoxen van het christendom behoort het, de dood deze apriorische betekenis te ontnemen en het leven van meet af aan onder het gezichtspunt van zijn eigen eeuwigheid te plaatsen. En wel niet alleen als een verlenging van het leven die op het laatste aardse ogenblik volgt; maar het eeuwige lot van de ziel hangt af van de gehele reeks levensinhouden: ieder afzonderlijk zet zijn ethische betekenis als bepalingsgrond van onze transcendente toekomst in het oneindige voort en doorbreekt daarmee de begrenzing die hem inwoont.</p>
+
+<p>De dood kan hier als overwonnen gelden – niet alleen omdat het leven, als een door de tijd uitgestrekte lijn, voorbij de vormgrens van zijn einde reikt, maar ook omdat het, door de eeuwige consequenties van juist die afzonderlijke levensmomenten, de dood ontkent die door alle momenten heen werkt en ze innerlijk begrenst.</p>
+
+<p>En ook voor de omgekeerd gerichte blik verschijnt de dood als de vormgever van het leven. De gegeven positie van organismen in hun wereld is zo, dat zij zich op elk ogenblik slechts door een of andere aanpassing – in de ruimste zin van het woord – in leven kunnen houden. Het falen van die aanpassing betekent de dood.</p>
+
+<p>Zoals elke automatische of willekeurige beweging als drang naar leven, naar meer-leven kan worden geduid, zo kan zij ook worden opgevat als vlucht voor de dood. Elke beweging vindt in dit opzicht haar symbool in een rekenkundige grootheid die zowel door optelling van onderaf als door aftrekking van bovenaf tot stand kan komen.</p>
+
+<p>Of misschien is het wezen van onze activiteit een voor onszelf geheimzinnige eenheid, die wij – zoals zoveel andere – slechts door ontleding in levensverovering en doodsvlucht kunnen begrijpen. Elke stap van het leven toont zich niet alleen als een tijdsgewijze nadering tot de dood, maar als door hem – die een reëel element van het leven is – positief en a priori gevormd.</p>
+
+<p>En deze vorming wordt dan juist mede bepaald door de afwending van de dood: doordat verwerving en genot, arbeid en rust, en al onze andere gedragswijzen – natuurmatig beschouwd – instinctieve of bewuste doodsvlucht zijn. Het leven dat wij verbruiken om ons de dood te naderen, verbruiken wij om hem te ontvluchten.</p>
+
+<p>Wij zijn als mensen die op een schip in de richting lopen die tegengesteld is aan de vaart: terwijl zij naar het zuiden gaan, wordt de bodem waarop zij lopen, met henzelf naar het noorden gedragen. En deze dubbele richting van hun beweging bepaalt hun telkens actuele plaats in de ruimte.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">II</h2>
+<p>Deze vorming van het leven in zijn gehele verloop door de dood is tot dusver, zogezegd, nog iets beeldmatigs; het ging er alleen om de gewone voorstelling – die de dood slechts als de leven-beëindigende Parzensnede ziet – te vervangen door een meer organische, waarin hij van meet af aan een vormend moment van het continue levensverloop is. Zonder de dood zou het leven, zelfs afgezien van zijn onvermengde zichtbaarheid in het stervensuur, geheel en ondenkbaar anders zijn.</p>
+
+<p>Maar of men deze in-het-leven verspreide werking nu ziet als een voorafwerking of voorafschaduwing van het eenmalige doodsgebeuren, of als een autochtone vorming of kleuring van elk levensmoment op zichzelf: in elk geval vormt juist zij, samen met de acuutheid van het doodsmoment, de grondslag van bepaalde reeksen metafysische voorstellingen over het wezen en lot van de ziel.</p>
+
+<p>De Hegeliaanse formulering dat elk "iets" zijn tegendeel eist en met dit tegendeel tot een hogere synthese samengaat, waarin het weliswaar is opgeheven maar daardoor juist tot zichzelf komt, doet haar diepgang wellicht nergens sterker uitkomen dan in de verhouding tussen leven en dood.</p>
+
+<p>Het leven eist uit zichzelf de dood, als zijn tegendeel, als het andere waartoe het iets wordt – en zonder hetwelk dit iets in het geheel geen specifieke zin en vorm zou hebben. In zoverre staan leven en dood op één trede van het zijn, als these en antithese.</p>
+
+<p>Maar daarmee verheft zich boven hen iets hogers: waarden en spanningen van ons bestaan die boven leven en dood uitgaan, die door hun tegenstelling niet meer worden geraakt – en waarin het leven eigenlijk pas tot zichzelf komt, tot de hoogste zin van zichzelf.</p>
+
+<p>De grondgedachte is dat het leven, zoals het onmiddellijk gegeven is, zijn proces in volledige ononderscheidenheid van zijn inhouden afwikkelt. Deze feitelijke eenheid kan alleen geleefd worden en is als zodanig intellectueel niet te beheersen. Pas de analytische werkzaamheid van het verstand splitst haar in die twee elementen.</p>
+
+<p>Als wij eeuwig leefden, zou het leven vermoedelijk ongedifferentieerd met zijn waarden en inhouden versmolten blijven; er zou geen reële aanleiding bestaan om deze buiten de enige vorm waarin wij ze kennen en onbeperkt vaak kunnen beleven, te denken. Nu echter sterven wij – en daardoor ervaren wij het leven als iets toevalligs, vergankelijks, als iets dat als het ware ook anders kan zijn.</p>
+
+<p>Pas de ervaring van de dood heeft die versmelting, die solidariteit van de levensinhouden met het leven, losgemaakt. Maar juist met tijdloos betekenisvolle inhouden bereikt het tijdelijke leven zijn eigen zuiverste hoogte: doordat het deze – die meer zijn dan het zelf – in zich opneemt of zich in hen uitstort, gaat het leven boven zichzelf uit zonder zichzelf te verliezen.</p>
+
+<p>Het moet deze inhouden eerst ideëel van zichzelf kunnen scheiden om zich bewust tot hen te verheffen, en het volbrengt deze scheiding met het oog op de dood, die wel het levensproces kan annuleren, maar de betekenis van zijn inhouden niet kan aantasten.</p>
+
+<p>Wanneer deze scheiding tussen leven en inhoud de inhouden doet overleven, treedt hetzelfde accent echter ook aan de andere kant van de scheidslijn op. Het zielelijke levensproces als geheel brengt, bij toenemende ontwikkeling, het bouwwerk steeds duidelijker en sterker naar voren dat men het Ik kan noemen.</p>
+
+<p>Hoe meer wij hebben beleefd, des te beslister markeert zich het Ik als het ene en voortdurende in alle slingerbewegingen van het lot; en niet alleen in psychologische zin, maar ook in objectieve zin: zo, dat het Ik zich zuiverder in zichzelf verzamelt, zich uitwerkt uit de toevalligheden van beleefde inhouden, en zich onafhankelijker naar zijn eigen zin en idee toe ontwikkelt.</p>
+
+<p>Hier zet de onsterfelijkheidsgedachte in. De dood beëindigt de ervaringsreeks van bepaalde inhouden zonder dat daarmee de eis van het Ik om zich eeuwig te voltooien of verder te bestaan wordt afgesneden.</p>
+
+<p>De onsterfelijkheid, zoals zij de wens van menige diepere mens is, heeft deze zin: dat het Ik zijn losmaking van de toevalligheid der afzonderlijke inhouden geheel zou kunnen volbrengen.</p>
+
+<p>Waar men aan onsterfelijkheid gelooft en elke materiële inhoud die haar tot doel zou dienen, afwijst, daar zal de dood verschijnen als de grens voorbij welke alle aanduidbare afzonderlijke inhouden van het leven van het Ik afvallen, en waar zijn zijn een louter bij-zichzelf-horen is, een zuivere bepaaldheid door zichzelf.</p>
+
+<p>Religieus krijgt de onsterfelijkheid meestal een andere betekenis. Dan gaat het om een bezit: de ziel verlangt zaligheid, het aanschouwen van God, of misschien slechts voortbestaan op zichzelf; of, in een sterker ethisch gesublimeerde vorm, verlangt zij een kwaliteit van zichzelf: verlost, gerechtvaardigd of gereinigd te zijn. Maar dat alles treedt hier terug tegenover de huidige zin van onsterfelijkheid: als een toestand van de ziel waarin zij niets meer beleeft, waarin haar zijn zich niet meer voltrekt aan een inhoud die in een of andere zin buiten haarzelf zou liggen.</p>
+
+<p>Zolang wij leven, beleven wij objecten. Het Ik verheft zich wel, met het voortschrijden van de jaren en hun verdieping, steeds meer als het zuivere proces, als het invariante en volhoudende uit alle veelheid van voorbijstromende inhouden; maar toch blijft het op de een of andere wijze met deze versmolten. Het zich-afheffen, het zichzelf-zijn van de ziel betekent slechts een asymptotische nadering tot een Ik dat niet aan enig "iets", maar alleen aan zichzelf zou bestaan. Waar men aan onsterfelijkheid gelooft en elke materiële inhoud als doel daarvan afwijst – hetzij als ethisch niet diep genoeg, hetzij als volstrekt onkenbaar – waar men dus de zuivere vorm van onsterfelijkheid zoekt, daar verschijnt de dood als de grens voorbij welke alle aanduidbare afzonderlijke inhouden van het leven van het Ik afvallen, en waar zijn zijn of zijn proces een louter bij-zichzelf-horen is, een zuivere bepaaldheid door zichzelf.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">III</h2>
+<p>Wanneer het eerste van de hier behandelde motieven de functie van de dood aan en in het leven toonde, en het tweede zijn ontledende rol liet zien – doordat hij enerzijds de objectieve inhouden, anderzijds het subjectieve Ik de zuiverheid van het op-zichzelf-zijn gunt – dan staat nu een derde motief als het ware tussen beide: de zielsverhuizing (metempsychose). Deze plaatst de dood in de grenzeloze existentie van de ziel, en maakt hem toch tot de cesuur waarop telkens geheel nieuwe inhoudsreeksen – ja, een ander Ik – beginnen.</p>
+
+<p>In de zielsverhuizing lijkt de onsterfelijkheid een begripsmatig noodzakelijke aanvulling te vinden. Want onsterfelijkheid verlangt eigenlijk pre-existentie: dat een ziel, louter omdat zij toevallig is ontstaan, ook meteen tot in het oneindige zou voortleven, heeft weinig zin. De onverwoestbaarheid is veeleer het passende correlaat van het niet-ontstaan-zijn.</p>
+
+<p>Het is zoals met de "onsterfelijkheid" van gedachten: een werkelijk grote gedachte lijkt vaak slechts het actualiseren en bewust worden van iets wat de mensheid altijd al bezeten heeft, wat tot de erfenis van haar wezen behoort. Daarin ligt het overtuigende van grote gedachten, ook en juist van die welke zich niet wetenschappelijk laten bewijzen: zij werken alsof men het altijd al wist en het nu slechts wordt uitgesproken.</p>
+
+<p>Alleen wanneer het leven principieel niet rust op de vorm van empirische begrensdheid – niet als iets enkelvoudigs aards is ontstaan, maar slechts een uitsnede is uit een eeuwige existentie – verliest de onsterfelijkheid haar karakter van een ondraaglijke sprong naar een geheel heterogene orde. De zielsverhuizing stelt deze eeuwigheid van het leven als het ware prismatisch gebroken voor in ontelbare, verschillend gekleurde, individueel begrensde existenties. De dood is dan slechts het einde van de individualiteit, niet van het leven.</p>
+
+<p>Daarmee begint echter de moeilijkheid van de gedachte van zielsverhuizing. Welk leven eindigt met de dood? Het persoonlijk-individuele? Dan is het onbegrijpelijk dat de volgende existentie als die van hetzelfde, onvernietigde subject zou mogen gelden. Blijft daarentegen de persoonlijkheid in alle wisselingen bewaard, dan is moeilijk aan te geven wat in die gelijkheid precies behouden blijft wanneer iemand nu als vorst, dan als tijger, dan als bedelaar, dan als jakhals wordt herboren.</p>
+
+<p>Historisch overgeleverde voorstellingswijzen tonen deze alternatieven in scherpe tegenstellingen. Bij zeer verschillende "primitieve" volken leeft de overtuiging dat een pasgeboren kind een teruggekeerde eerder gestorvene is. Soms laat men het kind voorwerpen zien die aan overleden familieleden toebehoorden; reageert het kind op een bepaald voorwerp, dan geldt het als de teruggekeerde eigenaar. Bij de Maori noemt de priester de namen van de voorouders; bij welke naam het kind niest of huilt, die is in hem herboren. Dit is een uiterst ruwe en uiterlijke vorm van terugkeer, nauwelijks zielsverhuizing te noemen, omdat het om een herhaling van de gestorvene in zijn volledige lichamelijk-zielkundige werkelijkheid gaat.</p>
+
+<p>Het andere uiterste wordt door bepaalde boeddhistische opvattingen gemarkeerd. Op de ethische bedenkelijkheid van een straf waarmee de zonden van een vroeger Ik aan een nieuw Ik zouden worden bezocht, luidt het antwoord: de vraag is verkeerd gesteld, omdat er überhaupt geen Ik bestaat. Er zijn slechts gedachten en daden die zich op een bepaald moment tot een aggregaat samenvoegen; in een later aggregaat, door causale overdrachten met het eerdere verbonden, verschijnen de voortgezette werkingen van vroegere elementen. Zonde en straf verhouden zich dan als gebeurtenis en gevolg, niet als handelingen van één en dezelfde persoon.</p>
+
+<p>Tussen deze polen liggen alle mogelijke vormen van zielsverhuizing, en hun aard hangt samen met het begrip "persoonlijkheid". Die persoonlijkheid moet zich, om als identiek in verschillende lichamen te wonen, hebben teruggetrokken uit alle bepalingen die uit de verbondenheid van ziel en lichaam voortkomen.</p>
+
+<p>Aristoteles bespot de leer die willekeurige zielen willekeurige lichamen laat binnengaan: even goed zou de timmermanskunst in fluiten kunnen "overgaan". In werkelijkheid is, zo meent hij, deze bepaalde ziel slechts met dit bepaalde lichaam verbonden en verbindbaar. Toch is zijn uitgangspunt – dat de ziel de levendigheid van het levende wezen is – nog niet per se onverenigbaar met elke gedachte van overdraagbaarheid, vooral niet wanneer men "ziel" met "individualiteit" identificeert.</p>
+
+<p>Men kan individualiteit verstaan als een formele structuur van het zieleleven die onafhankelijk is van afzonderlijke inhouden, en zich daarom in de inhoudelijk meest verschillende psychische totaliteiten als dezelfde kan herhalen. Hoe dit bijzondere ritme, deze georganiseerdheid, deze "kleuring" van het ene wezen op het andere wordt overgedragen, moet hier in het midden blijven. Individualiteit is een categorie die noch in het louter lichamelijke noch in het louter zielelijke opgaat: een hoger derde, een gemeenschappelijke noemer voor hun dualisme.</p>
+
+<p>Zelfs als Aristoteles gelijk heeft dat dezelfde ziel (in existentiële zin) niet in verschillende lichamen kan wonen, dan nog kunnen zeer verschillende totaliteiten – elk lichamelijk én zielelijk – de bepaling delen om dezelfde individualiteit te zijn. Zo paradoxaal het klinkt: een vorst en een tijger, een bedelaar en een jakhals kunnen dezelfde "individualiteit" hebben.</p>
+
+<p>Geen enkele afzonderlijke inhoud van hun bestaan hoeft identiek te zijn; toch kan een totale grondkleur, een grondverhouding tussen wezens-elementen, overeenstemmen. De individualiteit verhoudt zich tot die elementen zoals de waarde van een breuk identiek kan zijn, ook wanneer teller en noemer in niets gelijk zijn.</p>
+
+<p>Wat de dood in deze visie zou doen voortbestaan, is dan niet de ziel in haar historisch-reële substantie, maar een tijdloze wetmatigheid van het wezen die zich nu eens in dit, dan weer in dat werkelijkheid-complex uitdrukt. Deze complexen zouden een reeks vormen die in de tijd verloopt en door de dood van afzonderlijke werkelijkheden in perioden wordt geleding.</p>
+
+<p>Ook in onze empirisch-psychologische ervaring vindt deze gedachte een analogie. Ieder mens "wandelt" tussen geboorte en dood door ontelbaar vele stemmingen, lotgevallen en zelfs tegenstrijdige tijdperken, die naar hun inhoud beschouwd totaal vreemde gehelen bieden. Toch brengt de individualiteit van het subject ze tot één beeld samen: zoals de stemklank van iemand dezelfde en onmiskenbare blijft welke woorden hij ook spreekt, zo blijft er een grondritme en grondkleur in alles wat een leven beleeft.</p>
+
+<p>Van hieruit kan men de zielsverhuizing zien als een groteske verbreding van ervaringen die ieder bewogen leven kent: tussen geboorte en dood voelen wij ons ontelbare malen "anders geworden" – lichamelijk, psychisch, lotsmatig – en toch ervaren wij eenzelfde ziel die door dit alles heen gaat. Een mechanisch ding is een ander zodra een van zijn bepalingen verandert; een bezield wezen daarentegen denken wij ons in staat anders te kunnen handelen of zijn zonder zijn identiteit te verliezen, omdat het gedragen wordt door een blijvend Ik.</p>
+
+<p>Hier raakt de vrijheidsgedachte aan de Ik-gedachte: de polaire en soms vreemde veelheid van stemmingen en beslissingen lijken slingerbewegingen van een pendel die uiteindelijk aan een onbeweeglijk punt hangt. Vanuit dit beeld verschijnt de zielsverhuizing als een vergrotende spiegel van een reeds aanwezige raadselachtige grondtatsache: dat een wezen altijd een ander en toch altijd hetzelfde is.</p>
+
+<p>Wordt de mythe zo opgevat, dan ligt haar diepere zin hierin dat zij de absolutheid van leven en dood tot een relativiteit opheft. In plaats van de eenmalige harde tegenstelling treedt een oneindige existentie waarin leven en dood zich als schakels van een keten verstrengelen: elk begin en einde van de ander; de dood die de existentie voortdurend verdeelt, vormt en overleidt.</p>
+
+<p>In haar plompere, bijna materialistische vorm voert de zielsverhuizing in twee richtingen voorbij de voorstelling van de "Parzensnede": zij neemt enerzijds de absolutheid van de dood uit het leven weg, en zij laat anderzijds de dood in de levensloop zelf neerdalen als een positief moment dat het leven onafgebroken doortrekt en vormgeeft.</p>
+
+<p>Zoals ruwe symbolen waarmee primitieve volken de diepste metafysische inzichten vooruitlopen, zo wijst de zielsverhuizing erop dat het wellicht een stap is om de dood tot een moment van het leven zelf te maken en hem daardoor te overwinnen: een stap die de dood vóór de Parzensnede plaatst en het leven nog achter haar voortzet.</p>
+
+<p>De cultuur van het innerlijkste leven staat in ieder tijdperk in nauwe wisselwerking met de betekenis die men aan de dood toekent. Hoe wij het leven begrijpen en hoe wij de dood begrijpen – dat zijn slechts twee aspecten van één en dezelfde fundamentele levenshouding.</p>
+
+<p>De hier geboden overwegingen, al zijn zij erop gericht hun abstracties uit zeer verschillende doodsbegrippen te winnen, mogen in de methode van deze poging een voorbeeld zijn van de wijze waarop een uit de huidige cultuurlage voortgekomen denkstijl zich tot deze problemen verhoudt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">I</h2>
+<p>Het onorganische lichaam onderscheidt zich vooral hierin van het levende: dat zijn begrenzende vorm van buitenaf wordt bepaald – hetzij in de meest uiterlijke zin, doordat het ophoudt omdat een ander begint, zijn expansie tegenhoudt, het buigt of breekt; hetzij door moleculaire, chemische of fysische invloeden, zoals bijvoorbeeld de vorm van een rots door verwering, of die van lava door stolling wordt vastgelegd.</p>
+
+<p>Het organische lichaam daarentegen geeft zichzelf zijn gestalte van binnenuit; het houdt op te groeien zodra de met hem geboren vormkrachten hun grens hebben bereikt; en blijvend bepalen deze de bijzondere aard van zijn omvang. De voorwaarden van zijn wezen zijn tegelijk die van zijn verschijnende vorm, terwijl bij het onorganische lichaam de vormvoorwaarden buiten hemzelf gelegen zijn.</p>
+
+<p>Het geheim van de vorm ligt hierin, dat zij grens is: zij is het ding zelf en tegelijk het ophouden van het ding, het gebied waarin het zijn en het niet-meer-zijn van het ding één zijn. En het organische wezen heeft, anders dan het levenloze, voor die grensstelling geen tweede nodig.</p>
+
+<p>Maar nu is zijn grens niet alleen ruimtelijk, maar ook tijdelijk. Doordat het levende sterft, doordat het sterven met zijn natuur zelf (of dit nu uit begrepen of nog niet begrepen noodzakelijkheid voortvloeit) gesteld is, krijgt zijn leven een vorm – waarin weliswaar de kwantitatieve en de kwalitatieve betekenis zich anders mengen dan in de ruimtelijke vorm.</p>
+
+<p>Het inzicht in de betekenis van de dood hangt er geheel van af dat men zich bevrijdt van de "Parzen"-voorstelling, waarin zijn gewone aanblik tot uitdrukking komt: alsof op een bepaald tijdstip de levensdraad, die zich tot dan toe als leven en uitsluitend als leven heeft voortgesponnen, plotseling wordt "afgesneden"; alsof de dood aan het leven zijn grens stelt in dezelfde zin waarin een onorganisch lichaam ruimtelijk eindigt doordat een ander, waarmee het uit zichzelf niets te maken heeft, tegen hem opschuift en hem zijn vorm – als ophouden van zijn zijn – bepaalt.</p>
+
+<p>Voor de meeste mensen verschijnt de dood zo als een duistere voorspelling die boven hun leven zweeft, maar pas op het ogenblik van haar verwezenlijking iets met het leven te maken zal hebben – zoals boven het leven van Oedipus de voorspelling hing dat hij ooit zijn vader zou doden.</p>
+
+<p>In werkelijkheid echter is de dood van meet af aan en van binnenuit met het leven verbonden.</p>
+
+<p>Ik laat hier het biologische twistpunt rusten: of eencellige wezens onsterfelijk zijn, omdat zij zich slechts in meerdere, opnieuw geheel levende wezens delen en nooit, zonder inwerking van uiterlijke geweld, een lijk achterlaten, zodat de dood slechts een verschijnsel zou zijn dat bij meercellige organismen aan het leven is toegevoegd – of dat ook bij hen een deel of zelfs de hele lichaamssubstantie uiteindelijk te gronde gaat.</p>
+
+<p>Hier gaat het ons alleen om die wezens die werkelijk sterven, en wier leven daarom niet minder innig met de dood verbonden is, omdat de levensvorm van andere wezens die voorwaardelijkheid van meet af aan niet bezit.</p>
+
+<p>Evenmin wordt de afstemming van ons leven op de dood en zijn alomvattende bepaaldheid daardoor weerlegd dat het normale leven een tijdlang opwaarts gaat, steeds meer en als het ware steeds levendiger leven wordt; pas na een hoogste punt van ontwikkeling – dat in zekere zin verder van de dood schijnt af te staan dan elk eerder stadium – beginnen de eerste tekenen van achteruitgang. Toch staat ook dat vollere en krachtiger wordende leven in een totaalverband dat op de dood is aangelegd. Zelfs als men niet, zoals vanaf de beginnende verharding van de vaten, de dood als het ware pro rata in het leven zou kunnen vaststellen, zou het leven toch een ander zijn wanneer het niet in die eenduidig naar de dood toegaande reeks stond.</p>
+
+<p>Zoals de oorzaak van een succes daarin niet substantieel hoeft voort te bestaan – een eerste gestalte kan veeleer de werking hebben dat een tweede, kwalitatief geheel andere bepaaldheid ontstaat – zo kan, in een andere richting gezien, de dood het leven van meet af aan inwonen zonder dat hij, of als het ware een deeltje van hem, in elk afzonderlijk moment reeds als werkelijkheid vaststelbaar zou zijn. Maar in elk afzonderlijk moment van het leven zijn wij wezens die zullen sterven, en dat moment zou anders zijn als dit niet onze meegegeven, in hem op de een of andere wijze werkzame bestemming was.</p>
+
+<p>Zoals wij niet reeds in het ogenblik van onze geboorte volledig "daar" zijn, maar veeleer voortdurend iets van ons geboren wordt, zo sterven wij ook niet pas in ons laatste ogenblik. Juist dit maakt de vormgevende betekenis van de dood duidelijk. Hij begrenst, dat wil zeggen: hij vormt ons leven niet pas in het stervensuur, maar hij is een formeel moment van ons leven, dat al zijn inhouden kleurt: de begrensdheid van het levensgeheel door de dood werkt op elk van zijn inhouden en momenten vooruit; de kwaliteit en vorm van elk afzonderlijk moment zouden anders zijn als het zich voorbij deze immanente grens zou kunnen uitstrekken.</p>
+
+<p>Tot de geweldige paradoxen van het christendom behoort het, de dood deze apriorische betekenis te ontnemen en het leven van meet af aan onder het gezichtspunt van zijn eigen eeuwigheid te plaatsen. En wel niet alleen als een verlenging van het leven die op het laatste aardse ogenblik volgt; maar het eeuwige lot van de ziel hangt af van de gehele reeks levensinhouden: ieder afzonderlijk zet zijn ethische betekenis als bepalingsgrond van onze transcendente toekomst in het oneindige voort en doorbreekt daarmee de begrenzing die hem inwoont.</p>
+
+<p>De dood kan hier als overwonnen gelden – niet alleen omdat het leven, als een door de tijd uitgestrekte lijn, voorbij de vormgrens van zijn einde reikt, maar ook omdat het, door de eeuwige consequenties van juist die afzonderlijke levensmomenten, de dood ontkent die door alle momenten heen werkt en ze innerlijk begrenst.</p>
+
+<p>En ook voor de omgekeerd gerichte blik verschijnt de dood als de vormgever van het leven. De gegeven positie van organismen in hun wereld is zo, dat zij zich op elk ogenblik slechts door een of andere aanpassing – in de ruimste zin van het woord – in leven kunnen houden. Het falen van die aanpassing betekent de dood.</p>
+
+<p>Zoals elke automatische of willekeurige beweging als drang naar leven, naar meer-leven kan worden geduid, zo kan zij ook worden opgevat als vlucht voor de dood. Elke beweging vindt in dit opzicht haar symbool in een rekenkundige grootheid die zowel door optelling van onderaf als door aftrekking van bovenaf tot stand kan komen.</p>
+
+<p>Of misschien is het wezen van onze activiteit een voor onszelf geheimzinnige eenheid, die wij – zoals zoveel andere – slechts door ontleding in levensverovering en doodsvlucht kunnen begrijpen. Elke stap van het leven toont zich niet alleen als een tijdsgewijze nadering tot de dood, maar als door hem – die een reëel element van het leven is – positief en a priori gevormd.</p>
+
+<p>En deze vorming wordt dan juist mede bepaald door de afwending van de dood: doordat verwerving en genot, arbeid en rust, en al onze andere gedragswijzen – natuurmatig beschouwd – instinctieve of bewuste doodsvlucht zijn. Het leven dat wij verbruiken om ons de dood te naderen, verbruiken wij om hem te ontvluchten.</p>
+
+<p>Wij zijn als mensen die op een schip in de richting lopen die tegengesteld is aan de vaart: terwijl zij naar het zuiden gaan, wordt de bodem waarop zij lopen, met henzelf naar het noorden gedragen. En deze dubbele richting van hun beweging bepaalt hun telkens actuele plaats in de ruimte.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">II</h2>
+<p>Deze vorming van het leven in zijn gehele verloop door de dood is tot dusver, zogezegd, nog iets beeldmatigs; het ging er alleen om de gewone voorstelling – die de dood slechts als de leven-beëindigende Parzensnede ziet – te vervangen door een meer organische, waarin hij van meet af aan een vormend moment van het continue levensverloop is. Zonder de dood zou het leven, zelfs afgezien van zijn onvermengde zichtbaarheid in het stervensuur, geheel en ondenkbaar anders zijn.</p>
+
+<p>Maar of men deze in-het-leven verspreide werking nu ziet als een voorafwerking of voorafschaduwing van het eenmalige doodsgebeuren, of als een autochtone vorming of kleuring van elk levensmoment op zichzelf: in elk geval vormt juist zij, samen met de acuutheid van het doodsmoment, de grondslag van bepaalde reeksen metafysische voorstellingen over het wezen en lot van de ziel.</p>
+
+<p>De Hegeliaanse formulering dat elk "iets" zijn tegendeel eist en met dit tegendeel tot een hogere synthese samengaat, waarin het weliswaar is opgeheven maar daardoor juist tot zichzelf komt, doet haar diepgang wellicht nergens sterker uitkomen dan in de verhouding tussen leven en dood.</p>
+
+<p>Het leven eist uit zichzelf de dood, als zijn tegendeel, als het andere waartoe het iets wordt – en zonder hetwelk dit iets in het geheel geen specifieke zin en vorm zou hebben. In zoverre staan leven en dood op één trede van het zijn, als these en antithese.</p>
+
+<p>Maar daarmee verheft zich boven hen iets hogers: waarden en spanningen van ons bestaan die boven leven en dood uitgaan, die door hun tegenstelling niet meer worden geraakt – en waarin het leven eigenlijk pas tot zichzelf komt, tot de hoogste zin van zichzelf.</p>
+
+<p>De grondgedachte is dat het leven, zoals het onmiddellijk gegeven is, zijn proces in volledige ononderscheidenheid van zijn inhouden afwikkelt. Deze feitelijke eenheid kan alleen geleefd worden en is als zodanig intellectueel niet te beheersen. Pas de analytische werkzaamheid van het verstand splitst haar in die twee elementen.</p>
+
+<p>Als wij eeuwig leefden, zou het leven vermoedelijk ongedifferentieerd met zijn waarden en inhouden versmolten blijven; er zou geen reële aanleiding bestaan om deze buiten de enige vorm waarin wij ze kennen en onbeperkt vaak kunnen beleven, te denken. Nu echter sterven wij – en daardoor ervaren wij het leven als iets toevalligs, vergankelijks, als iets dat als het ware ook anders kan zijn.</p>
+
+<p>Pas de ervaring van de dood heeft die versmelting, die solidariteit van de levensinhouden met het leven, losgemaakt. Maar juist met tijdloos betekenisvolle inhouden bereikt het tijdelijke leven zijn eigen zuiverste hoogte: doordat het deze – die meer zijn dan het zelf – in zich opneemt of zich in hen uitstort, gaat het leven boven zichzelf uit zonder zichzelf te verliezen.</p>
+
+<p>Het moet deze inhouden eerst ideëel van zichzelf kunnen scheiden om zich bewust tot hen te verheffen, en het volbrengt deze scheiding met het oog op de dood, die wel het levensproces kan annuleren, maar de betekenis van zijn inhouden niet kan aantasten.</p>
+
+<p>Wanneer deze scheiding tussen leven en inhoud de inhouden doet overleven, treedt hetzelfde accent echter ook aan de andere kant van de scheidslijn op. Het zielelijke levensproces als geheel brengt, bij toenemende ontwikkeling, het bouwwerk steeds duidelijker en sterker naar voren dat men het Ik kan noemen.</p>
+
+<p>Hoe meer wij hebben beleefd, des te beslister markeert zich het Ik als het ene en voortdurende in alle slingerbewegingen van het lot; en niet alleen in psychologische zin, maar ook in objectieve zin: zo, dat het Ik zich zuiverder in zichzelf verzamelt, zich uitwerkt uit de toevalligheden van beleefde inhouden, en zich onafhankelijker naar zijn eigen zin en idee toe ontwikkelt.</p>
+
+<p>Hier zet de onsterfelijkheidsgedachte in. De dood beëindigt de ervaringsreeks van bepaalde inhouden zonder dat daarmee de eis van het Ik om zich eeuwig te voltooien of verder te bestaan wordt afgesneden.</p>
+
+<p>De onsterfelijkheid, zoals zij de wens van menige diepere mens is, heeft deze zin: dat het Ik zijn losmaking van de toevalligheid der afzonderlijke inhouden geheel zou kunnen volbrengen.</p>
+
+<p>Waar men aan onsterfelijkheid gelooft en elke materiële inhoud die haar tot doel zou dienen, afwijst, daar zal de dood verschijnen als de grens voorbij welke alle aanduidbare afzonderlijke inhouden van het leven van het Ik afvallen, en waar zijn zijn een louter bij-zichzelf-horen is, een zuivere bepaaldheid door zichzelf.</p>
+
+<p>Religieus krijgt de onsterfelijkheid meestal een andere betekenis. Dan gaat het om een bezit: de ziel verlangt zaligheid, het aanschouwen van God, of misschien slechts voortbestaan op zichzelf; of, in een sterker ethisch gesublimeerde vorm, verlangt zij een kwaliteit van zichzelf: verlost, gerechtvaardigd of gereinigd te zijn. Maar dat alles treedt hier terug tegenover de huidige zin van onsterfelijkheid: als een toestand van de ziel waarin zij niets meer beleeft, waarin haar zijn zich niet meer voltrekt aan een inhoud die in een of andere zin buiten haarzelf zou liggen.</p>
+
+<p>Zolang wij leven, beleven wij objecten. Het Ik verheft zich wel, met het voortschrijden van de jaren en hun verdieping, steeds meer als het zuivere proces, als het invariante en volhoudende uit alle veelheid van voorbijstromende inhouden; maar toch blijft het op de een of andere wijze met deze versmolten. Het zich-afheffen, het zichzelf-zijn van de ziel betekent slechts een asymptotische nadering tot een Ik dat niet aan enig "iets", maar alleen aan zichzelf zou bestaan. Waar men aan onsterfelijkheid gelooft en elke materiële inhoud als doel daarvan afwijst – hetzij als ethisch niet diep genoeg, hetzij als volstrekt onkenbaar – waar men dus de zuivere vorm van onsterfelijkheid zoekt, daar verschijnt de dood als de grens voorbij welke alle aanduidbare afzonderlijke inhouden van het leven van het Ik afvallen, en waar zijn zijn of zijn proces een louter bij-zichzelf-horen is, een zuivere bepaaldheid door zichzelf.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">III</h2>
+<p>Wanneer het eerste van de hier behandelde motieven de functie van de dood aan en in het leven toonde, en het tweede zijn ontledende rol liet zien – doordat hij enerzijds de objectieve inhouden, anderzijds het subjectieve Ik de zuiverheid van het op-zichzelf-zijn gunt – dan staat nu een derde motief als het ware tussen beide: de zielsverhuizing (metempsychose). Deze plaatst de dood in de grenzeloze existentie van de ziel, en maakt hem toch tot de cesuur waarop telkens geheel nieuwe inhoudsreeksen – ja, een ander Ik – beginnen.</p>
+
+<p>In de zielsverhuizing lijkt de onsterfelijkheid een begripsmatig noodzakelijke aanvulling te vinden. Want onsterfelijkheid verlangt eigenlijk pre-existentie: dat een ziel, louter omdat zij toevallig is ontstaan, ook meteen tot in het oneindige zou voortleven, heeft weinig zin. De onverwoestbaarheid is veeleer het passende correlaat van het niet-ontstaan-zijn.</p>
+
+<p>Het is zoals met de "onsterfelijkheid" van gedachten: een werkelijk grote gedachte lijkt vaak slechts het actualiseren en bewust worden van iets wat de mensheid altijd al bezeten heeft, wat tot de erfenis van haar wezen behoort. Daarin ligt het overtuigende van grote gedachten, ook en juist van die welke zich niet wetenschappelijk laten bewijzen: zij werken alsof men het altijd al wist en het nu slechts wordt uitgesproken.</p>
+
+<p>Alleen wanneer het leven principieel niet rust op de vorm van empirische begrensdheid – niet als iets enkelvoudigs aards is ontstaan, maar slechts een uitsnede is uit een eeuwige existentie – verliest de onsterfelijkheid haar karakter van een ondraaglijke sprong naar een geheel heterogene orde. De zielsverhuizing stelt deze eeuwigheid van het leven als het ware prismatisch gebroken voor in ontelbare, verschillend gekleurde, individueel begrensde existenties. De dood is dan slechts het einde van de individualiteit, niet van het leven.</p>
+
+<p>Daarmee begint echter de moeilijkheid van de gedachte van zielsverhuizing. Welk leven eindigt met de dood? Het persoonlijk-individuele? Dan is het onbegrijpelijk dat de volgende existentie als die van hetzelfde, onvernietigde subject zou mogen gelden. Blijft daarentegen de persoonlijkheid in alle wisselingen bewaard, dan is moeilijk aan te geven wat in die gelijkheid precies behouden blijft wanneer iemand nu als vorst, dan als tijger, dan als bedelaar, dan als jakhals wordt herboren.</p>
+
+<p>Historisch overgeleverde voorstellingswijzen tonen deze alternatieven in scherpe tegenstellingen. Bij zeer verschillende "primitieve" volken leeft de overtuiging dat een pasgeboren kind een teruggekeerde eerder gestorvene is. Soms laat men het kind voorwerpen zien die aan overleden familieleden toebehoorden; reageert het kind op een bepaald voorwerp, dan geldt het als de teruggekeerde eigenaar. Bij de Maori noemt de priester de namen van de voorouders; bij welke naam het kind niest of huilt, die is in hem herboren. Dit is een uiterst ruwe en uiterlijke vorm van terugkeer, nauwelijks zielsverhuizing te noemen, omdat het om een herhaling van de gestorvene in zijn volledige lichamelijk-zielkundige werkelijkheid gaat.</p>
+
+<p>Het andere uiterste wordt door bepaalde boeddhistische opvattingen gemarkeerd. Op de ethische bedenkelijkheid van een straf waarmee de zonden van een vroeger Ik aan een nieuw Ik zouden worden bezocht, luidt het antwoord: de vraag is verkeerd gesteld, omdat er überhaupt geen Ik bestaat. Er zijn slechts gedachten en daden die zich op een bepaald moment tot een aggregaat samenvoegen; in een later aggregaat, door causale overdrachten met het eerdere verbonden, verschijnen de voortgezette werkingen van vroegere elementen. Zonde en straf verhouden zich dan als gebeurtenis en gevolg, niet als handelingen van één en dezelfde persoon.</p>
+
+<p>Tussen deze polen liggen alle mogelijke vormen van zielsverhuizing, en hun aard hangt samen met het begrip "persoonlijkheid". Die persoonlijkheid moet zich, om als identiek in verschillende lichamen te wonen, hebben teruggetrokken uit alle bepalingen die uit de verbondenheid van ziel en lichaam voortkomen.</p>
+
+<p>Aristoteles bespot de leer die willekeurige zielen willekeurige lichamen laat binnengaan: even goed zou de timmermanskunst in fluiten kunnen "overgaan". In werkelijkheid is, zo meent hij, deze bepaalde ziel slechts met dit bepaalde lichaam verbonden en verbindbaar. Toch is zijn uitgangspunt – dat de ziel de levendigheid van het levende wezen is – nog niet per se onverenigbaar met elke gedachte van overdraagbaarheid, vooral niet wanneer men "ziel" met "individualiteit" identificeert.</p>
+
+<p>Men kan individualiteit verstaan als een formele structuur van het zieleleven die onafhankelijk is van afzonderlijke inhouden, en zich daarom in de inhoudelijk meest verschillende psychische totaliteiten als dezelfde kan herhalen. Hoe dit bijzondere ritme, deze georganiseerdheid, deze "kleuring" van het ene wezen op het andere wordt overgedragen, moet hier in het midden blijven. Individualiteit is een categorie die noch in het louter lichamelijke noch in het louter zielelijke opgaat: een hoger derde, een gemeenschappelijke noemer voor hun dualisme.</p>
+
+<p>Zelfs als Aristoteles gelijk heeft dat dezelfde ziel (in existentiële zin) niet in verschillende lichamen kan wonen, dan nog kunnen zeer verschillende totaliteiten – elk lichamelijk én zielelijk – de bepaling delen om dezelfde individualiteit te zijn. Zo paradoxaal het klinkt: een vorst en een tijger, een bedelaar en een jakhals kunnen dezelfde "individualiteit" hebben.</p>
+
+<p>Geen enkele afzonderlijke inhoud van hun bestaan hoeft identiek te zijn; toch kan een totale grondkleur, een grondverhouding tussen wezens-elementen, overeenstemmen. De individualiteit verhoudt zich tot die elementen zoals de waarde van een breuk identiek kan zijn, ook wanneer teller en noemer in niets gelijk zijn.</p>
+
+<p>Wat de dood in deze visie zou doen voortbestaan, is dan niet de ziel in haar historisch-reële substantie, maar een tijdloze wetmatigheid van het wezen die zich nu eens in dit, dan weer in dat werkelijkheid-complex uitdrukt. Deze complexen zouden een reeks vormen die in de tijd verloopt en door de dood van afzonderlijke werkelijkheden in perioden wordt geleding.</p>
+
+<p>Ook in onze empirisch-psychologische ervaring vindt deze gedachte een analogie. Ieder mens "wandelt" tussen geboorte en dood door ontelbaar vele stemmingen, lotgevallen en zelfs tegenstrijdige tijdperken, die naar hun inhoud beschouwd totaal vreemde gehelen bieden. Toch brengt de individualiteit van het subject ze tot één beeld samen: zoals de stemklank van iemand dezelfde en onmiskenbare blijft welke woorden hij ook spreekt, zo blijft er een grondritme en grondkleur in alles wat een leven beleeft.</p>
+
+<p>Van hieruit kan men de zielsverhuizing zien als een groteske verbreding van ervaringen die ieder bewogen leven kent: tussen geboorte en dood voelen wij ons ontelbare malen "anders geworden" – lichamelijk, psychisch, lotsmatig – en toch ervaren wij eenzelfde ziel die door dit alles heen gaat. Een mechanisch ding is een ander zodra een van zijn bepalingen verandert; een bezield wezen daarentegen denken wij ons in staat anders te kunnen handelen of zijn zonder zijn identiteit te verliezen, omdat het gedragen wordt door een blijvend Ik.</p>
+
+<p>Hier raakt de vrijheidsgedachte aan de Ik-gedachte: de polaire en soms vreemde veelheid van stemmingen en beslissingen lijken slingerbewegingen van een pendel die uiteindelijk aan een onbeweeglijk punt hangt. Vanuit dit beeld verschijnt de zielsverhuizing als een vergrotende spiegel van een reeds aanwezige raadselachtige grondtatsache: dat een wezen altijd een ander en toch altijd hetzelfde is.</p>
+
+<p>Wordt de mythe zo opgevat, dan ligt haar diepere zin hierin dat zij de absolutheid van leven en dood tot een relativiteit opheft. In plaats van de eenmalige harde tegenstelling treedt een oneindige existentie waarin leven en dood zich als schakels van een keten verstrengelen: elk begin en einde van de ander; de dood die de existentie voortdurend verdeelt, vormt en overleidt.</p>
+
+<p>In haar plompere, bijna materialistische vorm voert de zielsverhuizing in twee richtingen voorbij de voorstelling van de "Parzensnede": zij neemt enerzijds de absolutheid van de dood uit het leven weg, en zij laat anderzijds de dood in de levensloop zelf neerdalen als een positief moment dat het leven onafgebroken doortrekt en vormgeeft.</p>
+
+<p>Zoals ruwe symbolen waarmee primitieve volken de diepste metafysische inzichten vooruitlopen, zo wijst de zielsverhuizing erop dat het wellicht een stap is om de dood tot een moment van het leven zelf te maken en hem daardoor te overwinnen: een stap die de dood vóór de Parzensnede plaatst en het leven nog achter haar voortzet.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="dood-en-moderniteit.html">Dood en moderniteit</a> · <a href="wat-is-muziekfilosofie.html">Wat is muziekfilosofie?</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lumières et ténèbres — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a class="actief" aria-current="page" href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Lumières et ténèbres<span class="ondertitel">Rousseau et Voltaire</span></h1>
+    
+
+<p>Lumières et tenèbres: <span class="naam">Rousseau</span> et <span class="naam">Voltaire</span></p>
+
+<p>Remarques sur deux protagonistes antagonistes: Rousseau et Voltaire</p>
+
+<p>A la fin du Discours préliminaire de l'Encyclopédie, écrit par d'Alernbert, on lit: « La barbarie dure des siecles: I1 semble que ce soit notre élément; la raison et le bon goût ne font que passer ».</p>
+
+<p>Phrase assez remarquable ou discordante qans un document-programme témoignant des efforts et des espoirs du grand mouvement intellectuel, qui, depuis deux siecles porte le nom honorifique d'« Age des lumieres ». La phrase que je viens de citer a été l'une des raisons du choix du titre de ma conférence. 11 était en outre nécessaire de me mettre et de vous mettre en garde contre le danger, malheureusement inévitable, menacant tout discours sur le passé, de traiter ce qui s'y trouve d'une manière beaucoup trop simplificatrice -supprimant, effacant ou affaiblissant ainsi les nuances, les diversités, les contrastes et les contradictions internes qui caractérisent la plénitude de chaque époque.</p>
+
+<p>Nous inventons certains noms, clichés ou étiquettes pour pouvoir représenter les eres et les siecles comme des unit és spécifiques, appelant, « pour la facilité des discours », comme dirait Voltaire, Ie XVIIre siecle : <em>époque des Lumieres</em> oubliant que d'un point de vue réaliste c'était une période bien sinistre, atroce et barbare ou les lumieres n'ont brillé que sur quelques sommets, la plaine restant plongée dans l'ombre (<span class="naam">Jean Orieux</span>, Voltaire, 1977, t. II, 240). Un autre danger auquel les reconstructeurs et les raconteurs de l'histoire succombent rapidement (et presqu'aussi inévitablement) c'est de présenter les ages passés comme des entités ou ensembles objectifs et extérieurs, perceptibles et observables, qui vivent, agissent, bougent, prosperent, tombent en désuétude et trépassent comme les individus concrets que l'expérience nous fait connaitre, et comme nous nous connais- sons nous-mêmes. Toute notre terminologie quotidienne et populaire relative a l'histoire est pleine des traces de cet usage séduisant mais qui induit légerement en erreur. C'est métaphoriquement seulement que l'histoire peut être représentée comme un sujet écrit en majuscules ; en vérité elle n'est que l'un des objets de nos investigations, de nos commentaires et de nos jugements.</p>
+
+<p>Les temps disparus sont les temps perdus dont la recherche n'est récompensée que par les descriptions, les images, les figurations et les interprétations de la postérité qui -l'histoire contemporaine exceptée -n'a pas vécu elle-même les événements du passé. Le passé est comme un cimetiere de présents- passés qui portent nos propres inscriptions sur les pierres tom- bales, interprétables comme de vrais palimpsestes. Ce qui est mort ne peut être soutenu que par nos mémoires, qui sont les produits des temps présents. Alors, quant a <em>l'epitheton ornans</em> : « Lumieres », « Aufklärung », « Enlightenment », « illuminismo » et tous les autres descendants de ce qui est nommé en allemand « Lichtmetaphorik », il faut paraphraser Voltaire pour dire que s'ils n'existaient pas ils devraient être inventés comme noms collectifs désignant un nombre inépuisable de phénomenes et d'événements, qui du reste ne signifient aucun objet ou fait particulier, spécifique ou concret, comme l'avenement de Louis XV au tróne, quelque session du parlement de Paris ou la publication de <em>l'Encyclopédie.</em></p>
+
+<p>De ce point de vue, inspiré par certaines considérations théoriques sur la réalité historique, il faut conclure que l'époque des Lumieres ne se distingue pas de l'ensemble de nos propo- sitions et opinions sur cette ere évanouie pour toujours. L'« Aufklarung », c'est la collection toujours accumulée et accablante de nos écrits et débats sur ce temps perdu, dont la contribution au progres et au bonheur de l'humanité est jusqu'a nos jours sans cesse reconsidérée par les générations successives. Pour trouver ou retrouver ce siècle il faut d'abord consulter les catalogues systématiques de nos bibliotheques. De nouvelles recherches, stimulées par de tout autres expériences, dans un monde graduellement ou radicalement transformé depuis l'age des « philosophes » et de nouvelles évaluations et redistributions des clartés et des ombres sont inévitables. Si Ie XVIII" siecle se montre a la postérité en pleine lumiere, c'est grace a la conviction qu'a une génération vivante d'être un héritier soucieux de cultiver son apanage. Quand l'image de la même époque devient plus complexe et claire-obscure, c'est que l'age qui s'occupe d'elle a perdu ou tend a perdre sa confiance dans les valeurs progressives et humanitaires propagées et entretenues par les représentants du grand mouvement intellectuel et moral auquelles noms de Voltaire, Rousseau, <span class="naam">Diderot</span>, <span class="naam">Condorcet</span> et tant d'autres sont liés. En de telles circonstances, un historisme et une anthropologie relativistes, pessimistes ou nihilistes se font jour, tendant a supplanter les perspectives plus radieuses des temps passés, désormais considérés comme ayant été trop naïfs, enfantins ou é tourdis, comme ayant sous-estimé les obstacles qui barricadent les chemins tracés par les hommes en s'efforcant de réaliser leurs fins et leurs aspirations.</p>
+
+<p>S'il est vrai, comme <span class="naam">Goethe</span> l'a dit, que la productivité posthume est Ie vrai signe du génie, Rousseau et Voltaire sont, apres deux cents ans, bien assurés de leur état. On pourrait tout aussi bien dire que l'homme de génie et de grandeur est celui qui apres sa mort contribue a l'extension et a l'enrichissement de nos bibliotheques et de nos bibliographies. C'est leur sort de ne pas être d épos és en terre une fois pour toutes, comme l'écrasante majorité des mortels, mais de subir une série d'exhumations figuratives pour permettre aux sur- vivants d'exécuter et de reprendre leurs dissections. Les dépouilles mortelles de Rousseau et de Voltaire, réunies au Panthéon et emportées apres la Révolution par des monarchistes n'ont, comme on le sait, jamais été retrouvées.</p>
+
+<p>I1 est quelque peu ironique ou plutot tragique que même apres leur trépas ils aient été victimes du même fanatisme dont les conséquences funestes avaient toujours été l'un des principaux objets de la critique enragée des philosophes. Au cours de leur vie, Rousseau et Voltaire se critiquerent mutuellement comme des protagonistes antagonistes, engagés dans des querelles et animosités assez pénibles, banales et choquantes : l'un, Monsieur Arouet, traitait Jean-Jacques de <em>fou cachant l’âme d'un scélérat sous ie manteau de Diogène,</em> et l'autre refusait d'accepter l'hospitalité d'un admirateur parce que sa demeure avait été visitée par Voltaire quatorze ans auparavant- tout cela et bien plus encore ressort de leur biographie. I1 y avait peu de compatibilité entre le citoyen de Geneve selon lequel rien n'était plus beau que le non-existant et le patriarche de Ferney qui était fier de dire de lui-même que son meilleur ouvrage était d'avoir fait un peu de bien. Voltaire, tel un grand seigneur menant, comme son biographe Ie dit, une « vie turbulente de vedette », était surtout l'homme des autres ; Rousseau est surtout l'homme de lui-même et cherche toujours des asiles ou Ie monde ne peut l'attraper. Voltaire souffrait de nombreuses maladies, Jean-Jacques était existentiellement une maladie. Le premier flattait les grands, dont l'autre disait qu'il les haïssait. L'auteur de la <em>Nouvelle Héloise</em> ne pouvait ni ne voulait s'accommoder du point de vue de <span class="naam">Kant</span> qui enseigne que les hommes civilisés se comportent comme des acteurs et que toutes les vertus dans les conversations des hommes ne sont que « Scheidemünze » ou petite monnaie, que seulement un enfant peut tenir pour de l'or pur. L 'une de ses préoccupations les plus nourries était de rêver d'une société ou toutes les vraies rencontres humaines auraient répondu aux exigences de l'immédiat, de la sincérité, de l'intégrité, de la spontanéité et du fusionnement des ames deve- nues transparentes, sans enceintes et sans secrets.</p>
+
+<p>Par dégout de l'homme artificiel il évoque l'image de l'homme naturel dans cette nature dénaturée qu'est la société, l'ensemble des institutions existantes conduisant a déformer, pervertir et écraser tout homme quelconque livré aux effets pernicieux de leurs contraintes. A tous égards Jean-Jacques représente 1'« homo duplex », pour une part pessimiste et pour une part illusioniste, oscillant entre les extrêmes d'une solitude blindée contre les intrusions des autres et d'un soupir communautaire exalté, ne trouvant ses vraies satisfactions que dans l'imagination. Voltaire, bien moins pathétique, patho- logique et égocentrique, et qui se moque du penchant de toujours vouloir parler de soi a lui-même, a connu lui aussi ses désillusions, ses déchirements et ses désespoirs, mais sans les étaler ou les décharger si directement et subjectivement dans son preuvre qui présente davantage le caractere d'une condensation de tous les efforts, ambitions et aspirations de l'époque des Lumieres que celle de Rousseau. Pour faire con- naitre Jean-Jacques il faut commencer par ses <em>Confessions</em> ; comme introduction a Voltaire, dont la jeunesse reste en grande partie « terra incognita », les <em>Lettres philosophiques</em> rendent le même service.</p>
+
+<p>I1 n'est pas justifié de soutenir, comme cela a été fait parfois, que non seulement comme personnes ou caracteres mais aussi comme penseurs ils étaient des antagonistes, adhérant a des idées divergentes, contraires ou contradictoires. Pour illustrer ce point, il suffit de se référer au jugement d'<span class="naam">Ernst Cassirer</span> selon lequel pendant l'age des Lumieres tous les problemes intellectuels et spirituels sont encore profondément immergés dans la sphere religieuse, ou ils puisent leurs impulsions les plus durables et les plus fortes (E. Cassirer, <em>Die Philosophie der Aufklärung</em>, Tübingen, 1932, p. 181).</p>
+
+<p>Sur ce theme prédominant, Rousseau et Voltaire partagent la conviction que la contemplation de l'ordre de la nature et de ses harmonies, régularités et complexités, conduit nécessairement a la certitude de l'existence d'un créateur toutpuissant; et ce sans qu'ils soient instruits de ses qualités ou caracteres essentiels, la nature de cet être suprême que nous appelons Dieu se dérobant, comme Rousseau le dit, a nos sens et a notre entendement (J. J. Rousseau, Emile, ed. Garnier, Paris, 1964, p. 325) . D'un cóté cette position s'oppose a celle de la possibilité de démontrer de facon rationaliste-métaphysique l'essence de Dieu, et, de l'autre, aux arrogances exclusives de quelque organisation ou institution religieuse établie.</p>
+
+<p>Les implications relativantes de ce dernier point de vue pour l'évaluation et la localisation du christianisme parmi les religions du monde, la modification des chronologies bibliques et des perspectives historiques auxquelles elles contribuent, appartiennent aux tendances vraiment révolutionnaires du siecle des Lumieres dont les effets n'ont pas encore cessé de fermenter. Rousseau et Voltaire maneuvrent -se mouvant, il faut bien l'ajouter, plus ou moins de long en large -sur un terrain quelque peu incertain et glissant entre Ie théisme et le déïsme (ce dernier est, pourrait-on dire, un « présent des Anglais » ). I1s renforcent tous les deux la pression a laquelle Ie dogmatisme est progressivement exposé depuis le XVII" siecle du cóté d'un concept de religion se proclamant aussi bien naturel que raisonnable, universel et supraconfessionnel, et sans avoir besoin de révélations ou de miracles spéciaux pour convaincre. A cet égard ce que <span class="naam">Peter Gay</span> dit dans son oeuvre monumentale sur l'age des Lumieres, « all the men of the Enlightenment were cuckoos in the Christian nest » (Peter Gay, <em>The Enlightenment, an interpretation</em>, New York, 1966, p. 368) s'applique sans réserve aux auteurs de <em>l'Emile</em> et de <em>l'Essai sur les moeurs.</em> I1s contribuent au grand débat entamé depuis longtemps sur la question de savoir si la volonté et Ie pouvoir d'opérer des miracles peuvent être attribués a Dieu, sans du reste enrichir cette querelle d'arguments vraiment originaux. La position de Voltaire, déclarant dans son <em>Dictionnaire philosophique</em> qu'« oser supposer a Dieu des miracles, c'est réellement l'insulter » ne differe pas essentiellement des protestations que Rousseau formule a ce sujet dans la <em>Profession de foi du vicaire savoyard</em> seul chef-d'euvre du citoyen de Geneve salué par Voltaire avec admiration (mêlé comme on le disait dans ces jours-la, d'un ingrédient d'envie). Ce que Jean- Jacques argumente dans ce fragment illustre les deux regIes de foi : raison et Evangile et se laisse harmoniser avec ce que, dans le <em>Diner du comte de Boulainvilliers</em> (1769) -une de ses manifestations antichrétiennes les plus aiguës -Voltaire laisse soufiler par l'un des convives a l'adresse du pauvre abbé, a savoir : « vous faut de gros livres ; et a moi, il ne faut que quatre mots: « Sers Dieu, sois juste » (Voltaire, <em>Le diner du <span class="naam">Comte</span> de Boulainvilliers, dans Dialogues et anecdotes philosophiques,</em> éd. Garnier, Paris, 182).</p>
+
+<p>Toute cette discussion de table est dirigée contre la conception d'un Dieu invitant et nécessitant des raisonnements raffinés et spéculatifs contre un Dieu qui a besoin de commentaire. I1 s'agit d'un « kommentarbedürftiger Gott », selon l'expression allemande, contre le Dieu des « chrétiens disputeurs » de Rousseau et en faveur, comme jl est dit pendant le diner , d'un « Dieu sans mélange » et du « culte raisonnable d'un Dieu juste », contribuant davantage au bonheur de la société que les « mensonges absurdes » et les « superstitions dangereuses » qui sont tous ingrédients des tromperies des prêtres. Comme il n'y a qu'une seule géométrie, il n'y a qu'un seul Dieu et une seule morale. lIs ne sont pas multipliables et n'ont rien a faire avec les dogmes schismatiques des religions instituées. Pour découvrir le créateur il suffit d'en appeler au « coeur de tous les hommes ». Dans cet appel de Voltaire au C(Eur comme a l'intériorité de l'homme, se fait entendre un certain accent rousseauïste. II s'agit sans doute d'un accent accessoire car le tempérament religieux de Voltaire comparé a celui de Jean-Jacques passionné, idiosyncratique et hypersensible, ne manifeste guere les traits qui caractérisent le vrai « homo religiosus », comme l'hullilité, la chaleur, la spontanéité et une certaine réceptivité sensible.</p>
+
+<p>I1 faut avouer que le fanatisme intellectuel et moral avec lequel Voltaire combattait le fanatisme religieux il epliquait un danger d'exagération, de « throwaway the baby with the bathwater » et par conséquent d'assaillir le noyau intuitif et mys- tique de la foi. A cet égard sa position differe decelle de Rous- seau qui, lui aussi, satirisant la « religion du prêtre », dispo- sait en même tel par la voie de sa propre conscience comme poste récepteur d 'une sorte de « hot line » avec le créateur . Cette communication rendait superflues toutes les révélations spéciales car en tant que Révélation, il se suffit bien a lui-même. Chez Voltaire nous observons avec plus de clarté comment l'attitude déïste appuyée sur le principe d'une raison universelle aussi bien discemable dans la nature que parmi les hommes, peut contribuer a un certain drainage des facteurs personnels de l'expérience religieuse. Pour celles-ci aucun appel aux généralités tellement vagues ne suffit pour devenir ancre de salut ou point de repere.</p>
+
+<p>Sans dire que cet élément ne se manifeste pas non plus dans l'oeuvre politico-philosophique de Rousseau, il faut constater que, concemant la religion, Voltaire représente une attitude franchement pragmatique, utilitaire et opportuniste. II a affirmé cette attitude par exemple dans son dernier grand preuvre, les <em>Questions sur l'encyclopédie,</em> commencé en 1770 sous la forme du dilemme suivant : « Le grand objet, le grand intérêt, ce me semble, n'est pas d'argumenter en métaphysique, mais de peser s'iI faut, pour le bien commun de nous autres anillaux misérables et pensants, adllettre un Dieu rémunérateur et vengeur, qui nous serve a la fois de frein et de consolation, ou rejeter cette idée en nous abandonnant a nos calallités, et a nos crimes sans rellords » (Voltaire, Dictionnaire philosophique, p. 399). Mis a part le fait qu'un Dieu rémunérateur et vengeur ne s'accorde pas tout court avec une doctrine déïste et en tout cas ne s'en laisse pas déduire logiquement, il n'est pas douteux de quel cóté Voltaire veut faire pencher la balance. Adllettre l'existence de Dieu veut dire accepter la religion comme condition nécessaire de la vie sociale a cause de ses fonctions unifiantes et modératrices. Par la, Voltaire veut indiquer que l'homme bipede, Ie seul être vivant s'étonnant de son « être-la », est trop faible pour marcher sur ses deux jambes sans secours de quelque doctrine métaphysique, mythique ou idéologique, transcendant ses expériences et son environnement direct. Conformément a ce point de vue anthropologique, Rousseau, se référant a l'homme de la nature, dirait que socialisation et décrépitude sont pratiquement synonymes et simultanées.</p>
+
+<p>Et précisément parce que Voltaire est célébré, par <span class="naam">Julien Benda</span> et tant d'autres, comme l'initiateur du monde moderne, il est a propos de remarquer qu'il a rejeté expréssément l'idée de <span class="naam">Pierre Bayle</span> concernant la possibilité d'une réplique d'athéistes vertueux. L 'athéisme est, comme il le dit, un « monstre pernicieux » et, quoique moins affreux que le fanatisme, presque toujours funeste pour la vertu. I1 est donc nécessaire pour ceux qui gouvernent et pour les peuples gouvernés « que l'idée d'un être suprême, créateur, gouverneur , rémunérateur et vengeur soit profondément gravée dans les esprits ». Ainsi dans l'article « Athée, Athéisme » du <em>Dictionnaire philosophique,</em> et dans le <em>Traité sur la tolérance</em> on lit que « telle est la faiblesse du genre humain et telle est sa perversité, qu'il vaut mieux... pour lui, d'être subjugué par toutes les superstitions possibles... que de vivre sans religion » (Voltaire, <em>Traité sur la Tolérance</em>, 1961, 630).</p>
+
+<p>Je crois que cette conception ne se distingue pas essentiellement de cene de Jean-Jacques concernant la religion civile. Maïs il faut bien ajouter que l'anthropologie de l'auteur du <em>Contrat social,</em> en tant qu'extension ou prolongement de son autobiographie, est évidemment plus cartésienne-dualiste que cele de son « faux-frere ». I1 faut remarquer aussi quant a l'immortalité de l'ame, qui pour lui fonctionne avant tout comme postulat moral et arrangement d'un compte personnel, qu'il était moins visité d'incertitudes et de réserves que Voltaire, qui tendait a répondre a toutes les questions métaphysiques par des doutes, des hésitations, des « peut-être » et des « pour et contre ». I1 est vrai qu'il a joué avec l'idée d'un « monde indestructible » sentant-pensant en nous comme une hypothese pas mieux démontrable par la raison que niable grace a ene, maïs néanmoins utile a l'humanité. Pourtant sa conclusion nettement pessimiste sur ce point se réduit a ce que le probleme de l'immortalité se ramene a la recherche d'une consolation pour notre existence misérable. Comme il le dit: « Nous nageons tous dans une mer dont nous n'avons jamais vu le rivage.</p>
+
+<p>De telles pensées contribuent a redresser la déformation de l'age des Lumieres qui, par rapport a l'optimisme raisonné, s'est trouvé être la premiere époque historique a se maintenir ferme sur ses ar~ons. 11 est vrai que Voltaire, dans <em>Le philosophe ignorant</em> (1766) nomme son siecle « l'aurore de la raison », mais dans les <em>Dialogues d'Evhemere</em> de l'année suivante il introduit l'idée de notre « raison dépravée », contrastant péniblement avec les instincts non tromp és des animaux -ce qui rappelle le mot célebre ou mal famé de Jean-Jacques sur l'homme qui médite : « animal dépravé ».</p>
+
+<p>Et il ne faut pas perdre de vue que le <em>Contrat social</em> du Citoyen de Genève présente tous les traits d’une construction abstraite et utopique, et que son auteur se faisait peu d'inusions sur la possibilité de sa réalisation, sa stabilité et sa durabilité a cause de l'irrésistible « pente naturene et inévitable » qui corrompt la volonté générale comme idée normative ou régulatrice de l'existence politique et mene a des guerres intestines ou a la rupture du pacte social (8). Selon Rousseau, pour qui le contact social était contagieux et le contrat social Ie vrai désinfectant, ces processus de déchéance sont entrainés par les passions mal dirigées qui s'identifient a des intérêts particuliers ou spécifiques, au détriment du bien public. Selon l'ordre naturel, la volonté privée ou individuelle est plus forte que la « volonté générale » ; « gradation », comme il le dit, « directement opposée a cene qu'exige l'ordre social ». Cette disproportion ne peut pas être corrigée. Dire que « les passions regneront toujours », comme Voltaire le remarque, parce que la raison comme « don précieux » ne réussit pas a les diriger dans la juste direction, revient au même. Point de vue bien contraire a celui de <span class="naam">Descartes</span>, selon lequel il n'est point d'ame si faible qu'ene ne puisse acquérir un « empire tres absolu » sur toutes les passions.</p>
+
+<p>Nous pouvons considérer l'amour de soi, la pit ié, la pas- sion et la raison comme les membres du grand quatuor interprétant la partition anthropologique, aussi bien selon Rousseau que selon Voltaire. I1 va sans dire que leur terminologie n'est pas entierement similaire, et il faut ajouter que dans la pensée de Voltaire la perversion de l'amour de soi en amour-propre comme source de tout le mal humain joue un róle bien moins obsédant que chez Ie promeneur solitaire. demeure néanmoins comme idée commune aux deux philosophes que l'homme comme essai est un projet digne d'être entrepris et repris, quoique ses faiblesses incurables empêchent toute réussite finale. Bien que tous les deux, l'un plus systématiquement et l'autre plus occasionnenement, traitent de l'homme en termes de chute et de déchéance, de méchanceté et de perversion, de misere et de déraillement, la doctrine chrétienne du péché origillel et celle de la grace, respectivement pour expliquer et pour réparer cet état malheureux, ont pour ainsi dire quasi fini de jouer. L 'homme est comme at trap é dans Ie ressort des problemes suscités par sa biologie et sa sociologie -cela est certaillement l'une des nouvelles perspectives de la « condition humaine » introduite par les philosophes du xvre siecle.</p>
+
+<p>Dans son livre célebre <em>Das Problem Jean-Jacques Rousseau</em> (1932), le philosophe allemand Cassirer a nettement démon- tré que Jean-Jacques, répudiant la culpabilité originelle de 1 'homme né bon, a déplacé le vieux probleme de la théodicée vers la société égarée, elle-même destinée et assignée a le résoudre. On pourrait y ajouter que, bien sur, Rousseau a vécu sous l'impression panique de l'omniprésence du mal, mais qu'en même temps a cet égard ses opinions étaient quelque peu plus superficielles que celles de Kant, a qui il faisait une impression si profonde comme absolutiste moral. En effet, tandis que Kant caractérisait le « mal radical de la nature humane » comme causé par cette nature même (ou « selbstverschuldet ») et attribuable a la fausse direction de la volonté propre ou a la négligence propre de la morale, Jean-Jacques était enclin a imputer la responsabilité de tous les dérangements humaills a ces « causes étrangeres ». Cela lui permet de représenter l'individu méchant ou coupable comme celui qui s'est laissé dommer par les voix des autres ou par une voix autre que la « céleste voix » de la conscience propre, pure et infaillible. Et de lui, comme personne, il est bien connu quïl se fachait surtout des maux dont l'affligeaient les autres. Comparer sa propre candeur au monde dépravé faisait partie de ses idiosyncrasies perpétuelles ou de ses symptomes morbides. Mais a part cela, sa conception éthico-philosophique était que Ie mal ne doit pas être interprété métaphysiquement mais morale- ment, historiquement et socialement et que son « nous sommes en tout déchus » est a prendre au sens pélagien, c'est-a-dire négation de la corruption irréparable de la nature humaine causée par la chute originelle. Sans doute l'homme n'a-t-il pas pu échapper a la chute dans l'histoire, mais comme individu ii ne perd pas la liberté de pouvoir se détourner d'elle ou de s'opposer a son cours. Et aucun malheur, aucune méchanceté affectant le genre humain pendant ce cours ne peuvent être employés comme arguments contre la providence ; ce serait un abus. Dans une lettre a Voltaire du 18 aout 1756 Rousseau écrit : « Je ne vois pas qu'on puisse chercher Ia source du mal ailleurs que dans l'homme libre, perfectionné, partant cor- rompu ». Et pour expliquer ou plus ou moins excuser le tremblement de terre de Lisbonne, il fait observer qu'il aurait été préférable que les hommes se fussent abstenus de construire des grandes villes, qui comme agglomérations densément peuplées sont les foyers de tous les vices humains. II est bien connu que Voltaire fut bien plus profondément choqué par cette catastrophe, exprimant sa consternation en un mélange de spiritualité, sarcasme et tristesse dans son chef-d'euvre <em>Candide.</em> La il introduit Ie docteur Pangloss comme impitoyable caricature de <span class="naam">Leibniz</span> afin de clouer au pjlori la doctrine métaphysique du meilleur des mondes possibles. II n'a jamais pu digérer le désastre de Lisbonne qui continua de le tourmenter en cherchant a savoir comment une telIe cala- mité se laissait concilier avec Ia providence, Ia toute-puissance et la bonté de Dieu.</p>
+
+<p>II ne réussit pas a trouver une réponse satisfaisante a cette pénible question, et a mesure qu'il vieillissait il montrait un peu plus d'indulgence vis-a-vis du « misanthrope sublime » <span class="naam">Pascal</span> qu'il avait, prenant Ie parti de l'humanité, attaqué de facon si véhémente dans ses <em>Lettres philosophiques.</em> Ses textes sur les affaires humaines fourmillent de qualifications négatives comme <em>sot, malheureux, perverti, faible, misérable,</em> témoignant d'un penchant assez pascalien bien comparable au vocabulaire de Jean-Jacques.</p>
+
+<p>Déja avant Lisbonne, il avait défini le probleme du bien et du mal comme un « chaos indébrouilIable ». Son intelligence, confrontée aux problemes métaphysiques, se heurtait contre un mur et psychologiquement son sarcasme et son cynisme sont pour une large part explicables par cette collision. Entièrement en harmonie avec Jean-Jacques il affirme que « l'homme n'est pas méchant ; il le devient, comme il devient malade » et la these, formulée dans la même rubrique du <em>Dictionnaire philosophique</em> « le premier ambitieux a cor- rompu la terre », se Iaisse sans peine concilier avec la célebre assertion de Rousseau, dans son <em>Discours sur l' origine de I' inégalité entre les hommes,</em> que le premier qui, ayant enclos un terrain et s'avisa de dire : « Ceci est a moi » fut le vrai fondateur de la société civile. Mais apres Lisbonne il ne pouvait plus souscrire a sa pensée antérieure, selon laquelIe il y avait infiniment moins de mal sur la terre qu'on ne dit et qu'on ne croit. Alors son agnosticisme concernant les phénomenes fondamentaux de l'existence le fait parIer du « cercle étroit ou nous sommes renfermés » et il ajoute que nous nous replions vainement sur nous-mêmes. Quinze ans avant que Kant, dans son <em>Kritik der Reinen vernunft,</em> formule ses célebres questions: « Was kann ich wissen, was solI ich tun, was darf ich hoffen ? »,Voltaire avait commencé <em>Le philosophe igno rant</em> par interroger: « Qui es-tu ? D'ou viens-tu ? Que fais-tu ? Que deviendras-tu ? » Des questions, comme ille dit, qu'on doit poser a tous les êtres de l'univers, mais auxquelles nul ne répond ( « secret impénétrable », comme Pascall'avait dit sur l'homme soutenu entre les « deux abimes de l'infini et du néant »).</p>
+
+<p>Voltaire fait demander par le philosophe a la nature pour- quoi elle existe et pourquoi il y a quelque chose -« warum es überhaupt etwas gibt », comme un métaphysicien allemand Ie traduirait. Et la nature répond qu'elle n'en sait rien et que de telles questions doivent être adressées a celui qui l'a créée. Tout le champ des probIemes métaphysiques est dominé par le dilemme théodicée ou absurdité, providence ou fatalisme, liberté ou nécessité. C'est l'une des conclusions assez paradoxales de Rousseau que (malgré ses vues accablantes sur 1 'histoire grace a laquelle sa réputation s'est propagée si rapidement) nous vivons néanmoins sur la meilleure des terres possibles, parce que tout aurait été bien pis si l'histoire avait suivi un autre cours. Comme type-personne il incarnait la combinaison du pessimiste mélancolique et du rêveur extatique, incessamment capitulant devant ses douces imaginations comme panacées d'une existence déchirée. Voltaire, lui, avec une obstination peut-être précisément stimulée par sa consternation, continuait de s'occuper de la question : pour- quoi Dieu n'empêche-t-il pas Ie mal, n'arrête-t-il pas la méchanceté humaine et interrompt-il la régularité de la nature par des désastres imprévisibles pour ses propres créatures.</p>
+
+<p>Dans les <em>Dialogues d'Evhemere,</em> écrits un an avant sa mort, il essaie d'écarter le probleme a l'aide d'arguments purement logiques, remarquant qu'il était « probablement » contradictoire que le mal n'entrat pas dans le monde, parce que les significations des concepts du bien et du mal se présupposent mutuellement. II considere l'idée d'un « dieu bourreau, qui fait des créatures pour les tourmenter » comme absurde, mais la conception manichéenne de deux dieux, l'un causant le bien et l'autre le mal, comme encore plus abominable. L'existence de Dieu ne devient pas moins certaine ou vraisemblable par le fait de nos souffrances. Tandis que Rousseau, malgré son pessimisme historique, conclut paradoxalement a la meilleure des sociétés possibles, Voltaire, a la fin de sa vie, semble presque parler par la voix de Pangloss-Leibniz lorsqu'il prétend que Dieu n'a pu former l'univers qu'aux conditions suivant lesquelles il existe. Le créateur est certainement « le plus puissant » mais pas « infiniment » ou « extravagamment » puissant, ne pouvant pas non plus annuler que deux fois deux font quatre ou qu'un baton a deux bouts. Ou, comme il' exprime littéralement avec sa verve plastique : « De ce qu'un architecte a élevé une maison de cinquante pieds bâtie de marbre, ce n'est pas a dire qu'il ait pu en faire une de cinquante lieues, bâtie de confitures » (Voltaire, Dialogues d’Evhémère, 406). Selon Peter Gay, dans son reuvre savante sur I' époque, une vision morale peut-être retenue comme le centre vital du siecle des Lumieres (Gay, l.c. 179). De ce point de vue les différences entre les deux grands hommes que nous commémorons cette année sont presque négligeables. Avec leurs compagnons ou congéneres ils étaient les membres d'une équipe de médecins critiques au chevet de leur société, mais ils ne disposaient pas de quelque panacée pour guérir tous les maux des hommes. Leur optimisme n'est pas sans freins et sans réser- ves, c'est plutot un optimisme-malgré-tout. La raison du XVIl~ siecle, c'est la raison qui devient militante et s'enhardit, mais sans s'abandonner a l'audace. Rousseau et Voltaire étaient l'un comme l'autre convaincus qu'en face de l'univers l'homme est inspiré d'une attitude d'admiration respectueuse, que tout ce qui s'y trouve contribue a l'effectuation de certains desseins et que tout doit être attribué a un créateur ou artisan divin. Tous les deux adherent a la these que l'histoire n'est plus interprétable selon les catégories bibliques et que la morale générale et fondamentale ne se laisse pas déduire des événements ou des vicissitudes historiques. Voltaire et Rousseau professent comme suprême principe politique que les hommes ne doivent pas être gouvernés par des maïtres despotiques et capricieux, mais par des lois généreus es et équitables. Ce que Jean-Jacques, dans <em>l'Emile,</em> dit des animaux qui sont heureux pendant que leur roi est misérable, s'accorde avec l'opinion de Voltaire, selon laquelle aucun animal ne dépend de son semblable, a l'opposé de l'homme qui a recu de la Divinité le rayon qu'on appelle raison. On pourrait se demander quel en a été Ie fruit. Réponse intégralement rousseauïste: « C'est d'être esclave dans presque toute la terre. » Un autre point d'accord entre Voltaire et Rousseau c'est leur lutte contre les conclusions matérialistes-athéistes propagées par certains représentants du mouvement progressiste et émancipateur des Lumières, tout comme leur interprétation anti-hobbéiste de la guerre comme phénomene social.</p>
+
+<p>Evidemment tout cela n'empêche pas qu'a certains autres égards les opinions théoriques aussi bien que les attitudes pratiques des deux hommes manifestent des différences plus ou moins radicales et qu'il serait vain de vouloir les harmoniser a outrance. Quant a la fois religieuse en général et a la foi chrétienne en particulier, le patriarche de Ferney était, comme je l'ai déja suggéré, plus opportuniste et peut-être aussi un peu plus hypocrite que l'inébranlable évangéliste Jean-Jacques, quoique l'un et l'autre aient établi la même batterie ultra-critique contre le christianisme institué. Concernant la société et l'histoire humaines Voltaire ne souscrit jamais a l'arrêt aussi négatif que mal-nuancé prononcé par Rousseau dans son premier discours. II était le premier contre lequel celui qui avait remporté le prix de l'Académie de Dijon devait se défendre a cause du blame de son prétendu primitivisme. Ainsi, plus tard, Kant sera-t-il le premier a appliquer certaines cor- rections sur ce point délicat et qui est encore débattu aujourd'hui.</p>
+
+<p>Tenant compte de beaucoup de réserves et circonspections concernant les élaborations et les implications pratiques, Rousseau théoricien peut être considéré comme l'avocat de la démocratie populiste directe, interprétée comme auto-régulatiori de la machine politique et auto-identification des citoyens a une structure politique sanctionnée par des lois générales. Les conceptions politiques de Voltaire étaient bien moins démocratiques et égalitaires. Selon lui les hommes sont tres rarement dignes de se gouverner eux-mêmes. L'égalité est pour lui a la fois la chose la plus naturelle et la plus chimérique ; il regarde sur « notre malheureux globe » la division de la société en deux classes, celle des riches et celle des pauvres, comme inévitable; il rejette l'instruction du peuple comme facheuse et dangereuse et demeure toute sa vie, a la différence de Rousseau Ie miniaturiste politique, le protagoniste du grand état centralisé, il opte pour la « these royale » contre la « these nobiliaire » dans le grand débat des XVII" et XVIII" siecles sur l'origine et la structure de la nation francaise. Par la rupture nature-culture il était bien moins profondément et pénible- ment troublé que Jean-Jacques, chez qui elle causa une souffrance personnelle et des efforts permanents pour la réparer . Voltaire parle de la société comme de « ce bel édifice », tan- dis que pour Ro1,1sseau eIle n'est qu'une fausse facade et moralement une ruine. II voudrait voir la fin des spectacles cor- rupteurs du théatre social, la ou Voltaire, savourant ce que Pascal nomme les « grandeurs d'établissement », jouait ses róles avec tant de verve. Mais Rousseau ne remue pas un doigt en observant les injustices, les fanatismes et les atrocités de son temps, a l'opposé de Voltaire qui, a cause des affaires Calas, Sirven et de la Barre s'immortalise comme l'un des premiers activistes sociaux. « Sans principes, mais avec générosité », dit son biographe (Orieux)). Jugement assez cru et pas entierement juste. II en serait de même pour Rousseau, si nous voulions appliquer Ie renversement de ce jugement qui vient de lui: « Plein de principes, maïs sans générosité. » Tous les jugements glo- baux et apodictiques contiennent un élément de méconnaissance appliqué a n'importe quel homme et a n'importe quelle époque. Et nous pourrions bien nous demander: comment apprécions-nous nous-mêmes, deux cents ans apres l'age des Lumieres ? Comment Ie futur, tant qu'il y aura encore un futur, jugera-t-il de nous ? Comme les vrais héritiers des promesses et des efforts du XVIII" siecle, ou bien comme ses apostats et ses traitres ? Qu'est-ce que nous avons appris des lecons sur le « sapere aude », enseignées par les grands esprits de ce siecle-la ? Est-il justifiable de dire que l'esprit voltairien, qui est l'esprit combattant, militant et toléra,nt a depuis péné- tré nos sociétés et nos comportements et que Ie genre humain s'est avancé quelque peu sur la route de la sagesse, du bonheur, de la rationalité, de la liberté ? Dans quelle mesure la disproportion entre Ie « zivilisiert sein » et le « moralisiert sein » kantiens a-t-elle diminué ? Pouvons-nous nous réjouir avec insouciance de nos progres scientifiques et de nos possibilités techniques, ou devons-nous plutot souscri re aux mots de Kant qui, dans son <em>Streit der Facultäten,</em> fait paradoxalement s'exclamer un porte-parole du progres sur son lit de mort: « Ich sterbe vor lauter Besserung » ?</p>
+
+<p>Ne faut-il pas conclure que Ie genre humain, semble inca- pable de se guérir de ses schizophrénies fondamentales mar- quées par la tension ou la contradiction entre ses appétits élé- mentaires et ses aspirations spirituelles, son agressivité et son élan idéaliste, son antagonisme et sa solidarité ? Ne faudrait-il pas ajouter que Ie théatre pathétique de l'histoire humaine évoque plutot un cirque absurde que l'image d'un sentier lentement mais surement ascendant ? Qui, essayant d'interpréter les faits historiques des deux derniers siecles, s'aviserait d'en conclure que Ie monde s'est graduellement unifié, pacifié et solidarisé et que les vieux fléaux qui visitent les entreprises humaines ont laché leur prise ? Qui voudrait contester qu'un monde stigmatisé par les noms d'Auschwitz, d'Hiroshima et du Vietnam évoque plutot 1 'image de I' éclipse que celui de l'aurore de la raison ? Et qui voudrait nier que nul principe ou point de vue moderne soit, dans les temps présents, plus discrédité que celui du progres, y compris toute la rhétorique traditionnelle de la destinée ultime du genre humain qui a si longtemps servi d'encouragement et de coilsolation a l'homme embrouillé dans les complexités et les déceptions du proces historique ? Les incertitudes, les soucis, les doutes et les 'discordes qui prédominent dans tarit de discussions actuelles sur l'état et les progres de notre civilisation sont bien éloignés de la confiance ancienne en la possibilité de maitriser les probIemes qui résultent comme effets non-prévus des aventures humaines. Nous interprétons notre avenir en premier lieu en termes d'insécurité, de risques fatals et cherchons a pré- venir les catastrophes devenues possibles par l'entassement absolument insensé de moyens de mort sans que nos compétences scientifiques et nos dextérités technologiques réussis- sent a diminuer nos craintes profondes et nos confusions.</p>
+
+<p>Questions et constatations bien mélancoliques et sinistres, suggérant que les Lumieres d'auparavant sont éclipsées par les ténebres d'aujourd'hui. Le pathétique de la tristesse est Ie revers de celle de l'espoir. Nous disposons d'une reuvre lit- téraire écrite dans l'ombre de la mort par un protagoniste du grand mouvement, devenu victime de la terreur révolution- naire. C'est <em>l'Esquisse d'un tableau historique des progres de l'esprit humain</em> de Condorcet, traité a l'écart, qui pourrait être interprété comme un discours symbolique-dialectique sur les espoirs et les échecs de l'idée de progres. A la fin de son dis- cours l'auteur ébauche l'image d'un futur ou Ie soleil n'éclai- rerait que des hommes reconnaissant la raison comme seul maitre. Le cours suivi par l'histoire depuis lors peut être compris comme un commentaire sardonique sur cette prophétie du malheureux marquis persécuté. Cette remarque, que j'emprunte a Gay (Peter Gay, <em>The Enlightment,</em> II, 233) est non moins applicable a la phrase si fréquemment citée de Voltaire: « Le monde avec lenteur marche a la sagesse » -éclatante comme effet de théatre, mais trompeuse comme poteau indicateur sur le chemin qui a men é l'humanité a l'époque nucléaire. Epoque ou l'air, la terre et les eaux de notre planete sont peuplés de machines infernales, qui pourraient exterminer toute la vie sur notre globe et cela peut-être en moins de temps que les trois minutes, selon les calculs de nos astronomes, consommées par la matiere primordiale pour faire naitre l'univers tel que nous Ie connaissons, avec ses astres plus nombreux que tous les grains de sable de toutes les plages terrestres.</p>
+
+<p>Rien de tout cela n'a été prévu par les représentants du siecle des Lumieres qui vivaient encore dans les temps pré-industriels et que nous-mêmes, avec nos nostalgies rousseauïstes, sommes inclinés a considérer comme plus innocents. Moins dangereux, ils l'étaient certainement. La conclusion s'impose que 1'« Aufklärung », selon les mots célebres de Kant 1'« <em>Ausgang des Menschen aus seiner selbstverschuldeten Unmundigkeit</em> » n'a pas encore passé l'Age des langes. C'est bien triste, mais en même temps un moment d'espoir puisque le petit enfant est destin é a grandir. Mais si l'humanité, avec son perpétuel appel a la raison, parvient jamais a la maturité, si elle en vient a maitriser ses penchants irrationnels et ses passions destructrices, il s'agira pour nous d'une question beaucoup plus pressante et inquiétante que pour Ie siecle des Lumieres, ignorant tant nos triomphes inter. planétaires que nos risques et angoisses planétaires. Pour finir avec une question de Voltaire: « Quand commencerons-nous a pratiquer les vrais principes de l'humanité ? »</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a> · <a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

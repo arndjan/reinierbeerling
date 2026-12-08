@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wetenschap en waarde — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a class="actief" aria-current="page" href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Wetenschap en waarde</h1>
+    
+
+<p>‘Waardevrij – waardegebonden’, in het bijzonder op wetenschap betrokken, is nog altijd een probleem en tegenwoordig misschien meer dan ooit. Het eerste, ‘waardevrijheid’, klinkt aantrekkelijker dan de tweede, ‘waardegebondenheid’, waarin iets van onderworpenheid of onontkoombaarheid meeklinkt. Dat schijnt met de eisen of normen van wetenschap of wetenschappelijkheid in strijd te zijn. Wetenschap is niet op iets anders dan wetenschap aangewezen, maar alleen op zichzelf. Ze loopt niet aan de leiband van niet-wetenschappelijke directieven. Zij staat niet in dienst van bepaalde belangengroepen. Zij is geen werktuig van wat in brede zin tot politiek gerekend wordt. Zij laat zich niet ideologisch verontreinigen door machten, die in de samenleving de lakens uitdelen. Zij is zelf een onafhankelijke macht, die met eigen middelen uitmaakt wat het geval is en daarom theorieën opstelt, waaruit toetsbare hypothesen kunnen worden afgeleid. Zij is het grote bolwerk van de kritische rationaliteit, dat door inzicht verschijnselen leert kennen en beheersen, waaraan de mensen, die daarvan nog geen gebruik weten te maken, zonder meer over geleverd zijn. Vandaar de aantrekkelijkheid van het eerste alternatief.</p>
+
+<p>Als probleem is ‘waardevrij-waardegebonden’ een Duitse erfenis, al heeft het vervolgens ook een grote rol gespeeld in de Angelsaksische literatuur. Aanvankelijk sloeg het hoofdzakelijk op de sociale wetenschappen. In de laatste tijd is het op het hele gebied van de wetenschap als zodanig overgeslagen. De Duitse socioloog <span class="naam">Max Weber</span> heeft het, in de eerste twee decennia van onze eeuw, in een paar klassieke verhandelingen voor het eerste nadrukkelijk geformuleerd. Vrijwel alle latere discussies grijpen daarop terug. Uitgevochten is de zaak nog allerminst en de kans bestaat daarop evenmin. Dat komt onder andere doordat de vraag wat wetenschap eigenlijk is ‘meta-wetenschappelijk’ moet worden genoemd. Ze kan niet beantwoord worden op hetzelfde niveau en hetzelfde soort argumenten als gebruikt worden om ten aanzien van empirische verschijnselen uit te maken wat het geval is. De vraag is geadresseerd aan ‘wetenschap als zodanig’. Wetenschappelijk bezig zijn is iets anders dan over wetenschap theoretiseren, zoals het maken van een schilderij iets anders is dan het schrijven van een boek over schilderkunst. Het eerste is een kwestie van praxis, het tweede van theorie.</p>
+
+<p>Het komt allemaal neer op het perspectief, zou het kunnen zeggen. Maar in de discussie over de ‘waardevrijheid–waardegebondenheid’ der wetenschap lopen de perspectieven gemakkelijk door elkaar. Dat wetenschap waardevrij is of behoort te zijn schijnt te impliceren, dat waarden uit wetenschappelijk oogpunt verboden waar zijn. Maar dat is natuurlijk niet vol te houden. Wetenschap vertegenwoordigt zelf een waarde, want anders zou men er niet aan doen en voor haar instandhouding en bevordering niets over hebben. Zij is, althans in bepaalde culturen, een positief gewaardeerd middel ter bereiking en toetsing van kennis. Ze kan alleen beoefend worden onder inachtneming van bepaalde regels van logisch redeneren, argumentatie, methodiek, systematiek en kritiek. En wat de zogenaamde mens–of sociale wetenschappen betreft is het zonder meer duidelijk, dat waarden en waarderingen tot hun onderzoeksobjecten behoren, voor zover mensen wezens zijn, die niets ondernemen wanneer ze dat niet, om wat voor redenen ook, de moeite waard achten. Wat zij de moeite waard achten is vers twee: het kan geld verdienen of het vaderland dienen zijn; vooruitkomen of een betere samenleving nastreven; in de politiek gaan of zicht aan het gezin wijden. Het gaat zelden of nooit om alternatieven en praktisch altijd om combinaties,– van rollen, zoals de socioloog meestal zegt.</p>
+
+<p>Aangaande de sociale wetenschappen kan althans worden gesteld, dat zij niet van de grond zouden komen zonder te bedenken, dat de mensen voorkeuren en belangstellingen op nahouden, waardoor hun doen–en–laten wordt bepaald. Ze zijn voor of tegen grote gezinnen, spreiding van de industrie, buitenechtelijk geslachtsverkeer, evenredige, vertegenwoordiging, krachtig overheidsingrijpen in het economische leven, strengere bestraffing van bepaalde delicten, enzovoort. Zij nemen met andere woorden standpunten in en volgen regels waarin waardegezichtspunten verwerkt zijn. Die regels en gezichtspunten zijn niet hun eigen producten; als deelnemers aan het sociale verkeer zijn zij er zelf niet de ontwerpers, veeleer de producten van.</p>
+
+<p>[…]</p>
+
+<p>Max Weber was een duidelijke voorstander van een ‘scheiding der sferen’ en tegen wat hij kwalificeerde als de stelselmatige vermenging van ‘wissenschaftliche Erörterung der Tatsachen’ en ‘wertendes Räsonnement.’ En hij dreef hardhandig de spot met docenten, die op de katheder dienaangaande over de schreef gingen, daar belijdenis deden en de profeet uithingen. Een professor moet zich niet verbeelden als professor de maarschalksstaf van de staatsman of de cultuurhervormer in zijn ransel te hebben. De professorenprofetie is de onuitstaanbaarste van alle en Weber vond het stijlloos, wetenschappelijke uiteenzettingen en persoonlijke aangelegenheden door elkaar te laten lopen. De zogenaamde persoonlijkheid van de docent moet blijken uit zijn toewijding aan de zaak.</p>
+
+<p>Toch nam Weber niet, zoals wel eens wordt gedacht, het standpunt in, dat waardevraagstukken op de katheter zoveel mogelijk op de achtergrond moesten blijven of verzwegen dienden te worden. Dat vond hij een bureaucratenopvatting, waarbij geen onafhankelijke onderzoeker zich kon neerleggen. Maar wanneer zo’n onderzoeker zich daarover uitsprak dan diende hij niet alleen zijn gehoor, maar ook zichzelf het verschil in te scherpen tussen het logisch afgeleide en empirisch vastgestelde enerzijds en het praktisch-waarderende anderzijds. Dat achtte hij een gebod van intellectuele rechtschapenheid.</p>
+
+<p>Wetenschappelijke ontdekkingen of bevindingen houden als zodanig dus geen aanwijzingen of normen voor de oplossing van praktische problemen of levensvraagstukken in. Wel zijn ze, althans in de moderne wereld, onmisbaar voor zo rationeel mogelijke behandeling en oplossing daarvan. Wetenschap houdt het hoofd koel; om te handelen moet men voor iets warm lopen. Dat is de straffe kant van Webers opvatting aangaande de waardevrijheid. Het meer genuanceerde aspecten ervan blijkt vooral uit de manier, waarop hij tegen de wetenschap als cultuurfactor aankeek.</p>
+
+<p>Cultuur was voor Weber niets anders dan de beschouwing of definitie der werkelijkheid onder een bepaald gezichtspunt en wel dat van waarden of waarde-ideeën. Van een objectieve wetenschappelijke analyse van culturele of speciale verschijnselen kan buiten specifieke gezichtspunten om geen sprake zijn. Zelfs de kennis van de allerzekerste stellingen van de theoretische kennis kennen, inclusief de wiskundige en natuurwetenschappelijke, is een cultuurproduct. Wanneer een onderzoeker bepaalde verschijnselen en geen andere uitkiest en daaraan een bepaalde en geen andere vragen stelt, dan wordt hij bij die selectie door waarde-ideeën gemotiveerd. Dat is een cultuurbepaald en in die bijzondere zin subjectief uitgangspunt. In dit verband hanteert Weber zelfs nadrukkelijk het begrip ‘interesse’, dat in de latere, neomarxisttisch georiënteerde literatuur zo’n centrale rol zou gaan spelen (bijvoorbeeld bij <span class="naam">Jürgen Habermas</span>). Hoewel dat in zijn ogen allerminst de toelating van waarde–oordelen in wetenschappelijke uitspraken over empirische verschijnselen rechtvaardigde realiseerde Weber zich wel, dat cultuurgebonden ‘Wertinteressen’ al het empirisch-wetenschappelijke onderzoek uiteindelijk de richting wijzen.</p>
+
+<p>En daarmee zijn we meteen beland bij de waardevrijheidsdiscussie, zoals die onze dagen wordt gevoerd in het licht van de verschijnselen en ontwikkelingen, die ons in het tijdperk van de kernfysica en de kerngenetica hebben binnengevoerd. Die tijd is nu een jaar of 40 oud, dus jong. Het is de tijd van de waterstofbom en de concentratiekampen; van de ontsleuteling van de genetische code en ‘big science’; van de ontwikkelings–en bevolkingspolitiek en de crisis der universiteiten; van wetenschappelijk–technisch kunnen en de zogenaamde keerzijde van de vooruitgang; van de ruimtevaart en de milieuvervuiling; de automatisering of computerisering en de vlucht in irrationaliteiten; de internationale laboratoria, de industriële multinationals en de om zich heen grijpende kritiek op de heersende marktverhoudingen.</p>
+
+<p>Een dergelijke opsomming van symptomen levert nog lang geen uitsluitend beeld van onze tijd op. Ze laat wel een aantal tegengestelde of tegenstrijdige tendensen zien, waardoor die tijd wordt beheerst en tegen zichzelf verdeeld. Allerlei traditionele waarden zijn in verval geraakt, althans discutabel geworden. Het vroegere vertrouwen in de wetenschap als het middel bij uitstek voor de oplossing van alle sociale problemen, de bevordering van het algemene geluk en de verbetering van ons lot is aan het wankelen geraakt. In die vertrouwensbodem zijn gaten gevallen. Wat dat betreft doet zich -- om een bekende Weberiaanse term te gebruiken– een proces van ‘Entzauberung’ met betrekking tot de wetenschap voor, nadat deze zelf zo fundamenteel tot de ‘Entzauberung’ van het eerdere wereldbeeld bijgedragen had. De kennis is onvoorstelbaar toegenomen, maar de toepassing ervan nadert kritische grenzen. De voornaamste vraag is niet langer wat wetenschap als zodanig allemaal doet en kan, maar wat wij ermee aan moeten, hoe wij kunnen leren er verantwoord mee om te gaan en of er aan bepaalde riskante experimenten geen paal en perk moet worden gesteld. Het wetenschapsbedrijf is geheel en al een publieke zaak geworden. Niet alleen wegens de astronomische bedragen, die erin worden geïnvesteerd, maar vooral wegens de ethische vragen, die de praktische toepassing van bepaalde vindingen oproept. Het is, om een voorbeeld te noemen, een totaal nieuw verschijnsel, dat Amerikaanse onderzoekers, gesteund door de Amerikaanse academie van wetenschappen, een dringend beroep op alle moleculair biologen in de wereld doen om met twee types onderzoek (onder anderen betrekking hebbend op het inplanten van genetisch materiaal in bacteriën) wegens de daaraan voor de volksgezondheid verbonden gevaren voorlopig helemaal te stoppen en met een ander type uiterst voorzichtig te zijn. In het gezaghebbende Engelse tijdschrift <em>Nature</em> is daaraan een pleidooi toegevoegd voor een wettelijke regeling, die nog veel meer zou moeten omvatten dan de experimenten, waartegen de Amerikaanse geleerden met name gewaarschuwd hebben.</p>
+
+<p>Dat dergelijke alarmsignalen door onderzoekers worden uitgezonden, als een waarschuwing van de wetenschap tegen zichzelf, was in Webers tijd nog ondenkbaar. De door hemzelf in zijn laatste grote voordracht van 1919 opgeworpen vraag: ‘Welches ist der Beruf der Wissenschaft innerhalb des Gesamtlebens der Menschheit? Und welches ist ihr Wert? kon door henm nog met zeker theoretisch gemak beantwoord worden. Dat gaat ons heden ten dage heel wat moeilijker af, omdat de omstandigheden zoveel gecompliceerder geworden zijn en wij heel nieuwe implicaties en consequenties van kennistoepassing in onze beschouwingen moeten betrekken. Wel constateerde Weber ook in zijn dagen onder de jeugd en in bepaalde intellectuele kringen een zekere wetenschapsafkerigheid en een neiging om naar de natuur terug te vluchten, ‘belevingen’ tegen abstracties uit te spelen en ‘oude goden’ uit hun graven te laten opstaan. Maar in zijn ogen was dat alleen maar zwakte, onvermogen om de uitdagingen van de tijd recht in de ogen te zien en het beginsel te honoreren, dat wetenschappelijke activiteit en het innemen van een praktisch persoonlijk standpunt als ‘absoluut heterogene’ zaken uit elkaar gehouden moeten worden.</p>
+
+<p>Dat laatste gaat tegenwoordig niet meer op. Dit betekent niet, dat er voor de waardevrijheid der wetenschap geen duidelijke theoretische argumenten meer kunnen worden aangevoerd en wij naar het andere uiterste moeten omzwaaien. Het betekent wel, dat die argumenten maar een deel dekken van de problematiek, waarmee het hedendaagse fundamenteel onderzoek ons confronteert, – met als gevolg, dat de abstractheid ervan ons nu duidelijker frappeert. De ‘zelfschrik’, die de wetenschap bij de na van bepaalde grensgebieden bevangt is rechtstreeks tegengesteld aan het ‘zelfenthousiasme’, waarvan zij, globaal tot het begin de 20<sup>e</sup> eeuw, zo overvloedige en overmoedige blijken gegeven heeft. Dat individuele onderzoekers terugdeinzen en in groepsverband het licht op rood zetten bewijst, dat de ‘absolute heterogeniteit’ van de twee door Weber onderscheiden sferen althans praktisch niet meer te handhaven is. De wetenschapsman moet in het reine zien te komen met een stuk maatschappelijk–ethische (mede)verantwoordelijkheid, die een rem kan zetten op het ongebreideld doorgaan van sommig onderzoek, indien toepassing van de daaruit verkregen kennis schadelijke, althans riskante gevolgen te weeg kan brengen. Dat is één van de nieuwe dimensies, die aan het waardevrijheidsdebat sinds Webers dagen zijn toegevoegd.</p>
+
+<p>Alles is bij vroeger vergeleken ongehoord ingewikkeld geworden en in een proces van duizelingwekkende schaalvergroting geraakt. Het duidelijkst doet ze dat uiteraard voor op het kosten verslindend gebied van de kernfysica. In de dagen van Rutherford was een natuurkundig laboratorium nog min of meer een academische eenmanswerkplaats, waar een fysicus, die een experiment had bedacht, door een paar technici de daarvoor benodigde apparatuur liet maken, om vervolgens aan de slag te gaan. Bij elkaar vergde dat niet al te veel tijd en de kosten vormden geen struikelblok. Hedendaagse kernfysische laboratoria zoals CERN zijn multinationale ondernemingen, omdat de kosten ervan voor een land te hoog geworden zijn. Aan de oprichtingen ervan gaan jarenlange besprekingen (in dit geval zeven jaar) tussen universiteiten en regeringen vooraf. De experimenten, de er worden gedaan, vereisen eveneens jaren van voorbereiding. En de individuele experimentator van vroeger is er definitief verdrongen door het team.</p>
+
+<p>Alles wat tot fundamenteel onderzoek gerekend wordt, is bovendien sterk met politieke, militairen en industriebelangen verweven geraakt. De helft of meer van alle onderzoekers is bij militaire en industriële research betrokken. Dat bepaalde onderzoekingen worden gedaan gebeurt niet alleen op grond van zuiver–wetenschappelijke of theoretische gronden en overwegingen, maar ook omdat de resultaten ervan aan maatschappelijke belangen dienstbaar kunnen worden gemaakt. Of en hoe dat gebeurt en wat de effecten ervan zijn, daarop heeft de individuele onderzoeken onderzoeker geen greep, zoals hij ook geen overzicht heeft over het totale wetenschappelijk–politiek–maatschappelijk netwerk, waarin hij betrokken is (of gevangen zit).</p>
+
+<p>Kennis om de kennis is een schitterend beginsel, maar de hoofdvragen van het tegenwoordige wetenschapsbeleid betreffen juist de toepassing ervan. Toeneming van kennis is eveneens een schitterende zaak, maar de conclusie, dat met de ratio daarvan ons vermogen om sociale problemen op te lossen eveneens of vanzelf toeneemt is juist een punt van grote twijfel geworden. Het is een nieuw facet van het oude probleem van theorie en praktijk, dat wetenschapswaarden en andere cultuurwaarden in de zin van Weber direkt met elkaar confronteert en wel op een schaal en met een acuutheid, die een halve eeuw geleden nog onvoorzienbaar waren. De fysicus Harvey Brooks constateerde verleden jaar in <em>Daedalus</em>, het orgaan van de Amerikaanse academie van kunst en wetenschappen, dat er in alle industrieel ontwikkelde landen ontgoocheling heerste over het onvermogen der wetenschap om klaar te komen met onze meest urgente toekomstproblemen. Naar mijn oordeel lag dat minder aan de wetenschap als zodanig dan aan het ontbreken van mechanismen en instituties om haar in de sociale sfeer operationeel te maken. Alless draait met andere woorden om de koppeling van ‘wetenschap’ met ‘beslissingen’ en ‘handelingen’, de relatie tussen ‘objectieve kennis’ en de ‘waardestructuren van de maatschappij’. En, aldus Brooks, ‘het centrale probleem van de wetenschappelijke organisatie is de verzoening van de wetenschappelijke behoefte aan autonomie en integriteit in haar eigen interne processen van exploratie en zelf kritiek met de vraag van de maatschappij dat de vruchten van wetenschap geleid worden in kanalen waarvan de maatschappij zegt dat ze goed zijn.</p>
+
+<p>Het is een onmiskenbaar feit, dat de wetenschap niet alleen ‘van binnen uit’, maar eveneens-en misschien vooral- ‘van buiten af’ aan aangedreven wordt. Waarnaar gezocht en wat er ontdekt wordt hangt niet alleen van de theoretische interesse af, maar in de eerste plaats van specifieke cultuurgebonden voorkeuren, oriënteringskaders of preoccupaties, alsmede van specifieke maatschappelijke behoeften en belangen. Die zijn zodanig verstrengeld, dat ze moeilijk uit elkaar te houden zijn. Door de weergaloze schaal, waarop in onze tijd wetenschap bedreven wordt, samen met de omstandigheid dat zij, eenmaal ingeslagen richtingen verder vervolgend, riskante punten nadert, is de aandacht voor deze verstrengeling van de intrinsieke en de extrinsieke aspecten ervan eclatant verscherpt. Wij zijn zo al niet wantrouwend, dan toch waakzaam geworden tegen veel van hetgeen zich in de laboratoria afspeelt. De wetenschap wordt vanuit de samenleving met argusogen gevolgd, niet alleen, omdat zij bij vroeger vergeleken zo buitengewoon kostbaar geworden is, maar ook wegens de onaangename verrassingen in de vorm van zogenaamde niet-lineaire effecten, die de aanwending van bepaalde vindingen ons heeft bezorgd en <em>last but not least</em> de onbegrijpelijkheid van veel hedendaagse fundamenteel onderzoek voor het grote publiek, waardoor vrijwel onoverkomelijke informatie- en vertaalproblemen ontstaan. Door die laatste omstandigheid dreigt de wetenschap als publieke zaak nummer één zich juist aan de publieke beoordeling te onttrekken en zich tegen bepaalde aantijgingen van wat maatschappijkritische zijde als op totaal onwetendheid berustend te kunnen inkapselen. Maar het ‘Zwei Seele, ach! , wohnen in mijner Brust’! Van <span class="naam">Goethes</span> <em>Faust</em> is anderzijds in onze tijd op meer wetenschappers van toepassing dan ooit het geval is geweest. Van de dilemma’s, waarmee zij sinds de atoomsplitsing en de ontsleuteling van de genetische code zijn geconfronteerd zouden drastische voorbeelden te noemen zijn.</p>
+
+<p>De tegenwoordige vraag luidt niet zozeer of wetenschap ‘als zodanig’ waardevrij is, maar in hoeverre zij het feitelijk of praktisch kan zijn. De stelling, dat in wetenschappelijke uitspraken over feiten of verschijnselen in beginsel geen waardeoordelen mogen worden gemengd, blijft, nogmaals, op goede gronden verdedigbaar. Uit wat eenmaal is kan niet zonder meer worden afgeleid wat behoort te zijn, evenmin als uit hetgeen als behoorlijk wordt geponeerd kan worden besloten tot wat de facto het geval is. Het laatste staat de wetenschap te wachten, wanneer zij zodanig op het Procustusbes van een totalitaire politieke ideologie wordt uitgestrekt, dat ze geen vin meer kan verroeren. Wetenschappelijk verklaren is en blijft iets principieel anders dan praktisch–ethisch rechtvaardigen. Wanneer er in het spectrum roodverschuiving optreedt dan komt dat, omdat het heelal uitdijt. Wanneer de fluit van een naderende trein hoger klinkt dan die van de zich verwijderende, dan komt dat door het Doppler effect. Wanneer er zonsverduistering intreedt, komt dat doordat de maan en het het zonlicht onderschept. Waardeoordelen spelen in dergelijke uitspraken geen enkele verklarende rol. Dat zij daarin geen enkele rol behoren te spelen is – dat moeten wij niet vergeten – een moderne notie. In de astronomie van <span class="naam">Aristoteles</span> tot Copernicus bijvoorbeeld zijn ze wel degelijk aanwijsbaar (achteraf), voor zover die door ideeën als de volmaaktheid van bolvorm en cirkelbeweging, de goddelijkheid der sterren en de natuurlijke plaats der elementen in de kosmos werd ingegeven. De moderne natuurwetenschap is mede uit oppositie tegen zulke uitgangspunten ontstaan.</p>
+
+<p>Wetenschap en kritiek zijn onafscheidelijk. Wetenschap is een activiteit, die zichzelf voortdurend op fouten en vooroordelen betrapt en zo verder komt. Zij laat geen waarde toe, behalve zulke, die haar eigen grondslag vormen en die zij zelf theoretisch beredeneert of, als praxis, stilzwijgend accepteert. Maar dat zij als wat in het angelsaksisch <em>going concern</em> wordt genoemd dus geheel om eigen assen draait en zich tegen uitwendige invloeden kan afschermen is een conclusie, die we tegenwoordig minder gemakkelijk onderschrijven dan toen het ivoren–toren–standpunt de overhand nog had. Er heeft zich ook aangaande wetenschap een historische en sociologische benaderingswijze ontwikkeld, die niet meer kan worden teruggedraaid. Die benaderingswijze berust op een gezichtspunt, dat extern mag worden genoemd, voor zover het wetenschap plaatst in een ruimere en als zodanig niet als wetenschappelijk kwalificeerbare socio-culturele context, om vervolgens de vraag aan te snijden hoe zij daarbinnen functioneert. Dit kan tot een soort relativering leiden, die met het interne gezichtspunt, dat de wetenschap er aangaande zichzelf op nahoudt in botsing komt, daarmee althans niet zonder meer verenigbaar is. De wetenschap, die gewoon was van zichzelf uit te vragen wordt door de hier bedoelde benadering zelf ondervraagd en wel in het bijzonder naar haar neutraliteitspretentie, onafhankelijk van externe belangen en, meer in het algemeen, haar plaats ten opzichte van of te midden van de andere levensgebieden, respectievelijk – waarden. Dat is, om het weer eens zo te noemen, de nieuwe dimensie, waarmee het waardevrijheidsdebat is aangevuld. Zij doet allerlei problemen, die eertijds afzonderlijk konden worden behandeld, in elkaar overlopen en betreft niet de sociale wetenschappen in het bijzonder, maar het cultuurproduct wetenschap–als–zodanig.</p>
+
+<p>Kritisch toegespitst luidt de vraag of ook het zogenaamde zuiver-wetenschappelijk onderzoek wel zo zuiver op de graad is als het voor geeft te zijn of naar eigen overtuiging is. Vroeger zou de wetenschapper daarop met een volmondig ja geantwoord hebben, onder toevoeging, dat het doen van onderzoek en de invoering of toepassing van de resultaten daarvan als twee principieel verschillende zaken moesten worden beschouwd. Dat is door de grootscheepse aanwending van wetenschappelijke vindingen in een technologisch georiënteerde samenleving een al te abstract standpunt geworden. Ook de zuivere wetenschapsman raakt doordrongen van het besef, dat hij vuile handen kan oplopen wanneer hij in een schoon laboratorium bezig is. Voor het eerst komt hij voor de ethische vraag te staan of het geraden, geoorloofd, aanvaardbaar, toelaatbaar is om met bepaald onderzoek verder nog bemoeienis te hebben. Het is de onzekerheid, onvoorzienbaarheid en ingewikkeldheid van de implicaties en consequenties, die hem kan doen aarzelen of terugschrikken.</p>
+
+<p>Tegen het vroegere standpunt, dat hij daarvoor onmogelijk verantwoordelijk kan worden gesteld, wordt tegenwoordig de opvatting soms uitgespeeld, dat hij zich daaraan onmogelijk kan onttrekken. Ik herinner mij een betoog van de socioloog <span class="naam">Ralph Dahrendorf</span>, die enerzijds stelde, dat Weber in zijn tijd gelijk had met zijn pleidooi voor waardevrijheid, maar hem anderzijds ongelijk gaf, omdat na die tijd de waardevrijheid of neutraliteit de wetenschap weerloos maakte tegen kwade politieke machten. Dat is, tegenover de iemand, die zijn tijd heeft gehad, en nogal gemakkelijk spelletje. En het is ook gemakkelijk gezegd– zoals bij ons Duintjer het heeft gesteld -- dat de onderzoeker uiteraard aansprakelijk is voor wat hij doet of nagaat om te voorzien wat men zou kunnen voorzien. Maar de vraag is juist wat men kan voorzien en of de wetenschap geacht kan worden meer of beter te voorzien dan anderen. Het bevestigende antwoord op die vraag getuigt ten aanzien van de onderzoeker enerzijds van overschatting en stelt hem anderzijds aan een overbelasting bloot, waarin elementen van die overschatting nog duidelijk doorwerken.</p>
+
+<p>Het zal allemaal betrekkelijk eenvoudig zijn, indien vooraf ondubbelzinnig uit te maken viel in dienst waarvan of met het oog waarop wetenschappelijke vindingen zich voor toepassing lenen en wat de mogelijke nevenwerkingen daarvan zijn. Maar wat die toepassing betreft, komen wij niet veel verder dan het afgezaagde alternatief ‘ten goede of ten kwade’, dat geheel vrijblijvend kan worden genoemd. En wat de mogelijke nevenwerkingen aangaat komen wij niet veel verder dan de meningsverschillen, die daaromtrent juist de deskundigen verdeeld houden. De verantwoordelijkheid of aansprakelijkheid, die de onderzoeker wordt toegeschoven, moet dus als een vereiste of postulaat worden opgevat, hierop neerkomen, dat hij zich wel tweemaal dien te bezinnen alvorens een bepaald onderzoek te beginnen en aangaande mogelijke implicaties daarvan bij zijn sociale geweten te rade te gaan. Hij kan, anders gezegd, onmogelijk oostindisch doof blijven voor de heersende maatschappelijke onrust aangaande de technologische vertaling van hedendaagse fundamentele, kernfysische - en kerngenetische, kennis. Hij moet die onrust delen en kan zich aan de discussie daarover niet onttrekken, nu de wand tussen wetenschap en wat men het algemene woord politiek respectievelijk beleid wordt aangeduid geheel en al osmotisch geworden is.</p>
+
+<p>Het feit, dat wetenschap vanuit de samenleving ter verantwoording geroepen wordt dwingt haar tot een zekere democratisering, wanneer daaronder open discussie over eigen grondslagen en doelstellingen in ontmoeting met de andere waardegezichtspunten wordt verstaan. Dit komt neer op een omkering van de vroegere positie, voor zover die haar veroorloofde zich tegenover de samenleving neutraal of indifferent op te stellen en kennis als doel op zichzelf na te jagen. De vraag luidt tegenwoordig niet zozeer wat wij met die laatste kunnen als wat wij ermee moeten en mogen doen, – waarmee wij midden in de waardendiscussie zitten.</p>
+
+<p>Dat die waardendiscussie algeheel democratisch moet zijn, dat iedereen erbij betrokken moet worden en zeggenschap dient te hebben, is wel een redelijke eis of begrijpelijk verlangen, maar houdt ook iets van een vrome wens, wanneer wij aan de kansen denken om zoiets in de bestaande verhoudingen, of liever: daartegen in voor elkaar te krijgen. Ook de waardevrijheid der wetenschap zelf kan tot de vrome wensen gerekend worden, wanneer men er op let hoe ze relt en zeilt. Ze doet althans onder dit gezichtspunt als een abstractie aan. Een principieel verdediger ervan als de Duitse volgeling van <span class="naam">Karl Popper</span>, namelijk <span class="naam">Hans Albert</span>, beweert, dat elk probleem zakelijk kan worden behandeld, zonder dat men zijn toevlucht tot waardeoordelen neemt. Dat elk probleem zakelijk kan worden behandeld, maar dat daarmee nog geen probleem is opgelost is als argument misschien niet zoveel waard. Want men kan, min of meer vrij naar Weber, volhouden, dat het de specifieke of zelfs exclusieve taak der wetenschap is de verschijnselen of feiten volgens zijn eigen disciplinaire regels te onderzoeken, terwijl beslissingen over de richting, die men uit wil een kwestie is van beleid of politiek.</p>
+
+<p>Maar de vraag is juist of elk probleem inderdaad zodanig zakelijk of objectief kan worden geformuleerd, dat waardegezichtspunten daarin expliciet noch in impliciet enige rol spelen, dus elk spoor daarvan is uitgewist. Wat dat betreft hebben de sociale wetenschappen-met het oog waarop de discussie over de waardevrijheid is ontketenend – het ongemakkelijker dan haar hardere broeders aan de bèta–kant. Wanneer die termen als druk, versnelling, massa, soortelijk gewicht, atoom, cel, gen of chromosoom gebruiken zal niemand zich verstouten hem erop te betrappen, dat zij verzwegen waardebegrippen hanteren. De beoefenaar der sociale wetenschappen, die toestanden of verschijnselen in termen als vrijheid, gezondheid, schaarste, macht, welvaart, emancipatie, vooruitgang, repressie, aanpassing, tolerantie, criminaliteit, frustratie, afwijking, heerschappij, enzovoort beschrijft of pretendeert te beschrijven komt er zo gemakkelijk niet af. Niet alleen, omdat de betekenis van zulke begrippen zoveel vager en zoveel moeilijker exact bepaalbaar is, maar ook omdat er hele ‘waardenwolken’ omheen hangen en zij rechtstreeks verwijzen naar opvattingen, stellingnamen en beoordelingen, waaraan de wetenschappelijke onderzoeken van sociale fenomenen zich evenmin geheel kan onttrekken als de rechtstreekse deelnemer aan het sociale verkeer, die hij zelf overigens ook is en blijft. En wat met betrekking tot de sociale wetenschappen ‘methodenstrijd’ wordt genoemd is in werkelijkheid strijd tussen de achterliggende visies, wereldbeschouwingen, opvattingen, waaromtrent Weber -en mijnsinziens terecht – altijd volgehouden heeft, dat ze in een onophefbaar–polemische relatie tot elkaar staan. Zelfs als zodanig neutrale analytische begrippen als functie, systeem, stratificatie, rol of institutie kunnen zich aan dit strijdgevoel niet onttrekken. Wie het zo genaamde harmonie-of integratie model hanteert kan dat tegenover de aanhanger van het conflictmodel wel theoretisch beredeneren, maar daarachter of daaronder liggen overtuigingen of uitgangspunten, die daaraan ontsnappen, fundamentele posities, die men overneemt of zelfstandig inneemt.</p>
+
+<p>En al is het volstrekt niet waar, dat onderzoek van bestaande of heersende toestanden en verhoudingen de instandhouding daarvan onwillekeurig of vanzelf bevordert, het is wel zo, dat dit in de hand kan worden gewerkt wanneer bij zulke onderzoek heel kritisch vragen naar het bestaansrecht of de bestaansgrond van dat bestaan (bijvoorbeeld van het huwelijk, het gezin, de arbeidsdeling, de welvaartsverdeling) achterwege blijft. Met aan een enge wetenschapsvatting ontleende argumenten kan dat natuurlijk weer bestreden en van grensoverschrijding gesproken worden. Maar met wat eenmaal is en voor waar of juist gehouden wordt, heeft de wetenschap zich nooit vergenoegd en de sociologie --om ons daartoe te beperken – het allerminst, wanneer wij aan de <em>founding fathers</em> daarvan als <span class="naam">Comte</span>, Dürkheim of <span class="naam">Marx</span> denken. Uitgaan van het bestaande kan inderdaad het gevaar met zich meebrengen van het zich neerleggen daarbij of vereenzelvigen daarmee, een soort ‘dogmatische sluimering’ (<span class="naam">Kant</span>), waaruit de kritische geest zich steeds opnieuw moet wakker schudden. Onder dit gezichtspunt kunnen dit fundamentele ‘oprakelingen’, die zich tegenwoordig vooral op het gebied van de sociale wetenschappen voordoen, alleen maar worden verwelkomd, ondanks de soms enigszins bizarre overdrijvingen en abstracte- tot-utopische desiderata, die men in dit verband wel eens tegenkomt.</p>
+
+<p>‘Wetenschap waardevrij of waardegebonden’ is een verkeerd alternatief. Zij is het een zowel als het ander. Of: tot op zekere hoogte het ene en tot op zekere hoogte het andere. Die andere hoogte interesseert en intrigeert ons tegenwoordige meest, door de recente enorme ontwikkelingen en verwikkelingen in en rondom het hele wetenschapsbedrijf. Die staan de vroegere vrijblijvendheid en exclusieve hantering van het interne gezichtspunt niet langer toe. Het discussievak heeft zich verbreed. Wetenschap is een hoog goed, maar of het allerhoogste is, is juist de vraag geworden. Dat alle andere goederen ertegen moeten worden ingeruild, wil de wereld er beter van worden, is een ernstig twijfelpunt geworden. Ze neemt in de hedendaagse cultuur een, bij vroeger vergeleken, ongehoorde plaats in. Maar waar is die cultuur beland, waarheen willen wij ermee en in hoeverre zijn de door onszelf ontketende processen nog rationeel beheersbaar? Dat zijn vragen die onze situatie kenmerken en onderscheiden van het ongebreidelde en ongehoorde ‘wetenschapsgeloof’ van weleer.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="on-ideology.html">On ideology</a> · <a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

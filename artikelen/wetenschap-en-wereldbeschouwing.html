@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wetenschap en wereldbeschouwing — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a class="actief" aria-current="page" href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Wetenschap en wereldbeschouwing</h1>
+    <details class="inhoud"><summary>Inhoud · 7 secties</summary><ol><li><a href="#s1">Narratief</a></li><li><a href="#s2">Grote Vragen</a></li><li><a href="#s3">Symbolen</a></li><li><a href="#s4">Herinnering</a></li><li><a href="#s5">Ethos</a></li><li><a href="#s6">Visie</a></li><li><a href="#s7">Praktijk</a></li></ol></details>
+
+<p>Maar er zijn desondanks mensen – en ik ben er één van – die denken dat het meest praktische en belangrijkste aan een mens nog steeds zijn kijk op het universum is. Wij denken dat het voor een hospita die een kostganger overweegt, belangrijk is om zijn inkomen te kennen, maar nog belangrijker om zijn filosofie te kennen. Wij denken dat het voor een generaal die op het punt staat een vijand te bevechten, belangrijk is om de aantallen van de vijand te kennen, maar nog belangrijker om de filosofie van de vijand te kennen. Wij denken dat de vraag niet is of de theorie van de kosmos van invloed is, maar of er op de lange termijn nog iets anders van invloed is<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a>.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> G. K. Chesterton, <em>Heretics, The Complete Works of G. K. Chesterton</em>, red. David Dooley, deel 1, San Francisco: Ignatius Press, 1986, p. 41.</aside>
+<h3>Wetenschap en wereldbeschouwing</h3>
+<p>Om te laten zien welke problemen er bij de confrontatie wereldbeschouwing-wetenschap aan de orde komen, gaat <span class="naam">Beerling</span> uit van de tegengestelde standpunten, die <span class="naam">Erich Rothacker</span> en <span class="naam">Edmund Husserl</span> dienaangaande innemen<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a>. De eerste heeft een krachtig pleidooi geleverd voor het perspektivisme<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a>. De tweede, Husserl, ontwikkelde in het befaamde opstel de these<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a>, dat wetenschap, resp. wetenschappelijke filosofie, en wereldbeschouwing onverenigbaar zijn en dat, terwijl wereldbeschouwingen strijden, wetenschap te beslissen heeft.</p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> R. F. Beerling, <em>Wetenschap en wereldbeschouwing</em>, 1956.</aside>
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> E. Rothacker, <em>Logik und Systematik der Geisteswissenschaften</em>, 1927.</aside>
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> E. Husserl, Philosophie als strenge Wissenschaft, 1910.</aside>
+<p>Beerling zegt dan:’Volgens Rothacker wordt het leven door wereldbeschouwingen beheerst. Deze ordenen een grote veelheid aan inhouden onder bepaalde blikpunten, waardoor zij een uitgesproken perspektivistisch karakter verkrijgen. Een wereldbeschouwing brengt de wereld onder een zekere noemer en ziet haar in een bepaald vlak. Zij ligt echter niet in een bepaald vlak, maar is plastisch. Hetgeen met het totale beeld van mijn wereldbeschouwing in strijd is, dat is afkomstig uit andere wereldbeschouwingen. Zoals in een magnetisch veld elk afzonderlijk deeltje zich richt naar de krachtlijnen van de magneet, zo zijn en blijven alle inhouden van een wereldbeeld door een dominerend gezichtspunt geordend. De mens is gedwongen partij te kiezen. Als scheppende, productieve wezens kunnen wij niet tegelijkertijd op idealistische en op materialistische grondslag handelen, dichten, schilderen, opvoeden of aan politiek doen. Partij kiezen betekent beslissen voor het gezichtspunt, dat voor ons het ware is. In wereldbeschouwingen zijn het ethische eisen, die de doorslag geven. Wereldbeschouwelijke waarheid is iets anders dan objectieve juistheid. Het streng-sciëntische denken (zoals vertegenwoordigd door Husserl, maar ook --in Nederland—door Adriaan de Groot) wil een logisch-theoretische sfeer constitueren, gezuiverd van wereldbeschouwelijke smetten. Husserl bijvoorbeeld stelt theoretisch-wetenschappelijke en wereldbeschouwelijke filosofie principieel tegenover elkaar.</p>
+
+<p>Wereldbeschouwingsfilosofie is onwetenschappelijk. Eigenlijk wetenschappelijke filosofie staat, aldus Husserl, nog eerst aan haar begin. Wereldbeschouwelijk denken wil, in de tijd staande, met de tijd in het reine komen door een weliswaar redelijke, maar onwetenschappelijke levensbeschouwing aan te bieden. Daar stelt Husserl tegen over, dat wij om wille van het tijdelijke het eeuwige niet mogen verzaken. Het gevolg is een strenge scheiding van leven en wetenschap; aan de beslissingen van welke laatste eeuwigheidswaarde wordt toegekend. Waarover wereldbeschouwingen twisten, dat wordt door wetenschap eens en voor altijd uitgemaakt. Terwijl de idee der wereldbeschouwing voor elke tijd een andere is, moet die der wetenschap als boventijdelijk, d. w .z. niet begrensd door enige bepaalde relatie met de geest des tijds worden gehouden.</p>
+
+<p>Het is niet zo, aldus Beerling, dat waar wetenschap spreekt wereldbeschouwing zwijgt en omgekeerd. Evenmin is het zo, dat het spreken over wetenschap geschiedt uit haar naam alleen, d.w.z. in een ‘wereldbeschouwingsvrije’ zin. Op het eerste gezicht lijkt wereldbeschouwing met wetenschap vergeleken het meer omvattende. Gewoonlijk wordt er een geheel van inhouden onder verstaan die, op bepaalde wijze onderling verbonden, een menselijk (individueel of collectief) totaal-antwoord op de werkelijkheid uitspreken. Een deel van die inhouden valt onder de bevoegdheid der wetenschap, een ander wordt door het gebied van de wil, het gevoel, het geloof, enz. bestreken. De verhouding van de delen ligt echter geenszins vast en zal afhangen van de beantwoording van vragen als: wat wetenschap is, wat zij vermag en wat haar funktie is. Dit zijn op zichzelf geen exclusief-wetenschappelijke vragen, maar vragen aangáánde wetenschap, in de beantwoording waarvan wereldbeschouwelijke factoren direct al een rol spelen, omdat zij afweging van de als specifiek-wetenschappelijk opgevatte activiteit tegenover andere vereist. Overwegingen betreffende het karakter van de werkelijkheid als haar voorwerp zullen eveneens meespreken. Het kan zijn, dat deze werkelijkheid voor principieel rationaliseerbaar en de functie der wetenschap voor onbeperkt wordt gehouden. De verhouding der delen wordt er in dit geval één tussen het gekende en het nog onbekende, maar in beginsel kenbare. Wetenschap wordt tot opperste levensmacht verheven en een wetenschappelijke wereldbeschouwing zal trachten zich in de plaats te dringen, die tot dusver b. v. door het geloof werd bezet gehouden.</p>
+
+<p>Het dubbelzinnige in de verhouding wereldbeschouwing-wetenschap is, wederom volgens Beerling, dat zij elkaar beurtelings en terecht objectiveren. Wetenschap, subs. wetenschappelijke filosofie verkondigt in naam van strenge, onpersoonlijke theorie, dat de strijd der wereldbeschouwingen alleen door haar kan worden beslecht, hun intolerantie alleen door haar kan worden overwonnen, hun verscheidenheid alleen door haar typologisch kan worden geordend, kortom, dat zij het boven hen gelegen objectieve en objectiverende gezag uitoefent. Daarop wordt van wereldbeschouwelijke zijde geantwoord, dat de scheiding van theorie en praxis, denken en willen kunstmatig is, dat de plaatsbepaling der wetenschap tegenover, resp. boven de andere levensmachten op zichzelf reeds een wereldbeschouwelijke visie veronderstelt en dat de idee der wetenschap aan het lot van de idee der wereldbeschouwing, n.l. ‘van tijd tot tijd een andere te zijn’, geenszins ontkomt, maar dit lot deelt. Wetenschap betoogt, dat alleen de onvooringenomenheid der theoretische houding de vereiste hoogte verschaft van waar uit de vooronderstellingen, waarop wereldbeschouwingen rusten, objectief kunnen worden ontwaard. Wereldbeschouwing antwoordt, dat ook wetenschappen niet alleen op eigen interne vooronderstellingen (structuurschema ' s, ordeningsbeginselen, groeperingen van axioma's) en daaraan beantwoordende objectiviteitsbegrippen berusten, maar dat hun zelfinterpretatie, verre van een louter theoretische aangelegenheid te zijn, zich op wereldbeschouwelijke bodem of tegen wereldbeschouwelijke achtergronden voltrekt. Wetenschap en wereldbeschouwing staan tot elkaar in een verhouding van wederzijdse omvatting. Wetenschap relativeert de aanspraken der wereldbeschouwing, de laatste doet het omgekeerde door wetenschap bij zich in te sluiten. Wat "echte" of “eigenlijke" wetenschap is ligt evenmin voor het grijpen als wat ware objectiviteit is. Het moet door de mens worden uitgemaakt en dat gebeurt op meerzinnige wijze. Men kan wetenschap en haar functie op bepaalde wijze, namelijk als tegenhanger van wereldbeschouwing, definiëren maar moet daarbij niet de illusie koesteren tegen wereldbeschouwelijke invloeden zelf immuun te zijn.</p>
+
+<p>Dat wetenschap en wereldbeschouwing elkaar wederzijds willen omvatten houdt volgens Beerling een antinomie van hun prioriteitsaanspraken in. Wetenschap. die onderzoekend wil uitmaken wat wereldbeschouwing is, moet daaraan de pretentie verbinden zelf niet wereldbeschouwelijk gebonden te zijn, omdat zij zich in een kring die zij wil doorbreken, niet tegelijk kan opsluiten. Omvatting vereist een punt boven of buiten het te omvattene. d.w.z. de theorie moet de principiële neutralisering van standplaats- en standpuntgebondenheid als mogelijkheid poneren. Deze mogelijkheid moet voor mogelijk worden gehouden, anders zal zij als zodanig ook niet theoretisch worden geponeerd. Dat van eigen tijd-en-plaats uit iets kan worden beweerd. waarvan de geldigheid aan deze herkomst niet is overgeleverd, is een zo onuitroeibare menselijke overtuiging dat de sporen ervan in het meest extreme relativisme nog kunnen worden aangewezen. Een wetenschappelijke wereldbeschouwingsleer is waardeloos en onmogelijk, indien zij van de eigen wereldbeschouwelijke bodem niet kan loskomen. Er is natuurlijke spanning tussen moderne wereldbeschouwing en wetenschap, voor zover de laatste geen stellingen als uitgangspunt aanvaardt en overneemt, die niet uit eigen onderzoek zijn gevolgd. Wetenschap wil zich in beginsel niets laten ontgaan noch iets laten opleggen en het is haar onwelgevallig op grenslijnen te stuiten, die door anderen al zijn uitgezet. Wereldbeschouwingsvrije wetenschap houdt openlijk of verzwegen in: aan de onderstellingen en beperkingen van enige specifieke wereldbeschouwing ontstegen, dus daar boven uit gestegen wetenschap.</p>
+
+<p>Het wereldbeschouwelijke standpunt wil de wetenschappelijke prioriteitsaanspraak. die doorgaans tegelijk als objectiviteitsaanspraak is bedoeld, ontkrachten door te laten zien dat zij zich onwillekeurig bedriegt en dat dit zelfbedrog uit een compleks van sociologische, historische, psychologische en andere kortzichtigheden. ontstaat. Kennis ontstaat niet omdat een geabstraheerd subject, maar omdat en voor zover een levend mens iets aangaande iets wil weten. Dat een levend mens iets aangaande iets wil weten is nog abstract, want hij staat niet op zichzelf en onbevangen tegenover een blanco werkelijkheid, maar met anderen in een bepáálde wereld, die haar bijzonderheid ontleent aan de wijze, waarop de werkelijkheid door mensen is aangevat. Dit aanvatten is primair niet het werk van bewust overleg, waartoe het zich zal verhelderen. Het ten grond liggende zou men de wel werkzame, maar nog niet uitgeproken formule kunnen noemen, waarin de mens de werkelijkheid aanvankelijk vertaalt en zo tot wereld stempelt.</p>
+
+<p>Wetenschap, aldus Beerling, is niet in staat de wereldbeschouwelijke voorwaarden te doen verdwijnen waarvan zij zich heeft afgezet, maar waarop zij aangewezen blijft. Alle wetenschap is een product van wereldbeschouwelijke bodem; het ideaal ter strenge filosofische wetenschap, die algemeen geldige oordelen over wezens en wezenssamenhangen beoogt, kan alleen maar uit een dergelijke specifieke bodem opkomen. Het verschil tussen wereldbeschouwingen en wetenschap is niet hierin gelegen, dat de eerstgenoemde strijden en de laatste beslist. Dat wereldbeschouwingen noodzakelijk strijden is waar en ligt in de pluralis al opgesloten. Elke wereldbeschouwing treedt op met de pretentie van volledigheid, genoegzaamheid, geslotenheid. Ook onderling staan zij als omvattenden tegenover elkaar. Is wetenschap in wereldbeschouwing geïncorporeerd dan zal de 1aatste geen beslissingsbevoegdheid toekennen aan wetenschap aangaande zichzelf. Is wetenschap van wereldbeschouwing geëmancipeerd, dan zal de laatste het primaat blijven opeisen door dat der wetenschap als vermomde wereldbeschouwing te ontmaskeren, betogend dat zij van openlijk alleen maar stilzwijgend of verzwegen geworden is. Onder dit gezichtspunt is van een echte strijd tussen wereldbeschouwing en wetenschap geen sprake en speelt het conflict zich steeds af tussen rivaliserende wereldbeschouwingen, waarbij zich ten laatste een wetenschap heeft gevoegd. Er valt op deze basis voor wetenschap niets te beslissen, want alles of liever het doorslaggevende is al beslist, eventuee1 dat wetenschap zelf dit doorslaggevende zal zijn.</p>
+
+<h3>Een kaleidoscoop van definities</h3>
+<p>Een "visie op het universum en een theorie van de kosmos"</p>
+
+<p>— G.K. Chesterton</p>
+
+<p>"De hele manier om de wereld en de plaats van de mensheid daarin te begrijpen, de breedst mogelijke visie die de geest op de dingen kan hebben."</p>
+
+<p>— James Orr</p>
+
+<p>Een levenssysteem, geworteld in een fundamenteel principe waaruit een heel complex van heersende ideeën en opvattingen over de werkelijkheid is afgeleid.</p>
+
+<p>— <span class="naam">Abraham Kuyper</span></p>
+
+<p>Een "perspectief op het leven, een heel denksysteem dat antwoord geeft op de vragen die de realiteit van het bestaan ​​oproept."</p>
+
+<p>— Francis Schaeffer</p>
+
+<p>"Een verzameling veronderstellingen of aannames die bewust of onbewust, consistent of inconsistent, worden aangehangen over de basisstructuur van de werkelijkheid."</p>
+
+<p>— James Sire</p>
+
+<p>"Een alomvattend raamwerk van iemands basisovertuigingen over dingen."</p>
+
+<p>— Albert Wolters</p>
+
+<p>"Het is ... een interpretatief raamwerk ... waarmee men ... het leven en de wereld begrijpt."</p>
+
+<p>— Norman Geisler</p>
+
+<p>"Perceptuele kaders, manieren van kijken, belichaamd in feitelijke levenswijzen"</p>
+
+<p>— Brian Walsh en Richard Middleton</p>
+
+<p>"Een kijk op de wereld en de daaruit voortvloeiende manier van leven daarin."</p>
+
+<p>— <span class="naam">David Naugle</span></p>
+
+<p>"Een visie op God, het universum, onze wereld en onszelf, geworteld en gegrond in het belichaamde menselijke hart als de zetel en bron van onze aanbidding en spiritualiteit, ideeën en overtuigingen, liefdes en genegenheden, en beslissingen en daden."</p>
+
+<p>— David Naugle</p>
+
+<h3>Illustraties van het concept wereldbeeld</h3>
+<p>Illustratie van wat een wereldbeeld is: lenzen (brillen, zonnebrillen)</p>
+
+<p>Een wereldbeeld is als lenzen of een bril waardoor we naar de wereld kijken.</p>
+
+<p>Afhankelijk van de sterkte van de lenzen maakt een wereldbeeld alles wazig of helder, of ergens daartussenin.</p>
+
+<p>Zo is een wereldbeeld als een zonnebril. Ze kleuren alles wat we zien.</p>
+
+<p>Iemand heeft gezegd: het gaat niet zozeer om wat we zien, maar om waarmee we kijken!</p>
+
+<p>Er is inderdaad één universum, één wereld, één realiteit, één menselijk bestaan.</p>
+
+<p>Maar hoe we het zien, begrijpen en erin leven, hangt af van de lenzen, brillen of zonnebrillen waardoor we het bekijken, of ze nu goed of slecht zijn.</p>
+
+<p>Een wereldbeeld is net als contactlenzen: ze beïnvloeden alles wat je ziet, maar je merkt het niet! Wereldbeelden worden vaak als vanzelfsprekend beschouwd en niet opgemerkt, net zoals een vis niet merkt dat hij nat is.</p>
+
+<h3>Illustraties van wat een wereldbeeld doet</h3>
+<p>Kaart en kompas: een wereldbeeld leidt, stuurt en oriënteert; waar we zijn, waar we naartoe gaan en hoe we daar komen, persoonlijk en cultureel.</p>
+
+<p>Filter en kader: een wereldbeeld zeeft en sorteert, accepteert en verwerpt, en geeft context aan het leven; het interpreteert, verklaart en geeft betekenis aan dingen – God, het universum, onze wereld, onszelf. Het verlicht onze geest over de wereld en onze plaats daarin.</p>
+
+<p>Nu we enkele basisdefinities van het wereldbeeldconcept hebben bekeken en hebben ontdekt wat het is en wat het doet, moeten we wat dieper ingaan op de inhoud en het karakter van het concept wereldbeeld.</p>
+
+<h3>Inhoud en karakter van het concept wereldbeeld</h3>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Narratief</h2>
+<p>Elk wereldbeeld bevat minstens of zelfs meer een onherleidbare verhalende component. Het vormt het hart en de kern, de matrix van een wereldbeeld, de essentie, inhoud, structuur en implicaties ervan. Wereldbeelden worden gevormd door verhalen. Een wereldbeeld is een geconcentreerd, levensvormend verhaal.</p>
+
+<p>Het bestaat uit een basisverhaal (de fundamentele mythe) en biedt meerdere subverhalen die een compleet beeld geven van de kosmos en hoe we ons leven daarin kunnen ordenen.</p>
+
+<p>Wereldbeeldverhalen gaan doorgaans over een setting, personages, conflict en oplossing. Waar zijn we? Wie zijn we? Wat is er misgegaan? Wat is de oplossing?</p>
+
+<p>Filosoof <span class="naam">Alasdair MacIntyre</span> probeert een concept van een geïntegreerd menselijk bestaan ​​te herontdekken, gegrondvest op de integriteit van een narratief dat geboorte, leven en dood, of begin, midden en einde, verbindt tot een enkelvoudig, coherent verhaal dat gezamenlijk wordt omarmd.</p>
+
+<p>Hij betoogt dat het natuurlijk is om het zelf in de verhalende modus te zien, en dat alle menselijke conversaties en handelingen het best begrepen kunnen worden als 'geënsceneerde verhalen'.</p>
+
+<p>— Alasdair MacIntyre, <em>After Virtue: A Study in Moral Theory</em>, 2e druk, Notre Dame, IN: University of Notre Dame Press, 1984, 211.</p>
+
+<p>"Daarom", schrijft MacIntyre, "is er geen manier om ons een beeld te geven van welke samenleving dan ook, inclusief de onze, dan door de voorraad verhalen die haar oorspronkelijke dramatische bronnen vormen. Mythologie, in haar oorspronkelijke betekenis, vormt de kern van alles" (p. 216).</p>
+
+<p>Dan begint zich een centrale these af te tekenen: de mens is in zijn daden en praktijken, evenals in zijn ficties, in wezen een verhalen vertellend dier. Hij is niet in wezen, maar wordt door zijn geschiedenis, een verteller van verhalen die naar waarheid streven. Maar de kernvraag voor mensen gaat niet over hun eigen auteurschap; ik kan de vraag "Wat moet ik doen" alleen beantwoorden als ik de eerdere vraag "Van welk verhaal of welke verhalen beschouw ik mezelf als een deel?" kan beantwoorden (p. 216).</p>
+
+<p>Een wereldbeeld als het definitieve verhaal van een persoon of een cultuur biedt antwoorden op de diepste levensvragen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">Grote Vragen</h2>
+<p>De metafysische vraag naar wat echt is en wat uiteindelijk echt is, inclusief de vraag naar de realiteit en aard van het kwaad. Wat is echt?</p>
+
+<p>De epistemologische vraag naar de mogelijkheid, bronnen, aard, rechtvaardiging en doelen van kennis. Wat is waarheid?</p>
+
+<p>De kosmologische vraag naar de oorsprong, aard en bestemming van het universum. Waarom is er iets hier in plaats van helemaal niets?</p>
+
+<p>De antropologische vraag naar de oorsprong, aard en bestemming van de mens. Wie ben ik? Waarom ben ik hier? Waar ga ik heen?</p>
+
+<p>De ethische vraag naar een objectieve morele orde, hoe we als persoon zouden moeten zijn en hoe we zouden moeten leven. Wat zou ik moeten zijn? Wat zou ik moeten doen? Hoe zou ik moeten leven?</p>
+
+<p>De esthetische vraag naar schoonheid zoals die zich in de kosmos manifesteert en tot uiting komt in menselijke verbeelding, kunstzinnigheid en creativiteit. Wat is schoonheid? Waarom de kunsten? Welke rol spelen ze in leven en cultuur?</p>
+
+<p>De historische vraag naar de betekenis en het doel van de menselijke geschiedenis. Is de geschiedenis circulair of cyclisch en eindeloos herhalend, of is het lineair met een begin, midden en einde?</p>
+
+<p>De tijdloze soteriologische vraag naar verlossing, verandering en hoop, zowel tijdelijk als eeuwig. Hoe kan ik gered worden?</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">Symbolen</h2>
+<p>Het onderliggende verhaal en de antwoorden die het biedt op de grote vraag, komen tot uiting in een verscheidenheid aan heilige symbolen. Het aanvechten ervan roept aanzienlijke angst, woede en tegenreacties op.</p>
+
+<p>Symbolen kunnen gebeurtenissen, rituelen, mensen, plaatsen of dingen zijn. Sommige zijn cultureel van aard, sommige politiek, sommige religieus, sommige persoonlijk, enz.</p>
+
+<p>Vlaggen, wapenschilden, zegels, postzegels, kleuren, dieren, planten, bloemen, bomen, kruisen, halve manen, liederen/hymnes, tempels, kerken, moskeeën, gebouwen, standbeelden, enz.</p>
+
+<p>Culturele symbolen die gebaseerd zijn op een wereldbeeld worden vaak tot uiting gebracht in kunst en architectuur.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">Herinnering</h2>
+<p>Herinnering verwijst naar de herinnering van een gemeenschap of cultuur aan haar basisverhaal, en haar reactie, door de tijd heen, op de wereldbeeldvragen die ze beantwoordt (wie zijn we, waar zijn we, wat is er mis en wat is de oplossing?).</p>
+
+<p>Een levend geheugen is essentieel; <span class="naam">Stanley Hauerwas</span> van Duke University heeft gelijk als hij opmerkt dat, wil een verhaal levendig en vormend blijven, er een gemeenschap van mensen moet zijn die in staat is dat verhaal te herinneren en te herinterpreteren naarmate de tijd verandert.</p>
+
+<p>In een levend verhaal, zo stelt hij, putten mensen kracht uit herinnering. Een herinnerd verhaal stelt een gemeenschap of cultuur in staat hun nieuwe ervaring te ordenen op een manier die consistent is met het verhaal, dat wil zeggen, met hun essentiële wereldbeeld. (Hauerwas, A Community of Character, 1981: 54).</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">Ethos</h2>
+<p>De ethos van een cultuur, geworteld in het wereldbeeld, de vragen en antwoorden en de symbolen, duidt op het fundamentele en onderscheidende karakter van een groep, sociale context of tijdsperiode, doorgaans uitgedrukt in houdingen, gewoonten en overtuigingen. Duitsers noemen dit de Zeitgeist, de tijdgeest.</p>
+
+<p>Ethos is de bezielende geest van een gemeenschap, voortkomend uit haar algehele wereldbeeld. Het is de collectieve identiteit, persoonlijkheid en waarden van een historisch tijdperk of sociale groep.</p>
+
+<p>Dit ethos belichaamt en drukt de energie, talenten en gaven van een volk uit, zoals bepaald door haar overkoepelende wereldbeeld.</p>
+
+<p>Een wereldbeeld gebaseerd ethos vormt een bepaalde visie op de toekomst en de huidige vorm van dagelijks leven en praktijk, de laatste twee items op onze lijst met essentiële wv-componenten.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Visie</h2>
+<p>Visie, als perceptie of manier van kijken, komt voort uit de diepten van het verhaal van een wereldbeeld, antwoorden op grote vragen, de herinnering en het ethos ervan.</p>
+
+<p>Hier staat het prescriptieve karakter van een wv centraal, want een wv beschrijft niet alleen hoe de dingen zijn, maar ook hoe de dingen zouden moeten zijn, een visie of kijk op de wereld en een visie en kijk op de wereld.</p>
+
+<p>De dingen zijn nog niet zoals ze zouden moeten of kunnen zijn.</p>
+
+<p>Een visie die gebaseerd is op een wereldbeeld geeft mensen een idee van hoe de dingen zouden moeten zijn en wat ze kunnen doen om die toekomst te verwezenlijken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">Praktijk</h2>
+<p>Al deze elementen van het wereldbeeld culmineren in een specifieke manier van leven, een praxis, een manier van zijn en leven in de wereld.</p>
+
+<p>Een wereldbeeld omvat een manier van leven... menselijk handelen. Het vertelt mensen hoe ze vervolgens zouden moeten leven.</p>
+
+<p>Nadat we een wereldbeeld hebben gedefinieerd en geïllustreerd, en vervolgens deze fundamentele elementen van een wereldbeeld hebben gegeven – het verhaal, de antwoorden op grote vragen, de uitdrukking ervan in symbolen, het memorabele karakter, de ethos of geest, de visie voor de toekomst, de manier van leven – moeten we de filosofische geschiedenis van dit concept kort onderzoeken.</p>
+
+<h3>De wereldbeeldtheorie van Peter Berger en Thomas Luckmann</h3>
+<p>Een wereldbeeld vindt zijn natuurlijke thuis in de context van de kennissociologie: een onderzoek naar de sociale omstandigheden waaronder bepaalde wereldbeelden verschijnen. De definitie van kennissociologie luidt: Analyse van de regelmatigheden van die sociale processen en structuren die betrekking hebben op het intellectuele leven en de manieren van kennen, en als een theorie van de existentiële verbondenheid van het denken. De onderbouw (Unterbau) van economische relaties die de bovenbouw (Uberbau) van bewustzijn en intellect bepaalt. Kennis ontspringt niet eeuwig uit de lucht (openbaring) of uit het verstand (rationalisten), maar is het resultaat van sociaaleconomische levensomstandigheden.</p>
+
+<p><span class="naam">Berger</span> en <span class="naam">Luckmann</span> stellen dat de sociologie van de kennis zich moet bezighouden met alles wat in de samenleving voor kennis doorgaat, niet alleen formele kennis, maar ook, en in het bijzonder, de sociaal-culturele leefwereld van de gewone mensen als de primaire bron van cognitief bewustzijn. Hun aandacht gaat uit naar een kennisniveau dat voorafgaat aan theorievorming en de studie van wereldbeelden, de voorbewuste epistemische structuur, naar de sociale constructie van de werkelijkheid. In hun <em>The social construction of reality</em> worden twee belangrijke stappen gezet: (a) De maatschappij als een objectieve werkelijkheid: hoe een beeld van de werkelijkheid gestold en verdinglijkt is voor de gemiddelde mens, met name via institutionalisering en legitimatie en (b) De maatschappij als subjectieve werkelijkheid: analyse van de internalisering van de werkelijkheid door middel van een socialisatieproces. Deze gecreëerde wereld heeft zowel objectieve als subjectieve geldigheid en functioneert als wet of nomos. Ook wel een <em>Sacred Canope</em> (vertaling: Heilige Luifel) genoemd. De Heilige Luifel, heilig in zijn hoogste waarde voor aanhangers en een luifel omdat het functioneert als een schild tegen de dreiging van nihilisme. Heilige Luifel verwijst naar een alomvattend systeem van wet en orde wordt dus gefabriceerd om zijn scheppers te beschermen tegen catastrofes, tegen een directe confrontatie met nihilisme. Als die lijn zou verdwijnen of het bladerdak zou instorten, zou dat een crisis van ongekende omvang betekenen, die zou leiden tot het blootleggen van het absolute niets.</p>
+
+<h3>‘Feiten zijn geen nudisten’: de wereldbeeldtheorie van Beerling</h3>
+<p>Sinds het betrokken werd zijn er uit het ‘Huis der Sociale Wetenschappen’geluiden tot de buitenwereld doorgedrongen, die op weinig vredelievende, om niet te zeggen twistzieke toestanden daarbinnen wezen. Volgens sommigen zal dat zo blijven, omdat dit soort wetenschappen met objecten te maken heeft die zelf subjecten zijn waardoor er, met andere disciplines vergeleken een extra dimensie van reflexiviteit bijkomt. Tot de standaardcontroversen tussen de meer theoretisch en filosofisch geschoolde huisbewoners hoort of de sociale wereld begrepen moet worden uit de individuen, die haar opbouwen en onderhouden, dan wel uit z.g. gehelen, zoals groepen, organisaties, instituties en lange-duur-processen, die door eigen krachten of wetten worden beheerst.</p>
+
+<p>Beide standpunten komen in allerlei schakeringen van zeer grof tot zeer fijn voor. Wanneer ik hier enige beschouwingen aan wijd dan niet in de parmantige hoop dat de huisvrede daarna voor goed kan worden hersteld maar meer om te laten zien dat er in redelijkheid naar een gespreksbasis tussen het z.g. methodologische individualisme en het z.g. holisme kan en moet worden gezocht. Ik ga daarbij niet in op de beruchte en m.i. dikwijls verkeerd geformuleerde vraag of een geheel meer is dan de som van zijn delen. Om het niet moeilijker te máken dan het toch al is stel ik voor dat wij een geheel opvatten als niets meer of minder dan het verband van zijn delen. Het principe waarop het methodologisch individualisme berust is in de grond zeer eenvoudig en doet ook zeer plausibel aan. Het is, van historische voorbeelden afgezien, de laatste decennia vooral door figuren als <span class="naam">Popper</span>. Hayek en Watkins verdedigd. Het luidt, dat de maatschappij mensenwerk en niets dan mensenwerk is en dat zij begrepen moet en uiteindelijk ook kan worden als het resultaat van interacties tussen individuen. Zij moet niet alleen beschreven en begrepen maar ook verklaard worden. In sociaal-wetenschappelijke theorieën en filosofieën is m.a.w. geen plaats voor z.g. holistische concepten en voor zover zij er een rol in spelen moeten zij individualistisch worden terugvertaald.</p>
+
+<p>In samenlevingen gebeurt niets waarin met elkaar samenwerkende of elkaar tegenwerkende enkelingen in laatste instantie de hand niet hebben. Een uitzondering moet vanzelfsprekend worden gemaakt voor natuurrampen, die zonder sociale factoren te zijn, grote sociale gevolgen kunnen hebben. Maar daarvan afgezien moet het hele maatschappelijke gebeuren worden opgevat als bedoeld of onbedoeld uitvloeisel van menselijke strevingen, beslissingen en handelingen. En aangezien strevingen, beslissingen en handelingen alleen individuen kunnen worden toegerekend komen sociale verschijnselen, toestanden en processen ook alleen voor hun rekening. Aan z.g. gehelen, zoals groepen, instellingen, systemen of structuren kan geen handelingsbekwaamheid of doelbewustzijn toegeschreven worden. Dat is niet alleen misleidend, maar ook hoogst gevaarlijk spraakgebruik, dat uit de theorie en filosofie van het sociale moet worden geweerd. Het speelt collectivistische denkbeelden in de kaart en opereert met z.g. sociologisch. historische macro-wetten, die als onpersoonlijke, anonieme machten het doen en laten der mensen beheersen en naar hun pijpen laten dansen. Dat is, enigszins vereenvoudigd, de positie van het methodologisch individualisme. Om het gevaar van zoveel vereenvoudigingen te bezweren, dat zij misleidend werken en tot karikaturale voorstellingen leiden laat ik twee van de bekendste individualistische protagonisten, Popper en Watkins, een ogenblik zelf aan het woord.</p>
+
+<p>Popper zegt, dat 'all social phenomena, and specially the functioning of all social institutions, should always be understood as resulting from the decisions, actions, attitudes, etc. of human individuals', hetgeen met zich meebrengt, dat wij nooit tevreden moeten zijn met verklaringen in termen van z.g. collectiva. Op een andere plaats noemt hij het de taak van de theorie sociologische modellen nauwgezet in descriptieve of nominalistische termen te construeren en te analyseren. Watkins verklaart, dat volgens het methodologisch individualisme 'individual people' de 'ultimate constituents' van de sociale wereld zijn. 'Every complex social situation or event is the result of a particular configuration of individuals, their dispositions, situations, beliefs and physical resources and environment'. Verklaringen van sociale verschijnselen in termen van andere sociale verschijnselen zijn niets dan 'half-way explanations', die pas tot 'rock-bottom explanations' worden door ze af te leiden van gegevens omtrent individuen en relaties tussen individuen, die de enige 'moving agents in history' zijn.</p>
+
+<p>Het centrale uitgangspunt van het methodologisch individualisme is, dat er geen 'social tendencies' bestaan, die van boven af of van onder op het doen en laten van mensen beheersen en door de betrokken individuen niet zouden kunnen worden veranderd, indien zij dat wensten en over de nodige informatie beschikten. Aldus Popper en Watkins. In wat zij zeggen herkennen wij onmiddellijk de ingrediënten van de individualistische, empiristische en nominalistische traditie, die tot de fundamentele componenten van het z.g. moderne denken kunnen worden gerekend. Wij kunnen het methodologisch individualisme dus ook opvatten als een anti-reïficatorisch postulaat, gericht tegen het vervreemdende, dus vrijheidsbelemmerende spreken over de maatschappij. Deze is wat de mensen ervan maken en aan vermaken. Zij zijn de enigen van wie met zin gezegd kan worden, dat zij handelen en voor de bevordering van belangen of de realisering van doeleinden relaties met elkaar aangaan. Andere subjecten, zoals groepen, klassen of instituties zijn er niet, hoezeer en hoe voortdurend het gewone spreken over sociale, economische, politieke en historische verschijnselen ons ook in die richting dwingt. Wanneer wij zeggen, dat het kabinet een bepaald besluit genomen heeft dan moeten wij dat zodanig terugvertalen, dat er aanwijsbare individuen overblijven, die in bepaalde omstandigheden met bepaalde oogmerken bepaalde handelingen hebben verricht.</p>
+
+<p>Wanneer wij een begrip als feodalisme ter aanduiding van een zekere sociale institutie hanteren dan moeten wij onszelf eraan herinneren, dat zo'n begrip uiteindelijk naar bepaalde, rechten en verplichtingen stipulerende relaties en interacties van individuen in verschillende posities verwijst. Daarbuiten of daarvan afgezien 'is' er niet zoiets als feodalisme. Het z.g. handelen van groepen moet worden gelezen als handelen binnen groepsverband. Het spreken over groepsdoelen moet nagelaten en vervangen worden door dat over doelen, die bepaalde mensen gemeenschappelijk onderschrijven en nastreven. 'Social aims do not exist’ verklaart <span class="naam">Agassi</span> als vertegenwoordiger van het methodologisch individualisme met zoveel woorden. Dat is heel andere taal dan 'het algemeen belang bestaat', zoals een der stellingen van een recent Amsterdams proefschrift luidde. Het methodologisch individualisme is een onvervalste vorm van het z.g. reductionisme. Daaronder verstaan wij het gebod, dat theoretische begrippen in observatietermen moeten kunnen worden gedefinieerd. Wat algemener kan er het streven onder worden verstaan, het sui generis-karakter van bepaalde verschijnselen te relativeren of te ontkennen door ze tot fenomenen van een andere orde of een ander zijnsgebied terug te brengen, bijv. chemische verschijnselen tot fysische, psychologische tot neurofysiologische, sociale tot psychologische, religieuze tot economische, esthetische tot instinctieve of emotionele. Het methodologisch individualisme weigert dus principieel op het maatschappelijke toneel anderen dan levende mensen als acteurs toe te laten. Uit de rollen, die zij spelen, blijken de relaties, die zij met elkaar onderhouden en wat in het sociologische spraakgebruik groepen, organisaties of instellingen worden genoemd zijn eerder vergelijkbaar met decors en zetstukken, die aan het spel niet meedoen, maar wel de situatie waarin de handeling zich afspeelt stipuleren en illustreren.</p>
+
+<p>Wat dat betreft is het methodogisch individualisme duidelijk verwant met een stroming als het symbolisch interactionisme dat eveneens verzet aantekent tegen de opvatting van sociale individuen als niets dan media waar z.g. maatschappelijke krachten op in en doorheen werken. De samenleving moet worden beschreven in termen van 'acting units', d.w.z. van 'acting individuals', die de interpretanten en zoo in beginsel de meesters van hun eigen situaties zijn en niet de speelbal van 'underlying or transcending forces which are lodged in society or its parts’. In zijn strijd tegen alles wat als holisme wordt gekwalificeerd beroept het individualisme zich o.a. op het argument, dat de 'overall structure' van een systeem van interacterende enkelingen niet direct toegankelijk is en dat daarom een theoretisch begrip als dat van abstracte sociale gehelen dient te worde afgeleid van 'empirical beliefs about concrete individuals'. Aldus Watson.</p>
+
+<p>Wij zien de individualisten aldus het scheermes van Occam zetten in de door hen gevreesde of geduchte gehelen (wholes), teneinde ze aan zo klein mogeijke stukjes te snijden. Of, zoals een van hun tegenstanders, Gellner, het formuleert: 'the feared whole has evaporated in a series of partial biographies and character studies'. Het grote theoretische en methodologische strijdpunt is of zij, enigszins paradoxaal gezegd, hun doel niet voorbijschieten door te veel in te binden wanneer zij sociale verschijnselen en processen in individualistische termen niet alleen willen beschrijven maar ook willen verklaren De vraag is, m.a.w. of het scheermes niet te diep doorsnijdt, met fatale ge volgen. Een zuiver ontologische stelling als die van Watkins, dat enkelingen als de 'ultimate constituents' van de sociale wereld moeten worden beschouwd zal de één als overtuigend en onweerlegbaar en een ander misschien eerder als nogal triviaal aandoen. Zij klinkt ook bijzonder concreet, maar wat zich als zodanig opdringt kon onder een andere theoretische benadering van de sociale werkelijkheid wel eens in een onhanteerbare abstractie verkeren, waardoor op individuen terugvallende programma's bijzonder omslachtig, zo niet onuitvoerbaar worden. Wij dienen niet te vergeten, dat uit een ontologische stelling als de daareven bedoelde logisch niet zonder meer instructies kunnen worden afgeleid, die theoretisch-methodologische alternatieven zouden uitsluiten. Op het losse zand van sociaal ongedefinieerde enkelingen valt in elk geval geen enkele sociologische theorie te bouwen. Ook de psychologische variant van het methodologisch individualisme schiet tekort, voorzover zij de sociale verschijnselen pretendeert te kunnen herleiden tot en verklaren uit ontmoetingen tussen de innerlijke make-up van individuen en z.g. uitwendige omstandigheden. Zelfs wanneer, wat althans een eerste stap zou zijn, het spreken over bepaalde, specifieke of concrete enkelingen vervangen wordt door dat over typische of anonieme individuen en hun omstandigheden schiet men lang niet ver genoeg op en zeker niet, indien ter uiteindelijke verklaring van sociale verschijnselen een beroep op z.g. disposities van zulke individuen wordt gedaan. Dergelijke disposities 'bestaan', om dat omineuze woord nog eens te gebruiken, niet voorafgaand aan of los van sociale omstandigheden. Ze zijn, zoals de anti-individualist Goldstein terecht opmerkt, cultureel geconditioneerd.</p>
+
+<p>Ook de anti-psychologistische individualist Agassi erkent dat door zich uit te spreken tegen de opvatting, dat instituties de psychologie zouden spiegelen van degenen, die er deel aan hebben en door erop te wijzen, dat gelijke groepen in gelijke omgevingen of omstandigheden maar met verschillende conventies of gedragsnormen zowel sociaal als psychologisch grote verschillen zullen vertonen. In het algemeen zouden wij kunnen zeggen, dat de individualistische reductionisten in hun kruistocht tegen het onheilige holisme gedreven worden door een zekere abstractievrees, die zij tot bedaren proberen te brengen door inschakeling van de waarnemingsbehoefte. Dat zou evenwel weer op inkorting neerkomen, indien ermee bedoeld werd, dat die behoefte zich alleen aan het z.g. individuele of bijzondere te goed kan doen. Ik neem niet alleen bomen, maar ook bossen waar, niet alleen mensen, maar ook menigten, niet alleen rechters, officieren van justitie en advocaten, maar ook rechtszittingen, niet alleen soldaten, maar ook parades, manoeuvres en veldslagen. Ik kan, om bij het laatste voorbeeld te blijven, zelfs geen enkele soldaat waarnemen zonder al te weten, dat hij deel uitmaakt van een leger en daarbij als organisatie krachtens de dienstplicht als institutie is ingelijfd. Een gezaghebbend schrijver als Nagel plaatst dan ook met reden een kritische aantekening bij de stelling, dat bepaalde 'collective unities' niet direct waarneembaar zouden zijn en somt daarnaast een aantal voorbeelden van gehelen uit de natuurweten-schappen op, die daarin een onmisbare rol in spelen zonder direct waarneembaar te zijn. Ten aanzien van sommige vertegenwoordigers van het methodologisch individualisme is dan ook terecht de vraag opgeworpen of zij de sociale wetenschappen geen restricties opleggen, waarvan natuurwetenschappen zich niets aantrekken, omdat zij de bereiking van theoretisch gefundeerde verklaringen van waarneembare verschijnselen alleen maar in de weg zouden staan.</p>
+
+<p>Dat veel sociale gehelen wegens hun abstractheid niet voor directe waarneming toegankelijk zijn kan dus gemakkelijk worden toegegeven. De vraag is alleen of holistische of collectivistische concepten na te zijn geïntroduceerd door terugvertaling in individuele of individualistische termen vervolgens zonder betekenisverlies weer kunnen worden geëlimineerd, zoals een strenge doorvoering van het reductionistische programma zou vereisen. Ten slotte zijn de z.g. disposities, die aan de opvattingen, houdingen en handelingen van enkelingen ten grondslag heten te liggen, evenmin direct waarneembaar als sociale gehelen, zodat men zo beschouwd aan beide uiteinden, het individualistische en het collectivistische, met ontoegankelijkheden blijft zitten.</p>
+
+<p>Er is, in verband met dit alles, altijd veel te doen geweest om de vraag of er met recht en zo ja in welke zin van specifieke, onherleidbare groepskenmerken kan worden gesproken. Wanneer de individualist argumenteert, dat groepen in de letterlijke of eigenlijke zin geen doelen of belangen kunnen hebben dan heeft hij betrekkelijk gemakkelijk spel. Wel zou hem minstens de vraag tegengeworpen kunnen worden of alles in de wetenschapstheorie nu wel zo naar de letter genomen moet worden. Het alledaagse, reïficerende of hypostaserende spraakgebruik ziet er inderdaad geen been in om groepen en zelfs hele maatschappijen als subjecten in te voeren, die doelen najagen of belangen behartigen, acties ondernemen of tot bepaalde acties dwingen. Dat zou geen bezwaar opleveren, indien en zolang dat alledaagse spraakgebruik zijn overdrachtelijkheid voortdurend doorzag en corrigeerde. Maar dat doet het nu eenmaal niet en daarom houdt de individualist ons het alsof-karakter van dát preken stelselmatig voor. In principe wil hij alles wat op eigenschappen of attributen van groepen betrekking heeft of daarnaar verwijst herleiden tot en afleiden van de disposities en gedragingen van individuele groepsleden plus de relaties, die zij met elkaar onderhouden. Daar zit de bedoeling achter hun het recht op een eigen leven te ontzeggen, omdat zij dat niet aan kunnen.</p>
+
+<p>Maar zelfs Watson, die tot de hardnekkigste verdedigers van het methologisch individualisme behoort, moet erkennen, dat het op statistische groepskenmerken niet kan worden toegepast. En het typeert hem, dat hij, om dat te verontschuldigen, de hier bedoelde verschijnselen 'in a sense inhuman' noemt, omdat zij het product van grote aantallen loutere toevallen zijn. Maar van statistische verschijnselen afgezien zouden er nog wel meer groepskenmerken te noemen zijn, waarvan de terugvertaling in kenmerken van individuen op onoverkomelijke moeilijkheden stuit, zoals cohesie, stabiliteit, opbouw of structuur. Ook door unieke of concrete individuen door typische te vervangen worden uitspraken over groepen en uitspraken over individuen logisch dus nog niet uitwisselbaar, zoals Ryan meent. Enkelingen kunnen eigenschappen als de daareven genoemde onmogelijk hebben in de zin, waarin wij ze aan groepen toeschrijven. De consequente reductionist, die ze niettemin als relaties tussen individuele groepsleden geherdefinieerd wil zien, zou eigenlijk het hele woord groep uit zijn vocabulaire moeten schrappen en ook begrippen als staat, universiteit, bedrijf, regering, enz. op de index moeten zetten. Maar ten aanzien van zulke gehelen moet dan gelden wat Agassi in het bijzonder over instellingen zegt, n.1. dat het een vergissing is te menen, dat zij alleen bevredigend kunnen worden verklaard door uit te gaan van assumpties, die er niets over zeggen. Het methodologisch individualisme, zo zouden wij het ook enigszins oneerbiedig kunnen uitdrukken, is vergelijkbaar met een theoretisch-methodologische striptease<em>,</em> die het aankijken ten volle waard is zolang het laatste vijgeblad maar blijft zitten.</p>
+
+<p>De grote en zeker niet ongerechtvaardigde vrees van de methodologisch individualisten is, dat de z.g. gehelen uit de hand lopen door er zelfstandigheid aan toe te kennen. Wanneer zij het over instituties hebben en daaromtrent opmerken, dat zij deels bewust ontworpen maar voor een groter deel eenvoudig gegroeid zijn en dat zij zowel bedoelde als onbedoelde gevolgen met zich meebrengen dan schijnt een dergelijke wijze van spreken in te houden, dat zij tot op zekere hoogte of op de een of andere manier toch 'bestaan'. De individualist zal dat aanvaarden, maar wel op voorwaarde, dat wordt uitgemaakt wat er onder zulk bestaan wordt verstaan. Het is een bestaan op grondslag van menselijk handelen en niets daarvan afgezien. Op instituties zoa1s huwelijk, voorouderverering, erfopvolging, geboorteregeling, slavernij, rechtpraak, concurrentie of arbeidsdeling kan het predicaat 'handelen' niet worden toegepast, omdat het niets dan handelingskaders zijn en zij kunnen ook geen processen worden genoemd, omdat zij die alleen kanaliseren. Wanneer van instituties gezegd wordt, dat zij bedoelingen hebben dan dient aldus begrepen te worden, dat er bedoelingen en opvattingen van reële mensen achter zitten, waardoor zij ontstaan en in stand gehouden worde resp. tot stilstand komen wanneer die bedoelingen en opvattingen veranderen en de daardoor gemotiveerde handelingen achterwege blijven. De institutie monogaam huwelijk bedoelt dus, maar dan overdrachtelijk gesproken, geslachtsverkeer en procreatie tot twee partners te beperken; de institutie echtscheiding bedoelt, even overdrachtelijk gesproken, deze relatie onder bepaalde voorwaarden ontbindbaar te verklaren; de institutie geboorteregeling kan, met dezelfde aantekening, bedoelen, de bevolkingsaanwas in hand te houden.</p>
+
+<p>Maar instellingen zijn geen zelfbewegende systemen of entiteiten. Menselijk doen en laten zijn de enige motoren, die ze op gang brengen, draaiend houden of stopzetten. Slaan zij door of lopen zij warm moet dat op rekening van onbedoelde of onvoorziene, resp. onvoorzienbare gevolgen of implicaties van menselijke activiteiten geschreven en moeten gerepareerd, gereviseerd of vervangen worden. Aldus ongeveer de individualistische visie op instituties.</p>
+
+<p>Nu is dit terrein, zoals vrijwel het hele sociologische veld, bezaaid met allerlei niet alleen theoretische maar ook ideologische voetangels en klemmen. Zowel aan het nominalistische als aan het realistische standpunt met betrekking tot instellingen zitten consequenties vast, die in een brede zin van woord politiek kunnen worden genoemd. Op de nadruk op de institutionele aspecten van samenlevingen komt al gauw de verdenking te rusten vijandig te staan tegenover progressieve of maatschappijkritische opvattingen voedsel te geven aan wat de Duitsers Gegenaufklärun<em>g</em> noemen. In een door Helmuth <span class="naam">Schelsky</span> geredigeerde bundel over de theorie der instituties komt een bijdrage van de godsdienstsocioloog Tauber voor, die culmineert in de stelling dat het gaat om de 'Emanzipation des Menschen vom mythischen Anspruch der Institutionen'! Wie zich nu -maar misschien tevergeefs -een ogenblik 'jenseits von Aufklärung und Gegenaufklärung' probeert op te stellen zal de functies van instituties zien in de totstandbrenging en waarborging van verrassingsvrije handelingsvelden, waardoor de overbelasting, die een ongeregelde wereld zou veroorzaken, wordt geneutraliseerd. Zij moeten daarom tot de chaos-bezwerende regelsystemen gerekend worden. Een samenleving, zonder instituties is een contradictio in adjecto<em>.</em> Zelfs het anarchisme, dat maatschappelijke regelingen tot het minimum beperkt wil zien, komt zonder instituties niet uit, maar dan opgevat als vrijwillige associaties van vrije individuen</p>
+
+<p>Terwijl het wel zo is, dat zekere instituties altijd en overal als sociale bindmiddelen hebben gefungeerd en zullen blijven fungeren is het niet zo, dat hun vanzelfsprekendheid of plausibiliteit altijd en overal nadrukkelijk in het geding is gebracht. Vanuit onze eigen institutioneel-problematische situatie neigen wij er gemakkelijk toe dat kritische element te overschatten en het menselijke conformisme eerder als uitzondering of afwijking te zien. Wanneer wij enige generalisering voor lief nemen zouden wij, min of meer ideaaltypisch, drie posities kunnen onderscheiden: de archaïsche, de klassieke en de moderne:</p>
+
+<ul>
+<li><p>De archaïsche wordt gekenmerkt door vereenzelviging der adressaten met mythisch geïnterpreteerde instituties. Hun legitimering berust op hun heilige oorsprong, waaromtrent in het mythische verhaal wordt verteld. De vertelling van dat verhaal is onderhoudend in de zin, dat zij de instellingen en daarmee de wereld onderhoudt, in de zin van in stand houdt.</p></li>
+<li><p>Volgens het klassieke standpunt moeten instellingen worden opgevat als sociale mechanismen of instrumenten, die de voorwaarden bevatten voor ethisch en redelijk realiseerbare vrijheid van individuen binnen de gemeenschap. Zij legitimeren zichzelf voorzover zij die vrijheid voor de deelgenoten aan de polis waarborgen en niet door beroep op mythische oorsprong of traditie. Het ongereflecteerde, dat het mythische denken eigen is, maakt sedert de sofisten plaats voor het kritische inzicht in de betrekkelijkheid en het onder het gezichtspunt van de z.g. menselijke natuur of bestemming relatief kunstmatige karakter van gangbare instellingen</p></li>
+<li><p>Wanneer wij naar kenmerken van de derde of moderne positie zoeken, dan stuiten wij als een der hoofdkenmerken op de spanning tussen het geïnstitutionaliseerde enerzijds en subjectief gefundeerde vrijheidsaanspraken anderzijds. Het is tegenover de laatste, dat bestaande instellingen zich in de eerste plaats te verantwoorden krijgen. Secularisering en industrialisering confronteren gevestigde instituties met de noodzaak zich niet langer van boven-af maar van onder-op en wel onder het gezichtspunt van behoeften- en belangenbevrediging te legitimeren. De ideologische capitonnering van instituties wordt snel doorzien. Hun waarde wordt kritisch gemeten aan sociale programma's als uitwerkingen van vrijheids-, vooruitgangs- en ontvoogdingsbeginselen. Of, zoals Fr. Jonas het in zijn boek over de institutieleer van <span class="naam">Gehlen</span> ongeveer stelt: de voorindustriële 'Geistlehren', die van een zeker dualisme uitgingen door de instituties voor te stellen als de verschijning van een ‘Übergeordnete Macht', die tot heil der mensen voor de inrichting der wereld zorgt, worden verdrongen door 'Naturlehren', die, aanknopend bij de menselijke behoefte-natuur, de instituties als middelen tot pragmatische bestaansbeheersing opvatten.</p></li>
+</ul>
+
+<p>Om het karakter van de voorindustriële 'Geistlehren' te onderstrepen voert Jonas enige bekende uitspraken uit de rechtsfilosofie van <span class="naam">Hegel</span> aan over de staat als 'der Geist, der in der Welt steht'. Zonder daar nader op in te gaan wil ik hier wel de aantekening bij plaatsen, dat Hegel als één der eerste ontdekkers van de dialectiek der industriële samenleving en door zijn nadruk op het door hem zo genoemde 'System der Bedürfnisse' eerder op de grens tussen de twee hier bedoelde tijdperken dan aan gene zijde daarvan staat. Hij is zelfs als een 'moderne' in de daareven door mij bedoelde zin te beschouwen, voor zover hij het recht van de 'bijzonderheid', de subjectiviteit of 'particulariteit' als de grondslag van de moderne staat erkent. Het tekort van de klassieke staten of politieke gemeenschappen was in zijn ogen juist, dat die particulariteit 'noch nicht losgebunden und freigelassen' was. Het onder het gezichtspunt van het marxisme en alles wat daarop gevolgd is 'onmoderne' of onhedendaagse aan Hegel is, dat hij het bijzondere, subjectieve of particuliere met de staat van zijn tijd harmonisch verenigd en wat hij concrete vrijheid noemde verwerkelijkt en gewaarborgd zag, zodat aan de eis van de moderne mens ‘in seine Innerlichkeit geehrt zu sein' tegemoet-gekomen was.</p>
+
+<p>Terug, tenslotte, van Hegel naar de wat minder verheven controversen tussen degenen, die zich filosofisch met de sociale wetenschappen bezig gehouden hebben. Het is de grootste zorg en tegelijk de grootste kracht van het methodologisch individualisme de zelfstandigheid en daarmee de z.g. eigen-wetmatigheid van sociale processen en verschijnselen zo drastisch mogelijk te reduceren door ze als uiteindelijk door interacterende individuen veroorzaakte werkingen (en nevenwerkingen) te beschrijven en te verklaren. Wanneer men een zeer principiële individualist op de man af vraagt of men kan zeggen, dat er maatschappelijke spelregels betaan dan zal zijn antwoord luiden, dat die alleen bestaan voorzover zij toegepast en nagekomen worden. Toegespitst op een echt spel als het schaken zal hij antwoorden, dat de regels daarvan bestaan voor zover zij door schakers in de praktijk worden gebracht. Als hij streng reductionistisch redeneert zal hij het schaakspel tot het schaakspelen villen terugbrengen. Hij kan daar nog aan toevoegen, dat de spelregels door langdurige en nauwgezette waarneming en daarop gebaseerde conclusies op te maken vallen uit de in een genoegzaam aantal partijen uitgevoerde zetten. Aangenomen, dat dit zo is, moet in elk geval toch voorafgaand zijn erkend, dat alle mogelijke zetten in alle mogelijke partijen a priori door de regels van het spel bepaald zijn. Anders gezegd: wat uit de zetten kan worden opgemaakt is vooraf door de regels al uitgemaakt. Dus kan men beter van die regels als een geheel dan van talloze individuele zetten uitgaan. Niet alleen ideologisch, maar ook ethisch zit achter alles wat de individualisten bedoelen de gedachte, dat maatschappelijke toestanden uitsluitend voor rekening van de mensen komen, die ze bedoeld of onbedoeld teweegbrengen en dat beroep op 'anonieme' systeem- of structuurkrachten, die aan hun beheersing heten te ontsnappen, ontoelaatbaar is.</p>
+
+<p>Hun critici verwerpen de tegenstelling individualisme-holisme als een dwingend alternatief, althans zoals het door de vertegenwoordigers van het individualisme dikwijls wordt voorgesteld. Zij bestrijden, dat de sociale wereld adequaat gevat, beschreven en verklaard kan worden door haar pointillistisch in individuele disposities, opvattingen en handelingen op te lossen en daarvan af te leiden. Voor de theorievorming ontstaat zodoende een verlegenheid, die op deze grondslag niet kan worden weggewerkt, omdat zij een te grote vervluchtiging teweegbrengt van de institutionele 'setting' als voorwaarde, waaronder het z.g. individuele eerst kan verschijnen. Zo horen wij één der anti-individualisten, Gellner, verklaren: 'By and large, institutions and social structures and climates of opinion are not the results of what people want and believe, but of what they take for granted' en, even verder: one cannot describe the state of mind of typical individual participants in the situation without referring back to the situation as a whole'. En J. 0. Wisdom die onder de titel ‘Situational lndividualism and the emergent group properties’ een belangrijke studie aan het probleem heeft gewijd, moet ik gelijk geven wanneer hij beredeneert, dat de reductie van een bepaalde institutie tot doeleinden (of kenmerken, zou ik daaraan willen toevoegen) van individuen alleen maar kan door er een andere bij te betrekken. Wanneer en een uitspraak als 'het kabinet besloot' nominalistisch wil terugvertalen door haar te lezen als 'Den Uyl tekende een stuk' dan heeft dat alleen zin wanneer men bedenkt en ervan uitgaat, dat hij zijn handtekening als minister-president en niet als Joop plaatste. 'The reference to a further whole may be covert, but it is present'.</p>
+
+<p>Er valt van het methodologisch individualisme gemakkelijk een karikatuur te maken, zoals de aanhangers ervan het holisme nogal eens hebben aan gedaan. Er zijn redelijke tussenposities mogelijk, niet om de kool en de geit te sparen, maar om de sociale werkelijkheid recht te doen. Het individualisme heeft altijd pal gestaan voor vrijheid en verantwoordelijkheid. Maar het ziet niet altijd scherp genoeg in hoezeer die maatschappelijk zijn geconditioneerd. Het holistische, althans institutionalistische geluid klinkt vaak harder en realistischer. Zo dat van de systeemtheoreticus <span class="naam">Luhmann</span>, die in een studie over institutionalisering met zoveel woorden zegt, dat niet vrijheid maar binding het eerste is en dat niet het recht op zelfbeschikking, maar het 'Faktum konkret festgelegter Selbstverstrickung in dem sozialen Prozess' de 'natuur' van de mens moet worden genoemd.</p>
+
+<p>Zulke uitingen passen bij het klimaat van onze tijd, al worden zij nog overtroefd door die van sommige hedendaagse structuralisten, volgens wie vrijheid en humanisme geen thema's meer zijn, die nog in ernst ter sprake kunnen worden gebracht, omdat zij tot een afgesloten chapiter van de menselijke geschiedenis behoren en wij met het einde daarvan moeten beginnen te rekenen. Zolang dat er niet is zou ik het op de paradoxaliteit willen houden, die de wereld van het sociale en het sociaal-zijn van de mens beheerst. Het is een paradox, dat het maatschappelijke verdwijnt wanneer men de enkelingen schrapt, terwijl het niet in zicht komt door erbij te blijven staan. Het is een paradox, dat er instituties ontstaan omdat er mensen bestaan, terwijl wanneer mensen ontstaan er al instituties bestaan. Daarom verdicht zich in en om instituties alle sociale problematiek. Als zij in plaats van maatschappelijke ademhalingsorganen vangarmen worden waarin de mens dreigt te verstikken dan moet hij ze zelf afkappen. Andere zullen hun plaats innemen. Als sociaal dier blijft de mens een inktvis, maar één, die in zichzelf venward kan raken. De institutionele benadering levert hem niet aan zijn externalisaties uit, maar proclameert evenmin zijn souverein meesterschap over de materiële en immateriële producten, waarmee hij de werkelijkheid tot wereld inricht tot zij te vol wordt. Het geinstitutionaliseerde en het subjectieve staan in het Huis der Sociale Wetenschappen op gespannen voet. Maar zij moeten, en wel steeds opnieuw, met elkaar zien uit te komen door een modus vivendi te vinden, -een dialectische wel te verstaan.</p>
+
+<h3>De sociale constructie van de werkelijkheid</h3>
+<p>De maatschappij berust ---via socialisatie--- op de internalisering van normen <strong>(</strong>Berger &amp; Luckmann, <em>The social construction of reality</em> (1966). Omdat het om de internalisering van normen gaat, is de maatschappij een subjectiefve werkelijkheid. De maatschappij is een permanent dialektisch proces, bestaande uit drie componenten: (a) externalisering (naar buiten gerichte verschuiving), (b) objectivatie en (c) internalisering.</p>
+
+<p>Het proces van internalisering voert leidt mensen in de maatschappij, d.w.z. in de dialektiek van de maatschappij. Het proces van internalisering is het fundament van het feit dat mensen elkaar verstaan/begrijpen en voor het opvatten van de wereld als een zinvolle en maatschappelijke werkelijkheid. De internalisering krijgt haar beslag door socialisatie, waaraan twee fasen te onderscheiden zijn, namelijk de primaire socialisatie en de secondaire socialisatie. De primaire socialisatie is de belangrijkste fase, omdat in die fase de ‚significante ander’ (<span class="naam">Mead</span>) in het spel komt. Met deze ‚significante ander’(ouder, broer/zuster) vindt identificatie plaats. De wereld wordt gefilterd door beoordelingen en attitudes en preferenties van anderen. Tevens is er sprake van gevoelsmatige binding aan significante anderen: emotionele identifikatie. Leren zonder emotionele identifikatie is ondenkbaar. Belangrijker nog dan het leren van cognitieve vaardigheden is de overname van rollen en instellingen en van de wereld van signifikante anderen. Zelfidentifikatie gebeurt door internalisering: dialektiek tussen identifikatie door andere en door het zelf. Het ‚men’---het gegeel van de maatschappij--- krijgt gestalte als de ‚veralgemeende ander’(identifikatie niet alleen met signifikante anderen maar met alle individuen van een maatschappij). Er vindt, zo gezien, een proces van abstractie in het bewustzijn van het kind plaats.</p>
+
+<p>Een beslissende fase van de socialisatie is het ontwakende bewustzijn voor of met betrekking tot de gegeneraliseerde ander. Er is dan sprake van een internalisering van de gevestigde en objectieve werkelijkheid van de maatschappij en tegelijk van de eigen duurzame identiteit. De taal is de belangrijkste inhoud en het belangrijkste instrument van de socialisatie. Er is een symmetrie tussen objectieve en subjectieve werkelijkheid: wanneer de gegeneraliseerde ander in het bewustzijn van het kind verschijnt, dan ontstaat een symmetrie tussen subjectieve en objectieve werkelijkheid, dat wil zeggen dat de objectieve werkelijkheid als subjectief wordt waargenomen. Deze symmetrie is niet volkomen, niet totaal, dat wil zeggen dat niet alle in de maatschappij beschikbaar weten geïnternaliseerd worden kan, aangezien de inhouden van de socialisatie door het proces van kennisallocatie bepaald zijn. De symmetrie is nooit statisch (het is een voortdurend proces): de betrekkingen tussen individu en maatschappij worden steeds opnieuw geproduceerd en gereproduceerd. Merk op, dat significante anderen niet uitgezocht kunnen worden in de primaire socialisatie. Het kind internaliseert slechts deze ene wereld, omdat er geen andere voorhanden is. Daarom is degene die de primaire socialisatie bemiddelt vaster in het bewustzijn gevestigd dan alles wat daarna geïnternaliseerd wordt. De inhouden van de socialisatie zijn in verscillende maatschappijen onderscheiden, maar de taal speelt steeds de centrale rol. De primaire socialisatie bezit een diep ingrijpende kracht. Merk op dat later leersequenties, leerinhouden en beoordeling van levensfasen maatschappelijk zijn vastgelegd.</p>
+
+<p>Het karakter van de primaire socialisatie wordt door de eisen van de over te brengen kennis bepaald. De institutionele orde heeft grote invloed op de primaire socialisatie: een bepaalde leeftijd vergt bepaalde vaardigheden. Het einde van de primaire sicialisatie wordt daardoor gemarkeerd, dat de mens een nuttig bestanddeel of lid van de maatschappij is. Overigens, de socialisatie als zodanig eindigt nooit. Twe problemen stellen zich: hoe wordt de werkelijkheid in het bewustzijn bewaard en hoe krijgen nieuwe internaliseringen hun beslag ?</p>
+
+<p>De secondaire socialisatie betreft de verwerving van rol-specifieke kennis. Er is sprake van een rol-specifiek vocabulair: semantische velden (betekenis van woorden en beelden), routine, waardebepalingen. In de fase van de secondaire socialisatie is er sprake van affekt-nuances. Er ontstaan deel-werkelijkheden. Mensen identificeren zich met een rol en met normen. Er is sprake van legitimatie van de secondaire socialisatie door maximen/stelregels, mythologische constructies, etc. De legitimatie heeft een kompensatoir karakter. De overgang van de primaire socialisatie naar de secondaire socialisatie gaar vaak gepaard met een ritueel (puberteit). Het probleem van de koppeling van oorspronkelijke en nieuwe internaliseringen stelt zich, nieuwe inhouden moeten het primaat krijgen over oude. Dat vergt bepaalde verklaringen, theoretische constructies, ten einde het kennisbestand te integreren. Leerffecten, leersequenties zijn een internalisering van kennisbestanden in kleine stapjes; deze zijn door biologische grenzen vastgelegd. Leereffecten kunnen door personen worden beïnvloed. Ze zijn institutioneel verakerd, om het prestige voor een te verwerven rol te verhogen en om ideologische belangen te verzekeren. Ze kunnen echter ook dysfunctioneel zijn, wat uitsluiting ten gevolge heeft. Mer op, dat de secondaire socialisatie zonder gevoelsbeladen identifikatie slechts dan gevoelsgeladen is, wanneer de subjectieve werkelijkheid radicaal veranderd moet worden.</p>
+
+<p>Gedurende de secondaire socialisatie gaat het om de ontdekking van institutionele samenhangen. De interactie tussen onderwijzende en lerende wordt geformaliseerd (geen significante anderen). De rollen, bijvoorbeeld die van onderwijzenden, zijn ananiem. De door de secondaire socialisatie bemiddelde werkelijkheid is gemakkelijker te verstoren. Er onstaat rol-distantie door distantie tot de werkelijkheid, die in de secondaire socialisatie bemiddeld wordt. De mens zet distantie tussen een zelf enerzijds en een rol-specifiek deel-zelf anderzijds. Voor de secondaire socialisatie zijn specifieke pedagogische en onderwijskundige maatregelen noodzakelijk. Pedagogische maatregelen en methoden zijn erop gericht om iemand met inhouden vertrouwd te maken, de aandacht van natuurlijke op kunstmatige objecten te richten. Rationeel en emotioneel controleerbare leersequenties zijn mogelijk door een geringe mate van identifikatie van het individu met de betrokken personen.</p>
+
+<p>Men kan verschillende methoden van internalisering bij de secondaire socialisatie onderscheiden, wanneer vertrouwde werkelijkheid getransformeerd moet worden: a) initiatieproces, en b) zelfopoffering.</p>
+
+<p>Met betrekking tot de handhaving en de verandering van de subjectieve werkelijkheid moet het volgende worden opgemerkt:</p>
+
+<ul>
+<li><p>de alledaagse wereld wordt bedreigd door grenssituaties van de menselijke ervaring</p></li>
+<li><p>de subjectieve werkelijkheid is kwetsbaar al naar gelang meer of minder diepe verankering van inhouden in het bewustzijn</p></li>
+<li><p>de mogelijkheid bestaat de werkelijkheid te veranderen</p></li>
+<li><p>de werkelijkheid wordt door de totale maatschappelijke situatie gewaarborgd</p></li>
+<li><p>er is sprake van een concurrentie van werkelijkheidsbepalende instituties</p></li>
+<li><p>zich met elkaar onderhouden, het gesprek is hét middel van conservatie van werkelijkheid</p></li>
+<li><p>conversaties modificeren de werkelijkheid</p></li>
+<li><p>het gesprek laat geobjectiveerde elementen van de ervaring tot werkelijkheid worden</p></li>
+<li><p>gesprekken kunnen worden omschreven in termen van werkelijkheidsdichtheid, frequentie en identiteit</p></li>
+<li><p>autoriteit en status spelen een belangrijke rol bij de vraag naar de legitieme plaats van geprekken</p></li>
+<li><p>de zgn. plausibiliteitsstructuren hebben invloed op de subjectieve werkelijkheid</p></li>
+<li><p>de maatschappij heeft manieren van doen om gevaren af te wenden</p></li>
+<li><p>er zijn collectieve riten en individuele riten</p></li>
+<li><p>de levensloop wordt voortdurend geherinterpreteerd</p></li>
+<li><p>er is op gezette tijden sprake van resocialisatie, dus van affektgeladen identificatie met anderen: “Bei der Resozialisation wird die Vergangenheit uminterpretiert, um ihr die gegenwärtige Wirklichkeit anzupassen,” [... ] “Bei der sekundären Sozialisation wird die Gegenwart so interprtiert, daß sie in kontinuierlicher Verbindung zur Vergangenheit steht,” [...] “Mit anderen Worten: die Wirklichkeitsgrundlage für Resozialisationen ist die Gegenwart, für sekundäre Sozialisationen die Vergangenheit.‘</p></li>
+</ul>
+
+<p>Voor wat betreft de relatie tussen de internalisering en de maatschappijstructuur, kan worden opgemerkt dat:</p>
+
+<ul>
+<li><p>er socio-structurele fundamenten en sociaal-structurele gevolgen zijn voor de mate van socialisatie (macro-niveau)</p></li>
+<li><p>er sprake kan zijn van niet-succesvolle socialisatie: asymmetrie van objectieve en subjectieve werkelijkheid “Wenn die primäre Sozialisation das Kind mit ausgesprochen entgegengesetzten Welten bekanntmacht, so kann es in den Zwiespalt zwischen ebenso ausgesprochen entgegengesetzten Identitäten geraten.”</p></li>
+</ul>
+
+<p>‘In einer Gesellschaft, die kohärente Welten öffentlich auf dem Markt feilbietet, werden für subjektive Wirklichkeit und Identität gewisse Konsequenzen gezogen. Das allgemeine Gefühl für die Realität <em>aller</em> Welten nimmt zu - einschließlich der eigenen, die subjektiv als <em>eine</em> Welt, nicht als <em>die</em> Welt angesehen wird.’</p>
+
+<p>In hun kennissociologisch werk <strong>‚</strong><em>The social construction of reality</em> (1966) hebben Peter Berger en Thomans Luckmann de theoretische fundamenten gelegd waarop hun analyse van ‚religie’ is gebaseerd (zie: H.W.A. Hilhorst, Religie in verandering, Een kritische analyse en evaluatie van de sociologische optiek van Peter L. Berger &amp; Thomas Luckmann, 1976). Berger en Luckmann kiezen voor een dialektische optiek op de sociale werkelijkheid, waarin de Weberiaanse subjectieve grondslag van de ordening van de samenleving dialektisch betrokken is op haar Durkheimiaanse objectief-strukturele facticiteit. De sociale werkelijkheid wordt opgevat als een dialectisch proces van externalisering (als gevolg van <span class="naam">Plessner’s</span> excentrische positionaliteit), objektivering en internalisering. Mensen zijn, aldus Berger en Luckmann, voortdurend bezig hun geprestructureerde werkelijkheid te (her-)definiëren. Centraal punt is dat de werkelijkheid door interaktie sociaal geconstrueerd en gedefinieerd is/wordt. Anders gezegd: het gaat Berger en Luckmann om de vraag naar de objectivatie van subjectieve processen en betekenissen, waardoor de intersubjectieve common-sense wereld wordt geconstrueerd. De begripsterm ‘werkelijkheid’ verwijst naar de hoedanigheid die wordt toegeschreven aan verschijnselen welke als onafhankelijk van de individuele, subjectieve wil worden ervaren. Echter, verschillende objekten in de realiteit presenteren zich als bestanddelen van meerdere werkelijkheidssferen. De mens, aldus Berger en Luckmann, is zich bewust van meervoudige werkelijkheden. Deze ‘finite provinces of meaning’ hebben een specifieke bewustzijnsvorm, een socialiteitsvorm en een kenmerkend tijdsperspektief. Ze steunen op of gaan uit van wat Husserl de ‘Lebenswelt’ en Berger en Luckmann de ‘paramount reality’ noemen: de alledaagse werkelijkheid die een ‘taken for granted’-karakter heeft. Deze paramount reality’ wordt door de mens begrepen als geordende werkelijkheid, door objektivaties, door de dimensies van tijd en ruimte, en door afstand en geslotenheid. Het gaat om een intersubjektieve, met anderen gedeelde werkelijkheid.</p>
+
+<h3>Institutionalisering</h3>
+<p>De analyse van Berger en Luckmann van de dialektische werkelijkheidsprocessen van externalisatie, objektivatie en internalisatie kan volgens Hilhorst als volgt worden samengevat (ontleend aan: H.W.A. Hilhorst, ‘Religie in verandering’, 1976). Deze drie begrippen of processen vormen als het ware stadia in het proces van <strong>institutionalisering</strong>. De term institutionalisering verwijst naar instituties. Instituties zijn:</p>
+
+<ul>
+<li><p>institutions are the moulders of man</p></li>
+<li><p>institutions are regulative principles which organize most of the activities of individuals in a society into definite organizational patterns (Eisenstadt);</p></li>
+<li><p>institutions are organized attitudes of the public mind (Cooley);</p></li>
+<li><p>institutions are clusters or systems of human activity (Znaniecki);</p></li>
+<li><p>institutions are established forms of procedure (MacIver-Page);</p></li>
+<li><p>institutions are complexes of patterns which define expected behavior (<span class="naam">Parsons</span>);</p></li>
+<li><p>institutions are clusters of social usages (Hamilton);</p></li>
+<li><p>institutions are organized ways of doing something (Bierstedt);</p></li>
+<li><p>institutions are the clusters of established, accepted and implemented ways of behaving socially (Hertzler).</p></li>
+</ul>
+
+<p>Beerling (1977), die deze omschrijvingen opsomt, komt op zijn beurt met een eigen definitie, die allerlei aspecten van bovenstaande omschrijvingen verbindt:</p>
+
+<ul>
+<li>Instituties zijn door gangbare opvattingen geijkte manieren van doen, waarop men in het maatschappelijk verkeer aangewezen is en waaraan men gehouden is.</li>
+</ul>
+
+<p>Deze definitie is consistent met het institutie-begrip van Dürkheim:</p>
+
+<ul>
+<li>institutions sont toutes les croyances et tous les modes de conduite institués par la collectivité.</li>
+</ul>
+
+<p>Beerling legt echter meer dan Dürkheim het accent op de causale en normatieve verbindingen tussen de opvattingen (croyances) en de gedragswijzen (modes de la conduite). Hij wijst op de existentiële noodzakelijkheid van de manieren van doen (Kist, 1971, pagina 194). Tevens wijst Beerling op het zedelijk verplichtend karakter van de opvattingen en de manieren van doen. Instituties zijn dus producten van denken en handelen. Of, zoals <span class="naam">Feibleman</span> (1960) stelt:</p>
+
+<blockquote>
+<p>institutions constitute an objectified belief, a sort of externalized piece of mind</p>
+</blockquote>
+
+<p>Zo gezien zijn instituties normatieve gedragsstelsels die aan iedereen de regels voor de maatschappelijke rollen dicteren. De hoofdfunctie van de institutionele patronen is hun regulerend karakter. Dürkheim spreekt dan ook over de “puissance impérative et coercitive”. Met de instuties is <em>zonder</em> ons <em>over</em> ons beslist. In dat verband is het van belang te wijzen op een essay van Beerling net voor zijn dood (1978); in dat essay gaat het over de vrijheid en als Beerling in dat essay stelt dat vrijheid altijd gelimiteerd of geconditioneerd is, dan is die visie gemotiveerd vanuit Beerlings visie op (de functie van) instituties. Tegen de door Beerling geschetste achtergrond is het plausibel als Peter Berger in zijn <em>The Social Construction of Reality</em> (Berger, 1967, pagina 55-58) spreekt over instituties als over een objectieve realiteit, die werkt door ‘setting up predefined patterns of conduct’.</p>
+
+<p>Beerling karakteriseert instituties in termen van het beeld van ‘gereedliggende sociaal-culturele gietvormen, waarin het bij uitstek plastische mensenmateriaal wordt opgenomen’. Hij signaleert een dialectiek tussen instituties en vrijheid, maar wijst wel op de conserverende werking van instituties. De insituties zijn weliswaar uit de mens voortgekomen, maar ze neigen ertoe ‘de mens op sleeptouw te nemen’. Dat Beerling dat zo stelt heeft te maken met zijn antropologische visie dat de mens het wezen is ‘dat zich onder de wetten van zijn eigen maaksels stelt’. Beerling spreekt in dit verband van het ‘boemerangeffect van instituties’: als hun eigen werken, in de werkelijkheid neergezet en geobjectiveerd, werken zij van zich uit weer op de mens en de mensheid terug. Daarmee zijn de attributen reciprociteit, dominantie en normativering gegeven.</p>
+
+<h3>De openheid van de mens</h3>
+<p>De dialectische werkelijkheidsprocessen van externalisatie, objectivatie en internalisatie laten zich als volgt omschrijven. Externalisatie, het zich voortdurend uitdrukken van de mens in de wereld, is een antropologische noodzaak, gegrondvest in de biologische constitutie van het menselijk organisme (Plessner, 1928). De biologische wereld-openheid van de mens wordt in de sociale werkelijkheid door de homo socius getransformeerd tot een relatieve wereldgeslotenheid, tot een tweede natuur, doordat de mens zichzelf (persoonlijke identiteit) en zijn wereld (cultuur) schept. Als zodanig kan de sociale werkelijkheid, de samenleving gekarakteriseerd worden als een menselijk product. Echter, deze uitdrukkingen als menselijke producten worden in het objectivatieproces tot objectivaties in de vorm van instituties door de intersubjectieve typificaties, welke aan elke sociale interactie ten grondslag liggen. Hierdoor krijgen zij een objectief karakter, een werkelijkheid onafhankelijk van de producerende mens. De door de mens zelf geconstrueerde werkelijkheid wordt als objectieve fakticiteit buiten hemzelf ervaren. De samenleving kan aldus eveneens opgevat worden als een objectieve realiteit. Anderzijds kan de samenleving tegelijkertijd opgevat worden als subjectieve realiteit, doordat de geobjectiveerde sociale werkelijkheid (het totaal aan instituties) door het individu wordt geïnternaliseerd, dat wil zeggen geretrojecteerd in het individuele bewustzijn tijdens het socialisatieproces.</p>
+
+<h3>Socialisatie</h3>
+<p>Het socialisatieproces, als het ontogenetische proces van de internalisatie, kan met Berger en Luckmann gedefinieerd worden als de uitgebreide en konsekwente inwijding van een individu in de objectieve wereld van een samenleving of een sector ervan. Tijdens het socialisatieproces vormt het individu in interaktieprocessen zijn entiteit door het internaliseren van rollen (‘taking the role of the other’: G. H. Mead); het zelf als sociaal product ontwikkelt zich in het dialectische proces van de persoonswording. Kennis en taal worden aan het individu overgedragen als objectieve werkelijkheid en door het individu tot subjectieve werkelijkheid geïnternaliseerd. Socialisatie is altijd gebonden aan een specifieke sociale structuur. Het internalisatieproces beschouwend tijdens de socialisatie leidt bij Berger en Luckmann tot de opvatting van de mens als sociaal product. Deze drie processen van externalisatie (samenleving als menselijk product), objectivatie (samenleving als objectieve werkelijkheid) en internalisatie (mens als sociaal product) zijn de dialectische momenten in en van de sociale werkelijkheid.</p>
+
+<p>De sociale werkelijkheid of institutionele orde behoeft voortdurend legitimatie.Legitimatie kan opgevat worden als ‘second order’ objectivatie van betekenissen, teneinde de ‘first order’ geïnstitutionaliseerde objectivaties objectief beschikbaar en subjektief plausibel te maken. Legitimatie verklaart en rechtvaardigt de geobjectiveerde werkelijkheid. Het hoogste niveau van legitimatie, als het ware een totaallegitimatiesysteem, wordt door Berger en Luckmann een symbolisch universum genoemd. Symbolische universa hebben een integratieve, nomische of ordenende werking; zij integreren de verschillende betekenisvelden van de sociale werkelijkheid én de institutionele orde in een zinvolle, symbolische totaliteit. Het symbolisch universum vindt haar oorsprong in de menselijke konstitutie (zie Plessner, 1928). Immers, de mens is in staat zich voortdurend te externaliseren (mens is wereldbouwer), dat wil zeggen zijn eigen betekenissen of definities in de werkelijkheid te projecteren.</p>
+
+<h3>Symbolische universa</h3>
+<p>Symbolische universa, waarin de totale werkelijkheid als menselijk betekenisvol wordt gesteld, kunnen opgevat worden als de meest vérreikende projecties van de mens. Alle legitimaties, van de meest eenvoudige vóór-theoretische legitimaties van geïnstitutionaliseerde betekenissen op het laagste niveau tot en met de kosmische symbolische universa op het hoogste niveau, kunnen beschouwd worden als instrumenten ter handhaving van universa. De symbolische universa legitimeren zichzelf steeds zonder meer door de fakticiteit van hun vanzelfsprekende (niet-problematische) objectieve bestaan in de samenleving. Echter, in problematische situaties, bijvoorbeeld bij de herdefiniëring van de sociale werkelijkheid (deviantie, sociale verandering, in persoonlijke crisissituaties) wordt het aanwenden van instrumenten ter universumhandhaving, in casu legitimaties in de vorm van systematische conceptualisaties zoals mythologie, theologie, filosofie, wetenschap, e.d., noodzakelijkerwijze urgent. Sociaal-struktureel (organisatorisch) gezien zijn symbolische universa veranderlijk in verband met de positie die werkelijkheidsdefinitoren in de samenleving innemen, verbonden met specifieke gedistribueerde kennis en specifieke werkelijkheidsdefiniërende en -producerende macht door de maatschappelijke arbeidsverdeling.</p>
+
+<p>Typologisch onderscheiden Berger en Luckmann twee sociaal-structurele situatietypen van symbolische universa:</p>
+
+<ul>
+<li><p>de monopolistische situatie, waarin één symbolisch universum alle werkelijkheidsdefinities omvat en legitimeert</p></li>
+<li><p>de pluralistische situatie, waarin verschillende symbolische universa, werkelijkheidsdefinities of legitimatiesystemen, met elkaar in onderlinge conkurrentie staan.</p></li>
+</ul>
+
+<p>Berger en Luckmann wijzen op de voortdurende dialektiek tussen de menselijke werkelijkheidsdefinities en de hen ondersteunende sociaal institutionele processen : ‘...all socially meaningful definitions of reality must be objectivated by social processes. Consequently, subuniverses require subsocieties as heir objectivating base, and counter- definitions of reality require counter-societies’. In de kennissociologie van Berger en Luckmann is het nu juist te doen om deze legitimatiesystemen, waarbij het gaat om de analyse van de menselijke, sociale werkelijkheidsconstructie en de wijze, waarop deze gelegitimeerd wordt. Dat deze analyse directe aanknopingspunten vindt uiten de traditionele kennissociologie is niet verwonderlijk. Berger en Luckmann zeggen hierover: ‘The analyses of objectivation, institutionalization and legitimation are directly applicable to the problems of the sociology of language, the theory of social action and institutions, and the sociology of religion; ... the sociology of knowledge presupposes a sociology of language, and a sociology of knowledge without a sociology of religion is impossible and vice versa’.</p>
+
+<p>Het is duidelijk, dat de kennissociologie, op deze wijze begrepen als betrokken op het totaalgebied van de relatie tussen sociale structuur en bewustzijn, in het middelpunt van de socio- logische theorie komt te staan. Opgemerkt kan worden, dat Berger en Luckmann kennissociologie in deze zin niet meer opvatten als een sub-discipline binnen de algemene sociologie, maar als de optiek van waar uit de maatschappelijke verschijnselen sociologisch kunnen worden benaderd.</p>
+
+<h3>De onzichtbare religie</h3>
+<p>Luckmann heeft zijn analyse van de religie gepresenteerd in <em>The invisible religion</em> (1967). Hij ontwikkelt een antropologisch-functioneel religiebegrip dat door Berger aanvankelijk stilzwijgend wordt gedeeld in hun gezamenlijke publikaties met betrekking tot de religie maar waarvan Berger zich later zal distantiëren. Ook in zijn latere werk zal Luckmann dit functionele religiebegrip blijven verdedigen. Luckmann heeft zich met name met het problematische karakter van de religie in de moderne westerse samenleving beziggehouden. Zijn beginpunt ligt in de vraag naar de relatie tussen individuele existentie en sociale orde, in navolging van de klassieke vraagstelling van <span class="naam">Durkheim</span> en <span class="naam">Weber</span> met betrekking tot het lot van het individu in de moderne samenleving. Teneinde deze vraagstelling op zinnige wijze te kun en beantwoorden, moeten wij te rade gaan bij de sociologische theorie van de religie, eveneens in navolging van Durkheim en Weber. Durkheim achtte de symbolische werkelijkheid van de religie de kern van de ‘conscience collective’. Als sociaal feit overstijgt de religie het individu en moet dé voorwaarde geacht worden voor sociaal-morele integratie en voor kontinuïteit van de sociale orde. Tegelijkertijd echter wordt het individu slechts door de internalisatie van deze faktisch-objectieve werkelijkheid gevormd tot sociaal, en daardoor tot moreel menselijk wezen.</p>
+
+<h3>Homo duplex</h3>
+<p>De mens is voor Durkheim homo duplex: de individuatie of persoonswording draagt noodzakelijkerwijs een sociale grondslag. In feite wordt de vraag naar de relatie individu-samenleving door Durkheim opgevat in een universeel antropologisch perspectief. Aldus Luckmann. Weber daarentegen plaatst het probleem van de sociale conditionering van de individuatie in het perspektief van de specifieke historische contekst van bepaalde religies en hun relatie tot specifieke historische samenlevingen. Evenals Durkheim en Weber ziet Luckmann het probleem van de individuele existentie in de moderne samenleving als in essentie een religieus probleem. Bij de nadere analyse van het gestelde probleem moet Luckmann teleurgesteld constateren, dat de huidige godsdienstsociologie geen of onvoldoende theoretische perspectieven biedt om tot een bevredigend antwoord te komen met betrekking tot de vraag naar de plaats van het individu in de moderne samenleving.</p>
+
+<p>Hij karakteriseert de huidige empirische sociologie van de religie als regressief, beperkt en triviaal, met een beperkte positivistische methodologie. Zij is theoretisch inadekwaat, zij identificeert kerk met religie; bovendien wordt secularisatie ten onrechte opgevat als een proces van religieuze pathologie, uiting vindend in het leeglopen van de kerk. Zij beperkt de godsdienstsociologie tot ‘church oriented’ religiositeit, waarbij de objectieve dimensie hiervan wordt gevonden in de institutioneel-kerkelijke participatie (waarneembaar gedrag) en de subjectieve dimensie in conventioneel religieuze opvattingen of attitudes. Deze godsdienstsociologie is niets anders dan kerkelijke sociologie (parish sociology), zij is te weinig religie-sociologie. Kortom de huidige sociologie van de religie kan volgens Luckmann geen theoretisch soelaas bieden voor de problematiek rond de relatie individu, religie en samenleving. Immers, zij komt niet eens meer toe aan de grondvraag va de sociologie van de religie, welke tegelijkertijd van groot belang is voor de sociologische theorie als zodanig, namelijk: ‘What are the conditions under which transcendent superordinated and integrating structures of meaning are socially objectivated?’ Het identificeren van de kerk met religie heeft de godsdienstsociologie blind gemaakt voor alle andere mogelijkheden dan die, waarbij de sociaal geobjectiveerde betekenisstructuur, die het alledaagse handelen integreert en legitimeert, samenvalt met de traditionele geïnstitutionaliseerde religie.</p>
+
+<p>Luckmann valt scherp uitvalt tegen de huidige godsdienstsociologie, hoewel hij dit voornamelijk om polemische redenen doet en niet zover wil gaan, dat hij haar alle theoretische en methodische vooruitgang ontzegt. Luckmann kritiseert de huidige sociologie van de religie om te laten zien, dat zij te beperkt is om een bijdrage te kunnen leveren aan de vraag naar de plaats van de religie in de moderne geïndustrialiseerde samenleving buiten de kerkelijk georiënteerde religie om. Met betrekking tot deze laatstgenoemde heeft zij wel veel empirisch materiaal verzameld, hetgeen door Luckmann in het kort wordt bezien en geïnterpreteerd. Luckmann komt voornamelijk op basis van een vergelijking van Amerikaans en Europees onderzoeksmateriaal tot de conklusie dat de kerkelijk georiënteerde (institutionele) religie een marginaal verschijnsel in de moderne samenleving is geworden. De kerkelijke religie verdwijnt naar de periferie van de moderne samenleving, hetzij door een verandering van de sociale locatie van de kerkelijke religie (in Europa), hetzij door een verandering van haar interne betekenissenuniversum (het proces van interne secularisatie in de USA).</p>
+
+<p>Deze marginaliteit roept een tweetal theoretische vragen op voor de sociologie. Allereerst: hoe is te verklaren dat de kerkelijk georiënteerde religie naar de periferie van de moderne samenleving is gedrongen, en vervolgens: wat is er in de moderne samenleving in de plaats getreden van de institutionele religie, en is datgene dan nog als religie op te vatten? Volgens Luckmann heeft de huidige sociologie van de religie zich uitsluitend met de eerstgenoemde vraag beziggehouden, getuige de uitgebreide pogingen ter verklaring van het sekularisatieverschijnsel. Echter, door een verruiming van het sekularisatieprobleem in termen van de consekwenties van de afnemende relevantie van de in de kerkelijke religie geïnstitutionaliseerde waarden ten behoeve van de integratie en legitimatie van het alledaagse leven in de moderne samenleving, stoten we door naar de tweede vraag, welke de godsdienstsociologie heeft laten liggen en die van groot belang is voor de analyse van de huidige samenleving. Deze vraagt ligt in overwegingen als: wat zijn de dominante waarden, die de hedendaagse cultuur omspannen? Wat is de sociaal-structurele basis van deze waarden en wat is hun functie in het leven van de hedendaagse mens? Dit betekent voor de sociologie, dat secularisatie niet enkel bekeken dient te worden als een religieus afbraakproces, maar dat veeleer bekeken dient te worden wat de secularisatie teweeg heeft gebracht in de sociaal geobjectiveerde kosmos van betekenissen.</p>
+
+<p>Luckmann tracht uiteindelijk hypothetisch te komen tot de mogelijkheid van de opkomst van een nieuwe religie. Hiertoe onderzoekt hij de grondslag van de religie in de zin van een eerste universele vorm ervan, teneinde na te gaan wat dan in de sociale realiteit als religie geïnstitutionaliseerd wordt (neerslaat) en wat hiervoor dan de algemene antropologische voorwaarden zijn.</p>
+
+<p>In de huidige sociologie van de religie is de religie immers voornamelijk geïdentificeerd met één van haar specifieke historische vormen in de westerse samenleving, namelijk de religie welke institutioneel gespecialiseerd is in het instituut kerk. Hierdoor treedt de religie als het ware automatisch als een uitzonderlijk verschijnsel in de moderne samenleving naar voren. Volgens Luckmann ligt deze misvatting besloten in het substantiële (inhoudelijke) karakter van de religiedefiniëring, welke van geen relevantie voor de sociologie is, en welke de vraag oproept naar de uitzonderlijkheid van het verschijnsel religie in de moderne samenleving vanuit een ethnocentrisch perspectief. Eenmaal functioneel gedefinieerd in de zin van Durkheims vraag naar de universele sociale functie van de religie, kunnen we het ethnocentristische karakter (identificatie religie-kerk) en de ideologische vertekening van de substantiële definitie vermijden.</p>
+
+<p>Vanuit een werkelijk functionele definitie, niet in de beperkte zin van het sociologische structureel-functionalisme, kunnen we de basisvraag stellen naar de algemene antropologische conditie van de religie, aldus Luckmann. Anders gesteld: zijn er sociaal-geobjectiveerde protovormen van de universele functie van de religie los van de bekende historische sociale vorm van de religie? De vraag naar de religie als biologische zelfoverstijging (zelf-transcendentie) komt centraal te staan. De traditionele religieuze vormen kunnen opgevat worden als specifieke historische institutionaliseringen van symbolische universa. Symbolische universa zijn sociaal geobjectiveerde betekenissystemen, die enerzijds verwijzen naar de alledaagse leefwereld en anderzijds naar een wereld, die wordt ervaren als het alledaagse leven transcenderend (overstijgend). De vraag wordt aldus hoe symbolische universa in het algemeen, en het religieuze universum (de religieuze kosmos) in het bijzonder, sociaal geobjectiveerd worden. Vervolgens dient nagegaan te worden welke de condities zijn, waaronder de sociale basis van een religieuze kosmos wordt geïnstitutionaliseerd. Hoewel Luckmann in <em>The social construction of reality</em> samen met Berger deze vragen ook behandelt, blijft hij in <em>The invisible religion</em> bij een verdere uitwerking van de aard van de symbolische universa als sociaal geobjectiveerd betekenissysteem.</p>
+
+<h3>Betekenissystemen</h3>
+<p>Alle betekenissystemen zijn opgebouwd uit objektivaties, welke essentieel sociaal zijn, door de mens zelf gekonstrueerd en daardoor per definitie betekenisvol. Immers, de objektivatie van een symbolisch universum als betekenissysteem vooronderstelt het betekenisvol zijn van de subjectieve ervaringen, die de constructie ervan bewerkstelligen. De zinvolheid van subjectieve processen is een sociaal product, verkregen door de locatie in een interpretatief schema, dat de voortdurende ervaringenstroom (‘ongoing experience’) letterlijk overstijgt.</p>
+
+<p>Met andere woorden: het menselijk organisme is in staat zich als individu los te koppelen van de actualiteit en onmiddellijkheid van de ervaringenstroom en zich te richten op ervaringen in het verleden of in de toekomst (anticipatie). Het is deze loskoppeling, die wordt voorondersteld in de constructie van interpretatieschemata, die de onmiddellijke ervaringenstroom transcenderen, welke op haar beurt mogelijk wordt door sociale interactieprocessen. Met andere woorden sociale processen zijn de basis voor deze loskoppeling. De loskoppeling van de eigen ervaringenstroom komt voort uit de participatie in andermans ervaringen. Er treedt een stap-voor-stap synchronisatie proces op in beider subjectieve processen gedurende wederzijdse interactie. Interactie vindt steeds plaats in een bepaalde situatie, in de dimensies tijd en ruimte. Interactie in een face-to-face situatie is per definitie een reciprook sociaal proces. Tijdens dit interactieproces wordt de constructie mogelijk van een interpretatieschema, waarin ervaringen uit verleden, heden en toekomst aan elkaar worden gerelateerd. Individuatie, het vormen van het Zelf (identiteit) wordt slechts mogelijk door interactie in het sociale proces; interactie met zichzelf en anderen. Dit betekent, dat het individu in staat is zijn biologische natuur te overstijgen of te transcenderen. Het individu kan betekenis (zin) scheppen en ontwikkelt een persoonlijke identiteit en integreert zijn ervaringsgeheel tot een eenheid van een morele biografie. Deze integratie welke zich ontwikkelt in voortdurende sociale interacties leidt namelijk tot de vorming van het geweten van het individu.</p>
+
+<h3>Transcendentie</h3>
+<p>De menselijke mogelijkheid nu van de transcendentie van zijn biologische natuur is in wezen een religieus verschijnsel en is de bron van de individuele religiositeit. De transcendentie van de menselijke biologische natuur is een universeel verschijnsel, mogelijk gemaakt door de aard van de individuatie, van de persoonsvorming in de samenleving. Vandaar dat Luckmann de sociale processen welke leiden tot de vorming van het zelf (de persoonsvorming in de samenleving en door de samenleving) als fundamenteel religieus bestempelt. Hiermee heeft Luckmann de eerste stap gedaan in de richting van een sociologische theorie van de religie, waarbij hij de universele en toch specifieke antropologische conditie van de religie heeft geïdentificeerd in de sociale interaktieprocessen, die leiden tot de individuatie van bewustzijn en geweten. Het is deze antropologische grondslag, die gezien kan worden als de sociale protovorm van de religie, waarop de historisch-specifieke sociale vormen van de religie zijn gebaseerd.</p>
+
+<p>Nu Luckmann de universele antropologische conditie van de religie heeft vastgesteld, kan de vraag gesteld worden hoe de religie sociaal wordt geobjectiveerd, tot te onderscheiden deel van de sociale werkelijkheid wordt. Hij stapt hiermee van het algemene antropologische niveau over op het meer specifiek sociaal-historische niveau. Immers de mens konstrueert niet zomaar betekenisuniversa, maar internaliseert een historisch gegeven betekenisuniversum door middel van konkrete socialisatieprocessen. Dit betekent, dat we het socialisatieproces als het konkrete proces van de vorming van het zelf, de individuatie, eveneens als fundamenteel religieus kunnen beschouwen. Het socialisatieproces is gebaseerd op de universele antropologische konditie van de religie, de individuatie van het bewustzijn en het geweten in sociale processen, en wordt geactualiseerd in de internalisatie van de betekenisstructuur of -konfiguratie, die ten grondslag ligt aan een historische sociale orde. Deze betekenis-konfiguratie of -struktuur noemt Luckmann een ‘world view’ (wereldbeeld/Weltanschauung).</p>
+
+<h3>World view</h3>
+<p>Zij is een transcendent, moreel universum door opeenvolgende generaties geconstrueerd, met een vanzelfsprekend en verplichtend karakter. Dit wereldbeeld transcendeert het individu; het is een objectieve en historische en tevens een subjectieve werkelijkheid voor het individu. Daar de sociale orde (wereldbeeld) begrepen kan worden als losstaand van individu, plaats en situatie, kan zij opgevat worden als een uitdrukking van een transcendente en universele orde(-ning), als ‘a cosmion reflecting a Cosmos’. Deze ‘world view’ die via internalisatie tot vanzelfsprekendheid (taken-for-granted) wordt, is een objektief-sociaal-historische realiteit, welke een essentieel religieuze functie vervult. Deze ‘world view’ kan volgens Luckmann gedefinieerd worden als een elementaire sociale vorm van religie. Hij acht deze sociale vorm universeel in de menselijke samenleving; zij functioneert universeel in het verlenen van betekenis (zin) aan de individuele existentie. Hetzelfde wereldbeeld nu, wordt in verschillende vormen sociaal geobjectiveerd. De belangrijkste vorm, waarin het wereldbeeld sociaal neerslaat is de taal. Immers de taal is het grootste interpretatie- of betekenissensysteem. Het is door de taal, dat het individu de zinvolle sociale orde voortdurend zowel intern als extern (sociaal) beschikbaar heeft. Luckmann wijst erop, dat niet elk specifiek betekenissysteem een religieuze functie vervult, maar dat slechts de ‘world view’ als totaliteit van betekenissen deze functie bezit. Het is dus zaak te bezien hoe specifieke vormen van religie afgeleid kunnen worden van de elementaire en niet-specifieke objectivatie van de religie in het wereldbeeld. Interpretatieschemata en typificaties zijn gerangschikt in een hiërarchie; deze is al een essentieel structureel kenmerk van het wereldbeeld.</p>
+
+<p>De betekenissenhiërarchie vindt haar uitdrukking in specifieke representaties. Een deel van deze representaties is specifiek religieus van aard, namelijk dat gedeelte, dat wordt ervaren door het individu als de sacrale kosmos (het speciale sacraal-symbolische stratum van het wereldbeeld), als dat gedeelte dat het alledaagse leven transcendeert, en dat als zodanig apart staat van de alledaagse wereld. De sacrale kosmos nu wordt in dezelfde vormen sociaal geobjectiveerd als het geval is bij het wereldbeeld als totaal. Deze religieuze representaties verwijzen direct naar de sacrale kosmos. De integratieve functie van de ‘world view’ als totaliteit wordt in concrete socialisatieprocessen door middel van specifieke religieuze representaties tot stand gebracht.</p>
+
+<p>Eerder heeft Luckmann het wereldbeeld als totaal gedefinieerd als een universele en niet- specifieke sociale vorm van de religie. We kunnen nu dus met hem de konfiguratie van religieuze representaties, die een sacrale kosmos of sacraal universum vormt, definiëren als een specifieke, historisch-sociale vorm van de religie. Schematisch kunnen wij Luckmanns construktie van het concept world view, sacrale kosmos en institutionele religie als volgt weergeven:</p>
+
+<ul>
+<li><p>‘world view’ als de elementaire niet-specifieke religievorm (allesomvattend betekenis- systeem)</p></li>
+<li><p>sacrale kosmos als de specifieke historisch-sociale religievorm zonder institutionele vormgeving</p></li>
+<li><p>institutionele religie als een speciale historische religievorm (bijv. het Christendom)</p></li>
+</ul>
+
+<p>De sacrale kosmos is een sociale vorm van religie zonder dat een institutionele basis wordt vereist voor haar representaties; zij wordt dan ook in algemene sociale processen door de generaties heen overgedragen. Met de toename echter van de complexiteit van de samenleving wordt de kans groter, dat de sacrale kosmos ondersteund wordt door de volledige specialisatie van een institutionele basis. Luckmann stelt, dat de articulatie van een sacrale kosmos in de ‘world view’ een noodzakelijke, maar geen voldoende voorwaarde is voor de institutionele specialisatie van de religie. Specifieke culturele en structurele voorwaarden zijn hiervoor vereist. Uiteindelijk wordt institutionele specialisatie als een sociale vorm van religie gekenmerkt door de standaardisering van de sacrale kosmos in een gedefinieerde doctrine, in de religieuze roldifferentiatie, in specifieke sanktiemechanismen teneinde leerstellige en rituele conformiteit af te dwingen, en in de ontwikkeling van organisaties van het kerkelijke type. Slechts indien de religie is gelokaliseerd in speciale instituties, wordt het mogelijk een antithese tussen religie en samenleving te ontwikkelen.</p>
+
+<h3>Religie en samenleving</h3>
+<p>De relatie tussen religie en samenleving varieert in de geschiedenis van wederzijds aanpassend tot confliktueus. Daarom is het mogelijk, dat de institutioneel-gespecialiseerde religie onder bepaalde historische omstandigheden als dynamische sociale kracht optreedt, terwijl de religie gewoonlijk integratief is voor de sociale orde en de status quo legitimeert. Echter, de institutionele religie als sociale vorm van de religie is een specifieke en unieke sociaal-historische vorm van religie. Luckmann gaat eveneens na hoe de individuele religiositeit geplaatst kan worden. Hij stelt vast, dat de individuatie van het bewustzijn en van het geweten objectief wordt bepaald door historische religies in één hunner sociale vormen. Immers, het individu wordt geboren in een reeds bestaande wereld en in een reeds geconstrueerd wereldbeeld. Dit betekent, dat via internalisatie en socialisatie de bestaande objectieve betekenissystemen bij het individu tot subjectieve werkelijkheid worden. Het wereldbeeld met zijn betekenissenhiërarchie wordt tot een individueel relevantiesysteem, dat als het ware bovenop de ervaringenstroom wordt geplaatst. Het is een constituerend element van de persoonlijke identiteit. De persoonlijke identiteit van een historisch individu is derhalve de subjectieve uitdrukking van de objectieve signifikantie van een historisch wereldbeeld.</p>
+
+<p>Definieerde Luckmann de ‘world view’ als een universele vorm van religie, dan kan hij de persoonlijke identiteit definiëren als een universele vorm van individuele religiositeit. Het individu internaliseert de sakrale kosmos in de vorm van specifieke religieuze representaties. Deze legitimeren de krises in de biografie, in het alledaagse leven van het individu . Nu hebben we gezien, dat volgens Luckmann volledige institutionele specialisatie van religie slechts onder bepaalde sociaal-historische omstandigheden optreedt. In samenlevingen waar deze sociale vorm van de religie optreedt is het dan ook vanzelfsprekend, dat de individuele religiositeit conkreet vorm krijgt door een historische kerk, als gespecialiseerde sociale institutie. Het individu krijgt dan ook zijn uiteindelijk betekenissysteem (‘system of ultimate significance’) aangereikt door deze institutionele religie. Dit vooronderstelt evenwel, dat het officiële model van de institutionele religie subjectief plausibel moet zijn voor het individu. Deze plausibiliteit wordt in de institutioneel-gespecialiseerde religie volgens Luckmann in gevaar gebracht door een aantal moeilijkheden, zoals onder andere door expliciete interpretaties ten aanzien van de kerk als organisatie; de experts (geestelijken en theologen), en door de precairheid van de religieuze representaties door hun afwezigheid buiten de kerkelijke organisatie. Hierdoor wordt de potentiële divergentie zichtbaar tussen het officiële kerkelijke model en het subjectieve ultieme betekenissysteem van het individu.</p>
+
+<p>Terugkerend naar zijn uitgangsvraag met betrekking tot de plaats van het individu in de moderne samenleving en de aard van de religie daarin, vraagt Luckmann zich af wat de konsekwenties zijn voor de religieuze functie in een samenleving, die wordt gekenmerkt door en institutioneel gespecialiseerde sociale vorm van religie.</p>
+
+<p>Luckmann kan zich hierbij drie verschillende situaties voorstellen:</p>
+
+<ul>
+<li><p>Een situatie van volledige identiteit (convergentie) tussen kerk, sacrale kosmos en de betekenishiërarchie in de ‘world view’: subjectief-individueel gezien is dit een situatie van volledige identiteit tussen het officiële model van de religie, het individuele ultieme betekenissysteem en het individuele patroon van prioriteiten. We hebben hier te maken met een empirische onmogelijkheid, hoogstens met een ideaaltype; immers, de convergentie van officieel religiemodel en subjectief, ultiem betekenissysteem is gebaseerd op de (empirisch onhoudbare) assumptie van een perfecte socialisatie van het individu in de sociale orde. Deze situatie dient dan ook uitsluitend als heuristisch model in de vergelijking van de verschillende fasen in de institutionele specialisatie van de religie te worden beschouwd. Luckmann conkludeert, dat de voorwaarde voor een volledige institutionele specialisatie van de religie én de vooronderstellingen van een complete congruentie tussen het officiële model en individuele religiositeit elkaar wederzijds uitsluiten. Hiertoe wordt onder meer bijgedragen door het pluralistische karakter van de moderne samenleving, waardoor de plausibiliteit van het officiële kerkmodel in gevaar wordt gebracht.</p></li>
+<li><p>Een situatie van volledige incongruentie (divergentie) tussen het officiële model en het individuele systeem van ultieme betekenissen betekent een contradictio in terminis. Immers, dit vooronderstelt de (empirisch onhoudbare) mogelijkheid, dat geen enkel individu in de samenleving in het officiële kerkelijke model zou zijn gesocialiseerd.</p></li>
+<li><p>De situatie, waarbij sprake is van een relatieve (in-)congruentie tussen beide.</p></li>
+</ul>
+
+<p>Het is vanuit deze reflectie, dat Luckmann is gekomen tot zijn these van de onzichtbare religie in de veronderstelling, dat er mogelijk sprake is van een vervanging van de institutioneel gespecialiseerde religie door een nieuwe sociale vorm van religie in de hedendaagse geïndustrialiseerde samenleving, in plaats dat de secularisatie het einde betekent voor de institutionele en daarmee mogelijkerwijs voor alle religie. Luckmann komt tenslotte tot een aantal vraagstellingen met betrekking tot deze these omtrent de subjectieve en objectieve plaats van de religie in de moderne samenleving. Bij gebrek aan systematisch onderzoek acht hij zich niet in staat vele van deze vragen afdoende te beantwoorden, maar acht het toch zinnig op tentatieve wijze een aantal overwegingen op papier te zetten met betrekking tot de plaats van de religie in de huidige samenleving.</p>
+
+<h3>Het déplausibiliseringsroces</h3>
+<p>Historisch gezien is in het westen de sakrale cosmos altijd belichaamd door de zichtbare institutionele religie en werd in de kerkelijke ideologie de identiteit tussen kerk en religie, en tussen officieel religiemodel en individueel ultiem betekenissensysteem (individuele religiositeit) vanzelfsprekend geacht. Door een complex veranderingsproces van rationalisatie, modernisatie en secularisatie werd de institutioneel-kerkelijke religie mede veranderd. Tegelijkertijd beginnen de voorheen allesomvattende traditioneel-religieuze betekenissystemen aan geloofwaardigheid in te boeten (déplausibiliseringsroces). De institutioneel-sociale vorm van religie wordt tot één der instituties in de pluralistische samenleving van rationele en autonome segmenten. Haar terrein wordt ingeperkt tot de specifieke religieuze sfeer. Dit totale proces heeft belangrijke gevolgen voor de religie en met name voor de relatie van het individu tot de sociale orde. De institutionele segmentatie van de sociale structuur vindt haar sociaal-psychologische korrelaat in de segregatie van rationeel-institutionele normen in het bewustzijn van het individu. Dit betekent volgens Luckmann onder meer, dat het zoeken naar persoonlijke identiteit essentieel een privé-aangelegenheid wordt. De institutionele segmentatie laat grote gebieden in het leven van het individu ongestructureerd en het overkoepelend biografische betekenissysteem onbepaald. Alles buiten deze institutionele segmentatie constitueert de zogenaamde privé-sfeer in de sociale structuur, en daarmee de illusie van de persoonlijke autonomie. Dit autonomie-gevoel, dat Luckmann typerend vindt voor de moderne mens, is direct verbonden met een sterke consumptie-oriëntatie, die op haar beurt weer de relatie van het autonome individu tot de sacrale kosmos beïnvloedt. Immers, de institutioneel gespecialiseerde religie komt met haar voorheen gemonopoliseerde ultieme betekenissysteem (world view) in concurrentie met andere ultieme betekenissystemen, waaruit een keuze voor het individu mogelijk wordt. Dit betekent dat het individu in deze situatie zowel zijn persoonlijke identiteit alsook zijn privé-systeem van ultieme betekenissen construeert en daarmee zijn individuele religiositeit formeert. In deze situatie kunnen we de specifieke kerkelijke religiositeit van het individu volgens Luckmann op twee manieren bekijken, namelijk:</p>
+
+<ul>
+<li><p>het opvatten van de kerk-religiositeit als een survival van een traditionele sociale vorm van de religie, in casu de institutioneel-gespecialiseerde religie, aan de periferie van de moderne industriële samenleving</p></li>
+<li><p>het opvatten van de kerk-religiositeit als één van de vele uitingen van een opkomende institutioneel-niet-gespecialiseerde sociale vorm van de religie.</p></li>
+</ul>
+
+<h3>Sekularisatie</h3>
+<p>Secularisatie kan in dit tweede perspectief dan opgevat worden, niet als een proces waarin traditionele sacrale waarden eenvoudigweg verdwijnen, maar als een proces waarin autonome institutionele ideologieën (binnen hun eigen terrein) de plaats innemen van een overkoepelend en transcendent universum van normen. Het is deze plaatsverwisseling, waaruit het kernprobleem van de relatie modern individu en sociale orde oprijst. Namelijk, geïsoleerde institutionele ideologieën blijken op den duur niet in staat een sociaal geprefabriceerd én subjectief ultiem betekenissysteem te verschaffen aan het individu. De sacrale kosmos in de moderne samenleving is van een monopolie-universum geworden tot een samenstelling van verschillende ultieme betekenissen óf thema’s. Deze thema’s vormen echter geen dwingend en coherent geheel meer. Verschillende religieuze thema’s worden door het autonome individu als consument gekozen om er een enigszins precair ultiem betekenissysteem uit op te bouwen, dat een privé-systeem is. Dat wil zeggen dat individuele religiositeit niet langer het evenbeeld of zelfs een benadering is van een officieel model. De sociale basis van de religieuze themata ligt in de privésfeer, bij het individu; de sacrale kosmos wordt niet meer gemedieerd door religieuze of seculiere instituties, maar is in de vorm van een samenstel van religieuze thema’s direct toegankelijk voor het individu. Het is hierdoor dat de religie thans essentieel een verschijnsel is geworden van de privé-sfeer. Luckmann karakteriseert de religieuze thema’s als hoogst subjectief, daar zij niet mee op verplichtende wijze worden gedefinieerd door primaire instituties. De moderne religiositeit bestaat uit een door het individu geconstrueerd systeem van ultieme betekenissen op basis van consumentengedrag.</p>
+
+<p>Hiermee wordt volgens Thomas Luckmann geen tijdelijke verandering van de aard van de individuele religiositeit aangegeven, maar een fundamentele nieuwe aard van deze religiositeit in de moderne samenleving. De veranderingen in de aard van de sociale structuur betekenen, dat er geen weg terug is naar hetzij de traditionele religiositeit van het kerk-type, hetzij een religiositeit van een nieuw totaal officieel model. Door het ontbreken van steun van buitenaf zijn de subjectief geconstrueerde ultieme betekenissystemen van een precair karakter voor het individu; zij zijn relatief flexibel en onstabiel. Zij worden ondersteund door andere individuen met gelijke ultieme systemen. Significante anderen, voornamelijk het gezin en de vriendenkring, zijn de bemiddelaars van de privé betekenisuniversa. De hedendaagse thema’s vinden niet enkel hun oorsprong in de privé-sfeer, maar sommige zijn nog gerelateerd aan de traditionele kerkelijke (christelijke) kosmos.</p>
+
+<p>In de samenwerkingsperiode met Luckmann wordt het religiebegrip van Berger niet zozeer meer gefundeerd in het religiebegrip van de westers-christelijke traditie, maar veeleer in de menselijke natuur zelf, op grond van de antropologische inzichten van onder andere Helmuth Plessner en Arnold Gehlen. Hierna vindt een nadere uitwerking plaats van een sociologische religietheorie door zowel Thomas Luckmann als Peter Berger afzonderlijk, waarbij zich gaandeweg een definitorische kontroverse tussen beiden gaat aftekenen. Het aanvankelijk functionele religiebegrip wordt door Luckmann konsekwent vastgehouden en doorgevoerd, terwijl Berger zich expliciet van Luckmanns positie distantieert in zijn keuze voor een substantiële religiedefinitie, waarbij het begrip religie wordt geclaimd voor zingevingsuniversa, die het bestaan van een heilige kosmos als bovennatuurlijke sfeer veronderstellen. De uiteindelijke positie die Berger inneemt met betrekking tot zijn sociologische optiek op het verschijnsel religie komt het meest systematisch en afgerond tot uiting in zijn <em>The Sacred Canopy,</em> gevolgd door <em>A rumour of Angels,</em> waarin Berger tracht de ontstane ongerustheid van theologische zijde naar aanleiding van <em>The Sacred Canopy</em> weg te nemen.</p>
+
+<h3>The Sacred Canopy</h3>
+<p>Berger tracht in <em>The Sacred Canopy</em> het verschijnsel religie in een, aan de fenomenologische kennissociologie ontleend, algemeen theoretisch-sociologisch perspectief te plaatsen, waar hij de religie expliciet substantieel wordt gedefinieerd. Deze definitie is gebaseerd op de godsdienstwetenschappelijke definities van <span class="naam">Rudolf Otto</span> en <span class="naam">Mircea Eliade</span>, waarin de categorie van het sacrale centraal staat. In tegenstelling tot de functionele religiedefinitie, die het aksent legt op wat religie doet en hoe zij functioneert, zegt de substantiële religiedefinitie wat religie is, met andere woorden hoe de religie in een bepaalde cultuur door de actoren wordt ervaren en gedefinieerd. Bergers religieanalyse in <em>The Sacred Canopy</em> valt uiteen in een systematisch gedeelte en een historisch gedeelte. In het systematische gedeelte draagt Berger elementen aan voor de constructie van een systematisch-sociologische theorie van de religie, gebaseerd op de kennissociologische inzichten, die tezamen met Luckmann reeds waren gepubliceerd. In het historische gedeelte van de analyse tracht Berger aan de hand van de behandeling van het secularisatieproces te laten zien wat zijn eerder ontwikkelde theoretische perspectief oplevert in termen van inzicht in specifieke sociaal-historische situaties met betrekking tot de religie. Hierbij wordt de interrelatie tussen systematiek (religie-analyse) en historiek (religiesituatie) zichtbaar .</p>
+
+<h3>Wereldconstructie</h3>
+<p>Berger ziet elke menselijke samenleving als een bezigheid van wereldkonstruktie, waarin de religie een specifieke plaats inneemt. De menselijke samenleving dient hierbij begrepen te worden in dialectische termen, dat wil zeggen dat enerzijds de samenleving een menselijk product is, maar anderzijds, dat dit product weer terugwerkt op de maker van dit product, de mens. De mens is dus eveneens een product van de samenleving. Mens en samenleving bestaan niet zonder elkaar; zijn geen op zichzelf staande (sociale) werkelijkheden.</p>
+
+<p>Berger wijst erop, dat slechts deze dialectische kijk op het maatschappelijk gebeuren recht doet aan de empirische realiteit, waarbij bovendien een theoretische synthese tussen Durkheims en Webers opvattingen met betrekking tot de sociale realiteit tot de mogelijkheden gaat behoren. Immers, de sociale werkelijkheid kan begrepen worden als een dialektiek tussen de subjectieve grondslag van de samenleving (Weber) en haar objektieve fakticiteit (Durkheim), aldus Berger.</p>
+
+<h3>Externalisering, Objektivering, Internalisering</h3>
+<p>Het fundamentele dialektische proces van het samenleven bestaat uit drie momenten, welke in elkanders verbondenheid begrepen dienen te worden; te weten: Externalisering, Objektiverin en Internalisering.</p>
+
+<p>Onder externalisering verstaat Berger het voortdurend naar buiten treden van de mens in de wereld, zowel in fysische als in mentale activiteit. Externalisatie is een antropologische noodzaak (cf. Hegel en <span class="naam">Marx</span>): immers, de mens moet een wereld voor zichzelf maken als direct gevolg van de biologische constitutie van het menselijk wezen. Anders gezegd, de mens constitueert zichzelf in de wereld door zijn cultuur. De samenleving wordt geconstitueerd en gehandhaafd door handelende mensen. Zij heeft buiten dit menselijk handelen geen bestand, geen werkelijkheid. De samenleving neemt een bevoorrechte plaats in onder de culturele scheppingen van de mens door het basale antropologische gegeven van de existentiële socialiteit van de mens. De mens constitueert zichzelf in de wereld via anderen. De samenleving is derhalve een menselijk product, geworteld in het externalisatieproces, hetwelk op haar beurt geworteld is in de biologische constitutie van de mens.</p>
+
+<p>Onder objectivering verstaat Berger het proces, waarbij de producten van de externaliserende activiteit van de mens een werkelijkheid tot stand brengen, die door haar oorspronkelijke maker als een externe fakticiteit wordt ervaren. De scheppingen van de mens gaan buiten zijn subjectiviteit staan; de menselijk geproduceerde wereld krijgt het karakter van een objectieve werkelijkheid, welke collectief wordt gedeeld en aanvaard. Dit geldt voor de menselijke cultuur, dus ook voor de samenleving als zijnde geobjectiveerde menselijke aktiviteit; een menselijk product met de status van een objectieve werkelijkheid. De samenleving komt de mens tegemoet als externe, dwingende fakticiteit. Deze dwingende objectiviteit van de samenleving komt vooral tot uiting in de mechanismen van sociale contrôle, maar is fundamenteel gebaseerd op haar kracht zichzelf als realiteit te constitueren en op te leggen. Een schoolvoorbeeld van sociale objectivatie wordt gevonden in de taal. De samenleving als objectieve realiteit nu maakt het de mens mogelijk binnen een collectief aanvaard referentiekader te leven. De biografie van het individu verschijnt aan hemzelf en anderen als objectieve werkelijkheid, alleen als deze binnen een sociale wereld, welke het karakter heeft van objectieve werkelijkheid, is gelokaliseerd.</p>
+
+<p>Onder <strong>i</strong>nternalisering verstaat Berger het proces, waarbij het individu zich deze geobjectiveerde werkelijkheid eigen maakt, door middel van de omvorming van deze structuren van de objectieve wereld in structuren va het subjectieve bewustzijn. Met andere woorden de samenleving als objectieve werkelijkheid functioneert hierbij als formerende kracht van het individuele bewustzijn. Het is door middel van het socialisatieproces, dat het individu de betekenisstructuren van de objectieve wereld internaliseert in die zin, dat deze niet alleen worden opgenomen in het individuele bewustzijn, maar eveneens worden ervaren als betekenisstructuren van het individu zelf. Berger karakteriseert internalisatie aldus als een proces, waarbij de objectieve facticiteit de sociale wereld (werkelijkheid) tevens wordt tot subjectieve facticiteit. Om een mechanistische optiek op het internalisatieproces te vermijden moeten we steeds bedenken, dat het hier gaat om een dialectisch proces waarin internalisatie en objectivatie beide liggen besloten. De socialisatie van het individu geschiedt dan ook via een interne en dialectische conversatie tussen individu en wereld (en met zichzelf).</p>
+
+<p>Religie, aldus Berger, is de menselijke activiteit waardoor sacrale kosmos wordt ingericht. Religie is dus kosmisering op een sacrale manier. Deze definitie van Berger maakt de definiëring tot een substantiële. Onder sacraal wordt verstaan een kwaliteit of hoedanigheid van mysterieuze en ontzagwekkende macht, niet afkomstig van de mens maar toch aan hem gebonden, waarvan men aanneemt dat deze in bepaalde ervaringsobjecten aanwezig is. Deze hoedanigheid kan aan allerlei objecten worden toegekend; aan mens, dier en cultuuruiting. Het sacrale wordt per definitie ervaren als datgene, wat de normale routine van het alledaagse leven te boven gaat. De tegenhanger van het sacrale, het profane, kan dan gezien worden als een hoedanigheid zonder sacrale status. Deze dichotomisering van de werkelijkheid in sacraal en profaan is karakteristiek voor de religieuze onderneming als zodanig. Berger noemt de aan het sacrale tegengestelde categorie op een dieper niveau de categorie van de chaos. Immers, de sacrale kosmos van de religie overstijgt de mens, maar sluit tegelijkertijd de mens in; de sacrale realiteit plaatst het leven van het individu in een uiteindelijke zinvolle orde. De kosmos als basis en validering van de menselijk geconstrueerde nomos, behoeft niet noodzakelijkerwijs sacraal te zijn. Niet alle kosmisering draagt een sacraal karakter. Volgens Berger echter zijn de meeste historische wereldconstructies sacraal van karakter geweest.</p>
+
+<p>Met andere woorden, de religie heeft altijd een grote rol gespeeld in deze menselijke wereld-opbouw; zij impliceert de verstrijkende zelf-externalisatie van de mens, waarbij de werkelijkheid met zijn eigen zingevingen wordt doordrongen. De religie is de vermetele poging van de mens het gehele universum te begrijpen als menselijk zinvol. Na de rol van de religie te hebben nagegaan bij de menselijke wereld-opbouw, bekijkt Berger haar rol in de handhaving van deze wereld of speciaal-geconstrueerde orde. Hij stuit hier op het legitimatieproces; en op de plausibiliteitsstructuur van de (sakraal-)sociale orde. Onder legitimatie verstaat Berger sociaal geobjectiveerde kennis die dient ter uitleg en rechtvaardiging van de sociale orde. De meeste legitimatie is van een pre-theoretisch karakter. Alle sociaal-geobjectiveerde kennis is legitimerend, met andere woorden de sociaal-geconstrueerde wereld legitimeert zichzelf reeds door haar objectieve facticiteit, haar reeds-voor-het-individu bestaande karakter. Echter, buiten dit basisniveau van legitimatie kan men nog meerdere legitimatieniveaus onderscheiden. Het hoogste niveau van legitimatie wordt gevonden in de Weltanschauung waarbij de nomos van een samenleving door een samenstel van geïntegreerde theoretische constructies wordt gelegitimeerd. Berger omschrijft de functie van alle vormen van legitimatie als werkelijkheidshandhaving, zowel op het objectieve niveau van de maatschappelijke instituties als op het subjectieve niveau van het individuele bewustzijn.</p>
+
+<h3>Werkelijkheidskonstrukties</h3>
+<p>De religie nu fundeert historisch gezien als het grootste en meest effectieve legitimatie-instrument, hoewel het terrein van de legitimatie breder is dan dat van de religie. De effectiviteit van de religieuze legitimatie wordt gevonden in het feit, dat deze de precaire werkelijkheidsconstructies van empirische samenlevingen verbindt met ultieme werkelijkheid. De religie immers legitimeert de sociale orde (de sociale instituties) door haar een uiteindelijke en valide ontologische status te verlenen, door haar te plaatsen binnen een sacraal en kosmisch referentiekader. Alle legitimatie dient ertoe de collectief gedefinieerde, geconstrueerde werkelijkheid te handhaven. Religieuze legitimatie verbindt deze door mensen gedefinieerde werkelijkheid met de ultieme, universele en sacrale realiteit. De menselijke geconstrueerde nomoi verkrijgen hierdoor een kosmische status. De religie functioneert aldus als mechanisme ter handhaving van de werkelijkheid van de sociaal geconstrueerde wereld, waarin de mens in zijn alledaagse leven existeert. Elke sociaal-geconstrueerde wereld wordt voortdurend in stand gehouden op basis van haar sociale plausibiliteitsstructuur. Deze plausibiliteitsstructuur functioneert als de sociale basis van het religieuze in ieder ander werkelijkheidhandhavend proces. Bij het wegvallen van deze plausibiliteitsstructuur wordt de sociale of religieuze wereld die erop gebaseerd is bedreigd, en neemt de behoefte aan wereldhandhavende legitimaties toe. Berger wijst hierbij op de theoretische variatie tussen situaties, waarin een totale samenleving dienst doet als plausibiliteitsstructuur voor een religieuze wereld, en situaties, waarin sprake is van submaatschappelijke plausibiliteitsstructuren. Dit komt neer op een verschil in handhavingsprocessen van de religie naar haar plausibiliteitsstructuur, enerzijds in situaties van religieus monopolisme, anderzijds in situaties van religieus pluralisme. Wat betreft het individu, zijn opname in een bepaalde religieuze wereld betekent eveneens het opgenomen zijn in een sociale contekst, waarbinnen deze religieuze wereld plausibel is. Als zodanig is deze opname in de nomos van de religie een bescherming voor het individu tegen anomie en chaos. Berger wijst erop, dat de religie met haar legitimeringen en plausibiliteitsstructuur niet zonder meer opgevat kan worden als het gevolg of de weerspiegeling van sociale processen of structuren. Het gaat erom, dat dezelfde menselijke activiteit zowe1 de sociale werkelijkheid (de samenleving) als de religie produceert, waarbij tussen beide altijd een dialectische relatie bestaat. Volgens Berger impliceert dit geworteld zijn van de religie in menselijke activiteit niet dat de religie altijd een afhankelijke variabele is in de historie van een samenleving, maar veeleer dat de religie haar objectieve en subjectieve werkelijkheid verkrijgt van menselijke wezens die deze gedurende hun (samen-) leven voortdurend produceren en reproduceren.</p>
+
+<p>Aangezien elke religieuze wereld en de aan haar ten grondslag liggende plausibiliteitsstruktuur per definitie een produkt is van menselijke aktiviteit, is elke religieuze wereld in werkelijkheid precair. Vandaar dat elke religieuze wereld, -en elke menselijke samenleving -, alhoewel gelegitimeerd, steeds haar plausibiliteitsstructuur , bijvoorbeeld in de vorm van solidariteit of groepsbinding, moet handhaven. De kracht van de religie ligt, volgens Berger, in laatste instantie in de nomisering (het zinvol maken) van het alledaagse leven en in het dragelijk maken van de dénomiserende verschijnselen in het dagelijks leven van de mens. Dit laatste geschiedt door middel van de verklaring van dénomiserende verschijnselen in termen van religieuze legitimatie, door Berger een theodicee genoemd. In een analyse van verschillende historische vormen van het gezichtspunt van de theodicee laat Berger zien, hoe de mens verschillende existentiële en theoretische houdingen kan aannemen tegenover de dénomiserende of anomische aspekten van zijn ervaringen. Als zodanig is de theodicee van groot belang voor de wereldhandhavende funktie van de religie.</p>
+
+<h3>Menselijke projektie</h3>
+<p>Naast de belangrijke functie van de religie in wereld-opbouw en wereld-handhaving wijst Berger eveneens op de vervreemdingspotentie van de religie. De religie is een krachtig nomiseringsinstrument, juist omdat zij eveneens een krachtig vervreemdingsinstrument is. Berger noemt religie dan ook tevens een belangrijke vorm van vals bewustzijn. Onder vervreemding of aliënatie verstaat Berger het proces, waarbij de dialectische relatie tussen individu en zijn wereld in het individuele bewustzijn verloren is gegaan. Hierbij worden door het individu zowel de sociale werkelijkheid als het gesocialiseerde zelf als natuurlijke facticiteiten ervaren. In die zin karakteriseert Berger een dergelijk bewustzijn als vals. Aliënatie is het doorschieten van het objectivatieproces, waarbij de menselijke objectiviteit van de sociale wereld in het bewustzijn wordt getransformeerd tot de niet menselijke objectiviteit van de natuur. De representaties van menselijke zinvolle activiteit worden gereïficeerd, tot dingen gemaakt. Kon Berger eerder religie typeren als menselijke projectie<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a>, nu omschrijft hij de religieuze zingevingen of betekenistoekenningen als gealiëneerde projecties. Hij doet dit vanuit een expliciet (sociologisch-)empirisch standpunt.</p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> F. Sierksma, <em>De religieuze projectie, Een anthropologische en psychologische studie over de projectie-verschijnselen in de godsdiensten</em>, Uitgeverij W. Gaade NV, Delft, 1957. Zie ook: J. Gulmans, <em>Bezeten bruggenbouwer, Profiel van Prof. Dr. F. Sierksma</em>, Verloren, Hilversum, 2024.</aside>
+<p>In tegenstelling tot Marx en <span class="naam">Feuerbach</span> gaat Berger niet zo ver, dat hij religie gelijkstelt met aliënatie, alhoewel hij de rol van het historische gedeelte van de religie in de wereldbouwende en wereldhandhavende activiteit van de mens in grote mate verantwoordelijk stelt voor de aliënerende kracht die inherent is aan de religie. Berger acht empirisch gezien de religie verantwoordelijk voor het verdraaien van het menselijke bewustzijn met betrekking tot de door de mens zelf geschapen sociaal-culturele wereld. Deze verdraaiing wordt ook wel mystificatie genoemd door Berger. Door mystificatie legitimeert de religie de sociale ficties in de samenleving, waarbij het misleidingsproces kan leiden tot ‘bad faith’, dit is de vervanging van de individuele keuzevrijheid door fictieve noodzakelijkheden. Alle aliënatie betekent de oplegging van een fictieve onverbiddelijkheid aan de menselijk geconstrueerde wereld. Echter, aangezien de relatie tussen de menselijke activiteit en de door deze geproduceerde wereld fundamenteel dialectisch is, dient men eveneens de relatie religie-samenleving als een dialectische op te vatten. Dit betekent volgens Berger, dat de religie als menselijk product (projectie), ervaren als een buiten-empirische realiteit, terug kan werken op de empirische existentie van de mens in de samenleving. Berger acht het daarom eenzijdig en onjuist om de religie slechts op te vatten als de weerspiegeling van de maatschappelijke verhoudingen. De religie kan terugwerken op deze maatschappelijke basis en haar zelfs veranderen. Dit kan tot gevolg hebben, dat de religie door middel van religieuze legitimatie toch dé-aliënerend werkt. Met andere woorden, hoewel de religie een intrinsieke tendens heeft om aliënatie te legitimeren, blijft de mogelijkheid bestaan, dat dé-aliënatie in specifieke historische gevallen religieus wordt gelegitimeerd. Berger concludeert dan ook dat de religie in de geschiedenis als wereld-handhavende én als wereldschokkende kracht verschijnt.</p>
+
+<p>De religie is in al haar uitingen een immense projectie van menselijke zingeving in de lege uitgestrektheid van het universum; een projectie die als een gealiëneerde werkelijkheid terugwerkt op de mens. De gigantische projecties van het religieuze bewustzijn vormen de historisch meest belangrijke poging van de mens om de werkelijkheid menselijk betekenisvol (zinvol) te maken. Het paradoxale van de religie met haar aliënerende werking ligt in het gegeven, dat het religieuze vervreemdingsproces van de ontmenselijking van de sociaal- culturele wereld haar wortels vindt in de fundamentele wens de werkelijkheid als totaliteit als menselijk zinvol te bestempelen en te ervaren, aldus Berger. In het tweede deel van Bergers analyse in <em>The Sacred Canopy</em> wordt historisch materiaal aangedragen om de eerdere systematisch-theoretische elementen te illustreren aan de hand van een bepaalde empirisch-historische situatie, namelijk de huidige religieuze situatie met het secularisatieproces. Onder secularisatie verstaat Berger het proces, waarbij sektoren van samenleving en cultuur loskomen uit de overheersing van religieuze instituties en symbolen. Secularisatie treedt zo wel op het objectieve als op het subjectieve vlak op, respectievelijk in sociale en culturele instituties en in het menselijke bewustzijn. Zoals we gezien hebben vat Berger de religieuze factor op als staande in een voortdurende dialectische relatie met de praktische infrastructuur van het sociale leven, waardoor noch een puur materialistische, noch een puur idealistische verklaring van de verschijnselen in religie en secularisatie wordt ondernomen. Uiteindelijk betekent secularisatie de ineenstorting van de geloofwaardigheid van de traditionele religieuze definities van de werkelijkheid (subjectieve secularisatie) en van de traditionele religieuze sociale structuren of instituties (objectieve secularisatie).</p>
+
+<p>De religie als monopoliserende werkelijkheidsdefiniëring en legitimering is verdwenen. Gevolg is een pluralisme van elkaar bekoncurrerende werkelijkheidsdefiniërende instanties in een marktsituatie. Deze ont-monopolisering van de religie is zowel een sociaal-structureel als sociaalpsychologisch proces. Immers, de veranderde sociaal-structurele situatie van de religie leidt tot een andere locatie van de religie in het individuele bewustzijn. In de pluralistische situatie van religieuze legitimeringen en andere werkelijkheidsdefiniëringen wordt een veelheid aan keuzemogelijkheden geïnternaliseerd. Het gevolg is een privatisering of individualisering van de religie, doordat de religie een zaak wordt van vrije subjectieve keuze, waardoor haar (vroegere) intersubjectieve en verplichtende karakter verdwijnt. De religieuze kosmos wordt verlegd naar het individuele bewustzijn. Berger spreekt van de subjectivering van de religie. De religie geeft het individu geen gemeenschappelijk bindend zinsuniversum (nomos) meer. In de huidige religieuze situatie hebben de religieuze legitimeringen voor de moderne mens hun plausibiliteit verloren. Dit betekent een crisis in de nomisering, zowel voor de maatschappelijke instituties als voor de biografie (alledaagse levensloop) van het individu. De religie in de moderne samenleving is voornamelijk gelokaliseerd in de privésfeer van he alledaagse leven van het individu (individuele religiositeit), en zal, zo besluit Berger, in de naaste toekomst nog verder gesubjectiveerd worden.</p>
+
+<h3>Vervreemding</h3>
+<p>In wat voor geestelijk klimaat wij ons bevinden, kunnen wij het beste bemerken uit de frequentie waarmee bepaalde begrippen in de discussies optreden en, na eenmaal te zijn gelanceerd of herontdekt, als het ware epidemisch om zich heen grijpen. Meestal zijn het polaire of alternatieve begrippenparen, die, zoals het heet, in de mode komen, om na verloop van tijd, blootgesteld aan de werkingen van een inflatoir proces, weer uit de circulatie te verdwijnen.</p>
+
+<p>Er is een periode geweest - en zij ligt nog nauwelijks achter ons -, dat ‘ontmoeting’ als een soort van sleutelbegrip fungeerde in de gesprekken tussen filosofen, theologen, psychologen en pedagogen. Vooral sinds de tweede wereldoorlog evenwel wordt het beeld veel sterker overheerst door een ander begrip, dat met ontmoeting overigens een soort van dialectische relatie onderhoudt - vervreemding (‘Entfremdung’, ‘aliénation’, ‘estrangement’). Aan beide noties zit een ingewikkelde en buitengewoon fascinerende problematiek vast en beide hebben te maken met wat wij de menselijke zelfherkenning, zelfontdekking of zelfbepaling kunnen noemen.</p>
+
+<p>Wij zouden vervreemding een relatiebegrip met een sterk normatief gekleurde inhoud kunnen noemen. Een relatiebegrip, want het verwijst naar iets, het onderstelt iets, ten opzichte waarvan vervreemding plaatsvindt of plaatsgevonden heeft. Dat kan, theologisch gesproken, zijn: van God; metafysisch-filosofisch gesproken: van de grond of de oorsprong van het Zijn; psychologisch en antropologisch gesproken: van het ‘zelf’ of zichzelf - vandaar de term ‘zelfvervreemding’.</p>
+
+<p>Het normatieve accent dat erin doorklinkt of meeklinkt, geeft te verstaan, dat wij met een toestand te maken hebben waarin verandering moet komen, of met een proces dat in de richting van vermindering of opheffing der vervreemding verloopt. Correlatieve, dus met elkaar samenhangende noties van, enerzijds, afval, verbijzondering, schuld, dwaling en noodzakelijkheid en, anderzijds, herwinning, hereniging, toeëigening, verlossing, verzoening, vrijheid breken bij de actualisering van de vervreemdingsproblematiek openlijk door of begeleiden haar als een soort van onophoudelijke achtergrondmuziek.</p>
+
+<p>]</p>
+
+<p>En het begrip is uitermate geschikt om er alle hoofdstrekkingen van het religieus-speculatieve denken over de werkelijkheid of de wereld en de plaats van de mens daarbinnen van de vroegste tijden af tot vandaag toe mee te illustreren. Vervreemding duidt op discrepantie, zoals haar opheffing naar vervulling verwijst. Dat is het dynamische grondpatroon, waaruit de bevreemding als eigenlijk-filosofische impuls ontstaat, het vragen aanzet en verder drijft. Anders gezegd: vervreemding is specifiek voor het mens-zijn of de menselijke situatie, <em>la condition humaine</em> als spanning van feitelijkheid en ontwerp.</p>
+
+<p>In de literatuur erover zal men herhaaldelijk vermeld vinden, dat de vervreemdingsthematiek eigenlijk pas bij Hegel begint. Soms wordt de lijn wat verder doorgetrokken, tot <span class="naam">Rousseau</span> of tot de Franse encyclopedisten, voor zover die bezig waren met de vraag waarom de mens, als hij, zoals het natuurrecht leert, rationeel is, van die redelijkheid of rationaliteit vervreemd was en leefde in een daaraan niet beantwoordende maatschappij. Dat de vervreemding in het denken van Hegel zo'n centrale plaats inneemt is een ontdekking - maar allerminst een toevallige ontdekking - van een nieuwe interpretatie, die de laatste decennia vooral door marxistisch of existentialistisch georiënteerde schrijvers op het dialectisch idealisme is toegepast. Een interpretatie, die ons een zeker recht geeft te zeggen, dat wij er tegenwoordig weer een andere Hegel op nahouden dan vroegere generaties. In een van de oudere boeken over de verhouding Hegel-Marx, dat van de Amerikaan <span class="naam">Sidney Hook</span>, verschenen in 1936, zal men het begrip ‘Entfremdung’ evenmin tegenkomen als bij voorbeeld in het grote Hegellexikon van Glockner. Maar wanneer wij een boek nemen als <em>Der junge Hegel</em> (1948) van de begaafde marxist <span class="naam">Lukács</span>, dan vinden wij daarin uitvoerige uitweidingen over de begrippen ‘Entfremdung’ en ‘Entäußerung’, en <span class="naam">Jean Hyppolite</span> gaat zelfs zover, dat hij vervreemding het sleutelbegrip noemt van de hele <em>Phänomenologie des Geistes</em>. Hierin komt een beroemd hoofdstuk voor over cultuur of ‘Bildung’ onder het opschrift <em>Der sich entfremdete Geist</em>.</p>
+
+<p>De kern van de gedachte, die Hegel hier op de namiddeleeuwse beschaving in het algemeen en op de achttiende eeuw in het bijzonder toepast, vinden wij al duidelijk geformuleerd in een veel eerder werk: de verhandeling </p>
+
+<p><em>Differenz des Fichteschen und Schellingschen Systems der Philosophie</em> van 1801. ‘In der Bildung’, lezen wij daar, ‘hat sich das, was Erscheinung des Absoluten ist, vom Absoluten isoliert und als ein Selbständiges fixiert. Zugleich kann aber die Erscheinung ihren Ursprung nicht verläugnen, und muß darauf ausgehen, die Mannigfaltigkeit ihrer Beschränkungen als ein Ganzes zu konstituieren.’ Hier ligt een taak voor de rede, die de door het verstand geproclameerde en vastgehouden zelfstandigheid der delen in de richting van een synthese moet overschrijden. ‘Dies ihr Interesse’, voegt Hegel er in dit verband tekenend aan toe, ‘hat nicht den Sinn, als ob sie sich gegen die Entgegensetzung und Beschränkung überhaupt setzte: denn die nothwendige Entzweiung ist Ein Faktor des Lebens, das ewig entgegengesetzt sich bildet: und die Totalität ist, in der höchsten Lebendigkeit, nur durch Wiederherstellung aus der höchsten Trennung möglich.’</p>
+
+<p>Hoewel de term vervreemding in deze tekst nog niet wordt gebruikt, is het duidelijk dat het probleem hier aan de orde is. Hegel, die behalve een groot idealist ook nog een groot realist was, had een open oog voor wat wij in hedendaagse termen gewoon zijn het gevaar van zijnsverlies te noemen, waaraan de mens in een steeds ingewikkelder wordende beschaving komt bloot te staan (vergelijk <span class="naam">Heideggers</span> ‘Seinsvergessenheit’). Zijn woorden ‘Je weiter die Bildung gedeiht... desto größer wird die Macht der Entzweiung’ wijzen daar met alle gewenste duidelijkheid op. En er loopt onmiskenbaar een lijn van de cultuurfilosofie, die Hegel hier presenteert en die bij hem, ondanks een onmiskenbaar tragische inslag, tot het eind toe onder de inspiratie van de verzoeningsgedachte is blijven staan, naar de revolutionaire kritiek van Marx op de burgerlijk-kapitalistische maatschappij en vandaar verder, via de wijsgerig geïnspireerde sociologie van <span class="naam">Simmel</span>, naar Freyers analyse van de zogenaamde secundaire systemen, Heideggers fenomenologie van het ‘men’-verschijnsel, de tegenoverstelling van ‘hebben’ en ‘zijn’ bij Marcel en het begrip ‘praktisch-inert veld’ in het laatste grote boek van <span class="naam">Sartre</span>, om maar een paar voorbeelden te noemen.</p>
+
+<p>Wat met name Hegel betreft, bij hem gaat het bewustzijn van de vervreemdingsproblematiek ongetwijfeld nog verder terug dan de</p>
+
+<p>daareven genoemde verhandeling van 1801. De vroegste sporen zijn al te vinden in de zogenaamde theologische Jugendschriften. Hierin wordt in naam van de vrijheid een in veel opzichten merkwaardig modern aandoende kritiek geleverd op de zogenaamde positiviteit van het historisch geworden christendom, waarvoor eclatante parallellen te vinden zijn bij <span class="naam">Nietzsche</span>, die deze geschriften onmogelijk kan hebben gekend. Er blijkt meteen uit, dat de relevantie van het vervreemdingsprobleem wel tot de culturele of historisch-sociale sfeer kan worden beperkt of ingekort, maar dat het zijn religieus-metafysische wortels zodoende toch niet verliest. De leidende gedachte in de filosofie van Hegel is, dat zij het absolute als een proces van zelfverwerkelijking door zelfveruiterlijking interpreteert. Het eindige of de verbijzondering worden niet in de depreciërende zin van afval of afvalligheid, maar dialectisch als uitdrukking van de ‘substantie’ zelf opgevat en zodoende, platonisch gesproken, gered. Het opvallende daarbij is, dat Hegel van een transcendente godsopvatting en het door het christendom bevorderde contrast tussen de ons bekende wereld en een andere, hogere of toekomstige van het begin af niets heeft willen weten. Wanneer hij daartegen in zijn vroegste geschriften met humanistisch pathos en een voortdurend beroep op de voorbeeldige Grieken rebelleert dan lijdt het niet de minste twijfel of hij wordt daartoe aangespoord door de gedachte, dat heteronomie en dualisme de mens iets ontnemen wat hem eigen is en waarop hij aangewezen is en dat zij hem zodoende van zichzelf vervreemden. En wanneer hij later het christendom als ‘absolute godsdienst’ filosofisch rechtvaardigt dan past hij er een speculatieve operatie op toe, die misschien nog het beste met de door hemzelf ingevoerde term ‘aufheben’ kan worden gekarakteriseerd, als wij daarbij de delicate dubbelzinnigheid, die eraan eigen is, maar goed in het oog houden.</p>
+
+<p>Een Zwitsers geleerde heeft er onlangs op gewezen, dat de hele Hegelse ‘christologie’ wordt beheerst door het begrip ‘Entäusserung’ en dat men in dit verband heeft te denken aan de door <span class="naam">Augustinus</span> vaak geciteerde tekst Filipp. II: 6, 7, waarin van Christus wordt gezegd, dat hij zich heeft ‘ontledigd’ (ekkenoosen) en de gestalte van een dienstknecht heeft aangenomen. De Griekse term ekkenoosen wordt door <span class="naam">Luther</span> vertaald met ‘hat sich selbst geeußert’ en de hier bedoelde onderzoeker is</p>
+
+<p>ervan overtuigd, dat het Hegelse begrip ‘Entäußerung’, dat in zijn teksten met identieke of verwante termen als ‘Entfremdung’ en ‘Entwesung’ nogal eens dooreen wordt gebruikt, op die Lutherse vertaling teruggaat. De Hegelse godsdienstfilosofie kan dan ook worden opgevat als een extreme vorm van de zogenaamde kenosistheologie. Volgens deze theologie heeft God of het goddelijke zich in de incarnatie ontdaan, beperkt, ontledigd of veruiterlijkt en daardoor proceskarakter aangenomen. Dat is een gedachte, die de weg vrijmaakt voor Hegels transpositie van het scheppings- en heilsdrama naar het plan van een speculatieve dialectiek, die het goddelijke of absolute laat zien als niets anders dan het geheel of het systeem van zijn zelfbepalingen, dit is concretiseringen.</p>
+
+<p>Zonder enige twijfel hangt de opvallende rol die het begrip vervreemding bij Hegel speelt, samen met zijn antropologie en wel in het bijzonder met zijn opvatting van de mens als een wezen, dat zich via een proces van vereenzelviging en terugneming, identificering en overschrijding dialectisch of dialogisch heeft te produceren of, om het enigszins paradoxaal uit te drukken: heeft te maken tot wat hij heeft te zijn.</p>
+
+<p>De mens, kan men zeggen, is als het nog-niet-vastgestelde wezen in de scheppingsorde vrijgelaten om langs omwegen op zichzelf toe te komen. In al zijn mythische zelfinterpretaties vinden wij zowel de herinnering aan een oorspronkelijk maar later zoekgeraakt verband met de zijnsgrond als de verwachting van een uiteindelijk en integraal herstel daarvan terug. De hier bedoelde weg wordt gemarkeerd door de daden en werken, waarin de mens zich veruiterlijkt of objectiveert en waaraan hij zich bevestigt en herkent, maar nooit uiteindelijk en ten volle. Op de grensovergang van de ene etappe naar de volgende wenkt het mefistofelische ‘Verbleibe doch, du bist so schön!’ als zijn grootste verleiding. Als vervreemding zouden wij dus de toestand kunnen aanmerken, die intreedt, wanneer het proces van veruiterlijking en bemiddeling stagneert en de mens zich, overdrachtelijk gesproken, neerlegt bij het bereikte, verworvene of voorhandene om als <em>homo viator</em> de geest te geven.</p>
+
+<p>Ik wil hiermee volstrekt niet suggereren, dat het vervreemdings-</p>
+
+<p>fenomeen zodoende is uitgeput. Sidney Hook, van wie ik daar straks zei dat hij er in 1936 nog helemaal niet van repte, heeft het natuurlijk intussen óók ontdekt. Onlangs schreef hij in een groot Amerikaans boek over intellectuelen terecht: ‘There are all kinds of alienations in the world and one can get startling effects by confusing them.’ Om aan die verwarring, die door afwijkende vertalingen in het Frans en Engels van de Duitse begrippen ‘Entfremdung’ en ‘Entäußerung’ nog extra in de hand wordt gewerkt, te ontkomen, zullen wij goed doen een dubbele hoofdbetekenis in het oog te houden, waarin de term tegenwoordig meestal wordt gebruikt. <span class="naam">Daniel Bell</span> maakt in zijn verhandeling <em>The rediscovery of alienation</em> het volgende onderscheid. Hij verdeelt het hoofdbegrip ‘alienation’ onder in ‘estrangement’ en ‘reification’. ‘Estrangement’ is een socio-psychologische toestand, waarin het individu wordt overheerst door het besef van afstand tussen hemzelf en de omgeving, de gemeenschap, de samenleving, de wereld. Hij behoort er innerlijk niet toe, kan er zich niet in herkennen of mee vereenzelvigen en is ontworteld. ‘Reification’ is, zoals Bell het uitdrukt, een filosofische categorie met psychologische boventonen en houdt in, dat het individu als een object of een ding wordt behandeld en zijn identiteit verliest, zodat hij in het proces wordt gedepersonaliseerd, zoals het heet.</p>
+
+<p>Het spreekt vanzelf, dat het hier gesignaleerde innerlijke en het meer uiterlijke aspect van het vervreemdingsverschijnsel wel zinvol kunnen worden onderscheiden, maar niet uit elkaar mogen worden getrokken. Vervreemding als ontworteling, vereenzaming of isolement zou niet ontstaan, wanneer het groepsleven aan de normen van het gemeenschapsideaal ten volle beantwoordde. Aangezien een dergelijke gemeenschap een utopie of nergensland is, waarvan een beeld in de een of andere vorm de mensheid toch onophoudelijk begeleidt, dienen wij er bijzonder voor op te passen om over de hier bedoelde verschijnselen te veel te spreken in termen die suggereren dat wij met abnormaliteiten of pathologische excessen te maken hebben. Vervreemding en veruiterlijking zijn als termen even geschikt om er de hele beschavingsgeschiedenis als welke individuele levenshistorie ook mee te beschrijven, voor zover zij niets anders dan de indirectheid of middellijkheid karakteriseren als de specifiek-menselijke gang. Daaraan doet niets af, dat zij zich in bepaalde perioden van de geschiedenis of in bepaalde maatschappijvormen</p>
+
+<p>enerzijds en bij individuele mensen met bepaalde taken, bestemmingen of roepingen anderzijds sterker voordoen dan bij andere.</p>
+
+<p>Het scheppende kunstenaarschap bij voorbeeld onderstelt voor zijn veruiterlijking onmiskenbaar een element van vervreemding. Dit wordt eenzelvigheid genoemd, wanneer het de overhand krijgt en de produktieve verwerking van sociale elementen blokkeert. Van de kunstenaars als groep kan men zeggen, dat zij van de negentiende-eeuwse burgerlijk-kapitalistische maatschappij waren vervreemd in deze zin, dat zij er niet in waren geïntegreerd, maar veroordeeld tot een bohémien-achtig randbestaan. Wanneer <span class="naam">Paulus</span> ergens verklaart dat de mensen het beeld Gods in afgodsbeelden hebben veranderd, dan zegt hij niet met zoveel woorden, maar bedoelt hij te zeggen, dat zij aan een vorm van religieuze vervreemding ten offer gevallen zijn. Wanneer Marx stelt, dat zowel de zogenaamde kapitalisten - eufemistischer uitgedrukt: de eigenaars der produktiemiddelen - als de zogenaamde proletariërs, die alleen hun arbeidskracht op de warenmarkt te verkopen hebben, vervreemd zijn, dan heeft dit te betekenen, dat een antagonistische, in klassentegenstellingen gefundeerde, op geld drijvende en door geld gedreven maatschappij aan het menselijke te kort doet en dat de weg van de geschiedenis voert van ‘aliénation’ naar ‘jouissance’, zoals de Franse marxist Naville in de titel van een groot boek tot uitdrukking heeft gebracht. Wanneer hedendaagse sociologen algemene problemen van maatschappelijke aanpassing of specifieke problemen van groepsinvoeging in termen van isolatie en communicatie bespreken, dan worden die hun ingegeven door een verschijnselencomplex, dat globaal als vervreemding kan worden gekarakteriseerd.</p>
+
+<p>Deze hangt ten diepste samen met de spanning of incongruentie tussen ontworpen volheid, eigenlijkheid, totaliteit of samenklank enerzijds en de gedeeltelijkheid, niet-authenticiteit, onvervuldheid en ontoereikendheid van het bewerkstelligde anderzijds. Het is deze spanning, die de mens stempelt tot het wezen dat altijd zijn ongenoegen kenbaar maakt en op zoek is naar zichzelf op de wijze der ontvluchting. Dat hij alléén kan vervreemden komt, omdat hij zich bij zijn plaatsbepaling altijd ergens tussen herinnering en verwachting, het (mythisch) aanvankelijke en het (eschatologisch)</p>
+
+<p>uiteindelijke in bevindt. Typerend voor deze situatie is de uitspraak ‘l'homme est encore dans la douleur de la naissance’ van de marxistische filosoof <span class="naam">Henri Lefèbvre</span>, wiens hele denken wordt beheerst door de idee of het ontwerp van de ‘homme total’ als ‘homme désaliéné’, gelukkige synthese van subject en object, individualiteit en socialiteit, natuur en vrijheid, ‘retour de l'homme à lui-même’ - alsof de mens al geweest is wat hij nog moet worden. Sterk geïnspireerd door de gedachten van de zogenaamde jonge Marx beschouwt hij het tegelijk als de missie van de filosofie en als het doel van het sociaal-historische proces ‘de démasquer et d'extirper l'aliénation dans toutes ses formes’ en zijn bezwaar tegen de opvattingen van <span class="naam">Jaspers</span> luidt, dat deze voor de menselijke contradicties en met name voor het conflict ‘solitude-communauté’ geen oplossing weet aan te geven.</p>
+
+<p>Men zou nu inderdaad al degenen die over de vervreemding min of meer filosofisch hebben nagedacht, in twee klassen kunnen verdelen. Enerzijds zijn daar zij die haar op de een of andere manier als een interim, een tussentoestand opvatten, bestemd om te eindigen. Anderzijds zijn er degenen voor wie zij als een fundamentele antropologische categorie fungeert, na aftrek waarvan er van het specifiek-menselijke niets herkenbaars overblijft. De eerste groep kan men als optimisten, maar ook als illusionisten kwalificeren, de tweede als pessimisten, maar ook als realisten. Maar in geen geval is het geoorloofd, dat de eersten de tweeden het verwijt maken het humanisme niet begrepen te hebben of het te verachten. Men kan de mens opvatten als wezenlijk bestemd zich, niet alléén of geïsoleerd, maar samen met anderen voort te brengen in een proces van veruiterlijking, bemiddeling of objectivering als de formele grondfiguur van de hele mensheidsgeschiedenis, waarvan de concrete inhoud bestaat uit variaties daarop. Dat de mens gegeven werkelijkheid tot ‘wereld’ stempelt wil zeggen, dat hij door gemeenschappelijke bewerking van de natuur en gedifferentieerde vormen van interactie zekere gewoonten, verbanden, inrichtingen en instellingen in het aanzijn roept, waaraan de groepsleden participeren en die, zoals men dat tegenwoordig graag uitdrukt, uit bepaalde bundels rollen bestaan, die erop wachten te</p>
+
+<p>worden gespeeld of vervuld. Van deze door de sociologen zo genoemde instituten kan men zeggen, dat zij de mens als individueel subject ontkennen om hem langs de weg van de bemiddeling met mede-subjecten sociaal gesproken te bevestigen. Of, zoals de socioloog-antropoloog Gehlen het formuleert: ‘Der Mensch kann zu sich und seinesgleichen ein dauerndes Verhältnis nur indirekt festhalten, er muß sich auf einem Umwege, sich entäußernd, wiederfinden, und da liegen die Institutionen.... Die Institutionen wie Ehe, Eigentum, Kirche, Staat entfremden zwar die Menschen von ihrer eigenen unmittelbaren Subjektivität... aber sie schützen sie auch vor sich selbst.’</p>
+
+<p>Ik ben het daar volkomen mee eens, zou er alleen aan willen toevoegen, dat de door Gehlen bedoelde instellingen - waartoe uiteraard ook grootheden als techniek, bureaucratie, bedrijf, staat, enz. dienen te worden gerekend - als bemiddelende en beschermende objectiveringen in het algemeen gesproken weliswaar onmisbaar zijn, maar in de concrete gestalten of vormen waarin zij zich historisch voordoen, altijd blootstaan aan het gevaar ‘dysfunctioneel’ te worden en dan te worden gecorrigeerd of omvergeworpen. Dit kan zich bij voorbeeld voordoen wanneer zij te statisch-traditionalistisch geworden zijn om plotselinge of snelle maatschappelijke ontwikkelingen en veranderende opvattingen bij te houden. Maar het kan zich, omgekeerd, eveneens voordoen wanneer zij door een aan henzelf inherente dynamiek en eigenwettelijkheid geen ruimte voor menselijke vrijheid meer laten en als dwangsystemen beginnen te opereren. Op het laatste doelt Marx wanneer hij van de mensen zegt: ‘Die Ausgeburten ihres Kopfes sind ihnen über den Kopf gewachsen. Vor ihren Geschöpfen haben sie, die Schöpfer, sich gebeugt.’ Maar ook in een hedendaags boek als <em>The organization man</em> van Whyte vindt men veel van het hier bedoelde terug, om van talrijke andere voorbeelden die te noemen zouden zijn, maar te zwijgen.</p>
+
+<p>Er valt in dit verband terloops aan te herinneren, dat Hegel niet alleen, vóór Marx, de eerste is geweest, die de vervreemdingsfunctie van het geld ontwaarde, maar ook de taal onder dit gezichtspunt in zijn cultuurfilosofische beschouwingen betrok (‘Die Sprache als die Wirklichkeit der Entfremdung oder der Bildung’). Inderdaad is de taal of het spraakgebruik misschien wel het subtielste medium dat kan dienen om</p>
+
+<p>menselijke zelfvervreemding zowel te verraden als te verbergen. Zij openbaart en onttrekt zich tegelijk, zowel wanneer wij bij voorbeeld zeggen dat ‘het drukke verkeer’ weer zo- of zoveel slachtoffers heeft geëist, als wanneer wij de vrees uitspreken dat straks de atoombom een einde zou maken aan alle leven op aarde. Men zou dit vervreemding in de vorm van hypostasering van abstracta kunnen noemen.</p>
+
+<p>Nog enige woorden ten slotte over het contrast van de twee opvattingen aangaande vervreemding, die ik onderscheidenlijk als de optimistische en de realistische heb aangeduid. De realistische opvatting beschouwt het proces van veruiterlijking en vervreemding als het menselijke grondpatroon en ziet er, om met Jean Hyppolite te spreken, een ‘tension inséparable de l'existence’ in. De optimistische versie poneert een, min of meer nabije, toekomst, waarin het althans met de vervreemding gedaan zou zijn. Dat kan bij voorbeeld zó zijn bedoeld, dat de maatschappij uiteindelijk zodanig zou zijn georganiseerd, dat iedereen zich daarin zou herkennen, thuis voelen en haar dus vrijelijk zou beamen. Is één bepaalde grondfactor of een complex van zodanige factoren als beslissende oorzaak der vervreemding eenmaal aangenomen, dan zal de wegruiming of opheffing daarvan de mens eerst eigenlijk geboren doen worden, om enigszins in de terminologie van Lefèbvre te spreken. Dus, om een voorbeeld te noemen: wanneer de kapitalistische produktiewijze eenmaal door de socialistische vervangen zal zijn, dan zal, in aanmerking genomen het basiskarakter van de economische voortbrenging voor heel het leven en samenleven, de grondoorzaak der vervreemding zijn weggenomen. Zij zal zich dan zelfs in die sferen van een hoog ontwikkelde maatschappij, die op de mens het meeste beslag leggen, zoals de politieke, de technische en de bureaucratische, niet langer voordoen.</p>
+
+<p>Deze visie - waarop natuurlijk allerlei varianten mogelijk zijn - is duidelijk in strijd met de opvatting dat, ongeacht welke maatschappijvorm ook, geen enkel tussenmenselijk verkeer, zoals zich dat afspeelt tussen de uiterste polen van de intieme persoonlijke ontmoeting enerzijds en de inschakeling in de meest gecompliceerde en onpersoonlijke systemen anderzijds, aan de dialectiek van de veruiterlijking en de vervreemding ontkomt. En wel om de even eenvoudige als elementaire reden, dat de mens om iets te bereiken</p>
+
+<p>of te bewerkstelligen zowel afstand te scheppen als te overwinnen heeft, omdat hij noch met zichzelf, noch met zijn omgeving solidair is en zonder meer samenvalt.</p>
+
+<p>Dat mensen in een huwelijk of als vrienden van elkaar vervreemden, blijft als permanente mogelijkheid volgens deze opvatting evengoed voortbestaan als dat zich in de geschiedenis altijd specifieke vervreemdings-verschijnselen zullen blijven voordoen, beantwoordend aan de concrete gestalten, vormen of belichamingen, waarin een cultuur zich objectiveert. Vervreemding als niet langer houdbare of aanvaardbare discrepantie van uiterlijk en innerlijk, individualiteit en algemeenheid, binding en vrijheid fungeert in die geschiedenis zo gezien als de bij uitstek dynamische grootheid, als aandrift van de door <span class="naam">Camus</span> zo genoemde ‘homme révolté’, als uitdrukking van de overweldigende macht van het negatieve in al het gebeuren, waarvan Hegel sprak, onder wiens vroegste fragmenten al een stuk te vinden is met de karakteristieke titel <em>Das entfremdete und das versöhnte Leben</em>.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="wetenschap-en-waarde.html">Wetenschap en waarde</a> · <a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 5 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

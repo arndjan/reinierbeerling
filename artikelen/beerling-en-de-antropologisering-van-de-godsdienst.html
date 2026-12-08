@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beerling en de antropologisering van de godsdienst — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a class="actief" aria-current="page" href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Beerling en de antropologisering van de godsdienst</h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<h2 id="s1">Beerling en de scepsis</h2>
+<p>De toon en de strekking van <span class="naam">Beerlings</span> boek <em>Niet te geloven, wijsgerig schaatsen op godgeleerd ijs</em> is op een groot aantal punten vergelijkbaar met zijn <em>Onsocratische gesprekken, vijf wijsgerige dialogen en een proloog</em> (Beerling, 1950). Deze dialogen, gevoerd door Luctantius en Emergius, gaan over de begripsparen:</p>
+
+<ul>
+<li><p>relativisme en radicalisme,</p></li>
+<li><p>absurditeit en nihilisme,</p></li>
+<li><p>verveling en vooruitgang,</p></li>
+<li><p>zin en zekerheid en</p></li>
+<li><p>filosofie, politiek en macht.</p></li>
+</ul>
+
+<p>In deze dialogen betoont de auteur zich geen <em>kettingganger van het denken,</em> maar een <em>jongleur</em> of <em>koorddanser</em>. Deze strijdt om de eenvoud en de helderheid, de moeilijkst te winnen strijd die de filosoof uit te vechten heeft. De schrijver voelt zich verwant aan het eruptieve, omwoelende dilettantisme van buiten academische denkers-persoonlijkheden , die de benauwenis en de extase niet schuwen (<span class="naam">Burckhardt</span>, <span class="naam">Hebbel</span>, <span class="naam">Nietsche</span> e.v.a.).</p>
+
+<p>Met name in het al genoemde “Niet te geloven, wijsgerig schaatsen op godgeleerd ijs” heeft Beerling (1978), juist door een persoonlijk boek te schrijven over wat men kan noemen de <em>antropologisering van de godsdienst,</em> de contouren van een skeptisch mensbeeld getekend. Beerling (1978) stelt (blz. 9) dat hij zich met God al eerder bezig gehouden heeft, zonder ooit enige vordering in zijn richting te maken.Hij beschouwt zichzelf als een overtuigde en obstinate, maar tegelijk tolerante godloochenaar, met geen enkele behoefte om tegen enig geloof publiekelijk ten strijde te trekken of te doen blijken hoe verderfelijk of onzinnig hij het allemaal vindt. Beerling vindt (blz. 11) dat elke godsdienst min of meer leestellig is. De stelligheid van hetgeen zij leert behoort tot haar voornaamste krachtbronnen, die tegelijk door dogmatische opdroging worden bedreigd.</p>
+
+<p>Beerling is geïntrigeerd door <span class="naam">Cusanus</span> (zie: Th. Van Velthoven, ‘Gottesschau und mensliche Kreativität, Studien zur Erkenntnislehere des Nikolas von Kues’, Leiden, 1977); deze is een voorloper van de theorie van de religieuze projectie. Niet zo, dat de mens God schept, zoals <span class="naam">Feuerbach</span> stelt, maar wel zo, dat het Godsbeeld bepaald wordt door de wijze waarop de mens zichzelf weerspiegelt ziet. In ‘De Visione Dei’ zegt Cusanus: ‘Gott erscheint wie der Spiegel, in dem der Mensch sein eigenes Gesicht widerspiegelt sieht, aber diese Erscheinung ist nur die Rückseite einer fundamentaleren Wahrheit, nämlich dasz der Mensch eine Abspiegelung der unendlichen Fülle ist, welche in dem von iher geschaffenen Seienden etwas von sich zeigt’.</p>
+
+<p>Beerling treedt herhaaldelijk in discussie met <span class="naam">Barth</span>, met name waar het de relatie tussen filosofie en theologie betreft. Hij hypothetiseert over het innemen van een goddelijk standpunt en zegt dan (blz. 11), dat aangezien dat niet kan moeten zij beide (filosofie en theologie) ernstig worden genomen, als “kwade bezigheden”, om met de prediker te spreken, “die God aan de mensenkinderen gegeven heeft om zich daarmee te kwellen”. Ondervond de mens het leven niet als raadsel of kwaal dan zou hij er denkend noch gelovig op reageren. Alles onder de zon is ijdel in de dubbele hoofdbetekenis van dat woord: vergeefs, vergankelijk, ongegrond en zich verheffend, eigendunkelijk, zelfingenomen. Het geloof moet het leven opvatten als een geneselijke kwaal, de filosofie kan dienaangaande skeptisch blijven. Geloof en twijfel, aldus Beerling (blz. 11) ontwijken, filosofie en skepsis zoeken elkaar.</p>
+
+<p>Beerling (blz. 12) constateert dat, nu de vroegere transcendente verwijzingen en beloften onwerkzaam zijn geworden, de kerken de christelijke boodschap hervertalen in termen van een op de wereld gericht moreel-politiek activisme, bereid om zich in wat Beerling noemt ethische wespennesten te steken door geweld tegen onrecht indirect de helpende hand te bieden. Hij benadrukt (blz. 12), dat de grond waarop de mens zich staande moet zien te houden is <em>instabilis terra</em>. Vrij naar de ondertitel van dit boek zegt hij in dat verband dat het geloof is behoed voor uitglijden op het gladde ijs, de filosofie soms onderuit valt of er door zakt (zonder te verdrinken). Beerling (blz. 12) is van opvatting dat de banen waarop de mens zich begeeft, behalve die van het leven zelf, geen vaste eindpunten hebben. Tegen die achtergrond benadrukt hij dat de mens het heilige vereert omdat hij zelf zo onheilig en zijn bestaan zo onveilig is. Hij vertrouwt op God omdat hij (de mens) zichzelf wantrouwt.</p>
+
+<p>Beerling stelt zich teweer tegen de godgelovigen die in de godverlatene een aanleiding tot beklag of meewarigheid zien. Hij zegt (blz. 12) dat, wie in de theïstische zin gelovig is leeft uit het verband, dat in de joods-christelijke traditie verbond wordt genoemd. Wie daar buiten staat (zoals Beerling zelf) is onder dit gezichtspunt een dakloze, iemand zonder vast onderkomen of, anders uitgedrukt, tegenover de grote massa’s die zich in een geloofsgemeenschap geborgen weten, een kleine zelfstandige. Zonder eraan deel te hebben, aldus Beerling, rekent hij de godsdienst tot de door de mens bereide artsenijen ter verlichting en verklaring van het bestaan, dat zich door ze tot zich te nemen verankert in een bovenzinnelijk-boventijdelijke grond. Van ondoorzichtig wordt het aldus transparant, van eindig boven zichzelf uitwijzend, van toevallig voorbestemd en van geworpen geroepen.</p>
+
+<p>Beerling antropologiseert godsdienst en religie rigoureus; hij spreekt (blz. 13) over een verzameling hogere bedenksels of voorstellingsprodukten - anthropologisch beschouwd. De mens, aldus Beerling (blz. 13), gelooft omdat hij geloofsbehoeftig is en een absoluut oriëntatiepunt nodig heeft. Hij vindt dan ook (blz. 13), dat aan het godsdienstige geloof niets menselijks vreemd is en daarbij blijft het. Religie betekent, dat de mens zich gebonden weet aan iets, iemand of “Het Andere” dat meer is dan hijzelf (Van der Leeuw) en dat hij onmogelijk als fictie, illusie of projectie kan voordragen of doorzien. Het Andere is niet het andere van, maar tegenover of ten opzichte van de mens.</p>
+
+<p>Godsdienst (blz. 13) is in de ogen van de skepticus Beerling wezenlijk mensendienst, d.w.z. een dienst die de mens zichzelf bewijst door zich voor te houden hoe hij zou moeten zijn. Godsdienst roept op tot gehoorzaamheid aan geboden, die hij niet krachtens zijn natuur uit zichzelf ontwikkelt, maar waarvoor hij krachtens die natuur ontvankelijk is. In de ogen van Beerling (blz. 14) is de mens een zelfonderzoeker en, voorzover gelovend aan een scheppingsdoel met hem als inzet, een zelfverheffer. Wat de mens als hoog en heilig vereert (blz. 14) gaat terug op zijn afhankelijkheidsbesef ten opzichte van het hem omringende.</p>
+
+<p>Als atheïst stelt Beerling (blz. 15) cynische of cynisch lijkende vragen; hij ziet zichzelf als iemand, die de “gang der mensheid” in termen van een transcendente eindbestemming volstrekt onbespreekbaar acht. Hij ziet zich als iemand die met name de christelijke heilsboodschap opvat als een rad, dat de mens zich voor ogen draait teneinde de draad uit het levenslabyrint te vinden. Hij knoopt aan bij de uitspraak van <span class="naam">Hume</span>, dat “the idea of God..arises from reflecting on the operations of our mind” en neemt het standpunt in, dat die idee ook niet verder reikt dan die geest of dat bewustzijn, dus niets meer of anders is dan een produkt van reflectie en verbeeldings- of voorstellingsvermogen, aangeleid door de confrontatie van de mens met de natuur en met zichzelf. Hij verstaat godsdienst als de menselijke invulling van het antwoord op de zijns- en bestaansvraag.</p>
+
+<p>Uitvoerig gaat Beerling in op de Europse cultuur; uit zijn andere werk is bekend dat hij <span class="naam">Paul Hazard’s</span> boek “La crise de la conscience Européenne” zeer hoog schatte. Onder die cultuur verstaat hij (blz. 17) een cultuur waarin het rationele of de rationaliteit een zeker overwicht heeft (gehad) en wat tot het mystische of mystieke gerekend wordt, min of meer als een randverschijnsel heeft gefungeerd. Zichzelf ziet hij als iemand (blz. 18) die met niet veel anders bezig is dan met het inventariseren, zo niet liquideren van westerse cultuurrestanten.</p>
+
+<p>Hij benadrukt dat hij ook, in zeker opzicht, een <em>homo religiosus</em> is. Beerling stelt (blz. 17) dat alles wat onder religieus leven valt alterneert als onderbreking van praktische bedoeningen en beslommeringen. Anders houdt het bewust geworden leven zichzelf blijkbaar niet uit. Hij neigt tot contemplatie. De contemplatie (blz. 18) verzadigt zich, aldus Beerling, aan de aanblik der geschiedenis als een schedelplaats, waaraan - zoals een oeroude Babylonische tekst al te verstaan geeft - niet meer af te zien valt of de daar verzamelde overblijfselen van weldoeners of van boosdoeners afkomstig zijn.</p>
+
+<p>Wat Beerling over het christendom en andere soteriologische godsdiensten weet heeft hem geleerd (blz. 19), dat ideeën over radicale menselijke transformatie met vergoeding voor hetgeen in het leven wordt gemist er de eigenlijke kern van uitmaken. Wat het christendom betreft signaleert hij dat (blz. 19) er allengs een zekere woekering ontstaat waarin waarheid en verdichtsel niet of nauwelijks meer te onderscheiden zijn. Men ontwaart alleen aangroeisels maar geen wortels meer.</p>
+
+<p>Wat de dood aangaat constateert Beerling (blz. 19) dat in plaats van de vroegere voorstelling dat door de fysieke dood alles plotseling anders wordt en na genadige verlossing het “Koninkrijk der hemelen” als hiernamaals aanbreekt de dood spiritueel getransfigureerd wordt en overdrachtelijk als de geleidelijke of abrupte afsterving van het aardse leven tijdens dat leven herverteld. Hij discussieert met <span class="naam">Don Cupitt</span> die beweert (blz. 20) dat de kern der bijbelse opvatting niet “translation to heaven”, maar “transfomation on this earth” zou zijn. Dat komt, in Beerlings terminologie, neer op <em>immanentisering of secularisering van de heils- of verlossingsboodschap,</em> afbraak van de transcendente verwijzingen, verplaatsing van het hiernamaals naar het “hiermaals”.</p>
+
+<p>In zijn discussie met Don Cupitt (blz. 21) gaat Beerling ook in op de referentiële betekenis van de term <em>Koninkrijk Gods</em> . Hij stelt dat het een term is voor een zedelijke categorie of een ethisch dilemma, waarmee iedereen die in dit opzicht niet volledig is geatrofieerd uit eigen ervaring direct en doorgaans intensief bekend is; het gaat in de ogen van Beerling om beeldspraak. Op het punt van de dood aangekomen, stelt Beerling (blz. 21) met nadruk, dat de harde dood als medisch vaststelbaar einde evenwel door verinnerlijking of spiritualisering onmogelijk geheel kan worden weggepraat. Dat met het aardse leven alles finaal zou zijn gedaan veroorzaakt, aldus Beerling (blz. 21), in het menselijke bestaan doorgaans onrust, vertwijfeling en angst, hoezeer ook in dit geval die angst voor niets is. Daarmee kalm in het reine te komen is weinigen voorbehouden.</p>
+
+<p>Wat godsdienst en religie betreft (blz. 24) blijft Beerling de positie innemen, dat er nooit godsdienst zou zijn ontstaan indien de mens iets anders was dan een wezen dat de kluts kwijt raakt. Hij ziet (blz. 24) religie als het produkt van het enige levende wezen dat gebreken vertoont en moet vragen beantwoorden, onzekerheden beëindigen en houvast bieden, hetgeen haar met wetenschap alleen voor het allergeringste deel vergelijkbaar maakt.</p>
+
+<p>Geloven is, volgens Beerling (blz. 24) synoniem met het luisteren naar verhalen onder aanvaarding van het daarin gehulde of verhulde waarheidsgehalte. Zonder enig <em>verbeidings- of verlossingsperspectief</em> op de hoe ook door mensen ingerichte en onderhouden wereld zou, volgens Beerling (blz. 25), geen zich als christelijk aandienende gosdienst kunnen fungeren en met wat godgeleerdheid wordt genoemd heeft er nooit een kunnen volstaan.</p>
+
+<p>Sprekend over de geschiedenis van het christendom stelt Beerling (blz. 25) dat men het christendom beproevingen van harte moet gunnen want zonder vuurproef koelt het (het Christendom) te snel af. Op gespannen voet met de wereld en met zichzelf, dat is het ware in de ogen van de skepticus.</p>
+
+<p>Terugkomend op het pleidooi van Don Cupitt voor rationaliteit en moraal steekt Beerling de draak met de argumentatie van Don Cupitt; deze (blz. 26) maakt zich sterk uitsluitsel te geven omtrent de geest van God, waarvan door Cupitt wordt gezegd dat hij kristalhelder is en niet bedoeld om ons <em>buiten,</em> maar <em>tot</em> onszelf te brengen. Hij verwijt Don Cupitt dat deze rationaliteit predikt met een beroep op de ratio en stelt niet zonder cynisme vast dat dat een pleonastisch tijdverdrijf is. Beerling concludeert (blz. 27) dat de rationele en morele God loopt onder het neerdrukkende gezichtspunt van Don Cupitt in een lege frase uit loopt. Hij heeft het meer dan voldoende laten afweten, aldus de skepticus Beerling. Niets heeft volgens hem (blz. 27) de rede zwaarder geschaad dan haar zelfoverschatting. Vandaar dat zij steeds weer van haar nederlagen moet bekomen, zonder het op te geven. Naar believen met God, maar naar Beerlings oordeel zonder, omdat het nooit geholpen heeft.</p>
+
+<p>De eigenlijke grond van Beerlings tolerantie is ontzetting. De kans daarvan nog te genezen is verkeken en hij verkies het patiënt te blijven (1979). Wat onder een hiernamaals wordt verstaan ligt in de ogen van Beerling in het verlengde van het ons uit ervaring bekende leven of moet als radicale omkering daarvan door tenietdoening van zijn ruimtelijk-tijdelijke begrenzingen worden opgevat (blz. 27).</p>
+
+<p>Als Don Cupitt te spreken komt over het Judaïsme (a religion of deed, rather than creed) dan haast Beerling zich te wijzen op de uitspraken der rabbi’s (‘meerderen’) die vol verwijzingen zijn naar en toespelingen maken op een komende wereld met een leven zonder dood (blz. 28). De rabbi meent namens vele, zo niet de meeste van zijn geloofsgenoten te spreken door te getuigen, dat hij het leerstuk van de wederopstanding of de reïncarnatie afwijst onder gelijktijdig vasthouden aan het omtrent het voortleven of overleven der ziel. Die inconsistentie kan Beerling niet onderschrijven.</p>
+
+<p>Sprekend over de hoop als menselijke categorie (<span class="naam">Bloch</span>) benadrukt Beerling dat het dagelijkse leven niet zonder meer door ons heen gaat, (blz. 29) dat wij er niet zomaar in opgenomen en ondergedompeld zijn, maar dat wij erin zwemmen met het hoofd boven water, richting zoekend in de stroom. Het buigt zichzelf door het vormen van draaikolken in de mens reflexief terug en wordt zich zo gewaar, dus thematisch.</p>
+
+<p>Beerling kwalificeert leven als drang, stuwing, spontaneïteit; hij benadrukt dat dat slechts in momenten van bezinning gezegd kan worden. Noch godsdienst, noch politiek, noch kunst, noch wetenschap, noch ethiek kan de <em>bezinning</em> tot rust brengen (blz. 30) noch haar afdoend en voor goed tot zwijgen kan brengen is en bezinning blijft even fundamenteel als het vragen zelf. Het in het vraag en antwoord-spel betrokken leven geeft geen definitief uitsluitsel. Het geeft zijn raadselachtigheid in het pluralisme en de rivaliteit der mogelijke oplossingen alleen gedeeltelijk prijs, zich zo tegelijk verborgen houdend.</p>
+
+<p>In de visie van Beerling berust het hiernamaals als hoop op een extrapolatie op de grondslag van ervaringsgegevens (blz. 30). Het is een hoop boven ervaringsweten uit en tegelijk daar tegenin, waardoor betrekkelijkheid, eindigheid, ontoereikendheid en vergeefsheid daarvan wordt gecompenseerd. De mens is het wezen dat die tekorten met behulp van overschrijdende voorstellings- en ideeëncomplexen probeert weg te werken. De bedaring of stilling van die onrust is de eigenlijke functie van de godsdienst. Alle godsdienst is beeldendienst in deze specifieke zin, dat zij voorstellingen opwekt en onderhoudt, die rekenschap geven van het leven door de kaders daarvan te <em>transcenderen.</em></p>
+
+<p>Hoop doet leven. Beerling (blz. 30) benadrukt dat dat geen banaliteit is maar de vertolking van een diep ingeslepen menselijke “attitude”, die bewijst dat wij geen platwormen maar vliegers, althans fladderaars zijn. Dat in en door de mens het leven tot <em>zelfondervraging</em> komt is, zoals gezegd, het eigenlijkste.</p>
+
+<p>Beerling staat uiterst skeptisch tegenover de mens als kroon der schepping (blz. 31); met het oog op al het andere dat tot de levende natuur wordt gerekend heeft het op de individualiteit of de soort betrokken <em>voortbestaans- of onsterfelijkheidsgeloof</em> in de ogen van Beerling het karakter van een ongehoorde pretentie, waarvoor geen doorslaggevende rationele gronden aan te voeren zijn. Eerst wordt God bedacht en uitgerust met attributen die in alles het tegendeel zijn van wat de mens ervaart, vermag en toekomt.</p>
+
+<p>Juist de mens, het enige levende wezen dat zich schuldig maakt, zou God volgens sommigen een voorkeursbehandeling verschuldigd zijn (blz. 31), hetgeen Beerling altijd een bizarre, aanmatigende en ethisch fnuikende idee heb gevonden. Gefrustreerde aardse verwachtingen scheppen metafysische aanspraken en verplichtingen.</p>
+
+<p>Geen ander begrip dan de term “ziel” is, aldus Beerling (blz. 33), weerlozer overgeleverd aan de menselijke <em>hypostaseringszucht</em> die vermogens of functies substantialistisch vertaalt en achter verschijnselen entiteiten postuleert, die tot verheldering of verklaring ervan niets bijdragen behalve nieuwe woorden. Religieuze taal schiet volgens Beerling (blz. 34) per definitie tekort; dat “woorden tekort schieten” gaat het allermeest op voor het taalgebruik aangaande het transcendente als het “gewone ervaring” overschrijdende of doorbrekende, dat spraakkunstig nooit een eigenlijk gezegde kan worden. Wij moeten onze toevlucht nemen tot beelden, metaforen, vergelijkingen, allegorieën, parabels, aanduidingen, toespelingen.</p>
+
+<p>In de ogen van Beerling slaat het eindige leven (blz. 34) met verbijstering en door het opteren voor de eeuwigheid wordt die beëindigd, zodat het aardse bestaan als een noviciaat kan worden opgevat. Voor wie, zoals Beerling, filosofisch is aangelegd valt er met een zo simplistisch en op de menselijk-egocentrische arrogantie toegesneden hiernamaalsconceptie natuurlijk niets te beginnen (blz. 35). Hij benadrukt dat, krachtens de reflectie van de mens op het leven, hij een reflectant wordt naar het hiernamaals (blz. 35). Uit het leven kan geen zin worden opgemaakt omdat het onafgemaakte zin is.</p>
+
+<p>Beerling zegt (blz. 35) op zijn manier wat <span class="naam">Wittgenstein</span> aan het eind van zijn <em>Tractatus</em> te verstaan geeft, te weten dat de onsterfelijkheid der ziel of haar eeuwige voortbestaan na de dood niet alleen geenszins gewaarborgd is, maar als onderstelling niet oplevert wat ervan wordt verwacht. God is in de ogen van Beerling (blz. 36) een ander woord - of, zoals hij ook zou kunnen zeggeneen hulpwoord - voor de wereld zoals zij feitelijk is en zich laat zien of vertoont. Wereld en leven zijn volgens Beerling één, de vorm van de eerste is de zin van het laatste en boven of buiten hetgeen als feitelijke toedracht mogelijk is kan naar niets met de kans op enig “zinnig” antwoord worden gevraagd (blz. 36).</p>
+
+<p>Sprekend over de beknopte en daardoor vaak cryptische teksten van Wittgenstein zegt Beerling (blz. 36), dat niet de vraag als zodanig waar wij na de dood heengaan als onzinnig moet worden beschouwd, maar elk met taalmiddelen geformuleerd antwoord erop. Ook deze positie past naadloos bij de skeptisch attitude. Het antwoord op transcendente, ervaringsoverschrijdende vragen als die naar een leven na de dood laat verstek gaan omdat zij noodzakelijk uit het leven vóór de dood worden opgeworpen en op die grondslag niet adequaat kunnen worden gesteld. Alle hiernamaalsvoorstellingen zijn, zo beschouwd, fantastisch (blz.</p>
+
+<p>36).</p>
+
+<p>Ethisch gesproken, aldus Beerling (blz. 37), leven wij altijd in een <em>verkeerde</em> wereld. Zonder die verkeerdheid was er ook geen ethiek. Dat het in het leven om iets te doen is maakt wat de mens betreft het onderscheidende uit. De breuk tussen het verhoopte en het bereikte, het voorgestelde en het verwerkelijkte, het feitelijke en het behoorlijke maakt zijn specifiekste ervaring uit. Alleen door feiten te contrasteren met ideeën zijn ze uit te houden; de <em>carpe diem</em> -houding heeft bij Beerling een negatieve connotatie (blz. 37); als verabsolutering van ons houvast aan het vergankelijke is zij de keerzijde van de neerslachtigheid waartoe die vergankelijkheid zo gemakkelijk stemt.</p>
+
+<p>Spekend over tijd en vergankelijkheid (blz. 37) zegt Beerling dat alleen de mens haast maakt omdat hij weet dat hem beperkte tijd is gegund. Daarom werkt die tijd op zijn bestaan in als een neurotiserende factor. Op de achtergrond speelt hier het feit, dat de vraag naar zin of strekking van het leven voor het geïndividualiseerd bewustzijn het grondigste ervaringsbestanddeel uit maakt.</p>
+
+<p>Sprekend over waarneming stelt Beerling (blz. 38) dat iets waarnemen betekent iets binnen een bepaalde horizon en binnen een zeker verband opmerken. De mensheid, opgevat als verzamelterm, is voor geen waarneming, hoe uitgebreid of gecumuleerd ook, toegankelijk. Het is een voorstelling of idee (blz. 39). “Leitbilder” als mensheid etc. zijn niet strikt-wetenschappelijk onderzoek- of bewijsbaar, maar alleen in abstracto beredeneerbaar (blz. 39).</p>
+
+<p>Van het rijk der vrije voorstellingen of verbeeldingen gaan, aldus Beerling, de machtigste impulsen en directieven voor het handelen uit. Zij ontslaan van de druk der werkelijkheid, waartegen mogelijkheid wordt uitgespeeld. Dit soort spel is het eigenlijk-menselijke (blz. 39). Door taalgebruik getuigt de mens van zijn weigering of onvermogen te berusten en te dulden. Hij zaait door vragen en daden de onrust uit die in hemzelf steekt (blz. 39).</p>
+
+<p>Dat hetgeen bestaat <em>anders</em> zou kunnen of moeten zijn, dat het eenmaal mogelijk anders is geweest en dat het in de toekomst mogelijk anders zou kunnen worden behoort tot de hoofdkarakteristieken van de menselijke realiteitspositie, - “positie” in de zin van afstandelijke houding <em>er tegenover</em> en van het poneren van wat tegenwoordig “alternatieven” wordt genoemd (blz. 39).</p>
+
+<p>De mens kan het, volgens Beerlings mensopvatting, krachtens zijn aard niet nalaten de grenzen van de ervaring te overschrijden of te doorbreken. Ook erbinnen is hij krachtens zijn voorstellings- of verbeeldingsvermogen voortdurend met <em>grensoverschrijding</em> bezig. Het feitelijke of gegevene wordt door relativering en <em>transcendering</em> van zijn soliditeit beroofd, zodat er drukverlichting ontstaat als door de werking van ventielen. Afstand nemen schept ruimte (blz. 40).</p>
+
+<p>“Verzinnen”, met alles wat daaronder wordt verstaan of ervan is afgeleid - uitdenken, bedenken, verzinnelijken, verzinnebeelden, enz. - is voor Beerling juist wegens zijn vage semantische omranding een treffend woord ter aanduiding van de menselijke eigenaardigheid (blz. 40). Wanneer Beerling de mens het <em>dier met verbeelding</em> noem, dan bedoelt hij daarmee (maar hij bedoelt er tegelijk nog iets anders mee)] dat hij eerder uit <em>voorstelllingen en verzinsels</em> leeft dan uit bevindingen als resultaten van waarnemingen en ervaringen, die altijd specifiek zijn (blz. 41).</p>
+
+<p>De mens als het dier met verbeelding. Dus de mens als producent van verzinsels, projecties, voortstellingen. Daartoe rekent Beerling alle mythen, utopieën en soms met wetenschappelijke pretenties aantredende politieke ideologieën als zich van de feitelijke werkelijkheid afzettende ontwerpen (blz. 41). De voorstellingen stempelen de mens als het wezen dat zijn eigenlijke houvast zoekt bij hetgeen niet is en zo beschouwd als nietig moet worden gekwalificeerd. Het stelt hem in staat het bestaande onder het perspectief van het afwezige en ontbrekende, maar tegelijk als mogelijk voorstelbare of indenkbare te houden (blz. 41). De mens is in de ogen van Beerling in zo hoge mate zinnelijk, dat hij niets bovenzinnelijks kan verwoorden of symbolisch uitdrukken zonder gebruikmaking van hetgeen hem uit zintuigelijke ervaring bekend en daarvoor nodig is (blz. 41). De mens zou nooit naar zin zoeken indien de zinnelijkheid hem niet dwars zat. Hij is onder de levende wezens het enige, dat wegens zijn daardoor veroorzaakte verwarringen beroep op geestelijke bijstand doet (blz. 42).</p>
+
+<p>Sprekend over verlossing en hiernamaals (blz. 44) stelt Beerling dat het aangaande de mens heet, dat hij onder de dieren met betrekking tot de dood dubbel uniek is: zich ervan bewust te zijn en het niet te (willen) geloven. Het is, zoals <span class="naam">Hick</span> het uitdrukt (blz. 45), alsof het individu wordt opgevat als crediteur van een hedonistische bank. De mens weet van sterfelijkheid maar wil er niet van weten. Hij is tragisch maar tegen zijn tragiek niet bestand (blz. 44).</p>
+
+<p>Meer vanuit sociologisch gezichtspunt stelt hij (blz. 44) dat alle doctrines, theorieën en wereldbeschouwingen, van metafysische tot politieke, produkten zijn van geestlijke, intellectuele of zedelijke elites en niet van de massa waaronder zij eventueel aanhang vinden. “Elitair” in een meer specifieke zin zou volgens Beerling (blz. 44) het humanistische standpunt kunnen worden genoemd, niet omdat de aanhangers ervan tot de maatschappelijke bovenlaag (zouden) behoren, maar omdat zij de zedelijke moet opbrengen om aangaande het individuele leven met illusies af te rekenen en, lettend op hetgeen zich in de natuur afspeelt, te weigeren voor het menselijke daarbinnen een uitzonderingspositie in te ruimen.</p>
+
+<p>Iedereen is in de ogen van Beerling (blz. 45) geroepen om persoonlijk en zonder metafysische troost tijdens dit leven met zichzelf en het algemene lijden in het reine te komen.Tegelijk zegt hij dat het mensproject de grenzen van het eindige leven moet overschrijden. Sprekend over de zondeval (blz. 47) gaat hij in discussie met Hick die de voorkeur geeft boven de protestantse en katholieke interpretaties ervan aan bepaalde oosters-christelijke (o.a. door Irenaeus geformuleerde) opvattingen, volgens welke de mens niet werd geschapen als een goed of volmaakt, zij het eindig wezen dat vervolgens tot zonder verviel, maar als] een nog onrijp en onvolmaakt schepsel, bestemd om krachtens zijn “innerlijke structuur” naar de <em>similitudo dei</em> - te onderscheiden van de <em>imago dei</em> - toe te groeien.</p>
+
+<p>De mens is volgens Beerling (blz. 50) essentieel een sociaal wezen dat door interactie met “werkelijke”, althans voor werkelijk gehouden en als zodanig ervaren anderen tot zichzelf komt. De mens is het enige levende wezen dat ervan opkijkt dat het er is en dat er, algemeen gesproken, iets is. Dat is de grondvoorwaarde van al zijn reflecties en bespiegelingen. Volgens de dualistische concepties “is” hij niet alleen persoon maar “heeft” hij iets tegelijk aan en van zijn lichamelijkheid onderscheidbaars dat zo kan worden genoemd; “is” hij niet alleen bezield maar de behuizing van een substantiële of kernachtige entiteit die als ziel kan worden opgevat en die zich uit die behuizing zou kunnen losmaken; kan van hem wel worden gezegd, dat hij in het sociale verkeer tot zichzelf komt maar tegelijk, dat hij een zelf “heeft”, waaraan dat verkeer geen recht doet, dat hij er zich buiten kan plaatsen en aanspraak maakt op verdere vervullingen die het leven zouden kunnen transcenderen (blz. 53).</p>
+
+<p>Sprekend over de vraag wat onder de term persoon moet worden verstaan, gaat Beerling in op de vraag naar de ziel (blz. 54). Op dat gebied is er sprake van allerlei misverstanden. Daartoe behoort o.a. de idee dat wij behalve als psychisch gekwalificeerde aandoeningen, roerselen en gevoelens ook nog zoiets als een ziel zouden hebben, vergelijkbaar met “une personne habitant dans notre corps”, waaromtrent vervolgens allerlei vragen worden opgeworpen, die met geen mogelijkheid te beantwoorden zijn. Het hoofdzakelijke en nog steeds aanhoudende meningsverschil is volgens Beerling de vraag of “persoon” onder of zonder verwijzing naar de belichaming ervan moet of kan worden gedefinieerd en wat de criteria zijn voor de toepassing van het aldus gedefinieerde begrip (blz. 54). Moeten in de definitie van persoon lichaamspredikaten als noodzakelijke zij het niet voldoende voorwaarde(n) een rol spelen en zo ja, welke en hoeveel en, indien neen, hoezo niet? Wat zijn, in het ene en in het andere geval, de criteria ter bepaling van de zogenaamde persoonsidentiteit? “Persoon”, met zijn interessante etymologie (<em>persona</em> = masker, waarachter of waardoorheen de stem klinkt) is en blijft een complex, paradoxaal, veelzinnig, om niet te zeggen dialectisch begrip. “Von der schauspielerischen Aktion her verstehen wir menschliches Leben schliesslich als Verkörperung einer Rolle”, zoals <span class="naam">Plessner</span> zegt (blz. 54). De vraag of er wel van enig “être immédiat et véritable” sprake kan zijn, afgescheiden van de dialectische vervlechting daarvan met maatschappelijke veruiterlijkingen, objectiveringen of “vertoningen” is voor het begrip persoon in de ogen van Beerling van wezenlijk belang (blz. 55).</p>
+
+<p>Sprekend over lichamelijkheid (blz. 55) zegt Beerling dat zoals een glimlach een gelaat onderstelt er een lichaam nodig is als uitdrukkingsveld van de persoon. In dit verband is het van belang aan te halen wat hij in zijn studie (1963) over de theoretische geschiedenis zegt over de lichamelijkheid als mogelijkheidsvoorwaarde van historische kennis.</p>
+
+<p>Het is geen lichaamskenmerk zoals geslacht of huidskleur, maar de verbindende “eigenaardigheid” die aan een menselijke figuur of gestalte als een dynamische combinatie van zulke kenmerken, maar bovenal bewegingen, houdingen, gedragingen, enz. kan worden “afgezien” (blz. 55). De gedachte vereist een stoffelijk uitdrukkingsmiddel maar wat zij uitdrukt is niets stoffelijks. De persoon is geïncarneerd maar niet van vlees.</p>
+
+<p>De lichamelijke wederopstanding is een standaardthema in de visionair-apocalyptische literatuur, waarop waarschijnlijk invloed is uitgegaan van perzisch-dualistisch-metafysisch gedachtegoed (blz. 57). Of zij noodzakelijk of onmisbaar zijn is een andere vraag, voor het antwoord waarop niet op logica en ervaring kan worden vertrouwd maar naar de antropologie moet worden verwezen (blz. 65). Met herkomst bedoelen wij niet hun geschiedenis - in ons cultuurgebied van <span class="naam">Plato</span> af - maar hun oorsprong in de mens als het wezen dat perplex staat van het feit er te zijn (blz. 65). Als gevolg daarvan spitst het bewustzijn, dat wij ook hoger georganiseerde diersoorten toeschrijven, zich tot zelfbewustzijn toe en doet de reflectie haar intrede (blz. 65).</p>
+
+<p>Het lichaam belemmert, zoals men eveneens bij <span class="naam">Descartes</span> kan lezen, de ziel in haar vrijheid als haar hogere en eigenlijke bestemming. Het is alleen haar tijdelijke behuizing (blz. 66). Wat ik zeker weet is als bezield lichaam te bestaan, d.w.z. als een voor hogere aandoeningen en lagere aanvechtingen vatbaar organisme. Waarom zou ik dat (soort)-eigene of specifiekte tot iets afzonderlijks of zelfstandigs verheffen en een substantief maken van iets adjectiefs (“dit soort” processen, enz.)? (blz. 66). Men kan zich indenken, voorstellen of verbeelden dat de dood alleen een overgang markeert (blz. 67). Wanneer mogen wij (oud probleem!) een schedel kaal en een aantal graankorrels een hoop noemen? (blz. 68).</p>
+
+<p>Voor het voortbestaans- en onsterfelijkheidsprobleem zou misschien het beroemde dictum van Wittgenstein hebben te gelden, dat men zwijgen moet aangaande datgene waarover niet te spreken valt. Maar dat is van de mens als de enige ons bekende spreker teveel gevergd. De onoplosbaarheid of onbeantwoordbaarheid van de problemen en vragen die hem preoccuperen werkt juist als grootste aansporing. Wat de mens uitzondert is toch eerder dat hij in problemen verwikkeld raakt, dan dat hij ze voor goed oplost. Op de praktische vraag hoe mensen met elkaar moeten leven is evenmin enig definitief antwoord beschikbaar. Ook op dat terrein zijn wij op experimenten aangewezen (blz. 68).</p>
+
+<p>Daarin is de op zijn eigenheid gebrande mens niet geïnteresseerd en juist dat zou zijn fundamenteelste dwaling of inbeelding kunnen worden genoemd, waarvan hij maar niet wil genezen (blz. 68). Alle speculaties en constructies dienaangaande zijn produkten van nadenkend zich-indenken, dat zich door materialistische of naturalistische concepties evenmin als door de strenge eisen der “gewone” logica de les laat lezen (blz. 69).</p>
+
+<p>Mystiek vereenzelvigende ervaringen met het absolute schijnen het lichaam aan te zeggen dat het overbodig en een hindernis is. Zij kunnen als voorbereidingen of bestemmingen worden verstaan, die de dood zijn angel uittrekken (blz. 69). Van de verbeelding is bekend, dat zij voor niets en het allerminst wanneer het transcendente of absolute er beslag op legt, zoals in religieus-apocalyptische visies (blz. 70). Het komt neer op een vrije verlegging van en een onbekommerd spelen aan of over de grenzen der absurditeit, waarvoor het geloof minder geneigd is terug te schrikken dan het gezonde verstand, dat met de wereld in elk geval toch geen raad weet zodat het er kortsluiting mee maakt (blz. 70).</p>
+
+<p>Het spreken over lichaamloos voortbestaan blijft gevangen in de analogieën met het lichaam als hoedanig wij nu eenmaal gegoten zijn (blz. 71). De dualistische opvatting berust op een subtiele verwisseling van persoon-zijn en ziel-hebben en op een ontologisering van die laatste, die een lichaam zowel zou kunnen binnenvaren als verlaten (blz. 71). Binnen het geheel van diens als plan opgevatte schepping is de mens uitgezonderd als] het wezen met een specifieke bestemming, die hem de toestand waarin hij feitelijk verkeert doet overtijgen (blz. 71).</p>
+
+<p>De mens is een door de zonde afvallig geworden kind Gods, dat naar het vaderhuis moet worden teruggeleid om te smaken wat hem volgens de scheppingsorde voorbehouden is (blz. 71). Dat God bestaat is geen antwoord maar uitgangspunt en alle godsbewijzen zijn achteraf-bewijzen. Dat het tegen logische argumenten niet bestand zou zijn, kan het niet deren. Voor feiten, hoe hoog ook opgestapeld, kan het niet bezwijken (blz. 72).</p>
+
+<p>Zijn bestaan wordt volgehouden onder het verpletterende gewicht van hetgeen daar tegen pleit. De gelovige vermag daarin niets te ontwaren dat met de waarheid van zijn overtuiging strijdig zou (kunnen) zijn. Dat God bestaat houdt in dat het zo en niet anders is of zou kunnen zijn (blz. 73). De logische en empirische middelen om vast te stellen wat voor verschil het voor de wereld zou opleveren dat God wel of niet bestond, ontbreken (blz. 73).</p>
+
+<p>Voor de niet-gelovige helpt het allemaal niets. Hij ziet de theïst gevangen in het dilemma letterlijk-overdrachtelijk, woordelijk-figuratief. Indien God bestaat dan bestaat hij op een met het overige bestaande onvergelijkbare wijze. Hij is het absoluut-transcendente wezen en als zodanig <em>absconditus</em> . Bij die ondoorgrondelijkheid, ontoegankelijkheid of onuitsprekelijkheid kan de gelovige zich alleen neerleggen wanneer hij in mystiek-vereenzelvigende ontmoeting of oncategoriale aanschouwing de grenzen van taal en uitbeelding heeft overschreden in een toestand, waarin het verschil tussen verheffing en verzinking teniet is gedaan (blz. 74).</p>
+
+<p>Hoe het met zijn almacht en liefde te rijmen valt dat die mens in schuld verstrikt raakt en het slechte waartoe hij neigt ook vrijelijk boven het goede kan verkiezen werpt een religieus-ethisch probleem op waarvoor wel allerlei oplossingen zijn aangedragen, maar dat de theïstische godsconceptie waarvan het uitvloeisel is, blijft belasten (blz. 74).</p>
+
+<p>Waarom heeft God geen wereld geschapen waarin het kwaad minder woedt en het goede sterker overheerst? Waarom ziet hij het aan dat de mensen elkaar onderdrukken, vernederen, vervolgen en uit de weg ruimen en waarom vertoont de geschiedenis geen enkel onmiskenbaar spoor waaruit kan worden opgemaakt dat de soort als geheel onder vallen en opstaan geleidelijk meer de richting inslaat, die aan de schepping als heilsplan beantwoordt? Lijkt het er niet meer op dat hij de mens aan zijn lot overlaat, hem zijn eigen gang laat gaan en zich daartegenover gedistantieerd, om niet te zeggen ongeïnteresseerd opstelt, maar aldus tegelijk een stuk almacht uit handen geeft? Zou het tot zijn voor het overige ondoorgrondelijke bedoelingen kunnen behoren de mens met het haken naar een ander leven te bezielen, dat de zin van het aardse zou doen blijken? (blz. 74).</p>
+
+<p>Maar de godsdiens als institutie heeft zich, hetzij uit eigen naam, hetzij als handlanger van heersende aardse machten veelal schuldig gemaakt aan de voortwoekering van hetzelfde kwaad, waarvan de bestrijding haar voornaamste zorg uitmaakt. De godsdienstige intolerantie behoort tot de ergste gesels waardoor de mensheid in de loop van haar geschiedenis is bezocht en godsdienstoorlogen hebben zich van andere altijd door het wildste fanatisme onderscheiden (blz. 75).</p>
+
+<p>Voor die (ongelovige) buitenstaander bestaat God voorzover de mens daarin gelooft. Het is toegekend en geen zelf-geopenbaard bestaan, al houdt de gelovige het op het omgekeerde (blz. 75). Door dit totaliserende gezichtspunt wordt alles samengevat en in een groot zinsverband ondergebracht. De functie ervan is de teweegbrenging van een transempirisch richtingsbesef en een metafysisch interpretatieschema, die niet met wetenschappelijke verklaringsmethoden concurreren of conflicteren maar de resultaten ook daarvan uitleggen als belichtingen van het door de schepper bewerkstelligde werk (blz. 76).</p>
+
+<p>De kern van het religieuze geloof of besef is de verering van wat de mens overtreft en hem zijn grenzen toewijst. God is niet het relatief maar het absoluut overtreffende (blz. 79). Het spreken is intrinsiek meer beeldend, verbeeldend en overdrachtelijk dan constaterend. De taal grijpt bij de werkelijkheid aan maar vliegt er in theoretische constructies al boven uit (blz. 79). De completerings- of totaliteitsbehoefte is een specifiek menselijke trek, die ook het geloof inspireert. De gelovige wil zijn ankers niet over contingente ervaringsgrond laten slepen maar vastmaken aan een alles bevestigende bovenzinnelijk-ondoorgrondelijke grond (blz. 80).</p>
+
+<p>Het geheel van de empirisch bestaande of voorkomende dingen, ietsen of zijnden is categoriseerbaar-catalogiseerbaar, dus beschrijfbaar, al zijn de exemplaren niet in alle gevallen aftelbaar (wij weten vrij nauwkeurig hoeveel neushoorns er nog over zijn maar bij geen benadering hoeveel insecten de wereld bevolken of hoeveel vissen er in de wateren rondzwemmen) (blz. 80). De taal wemelt van zulke abstracties en zou in het geheel niet uit de voeten kunnen door zich aan de extreme eisen van een rigoreus nomimalisme te onderwerpen. Inzake God zal geen gelovige onderschrijven dat hij op de wijze van een door de taal bewerkstelligde abstractie bestaat (blz. 80).</p>
+
+<p>Voor de beschrijving van de ontmoeting met een als oneindig gekwalificeerd persoonlijk-goddelijk wezen ontbreken ons de taalmiddelen (blz. 81). De analogie steunt op het eindige om zich van het alles-steunende oneindige indirect te vergewissen. De enige, wederom paradoxale manier voor de mens om zich van zijn antropomorfisme te bevrijden is het als symbolisch te onderkennen (blz. 81). Geloof kan “wat het zeggen wil” alleen waar maken door zich voor waar te houden en wat voor waar wordt gehouden in leven om te zetten. Het hoort niet tot de orde der <em>demonstrabilia</em> (blz. 81).</p>
+
+<p>Theologische geleerdheid en filosofische reflectie stuiten op God af en kunnen geen enkele claim op hem leggen (blz. 81). De dialoog tussen de gelovige en de ongelovige blijft bij een met elkaar langs elkaar heenpraten (blz. 81). Maar het uitgangspunt, dat de godsdienst uit de mens voortkomt en bij hem opkomt zet hem strikt- of orthodox-theologisch gesproken aanstonds op het verkeerde spoor (blz. 82). Het bestaan van God is geen postulaat maar premisse en wel de enige die (volgens de protestantse theologie) het geloof rechtvaardigt; (blz. 8).</p>
+
+<p>Er valt te leven uit het eindige individuele bestaan als het enige dat ons beschoren is. Het zijn antwoorden op de zinvraag, maar zin ontstaat alleen uit hetgeen de mens dienaangaande zelf inbrengt. Zijn onderkenning berust niet op aflezing maar op inlezing. Atheïstische religiositeit is volstrekt geen tegenspraak, voorzover die laatste neerkomt op overschrijdending van het eindige en zich laat inspireren door openheid, ontvankelijkheid, eerbiedige verbijstering of verbijsterde eerbied tegenover alles wat ons als werkelijkheid aanspreekt, omringt en omvat (blz. 82).</p>
+
+<p>Er vallen binnen het levenslabyrinth vele wegen in te slaan waarvan wordt gedacht dat zij naar buiten leiden. De plattegrond geeft geen hoofdweg aan. Maar dat wij allen als ons enige werkelijk gemeenschappelijke lot naar de dood onderweg zijn weten wij zeker. Hij is de eindpoort waardoor wij nergens heengaan. De enige godheid die daar wacht houdt heet Terminus. Een genadige (blz. 82). Het stelt zich onverdraagzaam op tegenover de eindigheid die al het individuele leven is toebedeeld. De mens wil meer dan zijn deel. Het leven smaakt naar meer en, psychologisch aannemelijk genoeg wat de mens betreft, temeer naarmate de smaak ervan is vergald wegens de onevenredigheid tussen de verwachtingen of aspiraties die de zin ervan vertolken en de bevredigingen of vervullingen die het afwerpt. Daarom heeft het godsdienstige geloof, voorzover het post mortem-perspectieven open houdt, het karakter van een verbond of samenzwering tegen de onverbiddelijkste aller logica’s die van het moeten sterven. De wederopstandingsgedachte is een uiting van opstandigheid. Zo keert geen ander levend wezen zich tegen hetgeen de schepping alom te zien geeft teneinde zich iets voor te behouden (blz. 83).</p>
+
+<p>De hier bedoelde antropologische positie dreigt - dat is de achtergrond van haar bestrijding - de souvereiniteit, transcendentie, autonomie of het volstrekte “anders zijn” van God te ondergravan door het aanleggen van een] relativerend, aan de eindige menselijke subjectiviteit ontleend gezichtspunt, waarvan men misschien kan zeggen dat <span class="naam">Schleiermacher</span> er als theoloog het dichtst toe genaderd is en dat Barth er zich vervolgens het verst van heeft verwijderd (blz. 83).</p>
+
+<p>Antropologisch-apriorisch of niet: het geloof in en het nadenken over God moeten voor exclusief-menselijke aangelegenheden worden gehouden (blz. 84). Alleen homo sapiens wordt door het absolute of transcendente gebiologeerd, hetgeen van zijn biologische constitutie niet los te denken is. Hij is enige met de ervaring of het gegevene onvergenoegde en de grenzen daarvan verzettende. Wat hij God noemt is zijn uiterste verschiet, waar de lijnen van zijn gezichtsveld in elkaar vloeien. Gezichtseinder is in het vrijere taalgebruik hetzelfde als horizon, de verzelfstandiging van een werkwoord voor afgrenzen of scheiden (blz. 84).</p>
+
+<p>De mens is binnen een hem begrenzende horizon opgenomen of geplaatst maar zet ook horizonnen uit; het eerste is zijn positie en het tweede zijn potentie. Insluiting en ontsluiting, beperking en ontperking, afbakening en verschuiving zitten als betekenisingrediënten aan het begrip vast. Het is een dynamisch-perspectivistisch grensbegrip voor de verbanden waarbinnen iets zich voordoet en thematisch wordt (blz. 84). Alle ervaring is “horizontaal”, namelijk volgens horizonnen als “vorgezeichnete Potentialitäten” (<span class="naam">Husserl</span>) gestructureerd (blz. 85). De grens is tegelijk scheidend en verbindend omdat zij alleen tussen aanrakingsvlakken kan worden getrokken. In de woorden vanMeister <span class="naam">Eckhart</span>: “Diu sêle ist geschaffen als in eime orte zwischent zît und êwigkeit, die si beide rüerende ist” (blz. 85).</p>
+
+<p>Het horizonbegrip dient beurtelings of tegelijkertijd om de positie van de mens vanuit het geheel en om zijn eigen plaatsbepaling aan te geven en aldus zijn dubbelrol als bepaalde en bepaler, horizon “zijn” en horizon “hebben” te laten uitkomen (blz. 85). Het maakt tevens duidelijk hoezeer <span class="naam">Kant</span> het begrip in een pluralistisch-perspectivistische zin toepast en daarmee eigenlijk al de weg baant naar een meer sociologische benadering (<span class="naam">Mannheims</span> “ verwachtingshorizon”, het begrip (blz. 85). Zo stelt hij als regel dat men zijn horizon evenmin te ver moet uitbreiden als te zeer inkrimpen (blz. 86).</p>
+
+<p>Horizonnen zijn bespreek- en vergelijkbaar, snijden elkaar op bepaalde punten, sommige sectoren overlappen elkaar en een zekere reciprociteit der perspectieven of wederzijdse spiegeling der monaden (<span class="naam">Leibniz</span>) moet als mogelijkheidsvoorwaarde voor welke gesprekssituatie ook worden ondersteld (blz. 86). Extra-horizontaal bestaan is voor de mens zomin als voor welk bewegelijk wezen ook weggelegd. Buiten enig gezichtspunt valt er niets te ontwaren, ook niet voor het geestesoog. Het treden buiten elke horizon houdt tegenspraak in. Het menselijke lichaam is er het nulpunt van en blijft zich ook in rust van zijn horizontaliteit bewust. De horizon is bepalend en tegelijk openend en verruimend; hij perkt het kader af waarbinnen wij ervaringen opdoen en oogmerken nastreven (blz. 87).</p>
+
+<p>God, voor de gelovige het uiterste verschiet en verste deel van zijn gezichtsveld is aldus de “horizon van alle horizonnen” die alle bijzondere perspectieven verenigend overschrijdt. De gelovige leeft daaruit maar niet als zijn eigen ontwerp of projectie. De transcendente God zelf doemt “als” en niet “aan” de horizon op, niet als afsluiter (“laatste”) maar als ontsluiter (“eerste”). Hij is de oorspronkelijke encadreur en het uiteindelijke plechtanker, dat de zijnden doet zijn zoals zij zijn. Om zich binnen zijn horizon(nen) letterlijk of overdrachtelijk te bewegen heeft de mens tijd nodig, maar genoeg daarvan om met alle mogelijk vertrouwd te raken heeft hij niet.Dat noemen wij zijn eindigheid onder toevoeging dat die alleen tot hem doordringt, - een problematisch prerogatief waarop de godsdienst als een schuiven van grond onder zijn afgrondelijkheid een der mogelijke antwoorden oplevert (blz. 87).</p>
+
+<p>God is het produkt van menselijke barensweeën die zich diep onder de oppervlakte van het rationele argumenteren afspelen (blz. 87). Dergelijke doorbraakervaringen spelen zich aan gene zijde van vrijheid en onvrijheid af of, anders geformuleerd, daar waar zij elkaar dialectisch raken (blz. 88). De gelovige en de ongelovige moeten geduldig naast elkaar zien te leven. De eerste van de mens op als de vernemer en de tweede beschouwt hem als de verzinner van het heilige verhaal als centraal gegeven van welke godsdienst dan ook (blz. 88).</p>
+
+<p>Dat twee zo grondig verschillende godsconcepties door één en dezelfde theoloog zijn beleden zet, voorzover nog nodig, kracht bij aan] het standpunt dat al het spreken over God een menselijke ervaringsgrondslag onderstelt en (als al onze historische oordelen) de veranderingen en wisselvalligheden daarvan spiegelt (blz. 88). “Zoon van God” was aanvankelijk een metaforisch of dichterlijk bedoelde eretitel, die door de ontwikkeling der christelijke theologie van “Zoon van God” in de richting van “God de Zoon” begon te verschuiven (blz. 89). En wat mijzelf, Beerling, betreft: ik zeg niet dat ik van God niets wil weten. Hij heeft mij nooit laten weten er te zijn. Wij hebben het elkaar nooit lastig gemaakt. Hij valt buiten mijn horizon. Elk spoor van aanwezigheid, werkzaamheid of bestiering ontbreekt daarbinnen. Zijn bewijsbaarheid of onbewijsbaarheid gaat mij niet aan. Het beroep op een persoonlijke, almachtige, liefderijke en barmhartige God stuit bij mij op dovemansoren (blz. 92).</p>
+
+<p>Het postuleren ervan is ethisch onaanvaardbaar. Niet omdat het met de vrijheid onverenigbaar zou zijn maar wegens de incompatibiliteit van de goddelijke predicaten en de manier waarop het kwaad in de wereld huishoudt. Aangaande zijn bestemming, als eindbestemminge genomen, blijft de mens volledig in het duister tasten en dat God heilsplannen met hem heeft is alleen gebleken voor wie dat al geloofden, zo niet tot hun heil dan toch tot hun geruststelling. Voor het bestaan in de wereld is er geen daar boven uit wijzende troost en het hiernamaals is valse voorspiegeling. De mens als bekroning van het organische deel der schepping is daarin tevens de enige schandvlek, maar de wereld is ook de enige plaats om die uit te wissen (blz. 92).</p>
+
+<p>Het is van de mens blijkbaar teveel gevraagd het kwaad geheel voor eigen rekening te nemen. Hij boekt het over op een groter goed, waaraan het dienstbaar zou zijn. Zijn eigen bedoelingen strekken ter uitvoering van hogere. Zo houdt de schuld haar eigen verontschuldiging in (blz. 93). Dat het met de schepping, volgens het Genesisverhaal, goed was maar slecht werd, betreft uitsluitend de mens. De notie van de onsterfelijke ziel - een Griekse erfenis - is aan de bijbel vreemd. De mens gaat als eenheid dood. Wordt in de bijbel gesproken over leven-na-de-dood dan geschiedt dat in termen van opstanding van de gehele mens. Onsterfelijkheid is geen bijbels motief, opstanding is het wel, (blz. 97).</p>
+
+<p>Men zou ook van een vergeestelijking van het natuurlijke doodsfeit kunnen spreken of van een inbouwen van de doodsconceptie in het levensbegrip (blz. 97). Mag men een hele herinterpretatie van de traditionele post mortem-opvatting laten afhangen van enkele veronachtzaamde schakels en aan de hand daarvan “ontmythologiserend” de doodsproblematiek laten vervluchtigen tot de gelijkenis van de verloren zoon, die doet zeggen dat de dood niet voor maar achter ons ligt? (blz. 98). Eschatologie is de leer der laatste of uiteindelijke dingen. Er valt geen variant van het christendom te bedenken die daarover niet handelt (blz. 99). Hij moet het “over de dood heen” voortzetten en voleindigen en moet zich - in mijn terminologie - wegens de zonde als menselijke ontrouw jegens dat verbond meer tijd gunnen, omdat hij anders zelf voor de overmacht van de dood zou capituleren (blz. 99). “In het vernieuwingsproces is het sterven als ferment opgenomen.” Dat is de zinnebeeldige of overdrachtelijke dood, die onder verwijzing naar het leven tegen de biologische wordt uitgespeeld (blz. 99).</p>
+
+<p>De vergeefsheid van elk “intellectueel” pogen om de kern van zijn geloofsinhoud aan te tasten moet voorop staan (blz. 100). Wij bij de doodsgrens halt houdt en niet verder vraagt kan niet eigenlijk geloven, want dan gelooft hij niet in de voortzetting en voltooiing van het goddelijke scheppingswerk, die tot dusver door de zonde zijn vertraagd, om niet te zeggen geblokkeerd (blz. 100). Naar een beslissende transformatie of transfiguratie van het mens-zijn waarvan wij door onze Godvervreemding geen idee hebben maar waarvan de inhoudszijde toch niet onbepaald kan worden gelaten. Het geloof beroept zich daartoe op openbaring, die naar de opvatting van <span class="naam">Berkhof</span> per definitie zelf- of wezensopenbaring Gods is (blz. 100).</p>
+
+<p>Hij doet zijn best om de dodelijke verveling die ons over de doodsgrens te wachten staat nog van zekere prikkels te voorzien. Duidelijk is het dat zijn eschatologische projectie of extrapolatie niet met ouderwetse hiernamaalsvoorstellingen opereert maar zich aan de aarde en de door haar bewoonde mensheid als de plaats-van-opstanding houdt: “geen andere, nieuwe wereld maar deze oude wereld vernieuwd”. Geen “Jenseits-” maar een “Diesseits”- utopisme om zo te zeggen, (blz. 101).</p>
+
+<ul>
+<li><p>Waarom wordt het wonder “des Glaubens liebstes Kind” genoemd en niet de vermetelheid het ondoorgrondelijke aan blasfemische vertaalproeven bloot te stellen?</p></li>
+<li><p>Waarom laat de theologische inlichtingendienst, die toch over zoveel geheime gegevens beschikt, op beslissende punten verstek gaan? (blz. 102).</p></li>
+<li><p>Waarom verstrekt zij geen informatie over de fundamentele vraag hoe in godsnaam de schepper op de gedachte is gekomen een in “heilige liefde” gegrond verbond aan te gaan met de bewoner van een nietige planeet, die zijn plannen dwarsboomt en zich in zondige opstandigheid van hem afkeert?</p></li>
+</ul>
+
+<ul>
+<li><p>Waarom kiest God zoiets verwerpelijks als zijn eigenlijke scheppingsdoel uit?</p></li>
+<li><p>Waarom houdt hij het kwaad niet tegen maar laat hij het onbelemmerd doorwoekeren?</p></li>
+<li><p>Wat hebben wij aan een God die op ons heil bedacht heet te zijn maar daarvoor geen vinger uitsteekt en de mens in zijn zondepoel ongestoord laat voortmodderen? Moet die mens in plaats van zijn opstandigheid te berouwen niet eerder in opstand komen tegen de bedrieglijke verhalen waarmee God hem door zijn openbaring aan het lijntje houdt? (blz. 102).</p></li>
+</ul>
+
+<p>Wat zich in het bijbelse openbaringsrelaas allereerst aan ons opdringt is de indruk van zijn onmacht of weerloosheid (blz. 102). De mens heeft God het initiatief uit handen genomen omdat God het uit handen heeft willen geven (blz. 103). In plaats van bondgenoot blijkt de mens tegenkanter te zijn. Het dieptepunt wordt bereikt aan het kruis, waar <span class="naam">Jezus</span> zichzelf niet kan verlossen, God zwijgt en “de vrije en opstandige mens over God zegeviert”. Het kruis is, anders gezegd, Gods eigen kruis en nederlaag (blz. 103).</p>
+
+<p>Een dergelijk bedekken van het scheppingsdrama onder een vroom-sentimenteel jeuzelen veroorzaakt een verhuiselijking, die kwalijk past bij de dimensies van het aangesneden probleem (blz. 104). Indien ik het enigszins onplechtig mag uitdrukken: een in de gewone wereld door mensen opgevangen buitengewoon bericht van hoger hand. Met andere woorden, een tijding afkomstig van of toegeschreven aan een in die gewone wereld niet lokaliseerbare zender (blz. 105). Heilige geschriften zijn van boven neergelaten. Mensen hebben de pen wel vastgehouden maar niet zelf gevoerd (blz. 105).Dat is de weg die deze begaafde theoloog als listig dialecticus inslaat. Hij noemt de godsopenbaring in Christus niet “exclusief” maar wel “normatief”. De superioriteitsclaim is daarmee wel genuanceerd maar niet prijs gegeven (blz. 106).</p>
+
+<p>Wanneer openbaring voor religie <em>conditio sine qua non</em> is moet de dialectische behandeling ervan (of liever: de onderkenning van haar instrinsiek-dialectische karakter) fundamentele waarheden voor de geloofsleer afwerpen. Dialectiek onderstelt indirectheid of bemiddeling (blz. 107). Berkhof’s worstelingen bereiken hier een hoogte- en tegelijk een dieptepunt, wanneer men onder dit laatste een punt-van-diepte verstaat (blz. 107).</p>
+
+<p>Maar op p.53 van Berkhof’s boek staat dat de mens niet is aangelegd op een directe ontmoeting met God en dat wij ons zo’n ontmoeting niet eens kunnen denken, terwijl een pagina verder wordt gezegd, dat de mens door het transparant worden van het aardse in directe confrontatie met God wordt gebracht en dat hij hem daarbij in het hart kijkt (blz. 107).</p>
+
+<p>Het openbaringsgeloof lijkt steeds weer door de mazen van het erover heen geworpen dialectische net te ontglippen (blz. 108). Hoe moet hij het houden op een zo merkwaardige bondgenoot, die op het beslissende uur verstek laat gaan? (blz. 111).</p>
+
+<p>Het weet dat al het spreken over God overdrachtelijk, indirect, analogiserend, antropomorfiserend is en in geen letterlijke zin op hem kan slaan (blz. 112). Geloofsgronden zijn geen wetenschappelijke gronden, al spelen in het wetenschapsbedrijf bepaalde voorwetenschappelijke motieven en aansporingen mee en al mogen wetenschapsbeoefenaars toegeven dat zij het “uiteindelijk” ook niet weten. De wetenschapsman weet niet-uiteindelijk. Hij stelt een theorie op de proef. De gelovige wordt door God zelf op de proef gesteld (blz. 112).</p>
+
+<p>Maar het zich op “de” werkelijkheid en dan nog wel de “hoogste” richten levert geen criterium voor wetenschap(-pelijkheid) op en] de grootste godgeleerde is aangaande God geen grein wetenschappelijker dan de grootste ongeleerde (blz. 112). Zij zet zich het uiterste schrap tegen elke subjectivering of antropologisering der religie, die het doet voorkomen dat dit verschijnsel van “beneden” naar “boven” kan worden begrepen in plaats van omgekeerd. De analogiserende of symboliserende taal waarin het geloof noodzakelijk over het absolute spreekt is tegelijk inadequaat en adequaat, ontoepasselijk en toepasselijk, oneigenlijk en eigenlijk (blz. 113).</p>
+
+<p>De auteur van <em>Christelijk Geloof</em> , Berkhof, gaat er weliswaar van uit dat hij bij de bepaling van het scheppingsdoel een antropologisch gezichtspunt kiest, dat wij in de openbaring een ”verrassend-antropocentrische God” ontmoeten en dat de bijbel een “door en door antropocentrisch boek” is maar dat is uiteraard nog lang niet hetzelfde als het doen van enige concessie aan het standpunt dat de religie van de mens uit toereikend of afdoende verklaarbaar zou zijn. Wel erkent hij dat de mens “het enige principieel-ontevreden schepsel” is dat op overschrijding van het bestaande is aangelegd maar dat is wederom niet, hoe plausibel het ook moge lijken, hetzelfde als een verklaring van godsdienst uit die onvrede (blz. 113).</p>
+
+<p>En het geloof is geen menselijke behoeftebevrediging of compensatie voor wat de mens mist, dus geen correctie op de mens als afwijking (....). “Religion fängt mit sich selber an”, heeft <span class="naam">Rudolph Otto</span> gezegd en Berkhof is het daarmee kennelijk eens. Niettemin is het onzin (blz. 113). De oppositie tegen de subjectivering of antropologisering van het geloof wordt gevoerd uit beduchtheid voor haar herleiding tot het menselijke waarmee zij in verband staat. Het is God zelf die zich op het menselijke beeldscherm vertoont. Geen menselijke projectie zonder goddelijke injectie (blz. 114). Het enige veld van waar uit die sprong of énige sprong kan worden gedaan is het profane of empirische (blz. 114).</p>
+
+<p>De “tendens naar het absolute” in de “profane fenomenaliteit” berust niet op vermoeden maar op feitelijkheid, de feitelijkheid van] de mens als het alle feitelijkheid krachtens zijn “ principiële ontevredenheid” in de richting van het absolute overschrijdende wezen (blz. 114). In “herleiding tot het menselijke” zit voor het geloof blijkbaar iets vernederends of verlagends, omdat de mens een zondaar is (blz. 114). Anders kregen Feuerbach en de Feuerbachianen gelijk, die] de godsdienst uit de menselijke onvolkomenheid, onbevredigdheid en onevenwichtigheid interpreteren (en in Nederland de door Berkhof in het geheel niet genoemde Sierksma). De humanisering houdt voor de geloofsleer blijkbaar profanisering in. Maar het is de mens en niemand anders die zich door het tasten naar het absolute of transcendente verhoogt (blz. 115).</p>
+
+<p>Wat is er eigenlijk voor gênants aan te erkennen dat] de mens een wezen is met een in het vitale of biologische geworteld maar sterk gevarieerd behoeftepatroon, waarvan de spreiding het organische ver te buiten en te boven gaat? (blz. 115). Zeggen wij dat het onderscheidende aan de mens is dat hij cultuur produceert dan kunnen wij hem ook cultuurbehoeftig (en cultuurbekwaam) noemen (blz. 115). Alles is menselijke zingeving of projectie, behalve de religieuze die zinopgeving is. De mens is, zoals Barth ergens zegt als het ware van boven geopend en fungeert met betrekking tot de religieuze zin niet als zender maar als ontvanger. In het theïsme “wordt de logos van de werkelijkheid bepaald door de dialogos tussen God en de mens” (blz. 115).</p>
+
+<p>Het gelovige standpunt zal dit niet willen bestrijden maar eraan toevoegen, dat wat de religie aangaat] de mens wel als noodzakelijke maar niet als voldoende voorwaarde moet worden aangemerkt. Dat godsdienst primair tot een transcendente verklaring uitnodigt is voor het geloof even plausibel als het bij het godsdienstkritische standpunt als ongeloofwaardig overkomt (blz. 116).</p>
+
+<p>“Projectie” is op zichzelf een neutraal maar voor het geloof allesbehalve onschuldig en zelfs aanstootgevend of alarmerend woord (blz. 116). Volgens de schrijver van de <em>Inleiding</em> blijft de projectieleer “te zeer gebonden aan een positivistische kenleer, volgens welke bij rechte waarneming en “objectieve” rationele verwerking de dingen zijn zoals zij zich aan het bewustzijn voordoen” (blz. 116). Heering wil evenwel, uit vrees voor radicale antropologisering, het bewustzijn alleen als “ medebepaler, dus als meespeler en niet als tegenspeler, erkennen (blz. 117).</p>
+
+<p>Loskomend en afstand nemend van zichzelf probeert hij op grond van zijn door Plessner zo genoemde excentrische structuur het absolute te bereiken (blz. 117). Het leven “wordt boven de tegenstelling van zijn en worden uitgeheven”. Maar, merkt de ongelovige hierbij op, zo’n leven ís geen leven, want in strijd met alles wat ons dienaangaande bekend is (blz. 118). Het atheïsme ontkent dat het absolute, hoe ook benoemd, “voorhanden” is of ook maar zou kunnen zijn. God als het absolute voorhanden noemen ware aanstootgevend voor het geloof zelf. God is een antropologisch product waarvan de gelovige zich als het product opvat (blz. 119).</p>
+
+<p>God valt antropologisch niet uit te kleden. Hij is het gewaad dat de verlossingsbehoeftige mens zichzelf omlegt als beschutting tegen de koude raadselachtigheid van het bestaan. Hij is het hulpbehoevendste dier (blz. 119). Maar goddank van dit soort godsgeloof verschoond te zijn gebleven reken ik tot de winsten van mijn leven, zonder te weten wat ik daarbij ingeschoten ben (blz. 119). Het christendom daagt wegens de exclusiviteit van zijn aanspraken en de irrationaliteit van zijn op de hele mensheid betrokken verbeidingen tot hardheid uit (blz. 119).</p>
+
+<p>De atheïstische positie (blz. 120) kan er niet tegenop omdat zij het verkiest zich niets te laten vertellen. Al onze bedenksels en verbeeldingen, voorstellingen en ontwerpen, inclusief de openbaringen, komen van binnen en daar hebben wij, als ons enige werkelijke a priori, een gat. Het vertegenwoordigt een weigering, niet uit eigengereidheid of trots, maar uit] terughouding en onbereidheid zich neer te leggen bij enig als heilig bestempeld verhaal dat het uitsluitende antwoord heet te bevatten op de centrale levensvragen. Dier en Umwelt zijn op elkaar afgestemd en vormen samen een “gesloten circuit”. De notie “wereld”, waarvan het specifieke natuurlijke milieu een verbijzondering is, ontgaat het dier. De mens is een wereldontsluiter, een uitzetter van verten en een overschrijder van de werkelijkheid waardoor de ervaring in beslag wordt genomen. De impasse is de prijs die hij voor zijn hogere vermogens heeft te betalen (blz. 120).</p>
+
+<p>Godsgeloof als de reparatie van de even bedoelde stroomonderbreking staat borg voor het absolute zinsverband met het absolute. Filosofie is voor geopenbaarde heilswaarheden onontvankelijk. Dat God zichzelf projecteert op het menselijke beeldscherm is de illusie waarmee volgens het filosofisch-antropologische uitgangspunt het ware geloof even ongeneeslijk als noodzakelijk is behept (blz. 120).</p>
+
+<p>Die verlegenheid spitst zich toe in de onbewijsbaarheid van het bestaan of niet-bestaan van een opperwezen en de onbeantwoordbaarheid van de vraag of met de dood alles gedaan is (blz. 120). Wat met God is bedoeld ontsnapt zowel aan het alledaagse spraakgebruik als aan de ervaarbare of waarneembare werkelijkheid waaraan dat gebruik refereert (blz. 121).</p>
+
+<p>Onder verwijzing daarnaar bestaat God alleen “bij wijze van spreken”, dat altijd een wijze en vaak een onwijze wijze van verspreken is.Het valt buiten het bereik van voorstelling, begrip, bewustzijn en verstand en is ten opzichte daarvan niets, zodat de negatieve weg als de enig begaanbare maar voor het gewone denken tegelijk onbegaanbare weg lijkt over te blijven (blz. 121). Het geloof is verzekerd van zichzelf en niet van de houdbaarheid van redeneervormen welker bewijskracht afhankelijk is van de aard, het aantal en de aannemelijkheid der premissen waarvan zij vertrekken (blz. 121).</p>
+
+<p>Voor het geloof komt het bestaan van God neer op de onbedrieglijke ontdekking in persoonlijke ervaring dat hij er is en zich doet blijken (blz. 121). Naar de opvatting van Springer behoren alle antropomorfistische godsvoorstellingen (en als voorstellingen zijn er geen andere!), voorzover zij in andere dan strikt symbolische zin zijn bedoeld, in de religieuze kosmos van het polytheïsme thuis (blz. 122).</p>
+
+<p>Ter illustratie van die methode wijst hij op het voorbeeld van de, overigens radicaal antifilosofische Barth, die heeft laten zien dat hét kenmerk van de bijbelse God het feit is, dat hij ook als Heer knecht kan zijn, ook in kleinheid groot en ook in vernedering majesteitelijk (blz. 122). Het grootste struikelblok voor de ongelovige is en zal altijd blijven, dat het bewijs van de geldigheid van zeker redeneringen, begripsanalyses en semantische interpretaties nog generlei bewijs inhoudt van het “werkelijke” bestaan van God (blz. 123).</p>
+
+<p>Misschien komt dit beeld dicht bij de kern der eigenlijke religieuze ervaring, als die zelfomzetting van het daarin betrokken individu waardoor - ook aangaande de hele omringende werkelijkheid - iets wezenlijks (dus niet “zomaar iets”) wordt onthuld dat eerder verborgen gebleven was. Is die ervaring ingrijpend genoeg dan past daarop geen daaraan beantwoordende taal. Het spreken van God heeft altijd met zichzelf te kampen (blz. 124).</p>
+
+<p>De intrede en de rol ervan markeren de centrale aangelegenheid en tegelijk de diepste verlegenheid van theologie en godsdienstfilosofie. Is God wezenlijk goed dan kan het kwaad niet tot zijn wezen behoren (blz. 124). Wij hebben Berkhof horen zeggen, dat hij zich kan veroorloven het kwaad toe te laten omdat hij het uiteindelijk toch wint (blz. 124). In de woorden van Hubbeling: “Gods macht komt dan tot gelding in zijn uiteindelijke overwinning van het kwaad, niet in het bij voorbaat uitsluiten ervan” (blz. 125).</p>
+
+<p>Dus zijn er twee logica’s verwikkeld: een logica der vrijheid die Gods macht beperkingen oplegt en een logica van Gods macht die deze beperkingen elimineert. Misschien is dat uit gelovig oogpunt de eigenlijkste en uit ongelovig oogpunt de logisch ondoorgrondelijkste dialectiek (blz. 125). Hubbeling stelt dat er een tragisch levensgevoel ontstaat doordat wij niet over de grenzen van de dood heen kunnen of willen zien (blz. 125). Het schijnt eveneens te impliceren dat die wezensbestemming op de overige levende wezens niet toepasbaar is, dus dat zij als een prerogatief moet worden beschouwd van] de mens, het enige onder die levende wezens waarvan met zin kan worden gezegd, dat het normen overtreedt, zich schuldig maakt en aan het kwaad vervalt. Juist dáár en nergens anders om (blz. 126).</p>
+
+<p>Steeds gaat het om een toestand die de negativiteit waardoor het uit het leven bekende leven wordt gedeerd is genegeerd en het contrast goed-kwaad zal zijn opgeheven, dus om de realisering van wat van hier uit alleen kan worden vermoed, bevroed of verbeid, de stilling van de menselijke overschrijdingsbehoefte of vervolmakingsdrang (blz. 126).</p>
+
+<p>Vandaar het uitspinnen, in veel mythologieën en godsdiensten, van met oordeel of gericht verbonden voorstellingen van een hiernamaals als] de scène ( zoals dat tegenwoordig wordt genoemd) van de beslissende ethische genoegdoening waardoor alle aardse rekeningen worden vereffend, vergezeld van wederom als eeuwig dan wel tijdelijk beschreven straffen voor de zondaars (blz. 127).</p>
+
+<p>De geschiedenis op haar beloop laten en van een afstand onaandoenlijk beschouwen is misschien wel een wijsheidshouding maar geen ethisch verantwoord standpunt (blz. 128).</p>
+
+<p>Anders gezegd: de mens, in de geschiedenis met haar tijdsverloop bevangen, kan zich daarvan op eigen kracht niet bevrijden. Hij kan er uit zichzelf de totaalzin niet van opmaken (blz. 129).</p>
+
+<p>Het nuchtere verstand staat er verbijsterd en machteloos tegenover, maar voor de pijniging daarvan is die boodschap juist bedoeld (blz. 129). Het Godsrijk als voleinding en doorzichtig-wording van de geschiedenis als geheel kan alleen worden verwacht na de dood (blz. 129). Het is de functie van religieuze taal om met behulp van de daarvoor eigenlijke ongeschikte beschrijvende waarnemingstaal het onwaarneembare of onzienlijke te verstaan te geven. Ten opzichte van het gewone spreken werkt zij, om een modewoord te gebruiken, “grensverleggend” en als een soort totalisator op alle partiële ervaringen, zodat er in een alles overstralend licht een kosmisch “commitment” doorbreekt (blz. 130).</p>
+
+<p>Immers, theologie is “after all only out way of <em>talking</em> about God; and it will be noted that I do <em>not</em> talk of positing <em>God</em> . What we posit is language which claims to talk about what is given and disclosed to us in a certain way” (blz. 131). Dat daarvoor de dagelijkse omgangstaal als enige vertrekbasis dient valt niet te ontkennen en evenmin dat de relatie van de godsdienstige taal daarmee en parasitaire is. Het religieuze spreken verspreekt zich niet grammaticaal en vindt ook geen nieuwe woorden uit; het teert op de gewone lexicale voorraad. Zij overvleugelt de gewone taal door haar beeldende kracht maar gaat daartegenover mank aan indicatief-descriptief vermogen. Het verbond met het gewone spreken blijft hachelijk en met een zekere ambiguïteit belast. Religieuze taal is verkondings- en belijdenistaal, die buiten de oevers van het tijdruimtelijk ervaarbare treedt (blz. 132).</p>
+
+<p>De religieuze ervaring is primair en het religieuze spreken als de verwoording ervan ten opzichte van de eerst nooit adequaat (blz. 132). Of ik sterf “ins Nichts hinein” of ik sterf in de “allerletzte Wirklichkeit hinein”, die dan tegelijk de allereerste en onvatbaar-omvattendste werkelijkste werkelijkheid is, die wij God noemen (blz. 133). Over religieus geloof kan niemand een objectief oordeel hebben, d.w.z. een oordeel dat niet mede door een vóóroordeel is ingegeven (blz. 134).</p>
+
+<p>Het menselijke spreken heeft zich nooit willen beperken tot hetgeen in de gewone zin bespreekbaar is. Dat transcendente onderwerpen begrip of denken te boven gaan houdt geen reden in om te gehoorzamen aan het prozaïsche gebod de discussie erover te sluiten. Er is geen groter menselijke aansporing dan die tot overschrijding of doorbreking der directe ervaringsgrenzen. Ook de alledaagse taal is vol verwijzingen naar hetgeen aan de overzijde daarvan wordt aangenomen of vermoed maar niet waargenomen (blz. 135).</p>
+
+<p>Voor bewustzijn en zelfbewustzijn geldt, zoals Feuerbach zegt, dat zij niets zonder voorwerp zijn en dat de mens door het bestaan van God te poneren zichzelf tot voorwerp maakt. “Man gibt zu, dass die Prädikate des göttlichen Wesens endliche, insbesondre menschliche Bestimmungen sind; aber man verwirft ihre Verwerfung.” (blz. 135)</p>
+
+<p>De menselijke toeschrijvingen gaan uiteindelijk op goddelijke aanschrijvingen terug. Wat de mens uit zich voortbrengt berust op goddelijke inbreng. God is het knooppunt van het menselijke verkeer met hem, niet andersom. Dat is geen onzin maar de eigen-zin-nig-heid of het zinspecialisme van het religieuze geloof (blz. 136). Beerling houdt het voor een fantasieproduct en hij zal mij intellectuele hoogmoed of een nihilistische mentaliteit voorhouden (blz. 136). Het verwijt dat het atheïsme “het heelal doet verstommen” (<span class="naam">Pascal</span>) en “de diepte aan het bestaan ontneemt” (<span class="naam">Tillich</span>) is nog lang niet verstomd (blz. 136).</p>
+
+<p>Het zedelijke bewustzijn moet kracht uit zichzelf putten in plaats van tegen heteronome geboden of richtsnoeren aan te leunen (blz. 137). In naam van de goede God is door mensen onder mensen het onnoemelijkste kwaad aangericht. Ethisch absolutisme en praktisch fanatisme gaan hand in hand (blz. 137). Dat het ethisch élan zou worden ondermijnd of vertroebeld wanneer het van godsgeloof verstoken is berust op een funeste redenering (blz. 137). De wereld is godverlaten, deels uit emancipatorische trots (haar zgn. “mondigheid”) en anderdeels uit ontmoediging (blz. 138).</p>
+
+<p>Een atheïst zou iemand kunnen zijn (blz. 141) die:</p>
+
+<ul>
+<li><p>het spreken over “uiteindelijke werkelijkheid” geenszins uit de weg gaat maar weigert daarmee de naam God te verbinden.</p></li>
+<li><p>het gebruik van die naam afschaft maar zonder aan het standpunt te vervallen dat het vragen kan stoppen bij de verschijnselen zoals die zich aan waarneming en ervaring voordoen;</p></li>
+<li><p>die het theologische argument ernstig neemt dat de vraag naar het bestaan van God evenmin kan worden gesteld als beantwoord en dat het even atheïstisch is dat bestaan te erkennen als het te ontkennen;</p></li>
+<li><p>die erkent dat God als woord voor het absolute ouder is dan het absolute als woord voor het zichzelf grondende, onvoorwaardelijke of onbepaalde maar weigert in te zien dat het met betrekking daartoe betere diensten verleent; ........</p></li>
+<li><p>die uitstekend meent te begrijpen wat “ultimate concern” voor de mens betekent maar niet vermag te onderkennen dat dit een ander woord zou zijn voor God;</p></li>
+<li><p>die theologie alleen als antitheologie mogelijk acht aangezien elk spreken over God onder een zwijggebod valt;</p></li>
+<li><p>die geenszins noodzakelijk pretendeert beter of verder te zien dan de gelovige of doorzien wat deze voor waar houdt maar “existentieel” tegelijk besloten heeft en ertoe veroordeeld is God als leidsman op de zinweg af te danken;</p></li>
+<li><p>die “God”als een aangeleerd woord en een functioneel bestanddeel van religieus spraakgebruik beschouwt, maar de vraag waarop het toepasselijk is als onbeantwoordbaar verwerpt en in “God” niets anders ziet dan een retorische of metaforische figuur;</p></li>
+<li><p>die zich tegelijk met de wereld engageert en er zich van distantieert en met het absolute relaties onderhoudt zonder er zich in te installeren;</p></li>
+<li><p>die een wezen waarin alle over concrete personen gedistribueerde (positieve) kwaliteiten zijn geconcentreerd opvat als een vergroot en geflatteerd menselijk zelfbeeld;</p></li>
+<li><p>die religiositeit als menselijke overschrijdings- en bindingsbehoefte erkent maar niet gelijk stelt met godsdienstigheid als objectivering of institutionalisering daarvan;</p></li>
+<li><p>die het erop houdt dat kosmische heilsbestemmingen, door Christus of andere verlossingsfiguren geïnspireerd, de mensheid in een vals licht plaatsen uit schrik voor het halfduister waarin zij struikelend haar weg zoekt en die met de mogelijkheid rekening houdt dat zij onderweg blijft steken, “comme une phrase qui n’arrive pas à s’achever”, zoals <span class="naam">Merleau-Ponty</span> zegt;</p></li>
+<li><p>die, ten slotte, wel met metafysische problemen worstelt maar niet met God in persoon en door hem evenmin als Jakob op het heupgewricht geslagen als daarna gezegend is (blz. 142).</p></li>
+</ul>
+
+<p>Een geloof dat weigert zich door het ongeloof het vuur na aan de schenen te laten leggen kan voor zichzelf niet instaan en is al op de vlucht (blz. 142). De projectieleer en de antropologie waarop die stoelt is zijn eigenlijke vijand, waarmee geen compromissen mogelijk zijn (blz. 142). God is geen menselijke projectie, de mens is een goddelijk ontwerp, slotbedrijf en bekroning van het scheppingswerk (blz. 142). Het antwoord op die uitdaging luidt, dat theologische uitspraken op niets bepaalds <em>in</em> de wereld maar op alles <em>omtrent</em> de wereld, dus op de wereld als zodanig betrekking hebben (blz. 143).</p>
+
+<p>Het mysterie is veelzeggender en tegelijk stilzwijgender dan welk aantoonbaar feit, gegeven of verschijnsel ook (blz. 143).</p>
+
+<p>Door het stellen en beantwoorden van de zinvraag komt de mens onder de druk van de fenomenale wereld uit. Hij kan bij contingente feiten niet blijven staan en gaat op zoek naar gronden en verbanden (blz. 144). Die projectietaal laat aan duidelijkheid niets te wensen. De godsidee ontstaat door druk van onderop. Ware menselijke ervaring niet fragmentair, gebrekkig en problematisch en vertoonde zij niet allerlei lacunes dan zou die idee niet opkomen (blz. 147). De mens zit dienaangaande met brokstukken die aaneengevoegd en gaten die gevuld moeten worden. Hij moet deficieten wegwerken om haar sluitend te maken. God staat op zijn ervaringsbegroting als een transcendente pro-memorie-post, waarvan het bedrag niet te ramen valt, aangezien het geheel onbekende onmogelijk kan worden geschat (blz. 147).</p>
+
+<p>Indien zij zichzelf niet verklaar moet zij uit iets anders verklaarbaar zijn; de overstelpende variëteit aan vormen en facetten waarin zij zich als natuur vertoont doet de vraag opkomen naar het patroon van dat bonte weefsel, waardoor een] “ruhende Pol in der Erscheinungen Flucht” [(<span class="naam">Schiller</span>) kan worden ontwaard; de mens neemt binnen het ingewikkelde netwerk der verschijnselen objectief beschouwd een betrekkelijke maar naar zijn subjectiviteit bezien een unieke positie in, omdat hij zich van beide bewust is en door dit dubbelaspect met het probleem der zelfplaatsbepaling te stellen krijgt (blz. 149).</p>
+
+<p>In het boven de verschijnselen willen uitkijken of er doorheen zien geeft de mens uiting aan zijn ongenoegzaamheid met de fenomenale wereld (blz. 149). De relatie tot het absolute met de mens als initiatiefnemer blijft aldus steken in wat <span class="naam">Hegel</span> een ongelukkige verhouding zou noemen (blz. 152). Die omkering ziet eraan voorbij, dat] de mens door God wordt “angegriffen, verurteilt und gerichtet” en dat al zijn pogingen om hem van zich uit te (leren) kennen ijdel zijn. Openbaring wil zeggen dat de waarheid naar hem toekomt en vereist dat hij zijn oor daarnaar te luisteren legt (blz. 152).</p>
+
+<p>De waarheid kan de mens alleen via de waarheid bereiken en grijpt hij er zelf naar dan grijpt hij mis. Want dan gelooft hij niet. Vandaar dat deze als het weerspreken van de] openbaring als “Gottes Selbstdarbietung und Selbstdarstellung” de geconcentreerdste uitdrukking van het menselijke ongeloof moet worden genoemd (blz. 152). Het antropocentrische uitgangspunt wordt, als wortelend in de zonde, radicaal verlaten en de “etablierte Theologie” op haar kop gezet. Eén die van de openbaring uit onmogelijk is. Hoe kan een dogmatische theologie zich gronden? Door zich te ontgronden. Dat de gelovige het zich laat wedervaren of overkomen (blz. 153).</p>
+
+<p>Hoe alleen kan hij iets van God begrijpen? Door zich in zijn greep te laten nemen. Hoe kan hij over hem het woord nemen? Door het zich te laten ontnemen (blz. 153). Die gebrokenheid is niet toevallig of bijkomstig maar het eigenlijke <em>anthropinon</em> , een diep in het menselijke wezen ingebrand stempel. Een gebroken relatie is geen verbroken relatie. Zij hangt nog aan de draden van openbaring, geloof en genade (blz. 153). De ongelovige kan niet anders dan zich steeds opnieuw en ten diepste verbazen over de voorraad positieve gegevens, die theologieën aangaande de oogmerken, bedoelingen, werkzaamheden en overwegingen van de als zodanig of naar wezen onbekende en onkenbare God ter beschikking staan (blz. 153).</p>
+
+<p>De menselijke positie ten overstaan van het al dan niet als God gekwalificeerde absolute kan dus terecht een tragisch-dialectische worden genoemd. Het goddelijke licht komt alleen prismatisch ontbonden door (blz. 154). De mens beseft en ervaart zichzelf als dubbelnatuur, tweepoligheid van drift en geest, animaliteit en spiritualiteit, impuls en norm, chaos en orde, demonie en harmonie. In plaats van te versmelten houden zij elkaar onder spanning. Wanneer die spanning voor goed verdwijnt is de mens overdrachtelijk gesproken dood. Hij leeft zolang hij haar verdraagt. Hij kan haar alleen verdragen door haar als hem tegen zichzelf verdeeld houdende tweespalt te boven te komen en een zeker dynamisch evenwicht tussen zijn strijdige componenten te vinden of te herstellen (blz. 155).</p>
+
+<p>Wie gelooft kan zich niet op een dwaalspoor bevinden. Hij is gezegend met een metafysische zekerheid of verzekering (blz. 156). Zou Adriaanse eveneens overhellen tot het standpunt, dat] alle theologieën eigenlijk verbale schijnvertoningen of hogere bakerpraatjes zijn en dat godgeleerdheid als een <em>contradicitio in adiecto</em> (blz. 156).</p>
+
+<p>Hoe kan men zich verstouten in het absolute te posteren en God zelf ter sprake te willen brengen <em>alsof</em> het niét om twee wezens ging, die kwalitatief oneindig van elkaar verschillen? (blz. 157)</p>
+
+<p>God is een ander woord voor de onaanschouwelijke, onwaarneembare of onobjectiveerbare bewustzijnsgrond en staat, zo beschouwd, tegenover al het menselijke (blz. 158). Het op de buitenwereld en wat daarin omgaat gerichte bewustzijn is vergelijkbaar met een openslaande deur, het zich naar binnen kerende met het vaste hengsel waarom zij draait (een door Eckhart en andere mystici gebruikt beeld). Zelfbezinning is een aanhoudend en steeds hernomen proces, waarvan niet kan worden gezegd dat het in een punt uitloopt, maar hoogstens dat het dit asymptotisch nadert of dat het zelfbezinnende bewustzijn blijft zweven boven de grond waarin het zich als verankerd probeert te denken. De grond <em>van</em> het bewustzijn is zelf <em>geen</em> bewustzijn (blz. 158).</p>
+
+<p>Het is misschien, met de menselijke zelfbezinning als (antropologisch) uitgangspunt, mogelijk de identiteit (“onder dialectisch voorbehoud”) van menselijk en goddelijk (zelf) bewustzijn zodanig te beredeneren, dat de weg <em>naar</em> boven en die <em>van</em> boven elkaar blijken te kruisen en zich dan een omslag van het relatieve in het absolute voltrekt (blz. 160). Het licht dat het ingekeerde bewustzijn zichzelf probeert te werpen breekt als “bovenlicht” door zolang het aangaande zijn grond in het duister tast (blz. 160).</p>
+
+<p>Ontmoeting met het absolute en absolute zelfontmoeting zijn twee uitdrukkingen voor of van hetzelfde (blz. 160). Het mysterieuze kan onmogelijk ter sprake worden gebracht. In alles wat de mens over de wereld zegt klinkt het mee en door. Het absolute is ver weg. Het ligt diep binnenin, het reflexieve zelfbewustzijn is zijn sleutel en het transcendente is het subjectief-transcendentale. Het Koninkrijk Gods is op komst, na de dood en bij opstanding te verwachten. Het is er al voor wie geloven en hoeft zijn tijd niet te beiden. God wordt door zijn transcendentie aan de mens onttrokken. Hij dient als wezenlijk of uitsluitend op hem betrokken te worden verstaan. De mens kan en moet zich van de wereld los maken. Hij moet zich aan de wereld en zijn medemensen toewijden (blz. 164).</p>
+
+<p>Zichzelf leren kennen door ontmoeting met het absolute kan betekenen zichzelf leren verliezen, maar ook het absolute in en als het eigen zelf leren ontdekken (blz. 165).</p>
+
+<p>De mens kan zonder verbeelding niet leven. Tot zijn verbeeldingen behoort, dat zinnelijkheid en geest zodanig doorzijg- of filtreerbaar zijn dat zij van elkaar los komen. Maar geestelijke activiteiten en de producten daarvan zijn veredelingen van natuurlijke impulsen, verheffingen van vitale aandriften, in dialectische zin: stremmingen en stuwingen van een door bewustzijn tegelijk geremde en versnellende stroom (blz. 167).</p>
+
+<p>De paradox van de godsdienst is hetgeen het begripsvermogen principieel teboven gaat op de wijze der voorstelling te moeten verbeelden aangezien een ten opzichte van de wereld transcendente God vanuit die wereld niet adequaat kan worden geconcipieerd. De godsdienst is een teken van het aan zijn door de ervaring opgelegde bindingen en beperkingen rammelend bewustzijn (blz. 167).</p>
+
+<p>“Das Bewusstsein der Welt ist das Bewusstsein meiner Beschränktheit..., aber das Bewusstsein meiner Beschränktheit steht im Widerspruch mit dem Triebe meiner Selbstheit nach Unbeschränktheit”. Aldus Feuerbach. Beerling is het met hem eens, dat de antropologie het <em>geheim</em> van de theologie is, maar met de theologie is hij het eens dat zij dat geheim niet kan of wil prijs geven. De werkelijkheid is zonder idealen niet uit te houden, maar na wortel te hebben geschoten beginnen zij te bederven omdat de bodem der samenleving niet deugt (blz. 169).</p>
+
+<p>De geschiedenis heeft, op een afstand, meer weg van een circus waarin de mensheid als door een onzichtbare regisseur geleid haar rondjes draait dan van een geleidelijk omhoog voerend pad, waarlangs zij struikelend en als oor een onzichtbare hand geleid de afstand tot haar bestemming inkort (blz. 182).</p>
+
+<p>De mens is een metafysisch dier en ook <em>animal symbolicum</em> genoemd. Hij is misschien in de eerste plaats een ethisch dier, zowel door de schande en de schuld die hij op zich laadt als wegens zijn streven naar het goede waardoor hij zich daarvan probeert te ontlasten. Zo beschouwd is hij het dier dat zedelijke aanstoot neemt aan zichzelf en een hachelijk unicum in het universum. God is zijn norm, getransponeerd naar het bovenzinnelijk-boven-natuurlijke, een transcendente zelfprojectie (blz. 182).</p>
+
+<p>Het geloof van de ongelovige komt erop neer, dat geen als heilig voorgedragen verhaal over een almachtige, oneindig goede en liefdevolle, genadige, om de mensheid bekommerde en daarmee bijzondere bedoelingen hebbende, zijn plannen ondanks de menselijke weerbarstigheid ten slotte zegevierende God te geloven is (blz. 182). Van die theologische absurditeiten zegt Hume in de laatste sectie van zijn The <em>Natural History of Religion</em> , dat er geen zo extravagant niet is geweest of zij werd wel omhelsd “by men of the greatest and most cultivated understanding” (blz. 182).</p>
+
+<p>De dieren blijven met de “sick men” van Hume vergeleken gezond en] de ziekte van de laatste moet uiteraard figuurlijk worden genomen, als een ander woord voor het menselijke lijden aan de bestaansvraag, de infectie van het leven met reflectie, de stremming der onmiddellijkheid door het nadenken (blz. 183).</p>
+
+<p><em>Denkbeelden</em> is het treffendste woord voor alle richtingen, die de mens bij het overschrijden van de directe ervaring en omgeving inslaat om zich boven die grondslag te verheffen (blz. 183). Het denkbeeld van het bestaan van een hoe ook gedachte God kan alleen op het redeneer- en argumentatievlak worden bekrachtigd of ontkracht en nooit door specifieke waarnemingen worden bevestigd of ontkend (blz. 184). In onderlinge menselijke verdeeldheid aangaande de “eigenlijkheidsvragen” komt iets van menselijke zelfverdeeldheid tot uitdrukking (blz. 184).</p>
+
+<p>Die verheffing gaat ten koste van een verzwaring. De functie van de godsdienst is de opheffing daarvan, hetzij door de getransfigureerde bewaring van wat de grote Koningsberger “het geliefde zelf” noemt, hetzij door zijn oplossing of verdwijning (“metastasis” of verandering en “sbesis” als uitdoving volgens de stoïcijnse terminologie). “Zelf” kunnen zeggen en een “zelf” (willen) zijn is aan de mens het onderscheidende (blz. 184).</p>
+
+<p>De mens is het dier in doodsnood. Eigenlijke vrijheid is de verlossing uit die klem: het weten, dat individualiteit alleen tegen de prijs van haar inlevering bestaanbaar is. De dood is voor een ieder het einde om voor anderen een begin te kunnen zijn. Wijsheid gebiedt zich daarin te schikken. Aldus voedt het de dwaasheid der mensen, die niet begrijpen dat wijsheid ontzegging inhoudt. Ontzegging uit metafysische rechten, anders gezegd (blz. 184).</p>
+
+<p>Beerling begint dan met vast te stellen dat ons buiten de mens geen ander levend wezen bekend is dat er godsvoorstellingen op na houdt. De kern van die voorstellingen is, dat er aan het voorgestelde iets beantwoordt, dus dat het geen inbeeldingen zijn (blz. 246). “Alle Bedürfnisse nach Religion zeigen noch nicht die Wahrheit von Religion”, zegt <span class="naam">Küng</span>. Maar anders dan door verwijzing naar zichzelf is dat waarheidsbewijs niet te leveren (blz. 246). Menselijke definities, concepties, voorstellingen en beschrijvingen zijn op God als de Gans-andere ontoepasbaar, dus in deze zin nietszeggend (blz. 247).</p>
+
+<p>De mens brengt het niet uit zichzelf tot geloof maar wordt ertoe gebracht, het wordt hem geschonken of blijft hem onthouden. Het wordt hem ingegoten of hij blijft verstopt, hij is ontvankelijk of weerspannig (blz. 247). Onder het vragen naar de zin der schepping werpt de mens zichzelf als die zin op. Een gekende God is een miskende God. Als kenbaar opgevat is hij het product van menselijke verstandsverbijstering en evenmin de wereld als in de wereld. “Een God die er is, is er niet” (Bonhoeffer) (blz. 248).</p>
+
+<p>Wij moeten vragen waar hij was en hoe hij zich liet blijken toen Bergen-Belsen, Dresden en Hiroshima zich afspeelden. Hij was nergens en liet zich niet blijken. Hij was nergens omdat hij krachtens zijn hem door het geloof toegeschreven wezen nooit ergens kan zijn. Wat voor aantoonbaar verschil zou het voor de werkelijkheid, het bestaan of de geschiedenis uitmaken wel of niet onder goddelijke bestiering te staan? Geen enkel. Wij kunnen God aanhouden of schrappen, de gang van zaken zal er niet door veranderen. Dus is schrappen beter en niet alleen omdat het spaarzamer is (blz. 248).</p>
+
+<p>Voor de godsdienstwetenschap en -fenomenologie kan “god” alleen een soortbegrip zijn. Voor de godsdienstfilosofie is hij een symboolwoord. Voor het geloof wordt hij tot naamdrager (blz. 248). De mens is retrospectief en prospectief omdat hij introspectief is. Maar hij kan alleen naar binnen kijken na de buitenwereld te hebben opgenomen. Hij komt tot godsgeloof omdat hij zichzelf een onvoldoende geeft. Hij is een gebroken ei dat daarin terug wil, - “une hommelette”, zoals Lacan zo aardig zegt. Geborgenheid-breuk-heling, eenheid-tweespalt-verzoening; heerlijkheid-verdorvenheid-herstel als grondschema van de paradijsmythe, door de gnostische hereticus Simon Magus al symbolisch als moederschoot uitgelegd en later seculariserend in utopia vertaald (blz. 249).</p>
+
+<p>Volgens een bekend woord van Proust zijn de paradijzen die wij hebben verloren de ware. Daarop kan een variant worden aangebracht:] de ware paradijzen zijn de paradijzen die er nooit waren. Het paradijs is, als negatie van het bestaande en de plaats waarvoor op aarde geen plaats is, een tegelijk terugblikkend en vooruitkijkend, retrospectief en anticiperend ontwerp, om de geschiedenis als mythische proloog-epiloog uitgezet en door de mens gestoffeerd met de weligste producten van zijn tussen zinnelijkheid en spiritualiteit schommelende fantasie (blz. 249).</p>
+
+<p>De paradijsvoorstellingen behoren tot het menselijke verweer tegen het grondgegeven dat het leven slechts in stand blijft door de vernietiging van zijn individualiseringen als gevallen, die voor zijn eigen bijl vallen (blz. 249). De aan de aarde gebonden mens laat zichzelf daar boven als een vlieger op. Hij kan het touw vieren maar evenmin kappen als oneindig verlengen. Projectie is uiteraard geen begrip waarmee het verschijnsel godsgeloof adequaat kan worden gevat (blz. 249).</p>
+
+<p>De religieuze projectie voert ficties in waaraan (volgens de betekenis van dat woord) niets beantwoordt (blz. 250). Het projecteren in de niet-technische zin kan wel een psychologisch mechanisme worden genoemd,] maar het is beter er de hele menselijke organisatie of “make-up”, van het biologische tot het mentale, bij te betrekken en daarbinnen vervolgens onderscheidingen aan te brengen. Zij blijkt dan te berusten op een ingewikkeld samenspel van reageren en anticiperen, ontvankelijkheid en activiteit, verinnerlijking en veruiterlijking, verblijven en overschrijden, subjectiveren en objectiveren. Projectie is bewust of onbewust, partieel of totaal. Bij de mens komt er reflectie bij. Dat bijkomstige of additionele is tegelijk het hem onderscheidene. Maar ook daarvoor blijft gelden: geen projectie dan op de grondslag van ervaring. Differentia specifica is, dat zij als verwerking van ervaring zich daar boven uit werkt. Deelervaringen worden niet alleen onderling geassocieerd maar overschrijdend getotaliseerd, zodat er een tegelijk verenigd en funderend gezichtspunt op het ervaar<em>bare</em> ontstaat (blz. 250).</p>
+
+<p>Projecteren is, volgens Sierksma, subjectief organiseren. Juist, maar wel met dien verstande, dat het voortbouwt op of vertrekt van wat, als werkelijkheid, objectief is georganiseerd (blz. 250). De specifieke lichamelijkheid is voor alles wat ervaring wordt genoemd het fundamenteelste a priori en wat dit betreft staan alle levende wezens op gelijke voet (blz. 251).</p>
+
+<p>Tot die verschillen behoort, wat de mens betreft,] dat hij in staat is zichzelf als zodanig te onderkennen en op die grondslag de vraag naar de verhouding tussen de geselecteerd-geprojecteerde en de ware of werkelijke wereld op te werpen, hetgeen voorzover wij weten (of onderstellen) geen dier kan invallen (blz. 251).</p>
+
+<p>Misschien is het (vrij naar Wittgenstein) eerder aldus, dat de wereld haar vorm door de logische taal wordt voorgeschreven en daaraan tegelijk beantwoordt, waarmee de vraag wat zij onafhankelijk of afgezien daarvan zou (kunnen) zijn elke logische zin verliest (blz. 251).</p>
+
+<p>Zijn objectiviteit is een claim die hij met beroep op zijn subjectiviteit bekrachtigt. Op de onderbouw van zijn biologische selectiesysteem trekt hij een bovenbouw van voorstellingen en denkbeelden op, die als projecties in de zin van ontwerpen en de daaraan eigen objectiverende of overdrachtelijke verplaatsingen kunnen worden begrepen. Hij is van nature een kweker van cultuurgewassen. Daardoor wordt het leven, in de stroming waarvan de overige organismen zonder meer worden meegevoerd, reflexief gestremd (blz. 251).</p>
+
+<p>Zijn projecties houden zijn completerende, transcenderende en totaliserende antwoorden in op hetgeen door de ervaring alleen fragmentarisch wordt aangeboden (blz. 251). In de religieuze projectie van een transcendente scheppergod is het vertrouwen ingebouwd, dat er een realiteit is die het beeld daarvan, zoals Küng het formuleert, “entgegenkommt”. Anders ware het onvervuld “Wachten op Godot” als lege intentionaliteit (blz. 252).</p>
+
+<p>De mens is een zinzoeker en een zinstichter. Hij vraagt naar zin en er is aanbod van zin. Uit het laatste moet hij kiezen omdat de werkelijkheid overvloedig en meerzinnig is. Daaruit door totalisering of transcendering der verschijnselen en omvattend zinsverband opmaken is de voornaamste functie van de religieuze projectie (blz. 252).</p>
+
+<p>Hier zet de dialectiek van geconstitueerd-zijn en constituerend-zijn in, waardoor de menselijke positie zich als uitzonderlijk en tegelijk hachelijk onderscheidt (blz. 253). Het subliemste, stoutmoedigste en tegelijk meest bovenmenselijke antwoord op de menselijke afhankelijkheid en gedetermineerdheid: schrapping door oplossing in het niets van alles wat met zelf, subjectiviteit of individualiteit uitstaande heeft, - <em>in philosophicis</em> misschien alleen (maar tegelijk geforceerd) vergelijkbaar met] de aanwijzing van de transcendentale subjectiviteit als onder de gewone ervaring verborgen oorsprongsveld van het absolute en de interpretatie van “wereld” als vandaar uit geprojecteerde of uitgezette horizon (blz. 253).</p>
+
+<p>Als verzinking in of vereenzelviging met het absolute en opheffing van alle subject-object onderscheidingen schijnt zij, om het paradoxaal uit te drukken, als projectie aan zichzelf voorbij te zijn (blz. 253).</p>
+
+<p>Het eigenlijke tekort of de zondigheid van het antropologische standpunt is naar geloofsovertuiging] de hardnekkigheid, waarmee het eraan vasthoudt dat er aan de werkelijkheid geen antwoorden kunnen worden ontleend dan de door het soortelijk-subjectieve vragen zelf opgeleverde. Daar buiten kan de mens, al is hij een overschrijder en grensverzetter, onmogelijk treden en het standpunt dat hij van God uit gezien de overschredene is wil er bij de antropologische benadering niet in (blz. 254).</p>
+
+<p>De mens kan de wereld alleen leren kennen door de werkelijkheid van zich uit naar zich toe als wereld te vertalen, waardoor zij bij voorbaat vermenselijkt is. Noemt hij de wereld, van zichzelf uit, het <em>alles</em> omvattende en God de <em>al</em> machtige dan projecteert hij hetgeen zijn eigen bereik ----- van het praktisch-manipulatorische tot het theoretisch-cognitieve ------ teboven gaat onder toepassing van de objectiverende, ontologiserende en hypostaserende procedures, die met name het religieuze voorstellingsmechanisme onvervreemdbaar eigen zijn (blz. 254).</p>
+
+<p>De werkelijkheid resoneert als wereld alleen - maar zonder een onveranderlijke toon af te geven - na door de stemvork van het toegang tot haar zoekende vragen te zijn aangeslagen (blz. 255). Door aan de mens als de uitsluitende bodem vast te houden waarin geloof wortel kan schieten wordt dit niet onttakeld (blz. 255).</p>
+
+<p>Het antropologische standpunt geeft te verstaan dat de mens alleen kan opklimmen langs door hemzelf omhoog geworpen touwen, terwijl die naar geloofsovertuiging juist neergelaten zijn. Volgens het ongeloof ensceneert hij voorstellingen waarin hij goden als zijn eigen schaduwbeelden laat optreden (blz. 255).</p>
+
+<p>Het komt neer op het omvormen of herscheppen van subjectieve of intropsychische elementen tot een subjectief bepaalde, zij het ook allerminst als subjectief ervaren werkelijkheid (blz. 255). Aldus <span class="naam">Vestdijk</span>. Van wat zij eenmaal als werkelijkheid stelt kan de onwerkelijkheid nooit worden ingezien, zoals de ontoepasbaarheid van een wetenschappelijke hypothese op bepaalde toedrachten (blz. 256). De zelfkritiek als eigen aan en stimulans van de wetenschap kan zij zich daarom, wat haar fundamentele inhouden betreft, onmogelijk eigen maken (blz. 256).</p>
+
+<p>Het onbekende zal altijd verre de overhand behouden op het uiterst bescheiden deel van de werkelijkheid dat de mens onder zijn praktische en theoretische beheer vermag te brengen. Hij bezet maar een uithoek ergens in het heelal (blz. 256).</p>
+
+<p>Is religiositeit “Sinn und Geschmack für das Unendliche” (Schleiermacher) dan kan Beerling zich daarin vinden, maar zonder mij tot enige positieve godsdienst te bekennen (blz. 256).</p>
+
+<p>Het zwarte gat is haar onherroepelijke lot. Een godsdienst als de christelijke, die volgens het woord van Nietzsche alles belooft maar niets inlost, houdt daartegen-in staande dat de schepping om het menselijke heil begonnen is. Dat beschouw ik als een absurd restant van een primitieve antropocentrische mentaliteit, zonder daaraan de hoop te verbinden dat de mensheid er ooit, in welke variant ook, van zal genezen.Voor de mens is het bij het leven altijd om iets te doen, maar met de mensheid zou het wel eens niets gedaan kunnen zijn, al blijft zij zich het tegendeel verbeelden (blz. 256).</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a> · <a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

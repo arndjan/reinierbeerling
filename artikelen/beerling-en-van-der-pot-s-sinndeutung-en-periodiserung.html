@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sinndeutung en periodisering — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a class="actief" aria-current="page" href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Sinndeutung en periodisering<span class="ondertitel">J.H.J. van der Pots Sinndeutung und Periodisierung der Geschichte</span></h1>
+    
+
+<p>Samenvatting</p>
+
+<p><span class="naam">Johan Hendrik Jacob van der Pot</span> (1918–1999) publiceerde met <em>Sinndeutung und Periodisierung der Geschichte. Eine systematische Übersicht der Theorien und Auffassungen</em> een uitzonderlijk omvangrijke, thematisch geordende inventaris van westerse geschiedduidingen en periodiseringsmodellen. Het boek (ca. 1001 pagina’s) is gebaseerd op zijn Amsterdamse proefschrift (1951) over periodisering, maar verlegt het zwaartepunt naar de <em>inhoudelijke</em> zinvraag: hoe en waarom men geschiedenis als samenhang, richting, herhaling, voortgang of verval interpreteert. Van der Pot biedt geen eigen “grote theorie”, maar reconstrueert met acribie de conceptuele families (heilsgeschiedenis, vooruitgang, cycli, ondergangsdenken, post-Holocaust-interpretaties, postmoderniteit) én het metaniveau van de kritiek op zulke duidingen. Dit artikel geeft (1) een systematische bespreking van Van der Pots aanpak, (2) een overzicht van de centrale theorieclusters, (3) een schema van overeenkomsten/verschillen tussen geschiedenisopvattingen, en (4) een receptiehoofdstuk met evaluatie van de belangrijkste recensies.</p>
+
+<p>Kernwoorden: periodisering, zinvraag, heilsgeschiedenis, vooruitgang, cyclisme, historisme, post-Holocaust, geschiedkritiek, geschiedfilosofie.</p>
+
+<p>1. Inleiding: waarom periodisering altijd ook zinvraag is</p>
+
+<p>Wie “Middeleeuwen”, “Verlichting” of “moderniteit” zegt, doet meer dan ordenen: hij suggereert een <em>structuur</em> (breuk of continuïteit), een <em>norm</em> (vooruitgang of regressie), en vaak ook een <em>agent</em> (God, Rede, economie, cultuur, techniek). Periodisering is dus nooit louter een praktisch hulpmiddel; zij is een condensaat van een dieper liggende interpretatie van het geschiedenisproces.</p>
+
+<p>Van der Pots kerninzicht is precies deze koppeling: elke zinduiding impliceert een cesurering, en elke cesurering veronderstelt een (expliciet of impliciet) antwoord op de vraag naar samenhang en betekenis. In de Brill-uitgave van 1999 presenteert hij daarom niet alleen periodiseringsschema’s, maar een vrijwel encyclopedisch panorama van <em>geschiedduidingen</em> die zulke schema’s dragen—van joods-christelijke heilsgeschiedenis en eschatologie tot vooruitgangsdenken, cyclische modellen, ondergangstheorieën en postmodern scepticisme. </p>
+
+<p>2. Auteur en ontstaanscontext: van proefschrift (1951) tot “erfenisboek” (1999)</p>
+
+<p>Van der Pot studeerde geschiedenis en filosofie in Utrecht, promoveerde in 1951 cum laude in Amsterdam op een studie over periodisering, en doceerde later geschiedfilosofie in Leiden tot 1983. Zijn biografie—met onder meer gevangenschap in meerdere concentratiekampen—werpt een schaduw over zijn intensieve aandacht voor zinproblematiek na de catastrofes van de twintigste eeuw. </p>
+
+<p>De Brill-editie (1999) geldt als zijn monumentale synthese: een band van ca. duizend pagina’s met uitgebreide bibliografie (in het boek ca. p. 841–928) en registers. De publicatie verschijnt daarmee als een laat-werk dat de vroege, methodologisch ingestoken dissertatie (1951) <em>inhoudelijk</em> uitbreidt naar de vraag: welke zinbeelden sturen periodisering?</p>
+
+<p>De receptie van het proefschrift is al vroeg positief als overzichtswerk: <span class="naam">Kruithof</span> noemt het “een overzicht van de verschillende pogingen … om de algemene geschiedenis in tijdperken te verdelen”, met een theoretische inleiding en een systematische opsomming van typen indelingen. </p>
+
+<p>3. Probleemstelling en methode: beschrijven zonder te “prediken”</p>
+
+<p>3.1. De centrale vraag: historische samenhang en regulatief principe</p>
+
+<p>Van der Pots methode is systematisch en thematisch: niet één chronologische “geschiedenis van de geschiedfilosofie”, maar clusters rond samenhang, eenheid, richting en breuk. In de terminologie van een belangrijke recensent (Ewald Mackay) draait het zinvraagstuk bij Van der Pot uiteindelijk om “historische samenhang”: kan men een eenheid of regulatief principe postuleren dat geschiedenis tot een zinvol geheel maakt, of is elke zinduiding principieel speculatief? </p>
+
+<p>3.2. Neutraliteit als program: Van der Pot “kiest geen positie”</p>
+
+<p>Kenmerkend (en controversieel) is zijn zelfbeperking: hij inventariseert, ordent en vergelijkt, maar formuleert zelden een eigen finale these. Mackay prijst het werk als “iets tussen encyclopedie en handboek”, degelijk, erudiet, en nuttig als naslagwerk—maar bekritiseert tegelijk de terughoudendheid om een eigen zinstelling te ontwikkelen. </p>
+
+<p>3.3. Over periodisering: seminominalisme tussen realisme en nominalisme</p>
+
+<p>Een technische, maar filosofisch cruciale kwestie is Van der Pots positie tussen realisme (perioden bestaan als ‘dingen’) en nominalisme (perioden zijn louter namen). In de receptie wordt hij geduid als een kritisch-realistische “middenpositie”: perioden zijn “subjectieve vormgeving van objectief gegeven materiaal” (Mackay parafraseert hier Van der Pot en verwijst naar eerdere kritiek van L.M. de Rijk). </p>
+
+<p>Dit standpunt is belangrijk omdat het de <em>status</em> van periodisering bepaalt: niet arbitrair, maar ook niet “natuurlijk gegeven”.</p>
+
+<p>4. Opbouw van het boek: vier hoofddelen en een typologie van geschiedduidingen</p>
+
+<p>Volgens de interne structuur (zoals zichtbaar in de Brill/Google Books-overzichten en in Mackays recensie) heeft het boek grofweg vier grote blokken:</p>
+
+<ol type="1">
+<li><p>Inleidend deel: mogelijkheid en grenzen van zinduiding en periodisering; probleem van samenhang en eenheid. </p></li>
+<li><p>Optimistische geschiedduidingen: geschiedenis als positieve doelgerichtheid (theologisch of immanent). </p></li>
+<li><p>Pessimistische geschiedduidingen: cyclisme, ondergang, “einde van de geschiedenis”, modern catastrofisme. </p></li>
+<li><p>Kritiek op geschiedduidingen: overzicht van argumenten tégen zinfilosofie (agnostisch, sceptisch, voluntaristisch, historistisch/eigenwaarde). </p></li>
+</ol>
+
+<p>Naast deze hoofdindeling speelt bij Van der Pot een tweede as: repetitief (cyclisch/herhalend) versus non-repetitief(lineair of uniek) en toekomst-optimistisch versus toekomst-pessimistisch—een raster waarmee hij zeer uiteenlopende auteurs toch vergelijkbaar maakt.</p>
+
+<p>5. De hoofdtypen van “zin van de geschiedenis”: een systematische overzichtskaart</p>
+
+<p>5.1. Heilsgeschiedenis en eschatologie: geschiedenis als drama van verlossing</p>
+
+<p>Een eerste, klassieke cluster is de joods-christelijke traditie: geschiedenis als heilsgeschiedenis, gedragen door openbaring, messianisme, typologie en eschatologie. Van der Pot behandelt deze traditie zeer uitvoerig: joodse en christelijke concepten van “redemptive history”, apocalyptiek en eindtijdverwachting vormen een dragende laag van het westerse historisch bewustzijn. </p>
+
+<p>Periodiseringstypen die hieruit voortkomen:</p>
+
+<ul>
+<li><p>“Wereldtijden” (schepping–val–verlossing–voleinding)</p></li>
+<li><p>“Rijkenleer” (vier rijken; translatio imperii)</p></li>
+<li><p>“Zes tijden” of “drie perioden” (bijv. joachimieten: Vader–Zoon–Geest)</p></li>
+</ul>
+
+<p>Sleutelidee: betekenis ligt niet in empirische trend, maar in een <em>transcendent plan</em>.</p>
+
+<p>5.2. Verlichtings- en vooruitgangsgeloof: geschiedenis als cumulatief leerproces</p>
+
+<p>Een tweede cluster is het moderne vooruitgangsdenken: geschiedenis als rationalisering, emancipatie, groei van kennis, techniek en vrijheid. Hier horen zowel de klassieke Verlichting als negentiende-eeuwse positivistische en evolutionistische schema’s bij (stadia, ontwikkeling, “civilisatie”).</p>
+
+<p>Periodiseringstypen:</p>
+
+<ul>
+<li><p>stadia (primitief → barbaars → beschaafd)</p></li>
+<li><p>revoluties als breukpunten (wetenschappelijk/industrieel/politiek)</p></li>
+<li><p>“moderniteit” als nieuwe tijdlaag</p></li>
+</ul>
+
+<p>Sleutelidee: betekenis is immanent (Rede, wetenschap, economie) en zichtbaar als “progressie”.</p>
+
+<p>5.3. Idealistische teleologie: rede, geest en de “list” van de geschiedenis</p>
+
+<p>Binnen de moderniteit is het Duitse idealisme een apart type: geschiedenis als rationaliteit-in-wording (Geist, Vernunft, vrijheid). Niet slechts “vooruitgang”, maar een intelligibele logica: conflicten worden opgenomen in een hoger syntheseniveau.</p>
+
+<p>Periodiseringstypen:</p>
+
+<ul>
+<li><p>wereldhistorische volkeren / staatsvormen</p></li>
+<li><p>historische stadia als “trappen” van vrijheid</p></li>
+<li><p>“werelddaden” als caesurae (Reformatie, Revolutie)</p></li>
+</ul>
+
+<p>5.4. Marxistische en materialistische schema’s: productiewijzen en klassenstrijd</p>
+
+<p>Hier verschijnt betekenis als structuur van economische verhoudingen. Periodisering wordt dan vooral productiewijzengeschiedenis: slavernij–feodalisme–kapitalisme–socialisme (varianten).</p>
+
+<p>Sleutelidee: zin is niet moreel of theologisch, maar structureel en conflictueel.</p>
+
+<p>5.5. Cyclische modellen: herhaling, kringloop en civilisatie-biologie</p>
+
+<p>Een oudere en hardnekkige traditie is het cyclisme: geschiedenis als terugkeer van vormen (constituties, rijken, beschavingen). In twintigste-eeuwse vorm krijgt dit vaak een cultuurpessimistische toon (ondergangstheorie).</p>
+
+<p>Periodiseringstypen:</p>
+
+<ul>
+<li><p>dynastieën / rijken als “levenscycli”</p></li>
+<li><p>beschavingen als organismen (geboorte–bloei–verval)</p></li>
+</ul>
+
+<p>Sleutelidee: betekenis is <em>vorm</em> en <em>ritme</em>, niet lineaire bestemming.</p>
+
+<p>5.6. Post-catastrofische zinvragen: Holocaust, breukervaring en “negatieve” filosofie</p>
+
+<p>Een van de opvallendste delen in de receptie is Van der Pots ruime aandacht voor joodse geschiedvisies in het licht van Auschwitz, inclusief posities die (a) toch zin blijven toekennen, (b) elke heilsgeschiedenis onmogelijk achten, of (c) een minimale normatieve plicht formuleren (“na Auschwitz”). Mackay signaleert dit als een van de sterkste en meest empathische componenten van het boek—mogelijk biografisch gemotiveerd. </p>
+
+<p>Periodiseringstypen:</p>
+
+<ul>
+<li><p>Auschwitz als absolute cesuur</p></li>
+<li><p>“na-oorlogse moderniteit” als morele breuklaag</p></li>
+<li><p>einde van optimistische teleologieën</p></li>
+</ul>
+
+<p>5.7. Postmoderniteit en anti-narratief: pluraliteit zonder totaliteit</p>
+
+<p>In postmoderne en laat-twintigste-eeuwse theorieën wordt “zin” verdacht: grote narratieven gelden als machtstechnieken. Periodisering wordt dan instrumenteel, contextueel en meervoudig: <em>veel tijden tegelijk</em>.</p>
+
+<p>Sleutelidee: geen enkel “regulatief principe” is universeel legitiem; betekenis is discursief.</p>
+
+<p>6. Schema: overeenkomsten en verschillen tussen geschiedenisprocessen en geschiedenisopvattingen</p>
+
+<p>Hieronder een schema dat de belangrijkste opvattingen vergelijkt langs zes dimensies. Het doel is niet volledigheid (Van der Pot behandelt honderden posities), maar <em>oriëntatie</em>: waar liggen structurele overeenkomsten en principiële breuklijnen?</p>
+
+<p>6.1. Vergelijkingsmatrix (compact)</p>
+
+<div class="tabel"><table style="width:99%;">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 11%">
+<col style="width: 15%">
+<col style="width: 15%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Type geschiedduiding</th>
+<th style="text-align: left;">Tijdsvorm</th>
+<th style="text-align: left;">Teleologie?</th>
+<th style="text-align: left;">Primair “agens”</th>
+<th style="text-align: left;">Waardeaccent</th>
+<th style="text-align: left;">Typische periodisering</th>
+<th style="text-align: left;">Voorbeelden (indicatief)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Heilsgeschiedenis</td>
+<td style="text-align: left;">lineair</td>
+<td style="text-align: left;">ja (transcendent)</td>
+<td style="text-align: left;">God / openbaring</td>
+<td style="text-align: left;">verlossing</td>
+<td style="text-align: left;">wereldtijden, eindtijd</td>
+<td style="text-align: left;"><span class="naam">Augustinus</span>, Joachim</td>
+</tr>
+<tr>
+<td style="text-align: left;">Verlicht vooruitgangsdenken</td>
+<td style="text-align: left;">lineair</td>
+<td style="text-align: left;">ja (immanent)</td>
+<td style="text-align: left;">rede/kennis</td>
+<td style="text-align: left;">progressief</td>
+<td style="text-align: left;">stadia, revoluties</td>
+<td style="text-align: left;"><span class="naam">Turgot</span>, <span class="naam">Condorcet</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Idealistische teleologie</td>
+<td style="text-align: left;">lineair/spiralend</td>
+<td style="text-align: left;">ja</td>
+<td style="text-align: left;">Geist/Rede</td>
+<td style="text-align: left;">vrijheid</td>
+<td style="text-align: left;">“trappen” van vrijheid</td>
+<td style="text-align: left;"><span class="naam">Kant</span>/<span class="naam">Hegel</span> (type)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Historisme / eigenwaarde</td>
+<td style="text-align: left;">open</td>
+<td style="text-align: left;">zwak/nee</td>
+<td style="text-align: left;">pluraliteit</td>
+<td style="text-align: left;">anti-teleologisch</td>
+<td style="text-align: left;">contextueel</td>
+<td style="text-align: left;">Ranke-type</td>
+</tr>
+<tr>
+<td style="text-align: left;">Marxistisch materialisme</td>
+<td style="text-align: left;">lineair</td>
+<td style="text-align: left;">ja (structureel)</td>
+<td style="text-align: left;">economie/klasse</td>
+<td style="text-align: left;">emancipatie</td>
+<td style="text-align: left;">productiewijzen</td>
+<td style="text-align: left;"><span class="naam">Marx</span> (type)</td>
+</tr>
+<tr>
+<td style="text-align: left;">Cyclisme klassiek</td>
+<td style="text-align: left;">cyclisch</td>
+<td style="text-align: left;">beperkt</td>
+<td style="text-align: left;">natuur/politiek ritme</td>
+<td style="text-align: left;">ambivalent</td>
+<td style="text-align: left;">kringloop, constituties</td>
+<td style="text-align: left;">Polybios-type</td>
+</tr>
+<tr>
+<td style="text-align: left;">Onder­gangsdenken</td>
+<td style="text-align: left;">cyclisch/decline</td>
+<td style="text-align: left;">vaak impliciet</td>
+<td style="text-align: left;">cultuur-organisme</td>
+<td style="text-align: left;">pessimistisch</td>
+<td style="text-align: left;">beschavingen</td>
+<td style="text-align: left;">Spengler-type</td>
+</tr>
+<tr>
+<td style="text-align: left;">Existentialisme/voluntarisme</td>
+<td style="text-align: left;">open</td>
+<td style="text-align: left;">nee</td>
+<td style="text-align: left;">menselijke keuze</td>
+<td style="text-align: left;">vrijheid</td>
+<td style="text-align: left;">episodisch</td>
+<td style="text-align: left;">Sartre-type</td>
+</tr>
+<tr>
+<td style="text-align: left;">Post-Holocaust “negatief”</td>
+<td style="text-align: left;">breukgericht</td>
+<td style="text-align: left;">problematisch</td>
+<td style="text-align: left;">trauma/ethiek</td>
+<td style="text-align: left;">kritisch</td>
+<td style="text-align: left;">Auschwitz-cesuur</td>
+<td style="text-align: left;">Adorno-type</td>
+</tr>
+<tr>
+<td style="text-align: left;">Postmodern pluralisme</td>
+<td style="text-align: left;">polychroon</td>
+<td style="text-align: left;">nee</td>
+<td style="text-align: left;">discours/macht</td>
+<td style="text-align: left;">relativistisch</td>
+<td style="text-align: left;">meerdere</td>
+<td style="text-align: left;">Lyotard-type</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Overeenkomsten (dwarsverbindingen):</p>
+
+<ul>
+<li><p>Zowel heilsgeschiedenis als vooruitgangsgeloof zijn lineair én zin-positief, maar verschillen in bron van zin (transcendent vs immanent).</p></li>
+<li><p>Cyclisme en ondergangsdenken delen een repetitieve structuur, maar verschillen in normatieve toon (natuurwetmatig vs cultuurpessimistisch).</p></li>
+<li><p>Historisme en postmoderniteit wantrouwen beide “totaliteit”, maar historisme bewaart vaak <em>eerbied voor singulariteit</em>, terwijl postmoderniteit eerder op <em>discourskritiek</em> inzet.</p></li>
+</ul>
+
+<p>6.2. Typologisch “boomdiagram” (Van der Pots ordeningslogica vereenvoudigd)</p>
+
+<p>ZINDUIDING VAN DE GESCHIEDENIS</p>
+
+<p>├─ A. Optimistisch (zin als doelgerichtheid)</p>
+
+<p>│ ├─ A1. Theologisch (heilsgeschiedenis, eschatologie)</p>
+
+<p>│ └─ A2. Immanent (vooruitgang: rede, wetenschap, techniek, economie)</p>
+
+<p>│</p>
+
+<p>├─ B. Pessimistisch (zin als verval / grens / catastrofe)</p>
+
+<p>│ ├─ B1. Repetitief (cycli, kringloop, ondergang van culturen)</p>
+
+<p>│ └─ B2. Non-repetitief (unieke breuken: crisis, “einde”, post-catastrofe)</p>
+
+<p>│</p>
+
+<p>└─ C. Kritiek op zinduiding</p>
+
+<p>├─ C1. Agnostisch (zin onkenbaar)</p>
+
+<p>├─ C2. Sceptisch (zin = interpretatie/constructie)</p>
+
+<p>├─ C3. Voluntaristisch (zin = keuze/handeling)</p>
+
+<p>└─ C4. Eigenwaarde-leer (elke tijd heeft eigen zin)</p>
+
+<p>Dit schema maakt zichtbaar hoe Van der Pot inhoudelijke geschiedenisbeelden (A/B) steeds koppelt aan een metaniveau van kritiek (C), waardoor “zin” tegelijk object van onderzoek én probleem wordt.</p>
+
+<p>7. De kritische sectie: argumenten tegen “zin van de geschiedenis”</p>
+
+<p>Van der Pots vierde hoofddeel bundelt argumenten die men tegen grootschalige zinfilosofie kan inzetten. In Mackays samenvatting onderscheidt hij o.a.:</p>
+
+<ul>
+<li><p>Agnostische kritiek (we kunnen principieel niet weten of geschiedenis zin heeft)</p></li>
+<li><p>Sceptische kritiek (zinduiding is interpretatie, geen kennis)</p></li>
+<li><p>Voluntaristische kritiek (zin is project van vrijheid)</p></li>
+<li><p>“Eigenwertlehre” (elke tijd heeft eigen zin, zonder hogere totaliteit) </p></li>
+</ul>
+
+<p>Deze catalogus is methodologisch sterk: ze dwingt de lezer om elke “grote theorie” te lezen met haar mogelijke weerleggingen.</p>
+
+<p>8. Receptiegeschiedenis: waardering als naslagwerk, kritiek op filosofische terughoudendheid</p>
+
+<p>8.1. De vroege fase: <em>De periodisering der geschiedenis</em> (1951)</p>
+
+<p>Kruithofs bespreking van de dissertatie (1956) waardeert vooral de helder afgebakende theoretische inleiding en de overzichtelijke hoofdstukken over verschillende periodiseringstheorieën. Het boek wordt gepositioneerd als een degelijk overzicht in de traditie van de Amsterdamse geschiedtheorie (Van der Pot als leerling van <span class="naam">Jan Romein</span>). </p>
+
+<p>8.2. De Brill-synthese (1999): lof voor eruditie en ordening</p>
+
+<p>De receptie van <em>Sinndeutung und Periodisierung der Geschichte</em> (1999) benadrukt herhaaldelijk het karakter van handboek/encyclopedie. Mackay noemt het een “degelijk, erudiet, acribisch werk” dat “zeker een leemte vervult”, mede door de ongebruikelijk ruime behandeling van joodse en christelijke geschiedvisies in een tijd waarin die snel als “speculatief” worden weggezet. </p>
+
+<p>Ook in academische naslagtradities duikt het boek op als referentiepunt in discussies over periodisering (bijv. handboeken en overzichtshoofdstukken). </p>
+
+<p>8.3. Kernkritiek: “geen eigen positie”, en onderbelichting van analytische geschiedfilosofie</p>
+
+<p>Tegelijk is er stevige kritiek op twee punten:</p>
+
+<ol type="1">
+<li><p>Onuitgesproken eigen standpunt. Mackay vindt het inconsistent dat Van der Pot wel een middenpositie in periodiseringsrealisme/nominalisme formuleert, maar geen eigen positie ontwikkelt inzake de <em>zinvraag</em> zelf. </p></li>
+<li><p>Weinig aandacht voor analytische geschiedfilosofie. Mackay betreurt dat het debat speculatief vs analytisch (wat mag de geschiedfilosoof doen?) niet “uit de verf komt”. </p></li>
+</ol>
+
+<p>8.4. Nederlandse recensietraditie: Dorsman (2001) en zichtbaarheid</p>
+
+<p>L.J. Dorsman publiceerde een boekrecensie in <em>Tijdschrift voor Geschiedenis</em> 114 (2001), p. 74–76, wat bevestigt dat het werk ook in Nederland als relevante bijdrage tot de geschiedtheorie werd gezien—al blijft de toon in secundaire verwijzingen vaak die van een “naslagwerk” eerder dan van een polemisch program. </p>
+
+<p>9. Evaluatie: de betekenis van Van der Pots project vandaag</p>
+
+<p>9.1. Sterke punten</p>
+
+<ul>
+<li><p>Systematische vergelijkbaarheid: Van der Pot maakt zeer heterogene posities vergelijkbaar door een beperkt aantal assen (optimistisch/pessimistisch; repetitief/non-repetitief; kritiekvormen).</p></li>
+<li><p>Historische diepte: de longue durée van westerse zinmodellen (heil, vooruitgang, cycli, breuk) wordt zichtbaar als herhaling van basismotieven, niet als willekeurige “meningen”.</p></li>
+<li><p>Post-catastrofische gevoeligheid: het boek neemt de twintigste eeuw (Holocaust/postmoderniteit) niet als voetnoot, maar als een herstructurering van het zingrammaticaal repertoire.</p></li>
+</ul>
+
+<p>9.2. Zwakke punten en grenzen</p>
+
+<ul>
+<li><p>Het “encyclopedische dilemma”: volledigheid kan ten koste gaan van argumentatieve scherpte; de lezer mist soms een expliciete meta-positie die de ordening normatief legitimeert.</p></li>
+<li><p>Under-theorized methodologische strijd: het analytische kamp (taalfilosofische, narratologische en logisch-empiristische tradities) krijgt volgens de receptie relatief weinig gewicht, waardoor het boek sterker is als <em>inventaris</em>dan als <em>hedendaagse interventie</em>. </p></li>
+<li><p>Eurocentrische horizon: hoewel Van der Pot veel varianten verwerkt, blijft het zwaartepunt “westers denken over geschiedenis”—wat vandaag vraagt om expliciete vergelijking met niet-westerse temporaliteiten.</p></li>
+</ul>
+
+<p>9.3. Conclusie</p>
+
+<p><em>Sinndeutung und Periodisierung der Geschichte</em> blijft, ondanks (of dankzij) zijn extreme omvang en terughoudendheid, een uitzonderlijk knooppunt in de geschiedfilosofie: niet omdat het een nieuwe “sleutel” tot de geschiedenis biedt, maar omdat het het archief van <em>zinmodellen</em> ordent waarop historici en filosofen—vaak onbewust—blijven terugvallen. Het werk is daarmee tegelijk spiegel en gereedschapskist: wie periodiseert, verraadt altijd een filosofie van tijd, breuk, samenhang en betekenis. Van der Pot maakt die verborgen filosofie expliciet.</p>
+
+<ol start="2" type="1">
+<li>Noten (voetnoten)</li>
+</ol>
+
+<ol type="1">
+<li><p>J.H.J. van der Pot, <em>Sinndeutung und Periodisierung der Geschichte: Eine systematische Übersicht der Theorien und Auffassungen</em> (Leiden/Boston/Köln: Brill, 1999), ca. xi + 1001 p.; met bibliografische sectie en index. </p></li>
+<li><p>Over auteur en loopbaan: productinformatie en auteursprofiel (Utrecht-studie; kampgevangenschap; promotie Amsterdam 1951; docent Leiden tot 1983). </p></li>
+<li><p>Boekbeschrijving (thematische reikwijdte: joods/christelijke heilsgeschiedenis, particularisme/universaliteit, typologie, eschatologie, apocalyptiek; behandeling van klassieke oudheid t/m postmoderniteit). </p></li>
+<li><p>Ewald Mackay, “Theorieën over de zin van de geschiedenis”, recensie van Van der Pot (1999), <em>Transparant</em> 13.2 (mei 2002), 33–35: kwalificatie als encyclopedisch naslagwerk; kritiek op ontbreken eigen positie en onderbelichting analytische traditie. </p></li>
+<li><p>J. Kruithof, recensie van J.H.J. van der Pot, <em>De periodisering der geschiedenis. Een overzicht der theorieën</em> (Den Haag: Van Stockum, 1951), <em>Revue belge de Philologie et d’Histoire</em> 34/1 (1956), 124–127. </p></li>
+<li><p>L.J. Dorsman, “Bookreview <em>Sinndeutung und Periodisierung der Geschichte</em>”, <em>Tijdschrift voor Geschiedenis</em> 114 (2001), 74–76 (vermeld in publicatielijst UU). </p></li>
+</ol>
+
+<ol start="3" type="1">
+<li>Bibliografie (selectie)</li>
+</ol>
+
+<p>A. Primair: J.H.J. van der Pot</p>
+
+<ul>
+<li><p>Van der Pot, Johan Hendrik Jacob. <em>De periodisering der geschiedenis. Een overzicht der theorieën</em>. Den Haag: W.P. van Stockum &amp; Zoon, 1951. </p></li>
+<li><p>Van der Pot, Johan Hendrik Jacob. <em>Sinndeutung und Periodisierung der Geschichte: Eine systematische Übersicht der Theorien und Auffassungen</em>. Leiden/Boston/Köln: Brill, 1999. </p></li>
+</ul>
+
+<p>B. Receptie (besprekingen)</p>
+
+<ul>
+<li><p>Dorsman, L.J. Recensie van Van der Pot, <em>Sinndeutung und Periodisierung der Geschichte</em>. <em>Tijdschrift voor Geschiedenis</em> 114 (2001), 74–76. </p></li>
+<li><p>Mackay, Ewald. “Theorieën over de zin van de geschiedenis.” <em>Transparant</em> 13.2 (mei 2002), 33–35. </p></li>
+<li><p>Kruithof, J. Recensie van Van der Pot, <em>De periodisering der geschiedenis</em> (1951). <em>Revue belge de Philologie et d’Histoire</em> 34/1 (1956), 124–127. </p></li>
+</ul>
+
+<p>C. Context: periodisering en geschiedtheorie (aanvullend)</p>
+
+<ul>
+<li><p>Osterhammel, Jürgen. “Über die Periodisierung der neueren Geschichte.” (Essay/tekst, veelgeciteerd in periodiseringsdebatten). </p></li>
+<li><p>“Periodization.” In: <em>The Oxford Handbook of World History</em> (overzicht van periodiseringsproblemen en -tradities). </p></li>
+</ul>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a> · <a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

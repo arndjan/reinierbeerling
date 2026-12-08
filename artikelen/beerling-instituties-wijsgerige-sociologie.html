@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De mens als spoorzoeker en institutieschepper — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a class="actief" aria-current="page" href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>De mens als spoorzoeker en institutieschepper<span class="ondertitel">R.F. Beerling over zelfobjectivering, arbeid, spel, creativiteit en menselijke instellingen</span></h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p><span class="naam">R. F. Beerling</span> over zelfobjectivering, arbeid, spel, creativiteit en menselijke instellingen in vergelijking met <span class="naam">Gehlen</span>, <span class="naam">Schelsky</span>, <span class="naam">Feibleman</span> en <span class="naam">Hauriou</span></p>
+
+<p>Dit artikel reconstrueert R. F. Beerlings opvatting van de mens als een wezen dat zichzelf slechts via de wereld kan vinden: als spoorzoeker en doorzoeker, als omzetter en uitlegger van werkelijkheid, en tevens als werker, speler en schepper. De centrale these luidt dat Beerlings wijsgerige sociologie institutionele orde niet begrijpt als een louter externe dwangstructuur, maar als een noodzakelijke vorm van menselijke zelfobjectivering. De mens produceert gewoonten, rollen, normen, organisaties en instellingen; vervolgens treden deze objectiveringen hem als een relatief zelfstandige werkelijkheid tegemoet. Dit proces is dubbelzinnig. Instituties geven duurzaamheid, voorspelbaarheid, betekenis en bescherming, maar kunnen ook verstarren, machtsdragers worden en de subjectiviteit die hen voortbracht onderdrukken. Vanuit deze dialectiek wordt Beerling vergeleken met Arnold Gehlen, Helmut Schelsky, James K. Feibleman en Maurice Hauriou. Aanvullend worden <span class="naam">Malinowski</span>, <span class="naam">Durkheim</span>, <span class="naam">Parsons</span>, <span class="naam">Berger</span> en <span class="naam">Luckmann</span>, <span class="naam">Luhmann</span> en A. C. <span class="naam">Zijderveld</span> betrokken. De vergelijking laat zien dat Beerling dicht bij Gehlens idee van institutionele bemiddeling staat, maar diens institutioneel conservatisme corrigeert door een historisch-dynamisch criterium van dysfunctionalisering en veranderbaarheid. Van Hauriou deelt hij het inzicht dat instituties een geobjectiveerde idee en normatieve orde belichamen; met Feibleman en Schelsky deelt hij de koppeling tussen behoefte, functie en institutionele vorm. Zijn eigen accent ligt echter op de onophefbare spanning tussen vrijheid en binding, subject en object, schepping en verzelfstandiging, stabiliteit en verandering. Juist daarin is zijn sociologie dialectisch.</p>
+
+<h3>Inleiding: de mens vindt zichzelf op een omweg</h3>
+<p>De wijsgerige sociologie van Reinier Franciscus Beerling wordt gedragen door een antropologische intuïtie: de mens is geen wezen dat eerst volledig bij zichzelf aanwezig is en vervolgens naar believen een sociale buitenwereld opbouwt. Hij moet zich veeleer in die buitenwereld uitdrukken om überhaupt een verhouding tot zichzelf te verkrijgen. De mens zoekt sporen, doorzoekt de werkelijkheid, zet haar om, legt haar uit en geeft haar vorm. In een andere, daarmee samenhangende driedeling verschijnt hij als werker, verpozer of speler en schepper. Deze gestalten zijn geen losstaande activiteiten naast een reeds gegeven menselijke kern. Zij zijn wijzen waarop de mens zichzelf objectiveert, uitdrukt en verwerkelijkt. Het mens-zijn is daarom structureel bemiddeld: tussen zelf en zelf staat de wereld die door arbeid, taal, spel, kunst, techniek, gewoonten, rollen en instellingen menselijk is gemaakt.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> R. F. Beerling, <em>Wijsgerig-sociologische verkenningen</em>, eerste bundel (Zeist/Arnhem: W. de Haan/Van Loghum Slaterus, 1964), in het bijzonder de opstellen ‘Arbeid, spel en creativiteit’ en ‘Mens en menselijke instellingen’. De bibliografische gegevens van de eerste bundel en haar vijf opstellen worden bevestigd door de contemporaine bespreking in De Nieuwe Stem 21 (1966), 700-701.</aside>
+<p>Daarmee raakt Beerling aan een van de klassieke problemen van de sociale theorie. Hoe kunnen menselijke producten een eigen objectiviteit verwerven? Hoe kan een handelingspatroon dat uit concrete handelingen ontstaat later als norm, rol of instituut tegenover individuen komen te staan? En hoe kan zo'n geïnstitutionaliseerde orde tegelijk een voorwaarde voor vrijheid zijn en een bron van onvrijheid worden? Deze vragen verbinden de filosofische traditie van <span class="naam">Hegel</span> en <span class="naam">Marx</span> met de sociologie van Durkheim, <span class="naam">Weber</span> en Parsons, de filosofische antropologie van <span class="naam">Plessner</span> en Gehlen en de naoorlogse theorie van institutionalisering. Beerlings bijzondere bijdrage bestaat erin dat hij deze tradities niet tot één model reduceert. Zijn denken beweegt tussen polen die elkaar wederzijds veronderstellen en begrenzen.</p>
+
+<p>Voor de bronbasis is een precisering noodzakelijk. De uitvoerige verhandeling ‘Mens en menselijke instellingen’ staat volgens de contemporaine inhoudsopgave en latere sociologische literatuur in de eerste bundel van <em>Wijsgerig-sociologische verkenningen</em> uit 1964, op p. 129-215; de tweede bundel verscheen in 1965 en telt 218 pagina's. De gebruiker van beide bundels treft dus één samenhangend project aan, maar het instellingenopstel zelf behoort bibliografisch tot deel I.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Bram Peper verwijst naar ‘het heldere opstel van R. F. Beerling over instellingen’ in <em>Wijsgerig-sociologische verkenningen</em> (1964), p. 129-215, in het bijzonder p. 145 e.v. Zie Bram Peper, <em>Vorming van welzijnsbeleid</em> (Meppel: Boom, 1972), hfdst. II, noten 3-4. Voor deel II: R. F. Beerling, <em>Wijsgerig-sociologische verkenningen II</em> (Zeist/Arnhem: W. de Haan/Van Loghum Slaterus, 1965), 218 p.</aside>
+<p>De hoofdvraag van dit artikel luidt daarom: hoe verhoudt Beerlings dialectische visie op menselijke zelfobjectivering en institutionele orde zich tot de institutionentheorieën van Arnold Gehlen, Helmut Schelsky, James K. Feibleman en Maurice Hauriou? Daarbij gaat het niet alleen om definities. Beslissend zijn vier onderliggende problemen: de antropologische noodzaak van instituties, de rol van behoeften en functies, de normatieve of juridische code die institutioneel handelen ordent, en de mogelijkheid van kritiek en verandering. Juist op het laatste punt blijkt Beerling een eigen positie in te nemen.</p>
+
+<h3>Wijsgerige sociologie als denken in bemiddelingen</h3>
+<p>Beerling noemde zijn vak niet eenvoudig ‘theoretische sociologie’, maar wijsgerige sociologie. Dat woordgebruik is programmatisch. Empirische sociologie beschrijft en verklaart sociale verschijnselen met begrippen die noodzakelijkerwijs abstraheren. Wijsgerige sociologie vraagt vervolgens naar de impliciete mensbeelden, werkelijkheidsopvattingen en normatieve vooronderstellingen die in zulke begrippen besloten liggen. Voor Beerling is geen wetenschappelijke categorie een doorzichtig venster op de werkelijkheid. Begrippen nemen afstand, ordenen en selecteren. Ook termen als rol, structuur, instituut, functie en systeem moeten daarom filosofisch worden onderzocht.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Vgl. R. F. Beerling, ‘Wat onder wijsgerige sociologie kan worden verstaan’, in: <em>Wijsgerig-sociologische verkenningen I</em> (1964). De contemporaine bespreking karakteriseert dit als het inleidende opstel van de bundel.</aside>
+<p>Deze reflexieve houding verklaart waarom Beerling zich verzet tegen de keuze tussen individualisme en collectivisme. Wie uitsluitend bij het individu begint, ziet niet hoe taal, normen en instellingen al vóór elke individuele beslissing een wereld van betekenissen beschikbaar stellen. Wie daarentegen de maatschappij of het systeem als zelfstandig subject behandelt, verliest uit het oog dat alle sociale objectiviteit door menselijk handelen wordt geproduceerd, gereproduceerd en veranderd. De verhouding is circulair en historisch: mensen maken sociale vormen, sociale vormen maken op hun beurt bepaalde vormen van menselijk handelen mogelijk en waarschijnlijk.</p>
+
+<p>Het dialectische karakter van deze sociologie moet niet worden verward met een eenvoudig schema van these, antithese en synthese. Bij Beerling betekent dialectiek eerder dat sociale werkelijkheid uit betrekkingen en spanningen bestaat die niet zonder verlies in één pool kunnen worden opgelost. Vrijheid heeft vorm nodig en vorm begrenst vrijheid; objectivering maakt zelfverwerkelijking mogelijk en kan in verzelfstandiging omslaan; institutie biedt zekerheid en kan tegelijk vervreemding produceren; orde veronderstelt continuïteit en staat toch onder druk van geschiedenis en conflict. Het denken moet zulke tegenstellingen niet voortijdig verzoenen, maar hun wederzijdse afhankelijkheid zichtbaar maken.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Deze interpretatie sluit aan bij Beerlings behandeling van vervreemding als een relationeel en normatief begrip en bij zijn Hegeliaanse achtergrond. Zie R. F. Beerling, ‘Vervreemding’, De Gids 124 (1961), in het bijzonder p. 5-10.</aside>
+<p>Hier ligt tevens de verbinding met zijn antropologie van zelfobjectivering. De mens wordt niet alleen door een biologische omgeving bepaald, maar maakt van gegeven werkelijkheid een ‘wereld’. Hij doet dit door selectie en interpretatie, door dingen tot werktuig te maken, door handelingen te herhalen en te normeren, door rollen te onderscheiden en door symbolische betekenissen te stabiliseren. De buitenwereld wordt menselijke wereld omdat zij sporen van handelen draagt; omgekeerd wordt de mens zichzelf doordat hij in die sporen zijn eigen mogelijkheden aantreft. De institutionele orde is dus geen toevoegsel aan de antropologie, maar haar sociale vorm.</p>
+
+<h3>Arbeid, spel en creativiteit als gestalten van zelfobjectivering</h3>
+<p>In Beerlings tweede verhandeling van de eerste bundel — ‘Arbeid, spel en creativiteit’ — wordt deze gedachte zichtbaar aan drie stijlen van menselijke verhouding tot de wereld. Arbeid is doelgericht, weerbarstig en transformerend: de mens verandert materiaal, maar wordt door het arbeidsproces ook zelf gevormd. Spel of verpozing suspendeert juist de onmiddellijke nuttigheidsdwang en opent een ruimte van regels die men vrijwillig betreedt. Creativiteit tenslotte brengt iets voort dat niet louter uit voorafgaande behoeften of functies kan worden afgeleid. Deze drie vormen overlappen. Arbeid bevat spelmomenten, spel kent discipline, en creatie vergt arbeid.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Beerling, <em>Wijsgerig-sociologische verkenningen I</em>, ‘Arbeid, spel en creativiteit’, p. 39-101. Deze paginering wordt ook vermeld in latere bibliografische verwijzingen naar het opstel.</aside>
+<p>Het belang voor een institutietheorie is groot. Elke duurzame instelling vraagt arbeid: routines moeten worden uitgevoerd, rollen geleerd, gebouwen onderhouden, documenten bijgehouden en gezag gereproduceerd. Tegelijk bezit elke institutie een spelkarakter in de ruime zin dat zij een veld van regels, posities en geldige zetten creëert. Men kan rechter, docent, ambtenaar of ouder slechts zijn binnen een reeds gestructureerde ruimte van verwachtingen. Ten slotte is iedere institutie ooit ‘gemaakt’, dat wil zeggen het resultaat van een historisch-creatieve objectivering. Zij kan dus ook worden hervormd. Institutionele duurzaamheid is geen natuurgegeven.</p>
+
+<p>Deze driedeling behoedt Beerling voor twee reducties. De eerste is economistisch: de mens is meer dan een arbeider en instituties zijn meer dan productieverhoudingen. De tweede is functionalistisch: niet alles wat wordt geschapen is volledig verklaarbaar uit een reeds gegeven behoefte. Kunst, wetenschap en rechtsvorming kunnen nieuwe behoeften, betekenissen en mogelijkheden voortbrengen. Hier nadert Beerling later het probleem dat Schelsky expliciet zal formuleren als een kringloop waarin instituties niet alleen behoeften bevredigen, maar nieuwe behoeften genereren.</p>
+
+<p>Vooral het spel laat zien dat normativiteit niet alleen repressie is. Een spel bestaat door regels; zonder regels is er niet méér vrijheid maar geen spel. De regel beperkt willekeur en schept daardoor een handelingsruimte. Dit model is overdraagbaar op instituties. Eigendom, huwelijk, wetenschap, rechtspraak of parlementaire besluitvorming zijn geen loutere optelsommen van particuliere daden. Zij bestaan bij de gratie van normen die handelingen herkenbaar, toerekenbaar en herhaalbaar maken. De paradox luidt: gebondenheid is een voorwaarde voor specifieke vormen van vrijheid.</p>
+
+<h3>Mens en menselijke instellingen: objectivering, code en Eigengesetzlichkeit</h3>
+<p>In ‘Mens en menselijke instellingen’ radicaliseert Beerling dit inzicht. Instellingen kunnen worden omschreven als in de buitenwereld geprojecteerde en in praktijk gebrachte manieren van doen die tegemoetkomen aan menselijke behoeften en aspiraties. De formulering is dubbel: zij verwijst zowel naar oorsprong als naar werking. Een instelling is menselijk voortgebracht, maar eenmaal geobjectiveerd staat zij niet meer volledig ter beschikking van iedere afzonderlijke deelnemer. Zij bezit duur, geheugen en een eigen logica. Daarom kan een nieuw lid van een instelling toetreden tot een wereld die reeds vóór hem bestond en na hem kan blijven bestaan.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Beerling, ‘Mens en menselijke instellingen’, in: <em>Wijsgerig-sociologische verkenningen I</em> (1964), p. 129-215, m.n. p. 145 e.v.; vgl. Peper, <em>Vorming van welzijnsbeleid</em>, hfdst. II.</aside>
+<p>Een instituut wordt volgens Beerling beheerst door een code: een normencomplex dat het handelen van de betrokkenen op elkaar moet afstemmen. ‘Code’ moet hier breed worden verstaan. Zij omvat juridische regels, conventies, beroepsethos, rolverwachtingen, rituelen, symbolen en impliciete maatstaven voor passend gedrag. De code reduceert contingentie. In een rechtszaal, kerk, gezin, universiteit of onderneming hoeft niet elke interactie vanuit nul te worden uitgevonden. De deelnemers beschikken over verwachtingen omtrent bevoegdheden, verplichtingen en betekenissen.</p>
+
+<p>De institutionele code is echter nooit volledig identiek met concrete gehoorzaamheid. Regels worden geïnterpreteerd, selectief toegepast, overtreden en hervormd. Bovendien kan er spanning ontstaan tussen de officiële norm en de feitelijke praktijk. Daardoor opent Beerling de institutionele analyse naar macht en conflict. Wie mag de code uitleggen? Wie beschikt over sanctiemiddelen? Welke belangen worden door de bestaande vorm beschermd? Wanneer verliest een institutionele regeling haar legitimiteit? Deze vragen verhinderen dat een institutie wordt voorgesteld als een harmonieus antwoord op een neutraal menselijke behoefte.</p>
+
+<p>In zijn essay over vervreemding formuleert Beerling het punt bijzonder scherp. De mens brengt zichzelf samen met anderen voort in een proces van veruiterlijking, bemiddeling en objectivering. Gewoonten, verbanden, inrichtingen en instellingen krijgen een zekere zelfstandigheid. Instituties kunnen de mens als individueel subject ‘ontkennen’ en hem via de bemiddeling met medesubjecten sociaal bevestigen. Beerling verklaart zich uitdrukkelijk eens met Gehlens stelling dat mensen zich indirect, via institutionele omwegen, tot zichzelf en elkaar verhouden. Maar hij voegt onmiddellijk een historisch criterium toe: concrete instellingen kunnen dysfunctioneel worden en dan om correctie of omverwerping vragen.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Beerling, ‘Vervreemding’, De Gids 124 (1961), p. 10. Beerling neemt daar Gehlens gedachte van de institutionele omweg over, maar voegt eraan toe dat concrete institutionele vormen dysfunctioneel kunnen worden en gecorrigeerd of omvergeworpen moeten kunnen worden.</aside>
+<p>Dit voorbehoud is essentieel. De noodzakelijkheid van institutionalisering betekent niet de noodzakelijkheid van déze instellingen in déze vorm. Beerling onderscheidt impliciet een antropologische en een historische these. Antropologisch is de mens op objectivering en institutionele bemiddeling aangewezen. Historisch zijn concrete objectiveringen veranderlijk, conflictueus en normatief beoordeelbaar. Wie die twee niveaus verwart, maakt van een functionele behoefte aan orde een legitimatie van bestaande orde.</p>
+
+<h3>Maurice Hauriou: de instelling als belichaamde idee</h3>
+<p>Van de vier auteurs die in Beerlings institutionele horizon thuishoren, biedt Maurice Hauriou (1856-1929) de meest uitgesproken juridisch-filosofische theorie. In zijn klassieke essay La théorie de l’institution et de la fondation (1925) definieert hij de institutie niet primair als regel of organisatie, maar als een ‘idée d’œuvre ou d’entreprise’ die zich in een sociaal milieu realiseert en juridisch voortduurt. Voor de realisering van die idee wordt macht georganiseerd en ontstaan organen; onder de leden doen zich bovendien manifestaties van gemeenschap of ‘communion’ voor die door procedures worden gereguleerd.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Maurice Hauriou, ‘La théorie de l’institution et de la fondation. Essai de vitalisme social’, Cahiers de la Nouvelle Journée 4 (1925), 2-45, m.n. 96-100 in latere herdrukken/vertalingen. Voor de klassieke definitie en driedeling: idee van het werk, georganiseerde macht en manifestations de communion.</aside>
+<p>Hauriou onderscheidt institution-personnes en institutions-choses. Bij de eerste gaat het om gevormde sociale lichamen zoals staat, kerk, vereniging of vakbond; bij de tweede om geobjectiveerde juridische of normatieve vormen die niet zelf als collectief persoon optreden. Belangrijker dan deze taxonomie is zijn poging om objectiviteit en subjectiviteit te verbinden. Een institutie is objectief omdat de leidende idee, de organen en procedures een eigen continuïteit bezitten; zij is subjectief omdat de leden de idee interioriseren en zich ermee identificeren. Institutionalisering is dus tegelijk veruiterlijking en verinnerlijking.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Zie Hauriou, ‘La théorie de l’institution et de la fondation’; en voor een moderne reconstructie van de drie elementen en de categorieën institution-personne en institution-chose: de literatuur over Hauriou's juridisch institutionalisme.</aside>
+<p>Deze structuur staat opvallend dicht bij Beerlings beschrijving van zelfobjectivering. De ‘idée d’œuvre’ is geen privévoorstelling die toevallig door meerdere mensen wordt gedeeld. Zij krijgt een objectief sociaal lichaam. Wie tot de instelling toetreedt, wordt geconfronteerd met een reeds gevormde orde die aanspraak maakt op erkenning. Tegelijk blijft die orde afhankelijk van voortdurende deelname. De institutie bestaat slechts doordat personen haar rollen vervullen, besluiten nemen, rituelen uitvoeren en de leidende idee telkens opnieuw activeren. Hauriou is voor Beerling bovendien relevant omdat hij normativiteit en macht niet van elkaar losmaakt. Geen duurzame institutionele idee zonder georganiseerde bevoegdheid; geen macht die institutioneel kan voortduren zonder procedures, erkenning en een idee die haar handelen zin geeft. Daarmee wordt de code van een instelling meer dan een verzameling regels. Zij is de gestolde vorm waarin een bepaalde voorstelling van een gemeenschappelijke taak, orde of goed wordt geobjectiveerd.</p>
+
+<p>Toch is er een belangrijk verschil. Hauriou schrijft vanuit de rechtsleer en zoekt de voorwaarden waaronder sociale macht juridische duur en persoonlijkheid verkrijgt. Beerling is meer geïnteresseerd in de antropologisch-sociologische dubbelzinnigheid van institutionalisering. Voor hem staat naast de stichting altijd de mogelijkheid van vervreemding; naast legitimiteit de mogelijkheid van dysfunctioneren; naast continuïteit de historische breuk. Hauriou helpt verklaren hoe een institutie een objectieve, normatieve identiteit krijgt, maar Beerling vraagt nadrukkelijker wanneer die identiteit haar menselijke oorsprong verloochent.</p>
+
+<h3>James K. Feibleman: instituties als georganiseerde behoefte-antwoorden</h3>
+<p>James K. Feiblemans <em>The Institutions of Society</em> (1956) is tegenwoordig veel minder bekend dan Gehlens of Hauriou's werk, maar sluit nauw aan bij Beerlings formulering dat instellingen tegemoetkomen aan behoeften en aspiraties. Feibleman definieert een institutie als een onderverdeling van de samenleving waarin mensen, gewoonten, wetten en materiële hulpmiddelen rond een centrale bedoeling zijn georganiseerd. Het instituut bemiddelt tussen individuele behoefte en culturele continuïteit.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> James K. Feibleman, <em>The Institutions of Society</em> (London: George Allen &amp; Unwin, 1956). Feiblemans institutionele definitie ordent mensen, gewoonten, wetten en materiële hulpmiddelen rond een centrale aim or purpose; vgl. ook de contemporaine recensies in <em>Social Forces</em> 37 (1958), 81-82, en <em>Philosophy and Phenomenological Research</em> 19 (1958), 263.</aside>
+<p>In Feiblemans schema ontstaan instituties omdat terugkerende behoeften om gestabiliseerde kanalen van bevrediging vragen. Honger, veiligheid, seksualiteit, kennis en activiteit worden niet telkens individueel en improviserend beantwoord. Culturen bouwen duurzame verbanden en materiële voorzieningen. Daarmee krijgt de institutionele theorie een sterk functioneel karakter. Instituties vormen als het ware sociaal beschikbare oplossingen voor problemen die zich steeds opnieuw aandienen. Een vaak aangehaalde pregnante formule uit Feiblemans boek noemt instituties ‘frozen answers to fundamental questions’.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Feibleman, <em>The Institutions of Society</em>, p. 52, geciteerd als ‘frozen answers to fundamental questions’ in latere sociaal-wetenschappelijke literatuur.</aside>
+<p>Voor Beerling is die probleemoplossende functie herkenbaar, maar ‘frozen answers’ is tegelijk een waarschuwing. Het voordeel van institutionalisering is precies dat antwoorden niet steeds opnieuw hoeven te worden uitgevonden. Het gevaar is dat een gestabiliseerd antwoord de vraag overleeft waarop het ooit reageerde. Een schoolvorm, gezinsmodel, kerkelijke organisatie of bestuursprocedure kan blijven bestaan terwijl behoeften, machtsverhoudingen en aspiraties veranderen. Dan wordt de institutionele duurzaamheid van bron van zekerheid tot bron van rigiditeit.</p>
+
+<p>Feiblemans nadruk op artefacten verdiept bovendien Beerlings idee van objectivering. Een institutie bestaat niet alleen in hoofden of in normen, maar ook in gebouwen, documenten, technologieën, uniformen, geld, archieven en instrumenten. Materiële cultuur stabiliseert handelingspatronen. Een universiteit is niet alleen een normatief idee van wetenschap en onderwijs, maar ook een infrastructuur van lokalen, bibliotheken, examens, diploma's, roosters en gegevenssystemen. Juist via zulke objectiveringen kan een instelling individuele levens overschrijden.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Vgl. James K. Feibleman, <em>Justice, Law and Culture</em> (Dordrecht: Martinus Nijhoff, 1985), waarin cultuur wordt omschreven als organisatie van mensen samen met hun materiële bezittingen; artefacten objectiveren en consolideren cultuur.</aside>
+<p>Toch ontbreekt bij Feibleman grotendeels de radicale dialectiek van vervreemding. Zijn model is eerder architectonisch: behoeften, instituties en middelen corresponderen. Beerling zou vragen wie bepaalt welke behoeften ‘fundamenteel’ zijn, hoe institutionele antwoorden zelf nieuwe behoeften vormen, en hoe een instelling haar functie ideologisch kan voorstellen. Daarmee komt hij dichter bij Schelsky en later Berger en Luckmann, voor wie institutionalisering een proces is waarin motieven en betekenissen zelf worden gevormd.</p>
+
+<h3>Arnold Gehlen: ontlasting, stabilisering en institutionele omweg</h3>
+<p>Arnold Gehlen is voor Beerling de belangrijkste gesprekspartner. Zijn filosofische antropologie vertrekt van de mens als biologisch weinig gespecialiseerd, instinctarm en ‘weltoffen’ wezen. Omdat het gedrag niet door een fijnmazig instinctprogramma is vastgelegd, wordt de mens geconfronteerd met een overvloed aan indrukken en mogelijkheden. Hij moet zichzelf ontlasten. Taal, werktuigen, gewoonten en instituties reduceren de beslissingslast, stabiliseren verwachtingen en maken duurzaam handelen mogelijk.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Arnold Gehlen, <em>Der Mensch. Seine Natur und seine Stellung in der Welt</em> (Berlin: Junker und Dünnhaupt, 1940; latere herziene drukken); en Arnold Gehlen, <em>Urmensch und Spätkultur. Philosophische Ergebnisse und Aussagen</em> (Bonn: Athenäum, 1956). Voor de centrale Entlastungsfunctie en instituties als complexen van gewoontehandelingen, zie ook de moderne reconstructie in <em>Human Studies</em> 41 (2018).</aside>
+<p>Gehlen noemt instituties complexen van gestabiliseerde en gehabiliteerde handelingen. Zij geven een externe steun aan een subject dat intern niet voldoende vastligt. Wat instinct bij het dier doet, wordt bij de mens voor een deel door cultuur verricht. In plaats van telkens vanuit affect en reflectie te moeten beslissen, kan de handelende persoon zich verlaten op rollen, rituelen en geobjectiveerde handelingspatronen. Die ontlasting is geen triviale gemakzucht. Zij maakt hogere concentratie, planning, samenwerking en continuïteit mogelijk.</p>
+
+<p>De institutionele omweg is bij Gehlen daarom constitutief voor zelfverhouding. Het individu kan niet duurzaam rechtstreeks bij zijn ‘innerlijkheid’ blijven. Het moet zichzelf uit handen geven aan objectieve vormen en zich daarin terugvinden. Beerling citeert en onderschrijft precies dit motief: instellingen als huwelijk, eigendom, kerk en staat vervreemden mensen van onmiddellijke subjectiviteit, maar beschermen hen ook tegen zichzelf. De winst van de omweg is stabiliteit van zowel de buitenwereld als het innerlijk leven.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Beerling, ‘Vervreemding’, p. 10, met expliciete instemming met Gehlens formulering over het indirecte, institutioneel bemiddelde zelf- en medemenselijke verband.</aside>
+<p>Hier is de overeenkomst met Beerling groot. Beide auteurs verwerpen een romantisch ideaal van onbemiddelde authenticiteit. Wie iedere objectivering als vervreemding veroordeelt, veroordeelt daarmee ook de voorwaarden waaronder menselijke continuïteit, samenwerking en cultuur mogelijk zijn. De mens kan niet ‘zuiver zichzelf’ zijn buiten taal, rollen, instituties en geschiedenis. In deze zin is vervreemding niet uitsluitend pathologie; de afstand tot onmiddellijke subjectiviteit is ook een productieve voorwaarde van menswording.</p>
+
+<p>Maar vanaf dit punt lopen de wegen uiteen. Gehlen kent instellingen een sterke normatieve prioriteit toe. In zijn latere cultuurkritiek krijgt stabiliteit een bijna intrinsieke waarde: institutionele bindingskracht moet het subject beschermen tegen overmatige reflexiviteit en morele subjectivering. Critici hebben daarom gewezen op het conservatieve surplus in zijn institutionentheorie: uit de antropologische noodzaak van institutionele ontlasting lijkt soms te volgen dat krachtige bestaande instellingen als zodanig aanspraak op gehoorzaamheid hebben.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Voor een kritische waardering van Gehlens institutionalisme als prioritering van institutionele zekerheid boven individuele belangen: Karl-Siegbert Rehbergs inleiding bij recente uitgaven van <em>Urmensch und Spätkultur</em> en de secundaire literatuur over Gehlens institutionenleer. Het Metzler Philosophen-Lexikon wijst eveneens op het probleem dat de ontlastingsfunctie niet vanzelf een normatief primaat van concrete instituties rechtvaardigt.</aside>
+<p>Beerling weigert precies deze overgang. Dat mensen instituties nodig hebben, zegt nog niet dat een bepaalde kerkstructuur, staatsvorm, eigendomsregeling, bureaucratie of gezinsorde noodzakelijk is. Het criterium moet historisch en functioneel blijven. Instellingen kunnen hun bemiddelende en beschermende werking verliezen; zij kunnen belangen absoluteren, rollen verstarren en mensen in een door henzelf voortgebrachte orde gevangen houden. Dan is verandering geen aanval op institutionalisering als zodanig, maar een hernieuwde institutionele creatie.</p>
+
+<p>Deze correctie maakt Beerlings positie dialectischer dan die van Gehlen. Het instituut is tegelijk oplossing en probleem. Het bevrijdt van onmiddellijke contingentie en produceert nieuwe afhankelijkheden. Het maakt autonomie mogelijk door heteronome structuren te leveren en kan vervolgens autonomie blokkeren. De juiste vraag is dus niet: instituties of vrijheid? maar: welke institutionele vorm maakt welke vrijheid mogelijk, voor wie, tegen welke prijs, en onder welke voorwaarden kan die vorm worden herzien?</p>
+
+<h3>Helmut Schelsky: behoeften, institutionele stabiliteit en reflexiviteit</h3>
+<p>Helmut Schelsky, leerling en lange tijd intellectuele bondgenoot van Gehlen, werkte de institutionele problematiek sociologischer uit. In zijn vroege essay ‘Über die Stabilität von Institutionen’ en later in Zur Theorie der Institution verbindt hij antropologische, functionele en sociologische perspectieven. Hij neemt van Malinowski de koppeling van behoeften en instituties over, maar probeert die te dynamiseren: instituties bevredigen niet alleen gegeven behoeften; zij creëren afgeleide behoeften, verwachtingen en problemen die op hun beurt nieuwe institutionele vormen oproepen.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Helmut Schelsky, ‘Über die Stabilität von Institutionen’, in: <em>Auf der Suche nach Wirklichkeit. Gesammelte Aufsätze</em> (Düsseldorf/Köln: Diederichs, 1965), 33-55; idem, ‘Zur soziologischen Theorie der Institution’, in: <em>Zur Theorie der Institution</em>, red. Helmut Schelsky (Düsseldorf: Bertelsmann Universitätsverlag, 1970), 9-26.</aside>
+<p>Deze kringloop is belangrijk. Wie instituties uitsluitend uit primaire behoeften afleidt, kan moeilijk verklaren waarom moderne samenlevingen steeds complexere onderwijs-, rechts-, zorg- en kennisinstellingen ontwikkelen. Schelsky ziet culturele ontwikkeling als een gelaagde productie van behoeften en instituten. Een instelling die een probleem oplost, verandert de situatie en genereert nieuwe verwachtingen. Daarmee wordt institutionalisering een proces van sociale zelftransformatie.</p>
+
+<p>Nog sterker dan Gehlen onderkent Schelsky dat moderne instellingen met reflexiviteit moeten leren leven. Kritiek, onderzoek en publieke verantwoording kunnen niet eenvoudig worden geëlimineerd ten gunste van vanzelfsprekende traditie. Al vroeg stelt hij dat zelfkritische analytische controle zelf een grondslag van stabiele instituties kan worden. De moderne orde moet dus reflectie institutionaliseren: rechtbanken controleren bestuur, wetenschap controleert kennisclaims, oppositie controleert regering, en professionele codes organiseren interne kritiek.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Vgl. Schelsky's vroege stelling dat de mogelijkheid van ‘selbst-kritisch analytischer Kontrolle’ tot de grondslagen van een stabiele moderne institutie behoort; besproken in recente institutionentheoretische literatuur over Schelsky en moderniteit.</aside>
+<p>Hier nadert Schelsky Beerling. Stabiliteit en verandering zijn geen externe tegenstellingen. Een institutie kan juist stabiel blijven doordat zij corrigeerbare procedures bevat. Institutionalisering van vrijheid betekent dan niet dat vrijheid wordt opgeheven, maar dat zij duurzame juridische en organisatorische vormen krijgt. Vrijheidsrechten, beroepsautonomie en wetenschappelijke kritiek kunnen pas praktisch functioneren wanneer zij worden ondersteund door instituten die hun uitoefening beschermen.</p>
+
+<p>Toch blijft er verschil. Schelsky zoekt sterker naar modellen waarin institutionele functies en sociale behoeften in een samenhangende theorie kunnen worden geplaatst. Beerling blijft sceptischer tegenover iedere sluitende systeembouw. Zijn dialectische sensibiliteit richt zich op de rest die niet in functie opgaat: conflict, ambiguïteit, macht, historische discontinuïteit en het vermogen van individuen om de rollen waarin zij zijn geplaatst reflexief te overschrijden. Waar Schelsky institutionele reflexiviteit theoretisch wil integreren, bewaart Beerling de mogelijkheid dat reflectie de institutie principieel ter discussie stelt.</p>
+
+<p>Schelsky's latere onderscheid tussen systeemfunctionele, antropologische en persoonsfunctionele benaderingen is daarbij instructief. Dezelfde instelling kan worden bekeken vanuit haar bijdrage aan het maatschappelijk systeem, vanuit fundamentele menselijke voorwaarden en vanuit haar betekenis voor de concrete persoon. Beerling zou deze meervoudigheid verwelkomen. Juist de spanning tussen niveaus voorkomt dat de ‘functie voor het systeem’ automatisch als goed voor de persoon wordt beschouwd.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Helmut Schelsky, ‘Systemfunktionaler, anthropologischer und personfunktionaler Ansatz der Rechtssoziologie’, in: <em>Die Soziologen und das Recht</em> (Opladen: Westdeutscher Verlag, 1980), 95-146; in de nieuwe editie 157-217.</aside>
+<h3>Verwante lijnen: Malinowski, Durkheim en Parsons</h3>
+<p>De vier hoofdvergelijkingen krijgen meer reliëf tegen drie klassieke sociologische achtergronden. Bij Bronisław Malinowski is cultuur een geïntegreerd systeem van instituties waarin menselijke behoeften via georganiseerde activiteiten worden beantwoord. Een institutie omvat personeel, normen, materiële uitrusting, activiteiten en functie. De antropologische winst van dit model is dat instituties concreet en vergelijkend kunnen worden onderzocht: gezin, economie, religie en politieke organisatie zijn manieren waarop cultuur menselijke levensproblemen structureert.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Bronisław Malinowski, <em>A Scientific Theory of Culture and Other Essays</em> (Chapel Hill: University of North Carolina Press, 1944). Malinowski's functionalisme is een belangrijke bron voor Schelsky's behoefte-institutieschema.</aside>
+<p>Émile Durkheim kiest een ander vertrekpunt. Hij definieert sociologie klassiek als de wetenschap van instituties, hun ontstaan en werking. Sociale feiten bezitten een externaliteit en dwang die niet tot individuele psychologie kan worden herleid. Voor Beerling is dit inzicht onmisbaar en tegelijk gevaarlijk. Onmisbaar, omdat institutionele objectiviteit werkelijk bestaat: het recht, taal en gebruiken zijn niet het particuliere bezit van één bewustzijn. Gevaarlijk, omdat de zelfstandigheid van sociale feiten gemakkelijk kan worden gehypostaseerd alsof ‘de maatschappij’ zelf een subject is.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Émile Durkheim, <em>Les règles de la méthode sociologique</em>, 2e éd. (Paris: Alcan, 1901), voorwoord; Durkheim omschrijft de sociologie daar als wetenschap van instituties, hun genese en werking.</aside>
+<p>Talcott Parsons brengt normatieve integratie in een systematisch schema. Een sociale orde bestaat doordat handelingsoriëntaties rond waarden en normen zijn geïnstitutionaliseerd. Rollen koppelen verwachtingen aan posities; instituties maken patronen duurzaam en ondersteunen systeemintegratie. Beerlings ‘code’ van de institutie ligt dicht bij deze nadruk op genormeerde verwachtingen. Maar Beerling is minder geneigd om integratie tot hoofdprobleem te maken. Hij houdt rekening met conflict, macht en de mogelijkheid dat een institutionele code juist strijd oproept.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Talcott Parsons, <em>The Social System</em> (Glencoe, IL: Free Press, 1951), in het bijzonder de eerste hoofdstukken over het handelingssysteem, rollen en institutionalisering; vgl. Peper, <em>Vorming van welzijnsbeleid</em>, die Parsons' werk als sterk door de institutionaliseringsproblematiek bepaald karakteriseert.</aside>
+<p>Deze drie tradities tonen drie dimensies die in Beerlings synthese bijeenkomen: behoefte en functie (Malinowski), objectieve sociale facticiteit (Durkheim) en normatieve rolstructuur (Parsons). Toch weigert Beerling elk van deze dimensies tot laatste grond te verheffen. Een institutie is functioneel én historisch; objectief én menselijk voortgebracht; normatief én conflictueus. Zijn centrale categorie is daarom niet ‘evenwicht’, maar bemiddeling.</p>
+
+<h3>Berger en Luckmann: externalisering, objectivering en internalisering</h3>
+<p>De grootste terminologische nabijheid tot Beerling treft men bij Peter L. Berger en Thomas Luckmann. In The Social Construction of Reality (1966) beschrijven zij de samenleving in een driedubbele beweging: menselijke activiteit wordt geëxternaliseerd, de producten ervan worden tot objectieve werkelijkheid, en deze werkelijkheid wordt door nieuwe generaties geïnternaliseerd. Institutionalisering ontstaat wanneer gehabiliteerde handelingen wederzijds worden getypeerd door typen actoren. Instituties impliceren daardoor historiciteit en sociale controle.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a></p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Peter L. Berger and Thomas Luckmann, <em>The Social Construction of Reality: A Treatise in the Sociology of Knowledge</em> (Garden City, NY: Doubleday, 1966), 54-72; de bekende definitie van institutionalisering als ‘reciprocal typification of habitualized actions by types of actors’ staat op p. 72 in de oorspronkelijke editie.</aside>
+<p>Deze formule kan bijna als analytische uitwerking van Beerlings zelfobjectiveringsgedachte worden gelezen. Een handeling die eerst een oplossing van A en B was, wordt bij herhaling een patroon; het patroon wordt overdraagbaar, krijgt een naam en wordt aan rollen gekoppeld. Voor de volgende generatie verschijnt het resultaat niet meer als ‘onze oplossing’, maar als ‘hoe men dit doet’. De menselijke oorsprong verdwijnt achter objectieve vanzelfsprekendheid. Juist daar ontstaat de mogelijkheid van reïficatie: de neiging om menselijke producten als natuurfeiten te behandelen.</p>
+
+<p>Beerling deelt de kritiek op reïficatie, maar zijn begrip van vervreemding is filosofisch breder. Bij hem is objectivering niet slechts een fase in sociale constructie; zij raakt aan de fundamentele structuur van mens-zijn. De mens moet zich veruiterlijken om zichzelf te vinden. Daarom kan de remedie tegen reïficatie nooit bestaan uit het afschaffen van objectivering. Nodig is een reflexieve verhouding tot objectiveringen: erkennen dat wij zonder instituties niet kunnen leven en tegelijk beseffen dat geen historische institutionele vorm absolute geldigheid bezit.</p>
+
+<p>Berger en Luckmann bieden bovendien een precieze aanvulling op Beerlings ‘code’. Wanneer instituties complexer worden, hebben zij legitimatie nodig: tweede-orde-betekenissen die uitleggen en rechtvaardigen waarom de institutionele orde is zoals zij is. Mythen, rechtsleer, wetenschap, theologie en politieke ideologie kunnen zulke legitimaties leveren. De code bestaat dus niet alleen uit gedragsnormen, maar ook uit verhalen en kennis die de normatieve orde plausibel maken.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Berger en Luckmann, <em>The Social Construction of Reality</em>, vooral het gedeelte over legitimatie; legitimatie wordt beschreven als ‘second-order objectivation of meaning’ die reeds geïnstitutionaliseerde betekenissen integreert en plausibiliseert.</aside>
+<h3>A. C. Zijderveld en Niklas Luhmann: institutionalisering als dynamisch process</h3>
+<p>Binnen de Nederlandse sociologie is A. C. Zijderveld bijzonder relevant. Zijn Leidse proefschrift Institutionalisering (1966) beschrijft institutionalisering als het fundamenteel-antropologische proces waarin individuele handelingen worden geobjectiveerd tot vaste, min of meer normatieve handelingspatronen. Deze patronen kunnen relatief onafhankelijk van de individuele actor voortbestaan; zij dwingen tot rolconform gedrag en verschaffen tegelijk de stabiliteit en zekerheid zonder welke sociaal handelen nauwelijks mogelijk is.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> A. C. Zijderveld, <em>Institutionalisering. Een studie over het methodologisch dilemma der sociale wetenschappen</em> (Hilversum: Paul Brand, 1966), vooral p. 29-30; proefschrift Rijksuniversiteit Leiden.</aside>
+<p>Zijderveld benadrukt bovendien dat institutionalisering een ongoing process is. Structuren zijn geen versteende objecten buiten het handelen, maar ontstaan uit handelingen en werken vervolgens op handelen terug. Hij spreekt van een permanente spanning tussen individuele handelingen en structurele patronen. Daarmee wordt de dialectiek van agency en structuur scherp geformuleerd: institutionele objectiviteit bezit Eigengesetzlichkeit, maar geen metafysische onafhankelijkheid.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> A. C. Zijderveld, ‘Instituties en geschiedenis’, <em>Mens en Maatschappij</em> 42, nr. 5 (1967), 377 e.v., m.n. p. 397; vgl. Zijderveld, I<em>nstitutionalisering</em>, p. 166 en 187 e.v.</aside>
+<p>Dat is precies het terrein waarop Beerling opereert. De mens produceert vormen die hem vervolgens conditioneren. De sociologische fout zou zijn óf de vorm tot louter individuele projectie te reduceren, óf haar als een absoluut zelfstandige structuur te behandelen. Wijsgerige sociologie onderzoekt de circulaire afhankelijkheid en vraagt welke ontologische status aan de geobjectiveerde vorm moet worden toegekend.</p>
+
+<p>Niklas Luhmann radicaliseert een andere kant van de problematiek. In zijn bijdrage ‘Institutionalisierung – Funktion und Mechanismus im sozialen System der Gesellschaft’ verschuift de aandacht naar verwachtingsstructuren en systeemvorming. Instituties stabiliseren verwachtingen niet omdat iedereen dezelfde innerlijke overtuiging deelt, maar doordat verwachtingen sociaal worden gegeneraliseerd en tegen teleurstelling bestand gemaakt. De vraag wordt minder: welke behoefte ligt aan de instelling ten grondslag? en meer: welk onzekerheids- en complexiteitsprobleem lost institutionalisering in communicatie op?<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Niklas Luhmann, ‘Institutionalisierung – Funktion und Mechanismus im sozialen System der Gesellschaft’, in: Helmut Schelsky (red.), <em>Zur Theorie der Institution</em> (Düsseldorf: Bertelsmann Universitätsverlag, 1970), 27-41.</aside>
+<p>Beerling zou de analytische kracht van deze verschuiving kunnen waarderen, maar ook bezwaar maken tegen een te vergaande ontmenselijking van de analyse. Als systemen alleen vanuit hun eigen functies worden verklaard, dreigt te verdwijnen dat instituties menselijke objectiveringen zijn die uiteindelijk in verhouding tot menselijke mogelijkheden, behoeften en vrijheden moeten worden beoordeeld. In dit opzicht blijft zijn wijsgerige sociologie antropologisch georiënteerd zonder individualistisch te worden.</p>
+
+<h3>De institutie als code: norm, rol, macht en betekenis</h3>
+<p>Beerlings term ‘code’ verdient afzonderlijke aandacht omdat zij verschillende theoretische lijnen samenbrengt. Ten eerste is de code normatief. Zij bevat voorschriften en maatstaven die aangeven wat binnen een institutioneel veld als juist, legitiem, professioneel, heilig, wettig of normaal geldt. Ten tweede is zij rolvormend. De norm richt zich niet tot een abstract individu, maar tot iemand als rechter, student, arts, ouder, kiezer, ambtenaar of priester. Ten derde is zij symbolisch. Instellingen gebruiken taal, rituelen, kleding, documenten en architectuur om hun orde zichtbaar te maken.</p>
+
+<p>Ten vierde is de code machtsgeladen. Normen zijn nooit louter ideeën; zij worden ondersteund door sancties, bevoegdheden en toegang tot middelen. Hauriou maakt dit expliciet met zijn georganiseerde macht; Parsons met sancties en rollen; Berger en Luckmann met sociale controle. Beerling voegt de vraag toe hoe macht de eigen normatieve voorstelling van een instelling kan verharden. De ‘code’ kan dan tot ideologie worden wanneer de historische belangen die erin zijn neergeslagen als universele noodzaak verschijnen.</p>
+
+<p>Ten vijfde is de code interpretatief. Geen norm past zichzelf toe. Instituties bestaan daarom ook uit interpretatieve praktijken en bevoegde uitleggers. Rechters interpreteren recht, theologen traditie, wetenschappers methodenormen en bestuurders procedures. Institutionele verandering vindt vaak plaats zonder formele afschaffing: de code blijft tekstueel gelijk maar krijgt een andere interpretatie. Dat maakt instituties tegelijk duurzaam en veranderlijk.</p>
+
+<p>Het codebegrip biedt zodoende een brug tussen Hauriou en Gehlen. Van Hauriou komt het idee dat een instelling door een leidende idee en georganiseerde procedures wordt bezield; van Gehlen het inzicht dat de geobjectiveerde norm het individu ontlast van voortdurende grondbeslissingen. Beerling voegt hieraan toe dat de code nooit buiten geschiedenis en conflict staat. Juist omdat zij mensen ontlast, kan zij kritiek uitstellen; juist omdat zij gedrag voorspelbaar maakt, kan zij verouderde machtsverhoudingen reproduceren.</p>
+
+<h3>Vijf dialectieken in Beerlings institutionele denken</h3>
+<h3>Subject en object</h3>
+<p>De eerste dialectiek betreft subject en object. Instituties zijn objectief in de zin dat zij niet samenvallen met de actuele wil van afzonderlijke deelnemers. Een individu kan het Nederlands niet eigenhandig veranderen, een rechter kan niet willekeurig een rechtsstelsel herschrijven en een docent kan niet persoonlijk bepalen wat een diploma in de gehele samenleving betekent. Maar deze objectiviteit is geproduceerd en gereproduceerd door subjecten. Zij is sedimentatie van handelen, geen natuurfeit.</p>
+
+<h3>Vrijheid en binding</h3>
+<p>De tweede dialectiek is die van vrijheid en binding. Een volstrekt ongebonden subject zou niet vrijer zijn, maar handelingsonbekwaam. Taal, regels en instituties bieden de vorm waarin keuze betekenis krijgt. De musicus is vrij binnen een muzikaal idioom, de burger binnen rechten, de wetenschapper binnen methodische en collegiale normen. Tegelijk kan de vorm vrijheid reduceren wanneer rollen gesloten, sancties disproportioneel of toetredingskansen ongelijk zijn. Vrijheid is daarom institutioneel mogelijk én institutioneel kwetsbaar.</p>
+
+<h3>Objectivering en vervreemding</h3>
+<p>De derde dialectiek verbindt objectivering met vervreemding. Zonder objectivering geen duurzame cultuur; zonder afstand tot het product geen kunstwerk, wet, taal of organisatie. Maar wat geobjectiveerd is kan zich verzelfstandigen. De mens herkent zichzelf dan niet meer in eigen producten. Beerling maakt daarmee een onderscheid dat in veel kritiek op bureaucratie verloren gaat: niet iedere objectiviteit is vervreemding, maar iedere objectiviteit draagt het risico van vervreemding.</p>
+
+<h3>Stabiliteit en verandering</h3>
+<p>De vierde dialectiek betreft tijd. Een institutie die ieder moment volledig vloeibaar is, is geen institutie; een instelling die nooit kan veranderen, wordt fossiel. Duurzaamheid verlangt selectieve veranderbaarheid. Schelsky's institutionalisering van zelfkritische controle en Zijdervelds ongoing process geven sociologische taal aan dit probleem. Beerling geeft er een normatieve spits aan: een instelling moet kunnen worden gecorrigeerd wanneer zij dysfunctioneel wordt.</p>
+
+<h3>Behoefte en aspiratie</h3>
+<p>De vijfde dialectiek ligt besloten in Beerlings combinatie van behoeften en aspiraties. Behoeften wijzen op gebrek, kwetsbaarheid en noodzakelijke levensvoorwaarden; aspiraties op overschrijding, ontwerp en mogelijkheid. Een theorie die alleen behoeften ziet, maakt cultuur tot probleemoplossing. Een theorie die alleen aspiraties ziet, onderschat lichamelijkheid, afhankelijkheid en orde. Institutionele creatie beweegt tussen beide: zij beantwoordt problemen en schept tegelijk nieuwe horizonten van handelen.</p>
+
+<h3>Overeenkomsten en verschillen in systematisch perspectief</h3>
+<p>De vergelijking kan nu systematisch worden aangescherpt. Met Hauriou deelt Beerling dat een instelling een geobjectiveerde, normatief gestructureerde werkelijkheid is die een idee of menselijke bedoeling belichaamt. Hauriou legt echter meer gewicht op juridisch voortbestaan, organen en macht; Beerling op antropologische bemiddeling en historische ambivalentie. Met Feibleman deelt hij de gedachte dat instituties corresponderen met terugkerende behoeften en materiële praktijken, maar hij verzet zich tegen een te lineaire behoefte-functiecorrespondentie.</p>
+
+<p>Met Gehlen is de verwantschap het diepst. Instituties zijn onmisbare omwegen waardoor de mens stabiliteit vindt. Beide auteurs erkennen dat onmiddellijke subjectiviteit geen voldoende fundament van sociaal leven is. Het verschil betreft de normatieve consequentie. Gehlen neigt ertoe institutionele duurzaamheid als bescherming tegen subjectivering te privilegiëren; Beerling maakt de legitimiteit van concrete instituties afhankelijk van hun historische functioneren en corrigeerbaarheid. Hij neemt de antropologische noodzaak over zonder het conservatieve institutionalisme te aanvaarden.</p>
+
+<p>Met Schelsky deelt Beerling de aandacht voor institutionele dynamiek en de spanning tussen behoefte, functie en reflexiviteit. Schelsky biedt een uitgewerkter model van differentiatie; Beerling bewaart een filosofisch wantrouwen tegenover de sluiting van het model. Het institutionele proces is voor hem nooit volledig transparant of functioneel. Menselijke creativiteit kan nieuwe vormen voortbrengen die door bestaande behoeften niet worden voorspeld, en conflicten kunnen een institutionele orde openbreken.</p>
+
+<p>Berger en Luckmann en Zijderveld maken expliciet wat bij Beerling al aanwezig is: institutionalisering is objectivering van handelen die op handelenden terugwerkt. Luhmann laat zien dat stabiliteit ook kan worden begrepen als generalisering van verwachtingen. Beerling blijft echter vragen naar het mensbeeld dat in zulke beschrijvingen meespreekt. Wijsgerige sociologie is precies de discipline die voorkomt dat functionele beschrijving haar eigen antropologische keuzes vergeet.</p>
+
+<h3>Vergelijkend overzicht</h3>
+<div class="tabel"><table style="width:99%;">
+<colgroup>
+<col style="width: 4%">
+<col style="width: 18%">
+<col style="width: 20%">
+<col style="width: 17%">
+<col style="width: 18%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Auteur</strong></th>
+<th style="text-align: left;"><strong>Mensbeeld</strong></th>
+<th style="text-align: left;"><strong>Kern van institutie</strong></th>
+<th style="text-align: left;"><strong>Hoofdfunctie</strong></th>
+<th style="text-align: left;"><strong>Norm/macht</strong></th>
+<th style="text-align: left;"><strong>Verandering</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Beerling</td>
+<td style="text-align: left;">open, interpreterend en zelfobjectiverend wezen</td>
+<td style="text-align: left;">geobjectiveerde handelingsvorm met code</td>
+<td style="text-align: left;">bemiddeling, stabiliteit, zelfverwerkelijking</td>
+<td style="text-align: left;">normencomplex; altijd ook machtsvraag</td>
+<td style="text-align: left;">noodzakelijk bij dysfunctionalisering</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gehlen</td>
+<td style="text-align: left;">instinctarm, weltoffen Mängelwesen</td>
+<td style="text-align: left;">gestabiliseerde complexen van gewoontehandelen</td>
+<td style="text-align: left;">Entlastung en gedragszekerheid</td>
+<td style="text-align: left;">sterke institutionele bindingskracht</td>
+<td style="text-align: left;">eerder terughoudend; stabiliteit primair</td>
+</tr>
+<tr>
+<td style="text-align: left;">Schelsky</td>
+<td style="text-align: left;">behoefte- en reflexief wezen</td>
+<td style="text-align: left;">dynamische behoefte-institutiekringloop</td>
+<td style="text-align: left;">stabilisering én differentiatie</td>
+<td style="text-align: left;">reflectie kan zelf geïnstitutionaliseerd worden</td>
+<td style="text-align: left;">aanpassing als voorwaarde van moderne stabiliteit</td>
+</tr>
+<tr>
+<td style="text-align: left;">Feibleman</td>
+<td style="text-align: left;">behoeftig, artefact- en cultuurvormend wezen</td>
+<td style="text-align: left;">georganiseerde groep rond doel met normen en middelen</td>
+<td style="text-align: left;">duurzame behoeftebevrediging</td>
+<td style="text-align: left;">wetten, gewoonten en organisatie</td>
+<td style="text-align: left;">risico van ‘frozen answers’</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hauriou</td>
+<td style="text-align: left;">sociaal handelend en communicerend wezen</td>
+<td style="text-align: left;">idée d’œuvre + macht + communion</td>
+<td style="text-align: left;">juridische duur en collectieve belichaming</td>
+<td style="text-align: left;">organen, bevoegdheid, procedures</td>
+<td style="text-align: left;">institutionele geboorte, leven en ontbinding</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Kritische beoordeling: waarom Beerlings positie nog steeds relevant is</h2>
+<p>Beerlings institutionele denken bezit drie sterke kanten. De eerste is dat het een valse keuze vermijdt tussen anti-institutioneel individualisme en institutioneel holisme. De mens is niet eerst vrij en daarna gebonden; hij verwerft handelingsvermogen in geobjectiveerde vormen. Maar die vormen zijn evenmin zelfstandige organismen die zich aan menselijke beoordeling onttrekken. De wederkerige productie van subject en institutionele wereld is de eigenlijke eenheid van analyse.</p>
+
+<p>De tweede kracht is de koppeling van antropologie en geschiedenis. Gehlen levert een krachtige antropologische verklaring waarom de mens institutionele ontlasting nodig heeft, maar loopt het risico historische contingentie te naturaliseren. Radicale constructivistische benaderingen tonen daarentegen de maakbaarheid van instituties, maar kunnen onderschatten dat niet iedere sociale orde onbeperkt plastisch is. Beerling combineert beide intuïties: institutionalisering is antropologisch onvermijdelijk; institutionele vormen zijn historisch contingent.</p>
+
+<p>De derde kracht is zijn normatieve terughoudendheid. Beerling geeft geen universele blauwdruk van de ideale instelling. Zijn criterium is negatiever en dialectischer: waar een instelling haar bemiddelende functie verliest, menselijke mogelijkheden systematisch blokkeert, haar code niet meer kritisch kan toetsen of haar historische contingentie als absolute noodzaak presenteert, ontstaat reden tot hervorming. Daarmee is institutionele kritiek zelf een vorm van verantwoordelijkheid voor instituties, niet een vlucht uit iedere orde.</p>
+
+<p>Er zijn ook beperkingen. Beerlings analyses blijven vaak hoog abstractieniveau en worden minder systematisch empirisch uitgewerkt dan bij sociologen die organisaties, bureaucratieën of concrete institutionaliseringsprocessen onderzoeken. Een contemporaine recensent merkte al op dat zijn theoretiseren zich goed voor empirische toetsing zou lenen. Ook zijn institutionele voorbeelden zijn sterk Westers en klassiek — staat, kerk, eigendom, gezin, bureaucratie — terwijl koloniale en niet-Westerse ervaringen nauwelijks in een vergelijkende institutionele theorie worden omgezet.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a></p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> De recensie van <em>Wijsgerig</em>-<em>sociologische verkenningen I</em> in <em>De Nieuwe Stem</em> 21 (1966), 700-701, prijst het opstel over menselijke instellingen als verhelderend maar merkt op dat Beerlings theoretiseren empirisch toetsbaar is en dat zijn langdurige ervaring buiten Europa weinig in de beschouwingen doorklinkt.</aside>
+<p>Een tweede beperking betreft macht. Beerling ziet dat instituties kunnen verstarren en dysfunctioneel worden, maar een uitgewerkte theorie van institutionele machtsasymmetrie ontbreekt. Wie profiteert van een code, wie draagt de lasten en wie heeft de bevoegdheid om de code te wijzigen? Latere institutionele sociologie, veldtheorie en kritische theorie zouden dit scherper formuleren. Toch is de kiem aanwezig in Beerlings weigering om institutionele duurzaamheid met legitimiteit te identificeren.</p>
+
+<p>Juist in hedendaagse contexten — digitale platforms, algoritmisch bestuur, professionele protocollen, internationale organisaties — blijft zijn kerninzicht vruchtbaar. Ook nieuwe instituties zijn objectiveringen van menselijk handelen die eigen duur, infrastructuur en regels krijgen. Zij ontlasten gebruikers doordat zij verwachtingen standaardiseren, maar kunnen ondoorzichtig worden en handelingsmogelijkheden vernauwen. De vraag of een geobjectiveerde orde corrigeerbaar blijft, is daarom actueler dan ooit.</p>
+
+<h3>Conclusie: instituties als noodzakelijke, maar voorlopige objectiveringen</h3>
+<p>De mens is bij Beerling spoorzoeker en doorzoeker omdat hij de werkelijkheid niet eenvoudig aantreft als een reeds menselijk geordende wereld. Hij moet sporen lezen, verbanden construeren, betekenissen uitleggen en materiaal omzetten. Hij is werker, speler en schepper omdat hij zichzelf door activiteit buiten zichzelf plaatst. De fundamentele beweging van het mens-zijn is daarom zelfobjectivering: slechts in taal, werk, kunst, regels, rollen en instituties wordt een duurzame menselijke wereld mogelijk.</p>
+
+<p>De institutie is de sociale verdichting van die beweging. Zij beantwoordt behoeften, belichaamt aspiraties, stabiliseert verwachtingen en organiseert gedragingen door een code. Hauriou verduidelijkt hoe een leidende idee zich in macht, organen en procedures belichaamt. Feibleman laat zien hoe instituties terugkerende behoeften in georganiseerde en materiële vormen beantwoorden. Gehlen maakt begrijpelijk waarom zulke vormen ontlasten en de instabiele menselijke subjectiviteit beschermen. Schelsky toont hoe instituties en behoeften elkaar dynamisch voortbrengen en hoe moderne reflexiviteit zelf institutionele vorm kan krijgen.</p>
+
+<p>Beerlings eigen positie ligt niet simpelweg tussen deze auteurs in. Zijn originaliteit schuilt in de manier waarop hij hun inzichten in een dialectiek van bemiddeling opneemt. De mens kan niet zonder instituties, maar geen institutie kan zich op die noodzakelijkheid beroepen om haar concrete vorm te heiligen. Objectivering is noodzakelijk, reïficatie niet. Binding maakt vrijheid mogelijk, maar kan haar vernietigen. Stabiliteit is een sociaal goed, maar alleen zolang zij ruimte bevat voor correctie. De institutie is daarom zowel resultaat als voorwaarde van menselijk handelen: een door mensen gemaakte vorm die hen vormt.</p>
+
+<p>Daarmee kan Beerlings wijsgerige sociologie worden samengevat in één paradoxale formule: de mens komt slechts tot zichzelf door zichzelf buiten zichzelf te plaatsen, maar moet vervolgens voorkomen dat zijn eigen objectiveringen hem voorgoed uit handen nemen. Institutionalisering is de onvermijdelijke omweg van menselijke vrijheid. Haar dialectiek bestaat erin dat die omweg nooit definitief mag worden afgesloten.</p>
+
+<h3>Bibliografie</h3>
+<p>Beerling, R. F. ‘Vervreemding.’ De Gids 124 (1961): 3-18.</p>
+
+<p>Beerling, R. F. Wijsgerig-sociologische verkenningen. Eerste bundel. Zeist/Arnhem: W. de Haan/Van Loghum Slaterus, 1964.</p>
+
+<p>Beerling, R. F. Wijsgerig-sociologische verkenningen II. Zeist/Arnhem: W. de Haan/Van Loghum Slaterus, 1965.</p>
+
+<p>Beerling, R. F. Wijsgerig-sociologische verkenningen. Een selectie uit de bundels I en II. Deventer: Van Loghum Slaterus, 1973.</p>
+
+<p>Berger, Peter L., en Thomas Luckmann. The Social Construction of Reality: A Treatise in the Sociology of Knowledge. Garden City, NY: Doubleday, 1966.</p>
+
+<p>Belvisi, Francesco. La teoria delle istituzioni di Helmut Schelsky. Milano: Giuffrè, 2000.</p>
+
+<p>Durkheim, Émile. Les règles de la méthode sociologique. 2e éd. Paris: Félix Alcan, 1901.</p>
+
+<p>Feibleman, James K. The Institutions of Society. London: George Allen &amp; Unwin, 1956.</p>
+
+<p>Feibleman, James K. Justice, Law and Culture. Dordrecht: Martinus Nijhoff, 1985.</p>
+
+<p>Gehlen, Arnold. Der Mensch. Seine Natur und seine Stellung in der Welt. Berlin: Junker und Dünnhaupt, 1940; herziene latere drukken.</p>
+
+<p>Gehlen, Arnold. Urmensch und Spätkultur. Philosophische Ergebnisse und Aussagen. Bonn: Athenäum, 1956.</p>
+
+<p>Hauriou, Maurice. ‘L’institution et le droit statutaire.’ Recueil de législation de Toulouse, 2e série, 11 (1906): 134-182.</p>
+
+<p>Hauriou, Maurice. Principes de droit public. Paris: Sirey, 1910.</p>
+
+<p>Hauriou, Maurice. ‘La théorie de l’institution et de la fondation. Essai de vitalisme social.’ Cahiers de la Nouvelle Journée 4 (1925): 2-45.</p>
+
+<p>Jonas, Friedrich. Die Institutionenlehre Arnold Gehlens. Tübingen: Mohr, 1966.</p>
+
+<p>Luhmann, Niklas. ‘Institutionalisierung – Funktion und Mechanismus im sozialen System der Gesellschaft.’ In Zur Theorie der Institution, red. Helmut Schelsky, 27-41. Düsseldorf: Bertelsmann Universitätsverlag, 1970.</p>
+
+<p>Malinowski, Bronisław. A Scientific Theory of Culture and Other Essays. Chapel Hill: University of North Carolina Press, 1944.</p>
+
+<p>Parsons, Talcott. The Social System. Glencoe, IL: Free Press, 1951.</p>
+
+<p>Parsons, Talcott, en Edward A. Shils, red. Toward a General Theory of Action. Cambridge, MA: Harvard University Press, 1951.</p>
+
+<p>Peper, Bram. Vorming van welzijnsbeleid. Meppel: Boom, 1972.</p>
+
+<p>Rehberg, Karl-Siegbert. ‘Institutionenwandel und die Funktionsveränderung des Symbolischen.’ In Institutionenwandel, red. Gerhard Göhler, 94-118. Leviathan Sonderheft 16. Opladen: Westdeutscher Verlag, 1997.</p>
+
+<p>Schelsky, Helmut. Auf der Suche nach Wirklichkeit. Gesammelte Aufsätze. Düsseldorf/Köln: Eugen Diederichs, 1965.</p>
+
+<p>Schelsky, Helmut, red. Zur Theorie der Institution. Düsseldorf: Bertelsmann Universitätsverlag, 1970.</p>
+
+<p>Schelsky, Helmut. Die Soziologen und das Recht. Abhandlungen und Vorträge zur Soziologie von Recht, Institution und Planung. Opladen: Westdeutscher Verlag, 1980.</p>
+
+<p>Weiß, Johannes. Weltverlust und Subjektivität. Zur Kritik der Institutionenlehre Arnold Gehlens. Freiburg: Rombach, 1971.</p>
+
+<p>Zijderveld, A. C. Institutionalisering. Een studie over het methodologisch dilemma der sociale wetenschappen. Hilversum: Paul Brand, 1966.</p>
+
+<p>Zijderveld, A. C. ‘Instituties en geschiedenis.’ Mens en Maatschappij 42, nr. 5 (1967): 377-407.</p>
+
+<p>Zijderveld, Anton C. The Institutional Imperative: The Interface of Institutions and Networks. Amsterdam: Amsterdam University Press, 2000.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a> · <a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 27 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

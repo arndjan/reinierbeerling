@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Verificatie in de menswetenschappen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a class="actief" href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span><ul><li><a href="klein-mens-en-tijdsbeeld-afscheidscollege-5-oktober-1973.html">Klein mens- en tijdsbeeld</a></li><li><a href="crisis-van-de-mens-beerling.html">Crisis van de mens</a></li><li><a href="vervreemding.html">Vervreemding</a></li><li><a class="actief" aria-current="page" href="verificatie-in-de-menswetenschappen.html">Verificatie in de menswetenschappen</a></li><li><a href="een-russisch-denker.html">Een Russisch denker</a></li><li><a href="vestdijk-over-heidegger-en-beerling.html">Vestdijk over Heidegger en Beerling</a></li><li><a href="tekst-en-uitleg.html">Tekst en uitleg</a></li><li><a href="aforismen.html">Aforismen</a></li></ul></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#b">Wijsgerige teksten van Beerling</a></p>
+    <h1>Verificatie in de menswetenschappen</h1>
+    <p class="auteur">R.F. Beerling</p>
+
+<p>Bron: Wijsgerig Perspectief op maatschappij en wetenschap, Nr.4, 9<sup>e</sup> Jaargang, maart 1969.</p>
+
+<p>Auteur: <span class="naam">R. F. Beerling</span></p>
+
+<p>Met het verificatie– of verifieerbaarheidsbeginsel komt men moeilijk uit de voeten. Het is controversieel en de nog betrekkelijk jonge geschiedenis ervan vertoont een heel gamma van interpretaties, van precies tot rekkelijk. Het wordt doorgaans alleen toepasselijk geacht op beweringen of uitspraken, die juist of onjuist, waar of onwaar kunnen zijn. Het dient om uit te maken of hetgeen door een bewering of uitspraak wordt gesteld al dan niet het geval is, het geval is geweest of het geval zal blijken te zijn. Gesteld wordt, dat indien geen beroep op directe of indirecte waarneming kan worden gedaan, althans logisch moet kunnen worden beredeneerd hoe over de waarheid of onwaarheid van een uitspraak of bewering zou kunnen worden beslist. In de desbetreffende literatuur wordt verificatie of verifieerbaarheid een beginsel of principe genoemd. Daaraan ten grondslag ligt een afspraak of beslissing en wel, om in wetenschapstaal geen uitspraken toe te laten over het waarheidsgehalte waarvan door verwijzing naar mogelijke waarneembare implicaties over het beweerde niets kan worden uitgemaakt. Aan deze beslissing of afspraak ligt een verwachting ten grondslag en wel, dat er zodoende een duidelijke lijn kan worden getrokken tussen zinvolle en zinloze, betekenis– hebbende en betekenisloze uitspraken. Aan deze verwachting ligt een opvatting ten grondslag en wel, dat uit kennisoogpunt alleen zekere beweringen aangaande de wereld of de waarneembare werkelijkheid plus de analytische uitspraken tot de eerstbedoelde klasse kunnen worden gerekend.</p>
+
+<p>De centrale vraag waar het verifieerbaarheidsbeginsel om draait is, hoe beweringen met cognitieve aanspraak of strekking waar, waarschijnlijk of aannemelijk kunnen worden gemaakt. Anders geformuleerd: hoe we zeker kunnen zijn van, respectievelijk onzekerheid kunnen verschaffen over de zaken of toedracht waaromtrent wij iets beweren. Indien het verifieerbaarheidsbeginsel impliceert, dat alle zinvolle of betekenis-hebbende beweringen in de beide klassen van de tautologische en de empirische uitspraken opgaan, dan is het zelf in geen van beide onder te brengen. Het heeft een andere status dan de beweringen waarop het wordt toegepast. In het andere geval zou het zich in zichzelf verstrikken en logisch om hals brengen. De bewering, dat beweringen alleen zin of betekenis hebben indien of voor zover zij verifieerbaar zijn is zelf niet verifieerbaar. Zin- of betekenisloos wordt zij daardoor nog niet, wanneer in acht genomen wordt, dat ze niet tot de wetenschappelijke objecttaal maar tot de theoretische metataal moet worden gerekend. Een geverifieerde of verifieerbare wetenschappelijke bewering is een zinvolle of betekenis–hebbende bewering. Maar alle zinvolle en betekenis–hebbende beweringen zijn nog geen wetenschappelijke beweringen. De grenzen van de betekenis zijn de grenzen van de taal, respectievelijke het taalgebruik. Bepaald taalgebruik verliest zijn betekenis wanneer het niet verwijst naar waarneembare, voorstelbare of indenkbare werkelijkheid. Wij kunnen ons veel meer voorstellen of indenken dan werkelijk is. Het betekenisgebied is omvattender dan het kennisgebied. Taal kan meedelen wat in de werkelijkheid voorkomt, maar ook hoe zij ons voorkomt. De betekeniscriteria verschuiven overeenkomstig het taalgebruik: waarnemingstaal, overdrachtelijke taal, dichterlijke taal, metafysische taal, analogische taal, symbolische taal. Voorbeelden van zinvolle of betekenis– hebbende uitspraken, die empirisch of de facto onverifieerbaar zijn: dat een atoomoorlog al het leven op aarde zou vernietigen; dat er nebulae zijn, die zich van ons verwijderen met snelheden groter dan die van het licht; dat indien alle lichamen in het universum tegelijk en gelijkelijk zouden uitzetten zulks onwaarneembaar zou zijn; dat, indien elk spoor van bewustzijn uit de kosmos zou verdwijnen, de sterren hun loop niettemin zouden vervolgen. Met een beroep op wat ons uit ervaring bekend is kan de waarheid, waarschijnlijkheid of aannemelijkheid van zulke uitspraken worden beredeneerd – logische verifieerbaarheid. In acht moet worden genomen de verscheidenheid van op waarnemingen of ervaringen berustende of daarnaar verwijzende, met waarheidsaanspraak geuite beweringen. De waarheid van de natuurkundige is niet die van de mysticus, evenmin als zijn ervaring. De waarheid van een bewering over een chemisch proces kan ik beproeven door in een laboratorium te gaan kijken wat er onder zekere omstandigheden gebeurt. De mysticus nodigt mij uit de waarheid van zijn bewering te ondervinden door te doen zoals hij heeft gedaan – oefening, discipline, inkeer. In het eerste geval gebeurt er iets buiten mij, in de tweede met of in mij. Een enkele vaarneming is even solipsistisch als een individuele ervaring. De ene kan worden overgedaan, de andere nagedaan.</p>
+
+<p>Voor de verificatie van empirische beweringen beschikken de natuurwetenschappen over waarneming, experiment en theorie. De zogenaamde menswetenschappen verkeren dienaangaande in een minder gunstige positie: hun waarnemingen zijn minder exact of betrouwbaar, hun experimenteermogelijkheden geringer, hun theorieën vager, beperkter en moeilijker toetsbaar. De menswetenschappen handelen per definitie over objecten die subjecten zijn, respectievelijk zijn geweest (geschiedenis). Zij ondervinden specifieke moeilijkheden om methodisch waar te maken wat zij voor waar houden. Hun experimentele manipulatiemogelijkheden zijn, bij die der meeste natuurwetenschappen vergeleken, gering. Het aanbrengen van veranderingen is sociale condities werkt zelf als een sociale variabele, die het kennisresultaat op een moeilijke controleerbare wijze beïnvloedt. Wat in een met de natuurkunde vergelijkbare zin experimenten kunnen worden genoemd strekt zich niet verder uit dan betrekkelijk kleine aantallen van individuen, groepen, generaties. Menswetenschappen als psychologie en sociologie zijn, het voorafgaande in aanmerking genomen, in staat om onder tot op zekere hoogte controleerbare omstandigheden bepaalde hypothesen met een zekere mate van nauwkeurigheid en betrouwbaarheid empirisch te toetsen – laboratorium– en veldexperiment met test– en controlegroepen, het trekken van samples, interview, participatie, enzovoort. Het maakt voor de verificatie groot verschil of de mensen waarover de menswetenschappen handelen tot het heden dan wel tot het verleden, tot de eigen dan wel tot een andere cultuurkring behoren. Of het verificatieprobleem in een wetenschap als de culturele antropologie ooit nadrukkelijk aan de orde is gesteld is mij niet bekend. Hoe de cultureel antropoloog zijn bevindingen of conclusies (indien hij die trekt en zich niet aan loutere beschrijving houdt) verifieert zal afhangen van de methode van zijn materiaalverzameling en de bedoeling of opzet van het onderzoek zullen van invloed zijn om geen sterkere uitdrukking te gebruiken – op de selectie der gegevens. Wat met een algemene terp het vertaalprobleem kan worden genoemd, vormt een methodologisch kernpunt. Het kan erom te doen zijn het cultureel onderscheidende van een bepaalde groep vast te stellen, dit onderscheidende onder een cultuur-vergelijkend gezichtspunt te plaatsen of te benaderen met een abstract theoretisch model, tot de bevestiging waarvan het wordt verwacht een bijdrage te leveren. In het laatste geval kan het model de formulering zijn van een universeel-menselijke transcendentale matrix, waarvan de betrokken groep geen notie heeft, maar waarvan zij in het ideale geval – notie zou krijgen indien zij zichzelf interpreteerde zoals de onderzoeker haar met die matrix in de hand interpreteert. De historicus kan geen directe navraag doen, zich niet van levende informanten bedienen en evenmin daadwerkelijk participeren. Hij reconstrueert wat geweest is aan de hand van wat aanwezig is, de bronnen, de evidentie. Ter verificatie van zijn uitspraken of beweringen over het verleden kan alleen daarnaar verwezen worden. Dit waarborgt onder historici praktisch algemene overeenstemming over de zogenaamde feiten, maar geenszins over de betekenis, beoordeling of interpretatie daarvan. Volgens de (althans bepaalde) verdedigers van het verifieerbaarheidsprincipe heeft een uitspraak alleen zin of betekenis indien aan de hand van wat gegeven is kan worden uitgemaakt wat voor verschil het zou uitmaken als zij waar dan wel onwaar was. Historische feiten zijn weliswaar niet direct of zonder meer gegeven, omdat zij uit bronnen moeten worden opgemaakt, maar eenmaal vastgesteld zijn zij voldongen. Napoleon heeft de slag bij Waterloo verloren en niet gewonnen, Lodewijk XVI is geen natuurlijke dood gestorven, de hervorming heeft zich doorgezet en is door de rooms-katholieke kerk niet ongedaan gemaakt. De historicus kan door middel van een gedachte–experiment beredeneren wat het geval geweest zou zijn of had kunnen zijn, indien wat blijken de gegevens waar is of onwaar ware. De hier bedoelde categorie van de objectieve mogelijkheid beantwoordt aan de eisen van wat logische verifieerbaarheid wordt genoemd. Volgens W. T. Stace zijn alle uitspraken over het verleden betekenisloos als men het verifieerbaarheidsbeginsel hanteert. Maar niemand aanvaardt, dat al zulke uitspraken betekenisloos zijn. Dus is het verifieerbaarheidsbegrip foutief. Dat Brutus Caesar heeft vermoord staat in de bronnen. Maar wat in de bronnen staat waarborgt niet dat waarover zij spreken inderdaad gebeurd is. De bewering Brutus doden Caesar heeft niet dezelfde betekenis als de bewering ‘in de bronnen staat dat Brutus Cesar gedood heeft’.</p>
+
+<p>Bibliografie</p>
+
+<p>Lewis S. Feuer, The paradox of Verifiability. Philosophical and Phenomenological Research, XII, 1951.</p>
+
+<p>H. Ruja, The present status of the Verifiability Criterion, Philosophical and Phenomenological Research, XXII, 1961.</p>
+
+<p>Verifiability principle, artikel in The Encyclopaedia of Philosophy, 1968.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="vervreemding.html">Vervreemding</a> · <a href="een-russisch-denker.html">Een Russisch denker</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

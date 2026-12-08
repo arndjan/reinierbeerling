@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reinier Frank Beerling als dialecticus — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a class="actief" aria-current="page" href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Reinier Frank Beerling als dialecticus</h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p><em>‘De filosoof is de recordhouder van de vrije sprong’</em></p>
+
+<p><em><span class="naam">Beerling</span></em></p>
+
+<p>In juli 1962 overleed <span class="naam">Jan Romein</span>. In een aan hem gewijd nummer van ‘De Nieuwe Stem’ (17<sup>e</sup> Jrg., no. 12) portretteert zijn vriend Reinier Frank Beerling (1905-1978), de opvolger van Willem Banning te Leiden, zijn vriend Romein als dialecticus. Dialectiek, aldus ‘Beer’ (zo werd Beerling in de omgang genoemd), ‘brengt verbanden, samenhangen aan het licht die voor het verstandsdenken verborgen blijven en maakt daarom aanspraak op concreetheid. Geen methode is geschikter om dynamiek, veranderlijkheid en ingewikkeldheid der werkelijkheid tot uitdrukking te brengen dan één, die de tegenspraak niet schuwt maar doordenkt, zonder een stap voorwaarts te kunnen doen dan nadat er dooréén is gedacht. Dit betekent, dat de negatieve begrippen, die in de dialectiek zo’n grote rol spelen, positieve strekking hebben en dat zij een typisch richtingsdenken is ---- van lager naar hoger, van het meer abstracte naar het meer concrete, van het fragmentarische naar het geheel, van het gebrekkige naar het adequaat gespecificeerde. De idealistische en de materialistische hoofdvarianten mogen nog zo verschillen: zij hebben de gedachte gemeen, dat de werkelijkheid onderweg is door tegenspraken, tegenstellingen, tegenstrijdigheden, tot zichzelf te komen’.</p>
+
+<p>Beerling was, zo luidt mijn mening, de verpersoonlijking van dit type denken. Het blijkt dat hij de grenzen van zijn gebied, de wijsgerige sociologie, graag overschreed, vooral in de richting van de religie, de psychologie en de kennisleer. Hij deed dit op zulk een vanzelfsprekende wijze dat het nauwelijks opviel. Maar hij overschreed nimmer de grenzen van zijn persoonlijke betrokkenheid. Hij was, naar de woorden van de antropobioloog A. de Froe, in elke alinea te herkennen.</p>
+
+<p>Beerling, na jaren hoofdredacteur te zijn geweest van de Delftse Courant, koos voor de universiteit, studeerde geschiedenis, filosofie en sociologie en was van 1958 tot 1974 hoogleraar te Leiden. Als filosoof zag hij zichzelf als een ‘diepteduiker’. Hij placht te zeggen:‘Boven gekomen moet hij laten blijken, dat zijn hoofd helder gebleven is. Dat is zijn grootste kunst. De filosoof is de onderbreker van het vanzelfsprekende en niet zijn pleitbezorger of meeloper’. Zijn boeken, of het nu gaat over historisch perspectivisme, de dood (<span class="naam">Heidegger</span>, <span class="naam">Simmel</span>, <span class="naam">Jaspers</span>), de tijd, symboliek, macht versus recht, instituties, of existentialisme, kenmerken zich door radicaal vragen, systematisch ondernomen. Zijn uitgangspunt of vooronderstelling was, dat ‘subjectiviteit en transcendentie om zo te zeggen de springveren van de menselijke existentie zijn’. Hij vatte filosofie op als ‘het tot inkeer gebrachte gezond verstand’.</p>
+
+<p>Aan wat het denken te boven meent te zijn gaat het, aldus Beerling, ook steeds weer ten onder. De mens is het extatische wezen par excellence en het bewustzijn van een tekort is zijn diepste impuls. Met <span class="naam">Erich Rothacker</span> (<em>Logik und Systematik der Geisteswissenschaften</em>, 1927) ging Beerling ervan uit, dat het leven door wereldbeschouwingen als oriëntatiekaders beheerst wordt. Hij zegt: ‘Deze wereldbeschouwingen als oriëntatiekaders ordenen een grote veelheid aan inhouden onder bepaalde blikpunten, waardoor zij een uitgesproken perspektivistisch karakter verkrijgen. Een wereldbeschouwing brengt de wereld onder een zekere noemer en ziet haar in een bepaald vlak. Zij ligt echter niet in een bepaald vlak, maar is plastisch. Hetgeen met het totale beeld van mijn wereldbeschouwing in strijd is, dat is afkomstig uit andere wereldbeschouwingen. Zoals in een magnetisch veld elk afzonderlijk deeltje zich richt naar de krachtlijnen van de magneet, zo zijn en blijven alle inhouden van een wereldbeeld door een dominerend gezichtspunt geordend. De mens is gedwongen partij te kiezen. Als scheppende, productieve wezens kunnen wij niet tegelijkertijd op idealistische en op materialistische grondslag handelen, dichten, schilderen, opvoeden of aan politiek doen. Partij kiezen betekent beslissen voor het gezichtspunt, dat voor ons het ware is.</p>
+
+<p>In wereldbeschouwingen zijn het ethische eisen, die de doorslag geven. Wereldbeschouwelijke waarheid is iets anders dan objectieve juistheid. Terwijl de idee der wereldbeschouwing voor elke tijd een andere is, moet die der wetenschap als boventijdelijk, d. w .z. niet begrensd door enige bepaalde relatie met de geest des tijds worden gehouden. Het is niet zo dat waar wetenschap spreekt wereldbeschouwing zwijgt en omgekeerd. Evenmin is het zo, dat het spreken over wetenschap geschiedt uit haar naam alleen, d.w.z. in een ‘wereldbeschouwingsvrije’ zin. Op het eerste gezicht lijkt wereldbeschouwing met wetenschap vergeleken het meer omvattende. Gewoonlijk wordt er een geheel van inhouden onder verstaan die, op bepaalde wijze onderling verbonden, een menselijk (individueel of collectief) totaal-antwoord op de werkelijkheid uitspreken. Een deel van die inhouden valt onder de bevoegdheid der wetenschap, een ander wordt door het gebied van de wil, het gevoel, het geloof, enz. bestreken.</p>
+
+<p>Wetenschap betoogt, dat alleen de onvooringenomenheid der theoretische houding de vereiste hoogte verschaft van waar uit de vooronderstellingen, waarop wereldbeschouwingen rusten, objectief kunnen worden ontwaard. Wereldbeschouwing antwoordt, dat ook wetenschappen niet alleen op eigen interne vooronderstellingen (structuurschema ' s, ordeningsbeginselen, groeperingen van axioma's) en daaraan beantwoordende objectiviteitsbegrippen berusten, maar dat hun zelfinterpretatie, verre van een louter theoretische aangelegenheid te zijn, zich op wereldbeschouwelijke bodem of tegen wereldbeschouwelijke achtergronden voltrekt. Wetenschap en wereldbeschouwing, aldus de slotsom van Beer, staan tot elkaar in een verhouding van wederzijdse omvatting. Wetenschap relativeert de aanspraken der wereldbeschouwing, de laatste doet het omgekeerde door wetenschap bij zich in te sluiten. Beide, wereldbeschouwing én wetenschap, moeten onderscheiden worden van een ideologie. Een ideologie bestaat uit met aanspraak op geldigheid gelanceerde denkbeelden, overtuigingen, etc., die mensen er met betrekking tot de wereld of een hoe ook gekwalificeerde werkelijkheid op na houden en waarvoor zij in beweging komen (R. F. Beerling, ‘<em>Wijsgerig-sociologische verkenningen’</em>, deel II, 1965, p. 29).</p>
+
+<p>Het dialectische karakter van Beerling’s denken, dat sterk verwant is aan dat van Georg Simmel, <span class="naam">Peter Berger</span> en <span class="naam">Helmuth Plessner</span>, blijkt het duidelijkst daar waar hij spreekt over de mens als ‘het dier met verbeelding’. Door het leven te overdenken, aldus Beer, raakt men er niet van los. Het keert tot zichzelf in. De slogan, dat de mens de cultuur moet opgeven om weer natuurlijk te worden komt erop neer, dat hij zichzelf zou proberen te villen. Werkelijkheid wordt tot wereld door betekenis aan te nemen. De theorie van de zgn. sociale constructie van de werkelijkheid is hiermee consistent. De maatschappij berust ---via socialisatie--- op de internalisering van normen (Peter Berger &amp; <span class="naam">Thomas Luckmann</span><em>, ‘The social construction of reality’,</em>1966). Omdat het om de internalisering van normen gaat, is de maatschappij een subjectieve werkelijkheid. De maatschappij is een permanent dialectisch proces, bestaande uit drie componenten, te weten: externalisering (naar buiten gerichte verschuiving), objectivatie en internalisering. Het proces van internalisering voert mensen in de maatschappij, d.w.z. in de dialectiek van de maatschappij. Het proces van internalisering is het fundament van het feit, dat mensen elkaar verstaan/begrijpen en voor het opvatten van de wereld als een zinvolle en maatschappelijke werkelijkheid. De internalisering krijgt haar beslag door socialisatie, waaraan twee fasen te onderscheiden zijn, namelijk de primaire socialisatie en de secondaire socialisatie. De primaire socialisatie is de belangrijkste fase, omdat in die fase de ‚significante ander’ (<span class="naam">George Herbert Mead</span>) in het spel komt. Met deze ‚significante ander’(ouder, broer/zuster) vindt identificatie plaats. De wereld wordt gefilterd door beoordelingen en attitudes en preferenties van anderen. Tevens is er sprake van gevoelsmatige binding aan significante anderen: emotionele identificatie. Leren zonder emotionele identificatie is ondenkbaar. Belangrijker nog dan het leren van cognitieve vaardigheden is de overname van rollen en instellingen en van de wereld van significante anderen. Zelfidentificatie gebeurt door internalisering: dialectiek tussen identificatie door anderen en door het zelf. Het ‚men’---het geheel van de maatschappij--- krijgt gestalte als de ‚veralgemeende ander’(identificatie niet alleen met significante anderen maar met alle individuen van een maatschappij).</p>
+
+<p>Beerling heeft in ‘<em>Ideeën en idolen’geschreven</em> over de vraag, hoe hij tegenover godsdienst en religie stond. Later ook in ‘<em>Niet te geloven : wijsgerig schaatsen op godgeleerd ijs’</em>; met kritisch commentaar van H.J. Adriaanse, H. <span class="naam">Berkhof</span>, en H.J. Heering. De toon en de strekking van dit boek is op een groot aantal punten vergelijkbaar met ‘<em>Onsocratische gesprekken, vijf wijsgerige dialogen en een proloog</em>’ (Beerling, 1950). Deze dialogen, gevoerd door Luctantius en Emergius, gaan over de begripsparen: (a) relativisme en radicalisme, (b) absurditeit en nihilisme, (c) verveling en vooruitgang, (d) zin en zekerheid en (e) filosofie, politiek en macht. In deze dialogen betoont de auteur zich geen <em>kettingganger van het denken,</em> maar een jongleur of koorddanser. Deze strijdt om de eenvoud en de helderheid, de moeilijkst te winnen strijd die de filosoof uit te vechten heeft. De schrijver voelt zich verwant aan het eruptieve, omwoelende dilettantisme van buiten academische denkers-persoonlijkheden , die de benauwenis en de extase niet schuwen (<span class="naam">Burckhardt</span>, <span class="naam">Hebbel</span>, <span class="naam">Nietsche</span> e.v.a.). Met name in het al genoemde “Niet te geloven, wijsgerig schaatsen op godgeleerd ijs” heeft Beerling, juist door een persoonlijk boek te schrijven over wat men kan noemen de <em>antropologisering van de godsdienst,</em> de contouren van een skeptisch mensbeeld getekend. Beerling stelt (blz. 9) dat hij zich met God al eerder bezig gehouden heeft, zonder ooit enige vordering in zijn richting te maken. Hij beschouwt zichzelf als een overtuigde en obstinate, maar tegelijk tolerante godloochenaar, met geen enkele behoefte om tegen enig geloof publiekelijk ten strijde te trekken of te doen blijken hoe verderfelijk of onzinnig hij het allemaal vindt. Hij vindt (blz. 11) dat elke godsdienst min of meer leestellig is. De stelligheid van hetgeen zij leert behoort tot haar voornaamste krachtbronnen, die tegelijk door dogmatische opdroging worden bedreigd. Beerling is geïntrigeerd door <span class="naam">Cusanus</span>; deze is een voorloper van de theorie van de religieuze projectie. Niet zo, dat de mens God schept, zoals <span class="naam">Feuerbach</span> stelt, maar wel zo, dat het Godsbeeld bepaald wordt door de wijze waarop de mens zichzelf weerspiegeld ziet. In ‘<em>De Visione Dei’</em> zegt Cusanus: ‘Gott erscheint wie der Spiegel, in dem der Mensch sein eigenes Gesicht widerspiegelt sieht, aber diese Erscheinung ist nur die Rückseite einer fundamentaleren Wahrheit, nämlich dasz der Mensch eine Abspiegelung der unendlichen Fülle ist, welche in dem von iher geschaffenen Seienden etwas von sich zeigt’. Beerling treedt herhaaldelijk in discussie met <span class="naam">Barth</span>, met name waar het de relatie tussen filosofie en theologie betreft. Hij hypothetiseert over het innemen van een goddelijk standpunt en zegt dan (blz. 11), dat aangezien dat niet kan moeten zij beide (filosofie en theologie) ernstig worden genomen, als “kwade bezigheden”, om met de prediker te spreken, “die God aan de mensenkinderen gegeven heeft om zich daarmee te kwellen”. Ondervond de mens het leven niet als raadsel of kwaal dan zou hij er denkend noch gelovig op reageren. Alles onder de zon is ijdel in de dubbele hoofdbetekenis van dat woord: vergeefs, vergankelijk, ongegrond en zich verheffend, eigendunkelijk, zelfingenomen. Het geloof moet het leven opvatten als een geneselijke kwaal, de filosofie kan dienaangaande skeptisch blijven. Geloof en twijfel, aldus Beerling (blz. 11) ontwijken, filosofie en skepsis zoeken elkaar.</p>
+
+<p>Beerling constateert dat, nu de vroegere transcendente verwijzingen en beloften onwerkzaam zijn geworden, de kerken de christelijke boodschap hervertalen in termen van een op de wereld gericht moreel-politiek activisme, bereid om zich in wat Beerling noemt ethische wespennesten te steken door geweld tegen onrecht indirect de helpende hand te bieden. Hij benadrukt, dat de grond waarop de mens zich staande moet zien te houden is instabilis terra. Vrij naar de ondertitel van dit boek zegt hij in dat verband dat het geloof is behoed voor uitglijden op het gladde ijs, de filosofie soms onderuit valt of er door zakt (zonder te verdrinken). Beerling is van opvatting, dat de banen waarop de mens zich begeeft, behalve die van het leven zelf, geen vaste eindpunten hebben. Tegen die achtergrond benadrukt hij dat de mens het heilige vereert omdat hij zelf zo onheilig en zijn bestaan zo onveilig is. Hij vertrouwt op God omdat hij (de mens) zichzelf wantrouwt.</p>
+
+<p>Beerling antropologiseert godsdienst en religie rigoureus; hij spreekt over een verzameling hogere bedenksels of voorstellingsproducten - antropologisch beschouwd.: De mens, aldus Beerling, gelooft omdat hij geloofsbehoeftig is en een absoluut oriëntatiepunt nodig heeft. Hij vindt dan ook, dat aan het godsdienstige geloof niets menselijks vreemd is en daarbij blijft het. Religie betekent, dat de mens zich gebonden weet aan iets, iemand of “Het Andere” dat meer is dan hijzelf en dat hij onmogelijk als fictie, illusie of projectie kan voordragen of doorzien. Het Andere is niet het andere van, maar tegenover of ten opzichte van de mens. Godsdienst is in de ogen van de dialecticus Beerling wezenlijk mensendienst, d.w.z. een dienst die de mens zichzelf bewijst door zich voor te houden hoe hij zou moeten zijn. Godsdienst roept op tot gehoorzaamheid aan geboden, die hij niet krachtens zijn natuur uit zichzelf ontwikkelt, maar waarvoor hij krachtens die natuur ontvankelijk is. In de ogen van Beerling is de mens een zelfonderzoeker en, voor zover gelovend aan een scheppingsdoel met hem als inzet, een zelfverheffer. Wat de mens als hoog en heilig vereert gaat terug op zijn afhankelijkheidsbesef ten opzichte van het hem omringende.</p>
+
+<p>Als atheïstisch dialecticus stelt Beerling cynische of cynisch lijkende vragen; hij ziet zichzelf als iemand, die de gang der mensheid in termen van een transcendente eindbestemming volstrekt onbespreekbaar acht. Hij ziet zich als iemand die met name de christelijke heilsboodschap opvat als een rad, dat de mens zich voor ogen draait teneinde de draad uit het levenslabyrint te vinden. Hij knoopt aan bij de uitspraak van <span class="naam">Hume</span>, dat “the idea of God..arises from reflecting on the operations of our mind” en neemt het standpunt in, dat die idee ook niet verder reikt dan die geest of dat bewustzijn, dus niets meer of anders is dan een product van reflectie en verbeeldings- of voorstellingsvermogen, aangeleid door de confrontatie van de mens met de natuur en met zichzelf. Hij verstaat godsdienst als de menselijke invulling van het antwoord op de zijns- en bestaansvraag.</p>
+
+<p>Hij benadrukt dat hij ook, in zeker opzicht, een homo religiosus is. Beerling stelt (blz. 17) dat alles wat onder religieus leven valt alterneert als onderbreking van praktische bedoeningen en beslommeringen. Anders houdt het bewust geworden leven zichzelf blijkbaar niet uit. Hij neigt tot contemplatie. De contemplatie verzadigt zich, aldus Beerling, aan de aanblik der geschiedenis als een schedelplaats, waaraan - zoals een oeroude Babylonische tekst al te verstaan geeft - niet meer af te zien valt of de daar verzamelde overblijfselen van weldoeners of van boosdoeners afkomstig zijn. Wat godsdienst en religie betreft (blz. 24) blijft Beerling de positie innemen, dat er nooit godsdienst zou zijn ontstaan indien de mens iets anders was dan een wezen dat de kluts kwijt raakt. Hij ziet (blz. 24) religie als het product van het enige levende wezen dat gebreken vertoont en moet vragen beantwoorden, onzekerheden beëindigen en houvast bieden, hetgeen haar met wetenschap alleen voor het allergeringste deel vergelijkbaar maakt. Beerling staat uiterst sceptisch tegenover de mens als kroon der schepping ; met het oog op al het andere dat tot de levende natuur wordt gerekend heeft het op de individualiteit of de soort betrokken voortbestaans- of onsterfelijkheidsgeloof in de ogen van Beerling het karakter van een ongehoorde pretentie, waarvoor geen doorslaggevende rationele gronden aan te voeren zijn. Eerst wordt God bedacht en uitgerust met attributen die in alles het tegendeel zijn van wat de mens ervaart, vermag en toekomt. Juist de mens, het enige levende wezen dat zich schuldig maakt, zou God volgens sommigen een voorkeursbehandeling verschuldigd zijn, hetgeen Beerling altijd een bizarre, aanmatigende en ethisch fnuikende idee heeft gevonden</p>
+
+<p>Beerling zegt (blz. 35) op zijn manier wat <span class="naam">Wittgenstein</span> aan het eind van zijn <em>Tractatus</em> te verstaan geeft, te weten dat de onsterfelijkheid der ziel of haar eeuwige voortbestaan na de dood niet alleen geenszins gewaarborgd is, maar als onderstelling niet oplevert wat ervan wordt verwacht. God is in de ogen van Beerling (blz. 36) een ander woord - of, zoals hij ook zou kunnen zeggeneen hulpwoord - voor de wereld zoals zij feitelijk is en zich laat zien of vertoont. Wereld en leven zijn volgens Beerling één, de vorm van de eerste is de zin van het laatste en boven of buiten het geen als feitelijke toedracht mogelijk is kan naar niets met de kans op enig “zinnig” antwoord worden gevraagd.</p>
+
+<p>De mens is het dier met verbeelding. Dus de mens als producent van verzinsels, projecties, voorstellingen. Daartoe rekent Beerling alle mythen, utopieën en soms met wetenschappelijke pretenties aantredende politieke ideologieën als zich van de feitelijke werkelijkheid afzettende ontwerpen. De voorstellingen stempelen de mens als het wezen dat zijn eigenlijke houvast zoekt bij hetgeen niet is en zo beschouwd als nietig moet worden gekwalificeerd. Het stelt hem in staat het bestaande onder het perspectief van het afwezige en ontbrekende, maar tegelijk als mogelijk voorstelbare of indenkbare te houden. De mens is in de ogen van Beerling in zo hoge mate zinnelijk, dat hij niets bovenzinnelijks kan verwoorden of symbolisch uitdrukken zonder gebruikmaking van hetgeen hem uit zintuigelijke ervaring bekend en daarvoor nodig is. De mens zou nooit naar zin zoeken indien de zinnelijkheid hem niet dwars zat. Hij is onder de levende wezens het enige, dat wegens zijn daardoor veroorzaakte verwarringen beroep op geestelijke bijstand doet.</p>
+
+<p>Aldus Beerling, niet alleen dialecticus, voor wie <span class="naam">Hegel</span> de grootste uitdaging was, maar ook een subliem stilist, die zijn teksten lardeerde met tal van metaforen; die wijsheid een centrale plaats in zijn denken gaf: minder is meer, Op zijn wijze, net als zijn leermeester Henk Pos, een <em>filosofos militans</em>.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a> · <a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

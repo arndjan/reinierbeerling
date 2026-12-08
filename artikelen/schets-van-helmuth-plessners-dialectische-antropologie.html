@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schets van Helmuth Plessners dialectische antropologie — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a class="actief" aria-current="page" href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Schets van Helmuth Plessners dialectische antropologie<span class="ondertitel">Valt geheel samen met het voorgaande stuk</span></h1>
+    <details class="inhoud"><summary>Inhoud · 9 secties</summary><ol><li><a href="#s1">Die Einheit der Sinne</a></li><li><a href="#s2">Die Stufen des Organischen und der Mensch</a></li><li><a href="#s3">Homo absconditus</a></li><li><a href="#s4">Dubbelaspectiviteit</a></li><li><a href="#s5">Mensbeeld</a></li><li><a href="#s6">Lichamelijkheid</a></li><li><a href="#s7">Receptie</a></li><li><a href="#s8">Literatuur</a></li><li><a href="#s9">Bibliografie Plessner</a></li></ol></details>
+
+<p>Tijdens verschillende gelegenheden heeft <span class="naam">Plessner</span> zelfs zijn filosofische antropologie tegenover concurrerende pogingen afgezet (zoals in zijn rectoraatsvoordracht in 1960 “Das Problem der Öffentlichkeit und die Idee der Entfremdung”, in het gedenkboek voor <span class="naam">Adorno</span> in 1963 en in het voorwoord van de “Stufen ...” in 1966). Hij heeft echter ook de vruchtbaarheid van zijn inzet voor de sociologische begripsvorming overtuigend bewezen: dat zowel reeds in zijn vroege geschrift “Grenzen der Gemeinschaft” (1924), in zijn bijdrage <em>Soziale Rolle und menschliche Natur</em> (1960), als in zijn grote inleiding bij de Propyläen <strong>-</strong> wereldgeschiedenis <em>Die Frage nach der conditio humana</em> (1961).</p>
+
+<p>Een in zijn filosofische antropologie aangelegd/opgezet radicaal sociologisch-kennend gevolg heeft - als ik het goed heb - Plessner nooit aangetrokken. Wanneer de categoriale verwikkeling van zelfbetroffenheid, zoals in de situatie staan (positionaliteit), en reflectie, zoals boven de situatie staan (excentriciteit), de menselijke verschijningsvorm bepaalt, dan blijft er voor de wetenschappen van de mens geen bevoorrecht weten over, geen voorkeursplaatsing van de wetenschapper boven de leek. De fenomenologische analyse, die de “oorspronkelijke visie” herstelt, stelt dan niet alleen een kritische tegeninstantie tegenover theorieën voor, “die verdwalen/vastlopen, ze zet niet alleen dogmatische probleemvisies recht, maar ze benoemt de aan die mensen gegeven geheel van kennis in haar oorspronkelijk gegeven recht.</p>
+
+<p>Hoe souverein Plessner de fenomenologische analyse beheerste, laat zijn onder de ervaring van de emigratie ontstane boek zien <em>Die verspätete Nation</em>, dat voor het eerst in 1935 onder de titel <em>Das Schicksal deutschen Geistes im Ausgang seiner bürgerlichen Epoche</em> in Zwitserland verscheen. “Het wil de wortels van de ideologie van het Derde Rijk bloot leggen, en de oorzaken, van waaruit het zijn demagogische werking kon ontplooien.” Dit boek is een getuigenis van de diepe schok en zijn evenzo grondige en omvangrijke zelfvergelijk van een mens, die zich met de Duitse cultuur met het diepste verbonden voelde: “Maar met welk verleden zijn wij dan verbonden, aangezien wij het zelf zijn, die de verantwoordelijkheid toekomt, de grens tot datgene “binnen onszelf” te trekken, wat tot het verleden moet behoren en achtergelaten moet worden en wat niet? Onder de indruk van de dingen, die zich in 1933/34 in Duitsland afspeelden, kwam deze vraag in me op” - schreef Plessner in zijn inleiding van de tweede oplage in 1959. “Niet alleen, omdat het afscheid van Duitsland mij zwaar viel, die de regering destijds mij oplegde, ook niet, omdat de gebeurtenissen van het begin af aan de wending naar een noodlottig en niet te stoppen lichtzinnig bezwaard noodlot lieten zien, maar omdat in het vreemde, ruwe, gewelddadige van de actie, die pretendeerde een revolutie te zijn, om zijn misdadige karakter te verdekken, mij een specifieke ontrouw scheen van datgene, wat een specifieke ontaarding van het werkzame leek te worden, wat tot het beste van de Duitse geest, tot het beste ook van zijn levende, toekomstgerichte mogelijkheden behoort. Terecht heeft dit boek een betekenis van eerste orde onder de publicaties gewonnen, waarin ook in de Bondsrepubliek de verwerking met het nationaal-socialistische tijdperk van onze geschiedenis op gang kwam.</p>
+
+<p>“Als koningen bouwen, hebben de voermannen werk” - dit gezegde van <span class="naam">Friedrich Schiller</span> over <span class="naam">Kant</span> zou ook als motto over het werk en zijn uitwerking van Helmuth Plessner van toepassing kunnen zijn. De rijkdom van zijn analyses, de veelvoud van zijn wetenschappelijke, culturele en politieke betrokkenheid, dat menige verzameling van artikelen (<em>Zwischen Philosophie und Gesellschaft,</em> 1953, <em>Diesseits der Utopie</em>, 1966) doet vermoeden, wordt in de totale uitgave van zijn werken in de Suhrkamp-uitgeverij tegenwoordig volledig duidelijk en is voor het aannemen en verder verspreiden van zijn ideeën bruikbaar. In eerste plaats zal deze uitgave het mogelijk maken de belangrijke koppelingen/relaties tussen zijn werken te leggen, die in zeer uiteenlopende arbeidsverhoudingen zijn ontstaan, zich bij de brede uitstraling van zijn persoonlijkheid tot geheel verschillende te wenden. De ook in de Bondsrepubliek zich herniewde interesse voor fenomenologische analyses in de sociologie was uit de filosofische antropologische analyses van Helmuth Plessners belangrijke impulsen te verwachten'.</p>
+
+<p>Monika Plessner heeft haar leven met Plessner weergegeven in <em>Die Argonauten auf Long Island. Begegnungen mit <span class="naam">Hannah Arendt</span>, Theodor W. Adorno, <span class="naam">Gershom Scholem</span> u.a</em>. Op pagina 153 tot 155 komt ze te spreken over <em>Der letze Gast</em>: 'Am Tag nach unserer Rückkehr aus Sils-Maria im Spätsommer 1975 starb <span class="naam">Manes Kartagener</span>, der neue Freund. Als bald darauf Bagger den alten Rebgarten unter unseren Fenstern aufwühlten, entschlossen wir uns, wieder nach Göttingen zu ziehen: in ein Altenheim, das ich von gelegentlichen Besuchen bei Freundinnen aus unseren Göttinger Jahren kannte. Als Helmuth den Wald diesseits und die “Gleichen” jenseits des Leinetals wiedersah, sagte er vor sich hin: “Hainbund und Hilbert”. Seine Behinderungen hatten so zugenommen, daß wir ohne fachkundige Hilfe nicht mehr auskamen. Die wurde ihm jetzt durch tüchtige Schwestern und Pfleger, die schon zu unserer Enkelgeneration gehörten, zuteil. Sie verwöhnten und verehrten ihn, die jungen Mensen.</p>
+
+<p>Der letzte Argonaut, der uns in Göttingen besuchte, war Gershom Scholem. Sein Gesicht war zarter, sein langer Leib magerer geworden. Aber die Erzengelaugen strahlten noch immer. Er war voll der Vorfreude auf das neue “Wissenschaftskolleg zu Berlin”, als dessen Ehrengast er sich aus Jerusalem aufgemacht hatte. Wie immer hatte ich für Saft und Süßigkeiten gesorgt. Aber er bat nur um frisches Wasser.</p>
+
+<p>Wir saßen eine Weile fröhlich beisammen, und des Erinnerns an die “Geschichten, so unter uns ergangen sind”, wäre so bald kein Ende gewesen, hätte ich ihn nicht mit Helmuth allein gelassen. Als ich zurückkam, stand er hoch aufgerichtet vor Helmuths Rollstuhl. Da überkam mich, wie einst auf Long Island, noch einmal ein Déjà-vu-Erlebnis. Vor meinen “anderen Augen” verwandelte er sich in Klees “Angelus Novus”, den “Engel der Geschichte”.</p>
+
+<p>Als Scholem gegangen war, fragte ich: “Was hat er gesagt, als er so geheimnisvoll vor dir stand?” - “Nichts”, war die Antwort: “Ich hatte ihn gerade eben gebeten, mir etwas über meinen kabbalistischen Ahnen, den Rabbi Salomon Plessner, zu erzählen. Aber da kamst du wieder herein.” - “Habe ich euch also gestört?” Helmuth lächelte: “Nein. Es war gut so.” Und dann sagte er, wie nach unserer ersten Begegnung mit Scholem an jenem Abend bei Adornos vor fast dreißig Jahren: “Ein herrlicher Mann.” Und wie immer, wenn ihn etwas seine Beschwernisse vergessen machte, verlangte er nach Musik. “Was möchtest du hören?” - “Das Lied von der Erde.” Es war Helmuth bestimmt, fast alle Argonauten, von denen ich berichtet habe, zu überleben. Das Leiden, das Gershom Scholem offenbar schon in sich trug, kam noch vor Weihnachten in Berlin zum Ausbruch, so daß er seine Tätigkeit dort abbrechen mußte. Er ist am 21. Februar 1982 in Jerusalem gestorben.</p>
+
+<p>Helmuth hat die Mühseligkeit der ihm noch verbliebenen Jahre in stoischer Gelassenheit ertragen. Als schließlich die Sprache versagte, blieb die Musik, von jeher für ihn das Summum humanum, die Einheit der Sinne in sprachlosen Räumen. Am Abend, bevor er starb, hörten wir zusammen die “Wandererphantasie” von <span class="naam">Schubert</span> und zwei Sätze aus der fünften Symphonie von <span class="naam">Mahler</span>. “Geht es dir gut?” fragte ich. Er nickte und lächelte.Er ist am 12. Juni 1985 in Göttingen gestorben und auf dem Friedhof am Zürichsee in Erlenbach begraben worden'.</p>
+
+<p>Als derde onderdeel van deze inleiding geef ik de (verkorte) tekst weer van Plessner over de vraag <em>Gibt es einen Fortschritt in der PhiIosophie?</em> (zie: <em>Zwischen Philosophie und Gesellschaft</em>. Frankfurt/M. 1979, S. 127 f.): 'Jede Philosophie will aufs Ganze der Welt und des Lebens blicken. In der Idee der Universalität hat sie ihren Richtpunkt, und insofern sie sich dem Ganzen verpflichtet weiß, wird sie typisch Ursprungsdenken. Denn sie will in und mit dem Ganzen sich selbst begreifen. Diese Selbstbezüglichkeit ist ein wesentliches Merkmal alles Philosophierens, des metaphysischen so gut wie des anti metaphysischen, des dogmatischen so gut wie des kritischen und skeptischen. Selbstbezügliches Denken aber hebt in sich selbst an, ist sein eigener Ursprung. In dieser Hinsicht stehen alle Philosophien gleich schwach und stark, weil letzten Endes isoliert und unangreifbar. Ihre Probleme und Lösungen sind in letzter Instanz abhängig von der Grundkonzeption, die nicht wie eine Hypothese an der Erfahrung geprüft werden kann. <span class="naam">Platos</span> Idee und <span class="naam">Aristoteles'</span> Entelechie, <span class="naam">Spinozas</span> Substanz und Kants Autonomie der sittlichen Freiheit, <span class="naam">Fichtes</span> Ich und <span class="naam">Hegels</span> Geist, <span class="naam">Marx'</span> Klassenkampf und <span class="naam">Bergsons</span> élan vital sind keine Hypothesen oder nur einseitige Aspekte vom Grund der Welt, sondern Konzeptionen, durch die Welt und menschliches Leben Gesicht und Bedeutung bekommen. Antworten auf die Rätselhaftigkeit des "Seins" im Ganzen. (...) Philosophieren als Denken in der Richtung aufs Ganze und aufs Wesenhafte muß mit der Sprache auf Kriegsfuß stehen. Denn sie bleibt anders als die Fachwissenschaft auf die Umgangssprache, die Sprache des situationsge- bundenen Lebens, angewiesen. Der Ärger, den die philosophische Sprache so vielen bereitet hat und bereitet, richtet sich nicht gegen ihre Terminologie, sondern gegen den Mangel einer solchen (...). Eine Fachsprache kann jeder erlernen.der eine bestimmte Ausbildung genossen hat und die Probleme versteht, deren Fixierung und Lösung die Fachsprache dient. Wo aber, wie in der Philosophie, die Probleme rätselhafte Züge tragen und stets auch in Richtung aufs Ursprüngliche weisen, für die keine Umgangssprache Bezeichnungen hat, einfach darum, weil diese Region der doppelten Bezüglichkeit dem Alltagsleben unbekannt ist, muß der Philosoph Worte prägen, deren Bedeutung nur wieder im Zusammenhang mit dem Ganzen seiner Konzeption verständlich ist'.</p>
+
+<p><span class="naam">Hans Redeker</span> heeft in zijn postuum verschenen studie <em>Helmuth Plessner en de Filosofische Antropologie</em> (par. III t/m VI (blz. 63-70) geprobeerd de structuur van Plessners denken samen te vatten. Het eerste stadium van Plessners filosofische activiteit valt volgens Redeker samen met het tijdperk van meest hevige strijd tussen nieuw-Kantianisme en Fenomenologie. En het conflict, waarvan ook zijn eerste uiteenzettingen geheel vervuld zijn, zal op een beslissende wijze het karakter van zijn latere filosofische antropologie en biologie bepalen. Wat hem met het Kantianisme verbindt, is een sterke drang tot filosofische fundering, methodologische bezinning en kritische zuivering die hem tot het einde toe een sceptische distantie heeft doen bewaren tot de impressionisten onder de fenomenologen.</p>
+
+<p>Met de fenomenologen verbindt hem evenwel een overtuigd zijn van de onmogelijkheid van een kennistheoretisch apriorisme, met aldus de noodzaak van een wetenschappelijk onderzoek dat zich eerst “onderweg” kritisch tot methode kan reinigen. Als in gevecht op twee fronten heeft hij zich zo een eigen tussenpositie verworven welke ook in zijn positie als antropoloog terugkeert. Zij eerst maakt begrijpelijk zijn verzet tegen het overheersen der kennistheorie onder gelijktijdige bezorgdheid om eigen filosofisch-antropologische fundering en neutraliteit. Zij ook leidt tot het inzicht in de onmogelijkheid van het transcendentalisme, op grond van zijn eigen reflexieve oorsprong, zichzelf uiteindelijk te funderen en het principe van een constructieve synthesis als wetenschappelijke voortgang te zijn - een kritiek op de overspanning van het reflexief bewustzijnsprincipe, die reeds de noodzaak van een filosofische antropologie impliceert welke de toegang tot het menselijke elders dan juist in de reflectie zoekt.</p>
+
+<p>Merkwaardig is, aldus Redeker, in dit opzicht reeds een jeugdpublicatie uit de studiejaren: <em>Die Wissenschaftliche Idee</em> (1913). Het wetenschappelijk gericht zijn op orde en algemeenheid wordt hier reeds tesamen met het alledaags ordenende antropologisch begrepen als een “latente Eingestelltheit des Lebens des Mensen”, terwijl reeds een dagen van wat later de excentrische positie zal zijn gepaard gaat met een funderen van het bewustzijnsprincipe, het “ik”, in een “Es” (hier nog als God begrepen), op grond van welke positie en spanning de mens in wetenschap en bestaan wordt gedreven tot een zichzelf transcenderen. Er is veel Fichte in dit werk en ook een voor die tijd merkwaardige verwantschap met <span class="naam">Kierkegaard</span>. “Das Reich der Wirklichkeit als die Herrschaft des Sinnes erschafft er (de mens) sich im bewusster notwendiger Abtrünnigkeit von dem höchsten Ganzen, welches ihn mit dieser Abkehr gleichsam überlistend zu sich hinzwingt! Der Sinn und die Geltung der Werte bleibt nur erhalten unter der Bedingung der Nichtbezogenheit auf Gott, deren Sendung und Botschaft ja doch nur aus ihm verstanden werden kann! Das Selbst der Ideen trotzt wider Gott aus Göttlicher Natur'.</p>
+
+<p>Geheel aan de verhouding tussen transcententale methode en phaenomenologie is <em>Die Krisis der transzendentalen Wahrheit im Anfang</em> gewijd (1918). Uitgangspunt is hier het contradictorische, in de kennis als identiteit van afhankelijkheid en onafhankelijkheid, noodzakelijkheid en toevalligheid, transcendentie en immanentie. Hier komt de stellingname tegen de reflectie als de zichzelf ondoorzichtige oorsprong van transcendentale methode en kennistheorie. Met de reflectie sluiten wij ons reeds op in een immanentistische bewustzijnsopvatting, terwijl het bewustzijn oorspronkelijk buiten is. “Das Problem der Synthesis kann nach dem analytischen Prinzip subjektiver Reflexion nicht gelöst werden” ... en “ auf Grund der Einsicht der Abhängigkeit subjektiver Reflexion von einem Prinzip konstruktiver Synthesis löst sich auch das metaphysische Paradoxon der Bewusstseinsgrenze und damit der Widerspruch zwischen der Behauptung absoluter Realität des Bewusstseins und der Annahme einer Transzendenz”. Het bewustzijn is primair buiten en eerst secundair reflexief tot zichzelf terugkerend, het is hetzelfde als te zeggen dat elke wetenschap positief en slechts als houding moet beginnen om eerst in het verloop, volgens het criterium van de idee der kenniseenheid als de eenheid der transcendentale apperceptie, zich kritisch tot methode te reinigen. “Beginnt man erst bei dem Gegensatz von Subjekt und Objekt, Empirie und Apriorität, dann ist alles vergebens, jede Einheit und jedes Erkennen muss aufgegeben werden. Lässt man es aber gar nicht zu diesen Gegensätzen kommen, sondern das Denken an dem Punkte seines logischen Anfangs beginnen, so wird es in seinem Fortgang die synthetischen Grundlagen erzeugen, auf welchen die analytischen Unterschiede möglich sind. De laatste zin van de kritische philosophie, wil zij niet dogmatisch worden en in steriliteit vervallen is “Selbsterzeugung als Selbstbegründung”. De idealist van het principieel apriori en de positivist der onmiddellijkheid zijn twee zijden van één transcendentaal-systematisch apriori. En “Kritik als <em>Erkenntnistheorie</em> ist unmöglich”. Het begrip van de “Anfang”, waarin reeds het prereflexieve cogito van <span class="naam">Sartre</span> is geconcipieerd, speelt zijn spel in de gehele methodologische overwegingen van de latere filosofische anthropoloog. Het geeft, zij het ook in het kader van een kennistheoretische bezinning, reeds een voorbereiding van de neutrale polariteit der “excentrische positie”, gepaard met de noodzaak, de ondergrond van het bewustzijn - te eenzijdig vanuit de reflectie ontwikkeld - in het leven zelf te zoeken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Die Einheit der Sinne</h2>
+<p>Het eerste stadium van Plessners filosofische activiteit staat geheel in het teken van de hevige strijd tussen het neo-kantianisme en de fenomenologie. Dit conflict tussen de beide heersende stromingen van de filosofie van het begin der 20e eeuw zou op beslissende wijze het karakter van zijn latere wijsgerige antropologie bepalen. Met name in zijn dissertatie, <em>Die Krisis der transzendentalen Wahrheit im Anfang</em>, en in zijn latere werk, <em>Die Einheit der Sinne</em>, zoekt hij een uitweg uit de strijd tussen de transcendentaal-filosofische en fenomenologische methode.</p>
+
+<p>De transcendentaal-filosofie van Kant verloopt via de opbouw van een systeem van synthetische principes apriori naar een fase waarin dit systeem aan de ervaring van de werkelijkheid getoetst wordt: “Diese dem Naturforscher nachgeahmte Methode besteht also darin: die Elemente der reinen Vernunft in dem zu suchen, was sich durch ein Experiment bestätigen oder widerlegen läßt”. De begrippen apriori van de zuivere rede verkrijgen objectieve geldigheid, wanneer ze inderdaad mogelijkheidsvoorwaarden van de ervaring blijken te zijn (transcendentale deductie).</p>
+
+<p>In deze context heeft Plessner de kern van de kantiaanse filosofie bewaard. Plessner heeft echter in navolging van onder anderen <span class="naam">Scheler</span> het formele a priori van Kant ingeruild tegen een materieel apriori-begrip. Ook Plessners wijsgerige antropologie wordt gedragen door een transcendentaal apriori (de excentrische positionaliteit), waarvan de geldigheid moet blijken uit de systematische confrontatie met de wetenschappelijke en vóórwetenschappelijke ervaring.</p>
+
+<p>Een eerste toepassing van deze methodische instelling vinden we reeds in <em>Die Einheit der Sinne</em>, dat Plessner eerste belangrijke antropologische werk is. De volledige titel luidt: <em>Die Einheit der Sinne, Grundlinien zu einer Ästhesiologie des Geistes</em>. In dit werk, aldus <span class="naam">van der Kley</span>, gaat het Plessner om de verhouding tussen het geestelijke en het zintuigelijke. Een dergelijke benaderingswijze doet zich aan de zijde van geest voor als een “Versinnlichung des Geistes”, van de andere kant bezien als een “Vergeistigung des Sinnlichen”. Centraal staat de vraag naar de structuurwetten van de zintuigelijke gewaarwordingen, naar het materiële a priori van onze “Empfindungen”. Deze benadrukking van het materiële a priori van onze zintuigelijke gewaarwordingen verwijst steeds naar een fenomenologische benaderingswijze. Voor Kant was ieder zintuigelijk element een gegeven uit de ervaring. Kant ontkende weliswaar niet het feit dat iedere kleur, onafhankelijk van haar empirisch wisselende verschijningswijze, een bepaalde constante kwaliteit bezit. Wat hij echter wel ontkende was de vermeende onafhankelijkheid van een dergelijk inzicht van de ervaring. Ook hier tracht Plessner nu een evenwicht te vinden tussen transcendentaal-filosofische en fenomenologische methode. Hij verwerpt, zoalt reeds gezegd, het formalisme van het kantiaanse apriori, echter niet de kern van de transcendentale methode.</p>
+
+<p>Ook <em>Die Einheit der Sinne</em> is een voortzetting van de kritische problematiek, maar overeenkomstig de nieuwe situatie van de fenomenologie. Ook Plessner gaat het om een “Kritik der Sinne”, maar een dergelijke kritiek kan zich niet langer uitsluitend oriënteren aan de zintuigelijke waarneming en aan haar karakteristieke vorm van kennisverwerving. Het gaat er om alle vormen van menselijke prestaties vruchtbaar te maken voor een kritische benaderingswijze. Een dergelijke “Kritik der Sinne”, die het “innere Konditionssystem zwischen Körper und Geist” onderzoekt, is een middel ”...die Totalrelativität der Empfindungsqualitäten auf die Einheit der menschlichen Person oder den apriorischen Charakter der natürlichen Umwelt hinsichtlich ihrer materiellen Modi sicher zu stellen”. De vraag naar de “...innere Konformität unserer sinnlichen Organisation (und der ihr entsprechenden sinnlichen Elemente) zu den möglichen Formen und Arten geistiger Sinngebung” vereist dus een leer van de menselijke persoon, en mondt derhalve uit in een wijsgerige antropologie. Het geestelijke belichaamt zich in allerlei prestaties en verwijst zo naar de innerlijke samenhang tussen de zintuigelijke organisatie van de mens en alle mogelijke vormen van geestelijke zingeving. Twee samenhangende dimensies van de menselijke persoon mogen niet uit het oog worden verloren: het lichaamsding en de geestelijke belichaming. De “Ästhesiologie des Geistes” vereist derhalve een theorie van de lichamelijkheid, die in een later stadium van Plessners ontwikkeling pas volop tot bloei komt.</p>
+
+<p>Hoewel Plessner vele gedachten in “Die Einheit der Sinne” niet langer voor zijn rekening neemt, betekende dit werk toch een doorbraak naar een methodische houding die de kantiaanse filosofie met de fenomenologie verbindt. Deze methode wordt toegepast in Plessners hoofdwerk “Die Stufen des Organischen und der Mensch” (Berlin, 1928). Gevraagd wordt naar de mogelijkheidsvoorwaarden voor de ervaring van het levende (van der Kley, 1976). In zoverre is er sprake van een apriorische methode. Maar nogmaals, dit a priori is inhoudelijk en niet formeel. De bioloog en de natuurliefhebber “weten” reeds wat levend en niet-levend is. Het is de taak van de fenomenoloog dit “weten” te analyseren en zodoende een theorie van het levende op te stellen. “Apriorisch darf eine solche Theorie nur in dem Sinne heißen, daß sie den Bedingungen der Möglichkeit nachgeht, die erfüllt sein müssen, damit ein bestimmter Sachverhalt unserer Erfahrung stattfinden kann. Apriorisch ist die Theorie also nicht kraft ihres Ausgangspunktes, als wolle sie aus reinen Begriffen unter Beziehung von Axiomen ein deduktives System entwickeln, sondern nur kraft ihrer regressiven Methode, zu einem Faktum seinen inneren ermöglichenden Bedingungen zu finden”. Het aldus verkregen materiële apriori verkrijgt zijn rechtvaardiging nooit door middel van ervaring, aangezien het de ervaring juist mogelijk maakt. Dit wil echter niet zeggen dat het fenomenologische onderzoek de verkregen resultaten niet op de ervaring moet betrekken.</p>
+
+<p>Met “Die Einheit der Sinne” (1923) begint de eigenlijke antropologische periode in Plessners werk, waartoe naast het systematisch hoofdwerk “Die Stufen des Organischen und der Mens” (1928) met name ook “Die Grenzen der Gemeinschaft” (1924), het door Hitler’s komst vernietigde “Macht und mensliche Natur” (1933) en het in Nederland geschreven “Lachen und Weinen” (1941) behoren.</p>
+
+<p>De taak der filosofische antropologie, de eenheid van lichaam en ziel opnieuw ter hand te nemen, is gesteld. Daartoe behoort evenwel als één der meest belangrijke probleemgebieden de verhouding tussen het geestelijke en het zintuigelijke. Een dergelijk arbeidsterrein voor de antropologie doet zich van de zijde van de geest voor als een “aesthesiologie van de geest”, van de andere kant bezien als een “geesteswetenschap van het zintuigelijke”. Mét de oplossing van de zintuigelijkheidsopvatting die tot het spiritualisme behoort en in het sensualisme onverzwakt voortleefde gaat evenwel hand in hand het probleem van de verhouding tussen het zintuigelijke en zijn modaliteiten enerzijds en de eenheid der lichamelijke constitutie anderzijds. Drie zônes komen aldus in één problematiek tesamen en vormen een onverbrekelijke structuur van interdependentie en concordantie: de zintuigelijke zône der <em>aanschouwing</em>, de geestelijke zône der <em>opvatting</em> en de lichamelijke van de <em>houding</em> . Daarmee is in het kort de taak gesteld, die Plessner met de “Einheit” als eerste op zich nam.</p>
+
+<p>In aansluiting aan de consequenties van Plessners eerste periode beoogt ook de “Einheit” een voortzetting van de kritische problematiek, maar overeenkomstig de nieuwe situatie, door fenomenologie en de noodzaak van een filosofische antropologie geschapen. De “Einheit der Sinne” is bedoeld als een “Kritik der Sinne”, die “ein Hilfsmittel ist, die Totalrelativität der Empfindungsqualitäten auf die Einheit der menslichen Person oder den apriorischen Charakter der natürlichen Umwelt hinsichtlich ihrer materiellen Modi sicher zu stellen. Ihre These, die zu beweisen sucht, dass die Welt des täglichen Lebens nach ihren sinnlichen Evidenztypen ein Organismus ist und in strenger Entsprechung zu dem Wesenstypus Mens steht bringt sie in der Nähe .. zur Wissenschaft von der menslichen Person”. “Kritik der Sinne begründet die Totalrelativität der Empfindungsqualitäten, also der letzten Bausteine, aus denen sich die phänomenale Natur aufbaut, auf die Einheit der menslichen Person ... die innere Konformität unserer sinnlichen Organisation zu den möglichen Formen und Arten geistiger Sinngebung”.</p>
+
+<p>Voor een uitvoerig referaat of critiek is in het overzicht van Redeker geen plaats. Slechts een principieel aspect kan er tot spreken komen. En dit aspect is gelegen in de noodzaak - wil de filosofische antropologie aan haar doel komen en een critische overwinning zowel op het rationalisme als op zijn paradoxale kinderen, sensualisme en intuïtionisme, leveren - dat het probleem van geest, zintuig en lichaam wordt opgezocht in het vlak van hun oorspronkelijk ongedeeld gegeven zijn: daar, waar houdingen van aanschouwen (Plessner: Antreffen, Innewerden, Erfüllen) verbonden zijn met bepaalde inhouden en hun vorm (resp. reproduceerbare gestalte, preciseerbare beleving en pregnante visie) en corresponderen met bepaalde geestelijke opvattingsstructuren (constructie, “Gliederung” en proportionele vorming) die ook zelf weer specifieke inhoudsstructuren en correlate vormen bezitten (begripschema, betekenis-syntagma, zin-thema). In een dergelijk breed veld van geestelijke, logisch-aesthesiologische mogelijkheden komen dan niet slechts de diverse wijzen van kennis en vormen van waarheid te liggen, maar evenzeer kunst en taal. De functies en vormen van het bewustzijn, in zintuigelijke aanschouwing en geestelijke opvatting, gaan dan ten slotte nog een laatste eenheid aan met de lichamelijke zijde van de menselijke persoon in hun concordantie met de dimensie van de <em>houding</em>: Als <em>handeling</em>, als weergave door <em>teken</em> en als <em>expressie</em> geven de drie elementaire geestelijke houdingen hun meest essentieel, antropologisch karakter bloot.</p>
+
+<p>Verbonden met de drie grondhoudingen van handeling, betekenen en expressie zijn schema, syntagma en thema de drie opvattingsvormen in de theorie van Plessner, die hun meest specifieke geestelijke manifestaties vinden in de zuivere geometrie, de taal en de zuivere kunst, maar die buiten de specifieke grensgevallen van geometrie en muziek als enige “zuivere kunst” nergens afzonderlijk voorkomen - zoals ook deze drie houdingen en hun correlaten dóór de eenheid van de mens in houding, opvatting en aanschouwing heen lopen. Met deze bepaling van de geometrie als de enige wetenschap waarin het ideaal van volledige klaarheid op grond van volledig expliceerbare gestalte en stof en schematische constructie als bijpassende rationele verwerking geheel tot zijn recht kan komen, en van de muziek als de enige “zuivere” kunst, waarbij de akoustische stof zelf reeds, verbonden met houding (dans!) en thematische opvatting, haar expressieve zin in zich bevat, heeft Plessner een antropologische fundering gegeven van wat hem, wat de kunst betreft reeds in 1918, in een studie over de crisis in de westerse kunst<sup>23</sup>) daagde: de fatale in een historisch schisma wortelende eenzijdigheid in de heersende opvattingen omtrent de kunst en haar zuiverheid zowel als omtrent het ideaal van wetenschappelijke zuiverheid en de zin van waarheid. Slechts de muziek kan haar zuiverheid binnen een “irrationeel”, zintuigelijk veld bereiken; de andere kunsten bereiken hun doel - contra de tendens der moderne kunst - eerst in een “seltsame Durchdringung aller Richtungen des anschauenden und verstehenden Bewusstseins, so dass auf sie kein Ismus passen will”. Het is de voorspelling van een situatie, waarvoor de moderne kunst zich eerst enige decennia later bewust gesteld zag. Omgekeerd mag men “in Mathematik nur den Ausnahmefall sehen, wo die besondere Art der antreffenden Anschauung rein für sich das Feld einer besonderen Art von Sinngebung wird. Aus dieser Vorzugsstellung darf man nicht eine Vorrangstellung der Mathematik vor allen Wissenschaften machen”.</p>
+
+<p>De “Kritik der Sinne” van Plessner mondt aldus onontkoombaar uit in een anthropologisch gefundeerde afwijzing zowel van het mathematisch “rationalisme” als enig wetenschappelijk principe, als van een “irrationalisme” in de kunst, terwijl zij er desondanks in slaagt, de begrensde geldigheid dezer principes op grond van hun concordantie met specifieke houdingen en zintuigelijke gebieden te bewaren en te bepalen. Met de opbouw van een dergelijke antropologische fundering van een geestelijk leven in heel zijn wetenschappelijke, artistieke en practische differentiatie en met het betrekken van deze differentiatie op het menselijk leven als midden en éénheid, slaat Plessner reeds in 1923 de weg in, die hem van veel momenteel op de voorgrond tredende figuren op dit gebied zal onderscheiden: zijn philosophie komt in het teken van de <em>proportie</em> te staan, als de harmonie van het leven in zijn geestelijke en vitale componenten. In deze tendentie bevindt hij zich in de nabijheid van Kants meest diepe bedoelingen (Anhang, “Einheit der Sinne”: “Logische Widerspruchslosigkeit im Ganzen und widerspruchslose Verankerung des Ganzen <em>in der menslichen Natur</em> bilden die Kriterien für das System”<sup>27</sup>). Ethisch gesteld naderen wij hier Plessner als de philosoof van de in deze tijd van radicalismen zo gesmade mesotès, gericht op een “Harmonie ... sämtlicher Vermögen unter einander ... als Einheit der Organisation des Mensen im Sinne seiner Bestimmung”.</p>
+
+<p>In “Das Urteil und die Sinne: transzendentalfilosofische und ästhesiologische Untersuchungen im Anschlusz an <span class="naam">Richard Honigswald</span> und Helmuth Plessner” heeft Manuel Schneider (1989) een poging gedaan om in het voetspoor van Plessner de wat hij noemt <em>modale specificteit</em> van <em>zien, horen en tasten</em> op het spoor te komen (pagina 249). Dit onderzoek wordt door Plessner esthesiologie genoemd, omdat het gaat om de logos van de zintuiglijke waarneming, dat wil zeggen om de blijvende structuureigenschappen van ieder zintuiglijk domein in de wisseling van empirische verschijnselen. Zo is bijvoorbeeld de “Strahlichkeit des Blicks” (Plessner) en de daarmee gepaard gaande kern-horizon structuur van het blikveld een modale specificiteit van het visuele beleven, en wel ongeacht de op een bepaald moment aanwezige empirische inhoud; steeds is mijn blikveld in de vorm van “kern” en “horizon” gestruktureerd. Een esthesiologie zoals Plessner die beoogt, vraagt telkens naar het modale apriori in het kwalitatieve aposteriori van het zien, horen en tasten. Men moet zich dus ook niet beroepen op de relativiteit en onzekerheid van de zintuigen. Zij vergissen zich in het wat der ervaring, maar de modaal-specifieke wijzen van gewaarworden zijn onttrokken aan de noodzaak van een bevestiging van hun realiteit door andere gewaarwordingen. De filosofie begeef zich met de vraag naar de aesthesiologische structuren van het zintuiglijke ervaren niet op het gebied van de empirische wetenschappen, bijvoorbeeld dat van de zintuigfysiologie of de waarnemingspsychologie. Die wetenschappen vragen niet naar de zin van de zintuigen (Straus), maar vooronderstellen die telkens. De empirische wetenschappen die zich met het probleem van het zintuiglijk beleven bezig houden, vragen naar de verloopswetten van het gewaarworden en waarnemen. De esthesiologie, zoals door Plessner nagestreefd, vraagt naar de wezenswetten van het zintuiglijk ervaren; het gaat dan om het wezen, opgevat als de apriorische structuureigenschappen van een zintuigkwaliteit. Het gaat de esthesiologie om strukturele eigenaardigheden, dat wil zeggen de modaalspecifieke mogelijkheidsvoorwaarden van visuele, auditieve en taktiele waarnemingen. De vraagstelling van Plessner is dus transcendentaal.</p>
+
+<p>Plessner kritiseert en modificeert echter Kants bepaling van de zintuiglijkheid op verschillende manieren. Als aangetoond kan worden, dat er bij alle wisseling van verschijningen (Kant) blijvende structuurkenmerken van het zintuiglijk beleven in zijn modale specificiteit als dat wat gezien is, gehoord is of betast is, waaraan alszodanig een niet-empirisch, apriorisch vormkarakter toekomt, dan lijkt de Kantiaanse aanname, dat zintuiglijke verschillen in de aanschouwing slechts empirische verschillen zijn, een ongegronde en correctiebehoeftige beslissing. Er zijn veel meer structuurwetten, bijvoorbeeld van het zien, die niet-empirisch (apriorisch) zijn en zich toch in de empirische aanschouwing tonen; die --Kantiaans gesproken-- in hun transcendentale idealiteit tegelijkertijd empirische realiteit bezitten.</p>
+
+<p>Plessner stelt dat het nemen van een beslissing ten gunste van het slechts empirische karakter van zintuiglijke verschillen juist de beslissende fout van Kant en de Kantianen is geweest. Als men, zoals de aesthesiologie, in deze modale structuurprincipes transcendentale vorm-karakteristieken van het zintuiglijk aanschouwde herkent, dan is het onvoldoende om met Kant de vormen van de aanschouwing alleen en voor alles ongespecificeerd in termen van ruimte en tijd te zien. De esthesiologie probeert daarentegen plausibel te maken, dat ruimte en tijd enerzijds en zintuiglijkheid (gewaarwordingen) anderzijds zich niet als kwaliteitsloze vorm en vormloze kwaliteit (bijvoorbeeld materie) tegenover elkaar staan (Kant), maar in het zintuiglijk beleven in een enge en gedifferentieerde betrekking tot elkaar treden; dat het zintuiglijke materiaal, de gewaarwordingen, alszodanig reeds modale vorm en structuur bezit. De modale eigensoortigheid van de kwaliteit van het zien, het horen en het tasten fungeert tegelijkertijd als verdere differentiëringsgrond van de pure aanschouwing van ruimte en tijd. Al naar gelang of ik iets zie, hoor of betast, structureert zich het naast -- en na -- elkaar in de aanschouwing op specifieke en voor ieder zintuig onverwisselbare manier. De ongedifferentieerde verschijning in ruimte en tijd is onvoldoende volgens Plessner; het gaat hem om karakteristieke verschillen in zintuiglijk materiaal. Beide tezamen, dus het aantonen van niet-empirische verschillen in het zintuiglijk materiaal alsook de daarmee vereiste specificering en concretisering van ruimte en tijd in verschillende vormen van het ruimtelijke en tijdelijke, vereist een nieuwe bepaling van de functie die aan de zintuiglijkheid bij de opbouw van de aanschouwelijke wereld van objecten, toekomt. Kant ziet, omdat hij de zintuiglijkheid op haar zuiver stofgevende functie reduceert, de autochthone ordeningsfuncties, die in de modale structurering van het zintuiglijk beleven reeds opgenomen zijn. Ordeningsfuncties die zich noch met de pure vormen van aanschouwing dekken noch te danken zijn aan de categoriale synthese of de empirische prestatie van het verstand. In plaats van de door Kant gerepresenteerde opvatting, het zintuiglijke element slechts als ondersteuning en tegenspeler van de spontane kennisfunctie te behandelen en daarmee voorbij te zien aan haar specifieke karakteristieken, legt de esthesiologie daar gewicht op. Daarmee is een eerste aspect van een esthesiologie gegeven: evidentie voor modale structuureigenschappen van het zintuiglijk beleven.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">Die Stufen des Organischen und der Mensch</h2>
+<p><span class="naam">Oosterwegel</span> (1997) heeft in zijn dissertatie 'Taakeschatologie: een theologische interpretatie van technologisch handelen' (pag. 217, e.v.) de quintessens van de wijsgerige antropologie van Plessner omschreven. Volgens Oosterwegel begint Plessner's ontwerp bij de mens, die zichzelf aantreft als een zijnde temidden van van alle andere zijden en niet bij de mens, die op voorhand ontheven is aan natuurlijke bindingen. Radicale openheid voor alles is wat de mens kenmerkt. Alles aan de mens is volstrekt relationeel. Relationaliteit wil niet per definitie zeggen dat het menselijk bestaan dialogisch is. Kenmerkend voor het mens-zijn, aldus Oosterwegel's weergave van Plessner, is dat het natuurlijke en het artificiële in alles met elkaar verweven zijn.</p>
+
+<p>Plessner onderscheidt drie antropologische hoofdwetten. De tweede wet is die van de 'bemiddelde onmiddellijkheid'; dit is de spil van het handelen. De eerste en de derde wet maken de realisatie van de tweede wet mogelijk. De drie wetten hebben de basis in de positionaliteit en de daarop geënte levensvorm van mens, plant en dier. In Plessner's antropologie is de identiteit van de mens niet voorgegeven, maar een produkt van 's mensen arbeid. De weg naar de identiteit van de mens loopt via voltrekking.</p>
+
+<p>Plessner's antropologie, aldus Oosterwegel, is een apriorische theorie van die kenmerken die het levend-zijn onderscheiden. Deze kenmerken zijn slechts te observeren in hun consequenties.</p>
+
+<p>Het apriorische verwijst naar de voorwaarden waaronder deze consequenties kunnen optreden.</p>
+
+<p>Plessner wil op regressieve wijze deze voorwaarden vinden; die voorwaarden worden 'organische modalen' genoemd (Stufen, pagina 107). Deze term is ingevoerd door von Helmholz. Een modaal heeft betrekking op de werkelijkheid aan zowel de subjectieve als de objectieve kant. Plessner spreekt over een 'Axiomathik des Organischen' (Stufen, pagina 108). Modalen constitueren de verschijnende wereld. Ze zijn een wezenskenmerk van het leven. 'Für die Fortgang der Untersuchung ergibt sich aus dieser Betrachtung die besondere Pflicht die Anschaulichkeit der Modale herauszuarbeiten' (Stufen, pagina 110).</p>
+
+<p>Positionaliteit is een modaal. Een levend ding heeft positionaliteit. Dit betekent dat het levende ding niet alleen met zichzelf samenvalt, zoals voor een niet-levend ding geldt, maar zich bovendien tot zichzelf verhoudt. Het principe van de positionaliteit is, zo benadrukt Oosterwegel, bedoeld als antwoord op de dichotomie tussen natuur en geest. Deze dichotomie is het fundamentele conflict in het menselijk bestaan. Plessner meent dat het cartesiaanse schema herzien moet worden, omdat <span class="naam">Descartes</span> naar de mening van Plessner het onderscheid tussen fysisch en psychisch gemaakt heeft tot een aan alles ten grondslag liggende en aan alles voorafgaande distinctie. Voor Plessner (Stufen, pagina 5) 'galt es, aus neuer Perspektive die Verbundenheit von Natur und Geist und die Stellung des Menschen zu bestimmen'.</p>
+
+<p>Plessner (Stufen, pagina 39) stelt 'das es Descartes gewesen ist, der die Unterscheidung von physisch und psychisch fundamentalisiert hat. Er erklärte die Unterscheidung von res extensa und res cogitans für principiell und gab ihm zugleich den Character einer vollständigen Disjunktion'.Bij Plessner hangt de positionaliteit af van de organisatie van het levende zijn. Plessner ruilt Descartes zijn 'divisio mundi' in tegen "Hiatus' of 'Abhebung' binnen in het levende ding.</p>
+
+<p>Bij Plessner staat volgens Oosterwegel het subject zelf in het dubbelaspect. Plessner stelt dat een verschijnend lichaam primair een kwaliteitensysteem is. "Als Gegenstand in der Erscheinung ist der Körper ein Qualitätensystem (Stufen, p. 43). Plessner ontvouwt objectiviteit door uit te gaan van een niet-polaire verhouding van zijnden. "Dem physischen Object ist das innerliche Sein vorgelagert, vorgegeben, der erscheinenden Körperwelt das Selbst vorgeschaltet" (Stufen, p. 45). Het contact waardoor de verhouding polair wordt, komt uit het verschijnen voort. In de polaire relatie vormt de 'Innerlichkeit' de voorwaarde voor het objectieve verschijnen. De stap van niet-polaire situatie naar de polaire structuur wordt voorbereid door een splitsing binnen de 'Innerlichkeit'.</p>
+
+<p>Teneinde zicht te krijgen op de indentiteit van het subject en de dubbelaspectiviteit gebruikt Plessner de term 'Selbststellung' (later genoemd: 'Gestelltsein des Lebewesens'). Deze term slaat , aldus Oosterwegel, op de splitsing in een 'ik' of 'zelf' waarop iets zich betrekt of een 'ik' of een 'zelf' dat zich op iets betrekt. De identiteit van deze innerlijkheid als een ik wordt door deze splitsing mogelijk gemaakt. Identiteit bestaat juist in het weggaan van datgene wat identiek met zichzelf zou moeten zijn. "Identität als Dieselbigkeit besteht geradezu in dem Fortgehen 'von' dem Etwas, was identisch (mit sich) sein soll, als Rückgang 'zu' ihm (Stufen, p. 47). Het zelf staat in een dubbelaspect van weggaan van zichzelf in het handelen of het beschouwen of de cogitatio, als terugkeer tot zichzelf als het centrum van het handelen of de beschouwer of de res cogitans. Het ik is dubbelaspectief in een weggaan-zelf en een terugkeer-zelf. Deze dubbelaspectieve beweging constitueert het subject. Het ik moet zich aan de uitwendige wereld verliezen teneinde zichzelf te vinden.</p>
+
+<p>Plessner geeft drie kenmerken als pleidooi voor een inwendige wereld:</p>
+
+<p>-het 'zelf' voert, waar het ook gaat, zijn eigen lichaam als zijn eigen wereld mee (het lichaam is het hier-punt van het zelf)</p>
+
+<p>-het 'zelf' neemt een eigen inwendige orde met impulsen, gewaarwordingen en gevoelens waar,</p>
+
+<p>-karakteristiek voor de positie van het zelf in het eigen lichaam is het feit dat voor zelfwaarneming de zintuigen niet nodig zijn.</p>
+
+<p>Plessner gaat uit, aldus Oosterwegel, van de correlativiteit van mens en wereld. De mens heeft in zijn levensvorm de waarborg voor de objectiviteit van zijn bewustzijn zowel als voor het bestaan van de uitwendige wereld. 'An seinereigenen Lebensform, hat er die Gewähr für die Objectivität seines Bewustseins, für das Dasein und die Erreichbarkeit der Realität' (Stufen, p. 331-332). Plessner's immanentiethese stelt, dat een subject niet boven zichzelf kan uitgrijpen, dat een subject altijd gevangen blijft binnen zijn eigen sfeer en dat het zijn eigen immanente inhouden zijn die een subject met de aan hem uitwendige werkelijkheid verbinden. Het eigen lichaam is de grens van de immanentiesfeer. De inwendige wereld omsluit ook de uitwendige wereld in zijn inwendige representaties van de uitwendige wereld. Het dubbelaspect is dat een begrensde sfeer is vervat in de uitwendige wereld en tegelijk deze uitwendige wereld in zichzelf bevat. Descartes doorbrak de barrière van de immanentie niet. Plessner doet dit wel: in zijn visie vormt de verhouding van het ik tot het eigen lichaam de brug tussen de inwendige en de uitwendige wereld.</p>
+
+<p>Voor Plessner betekent mens-zijn, aldus Oosterwegel, niet op voorhand ontheven zijn aan natuurlijke bindingen. De mens treft zichzelf in zijn toestand van natuurlijke gebondenheid door de excentriciteit van zijn levensvorm aan tussen alle wezens en dingen van de wereld.</p>
+
+<p>Plessner zoekt verbindende elementen in categoriale principes die aan het leven ten grondslag liggen. Zijn denkwijze wordt gevoed door Kants kenleer. Voor Plessner is het zo, dat de structuur en de omvang van het bewustzijn afhangen van de organisatie van het levende lichaam. Plessner laat zien, dat alle dingen in dubbelaspect staan. De eigenschap van dubbelaspectiviteit is een gevolg van een kern-kwaliteiten structuur die inherent is aan alle objecten. Deze structuur bestaat in divergente, objectieve sferen. Deze aspect-divergentie is fundamenteel: de tweeheid maakt de werkelijke eenheid van een ding uit. Ze (de aspect-divergentie) is de conditie voor de verschijning van een ding. Een dubbelaspectief wezen als de mens neemt objecten waar als een eenheid. Het onderscheid tussen levende en niet-levende dingen ligt niet in het wel of niet dubbelaspectief zijn (ook objecten zijn dubbelaspectief), maar in het al of niet objectief verschijnen van de divergentie van de aspecten.</p>
+
+<p>Dus is het in de interpretatie van Oosterwegel, zo, dat die lichamelijke dingen levend zijn, waaraan een divergente relatie tussen buiten en binnen objectief verschijnt als behorend tot hun wezen. 'Körperliche Dingen der Anschauung, an welchen eine prizipiell divergente Aussen-Innenbeziehung als zu ihrem Sein gehörig gegenständlich auftritt, heissen lebendig'. De grens van een levend ding is de grootheid waarin de eigenschap leven verschijnt als een divergente, binnenwaarts-buitenwaarts gerichte relatie. De divergente grens verschijnt objectief als de contour van het levende ding.</p>
+
+<p>Als een lichaam behalve zijn begrenzing de grensovergang zelf als eigenschap heeft, dan is de begrenzing ruimtegrens en aspectsgrens (de grens waar absolute divergentie van aspecten heerst) tegelijk en krijgt de contour de waarde van heelheidsvorm zonder het karakter van gestalte te verliezen. Bij het levende ding maakt de grens niet slechts scheiding tussen aangrenzende gebieden, maar behoort zelf zodanig tot het ding, dat het ding zelf de grens is en de begrenzing voltrekt. De tussen het levende en het niet-levende onderscheidende modaal is de positionaliteit. De verschillende levensvormen verschillen in positionaliteit. Plessner onderscheidt drie 'Abhebungen', te weten:</p>
+
+<p>-positionaliteit</p>
+
+<p>-het 'zelf'-lichaam/Leib</p>
+
+<p>-excentriciteit</p>
+
+<p>De absolute divergentie van de beide grensrichtingen van een levend ding is een dubbele oversteking van de grens (van binnen naar buiten en van buiten naar binnen). Plessner spreekt over 'über ihm, der Körper, hinaus und ihm, der Körper, entgegen' (Stufen, p. 128). Er is dus sprake van een dubbele transcendentie. De dubbelaspectiviteit wordt bij het levende ding naar binnen getrokken (hineingezogen; Stufen, p. 130). Hierdoor verschijnt het levende ding ten opzichte van de omgeving als 'gezet'. 'Ein Lebewesen erscheint gegen seine Umgebung gestellt. Von ihm aus geht die Beziehung auf das Feld, in dem es ist, und im Gegensinne die Beziehung zu ihn zurück' (Stufen, p. 131). Het lichaam wordt vanzichzelf 'abgehoben' en weer in relatie tot zichzelf gesteld. Het lichaam is zo wel binnen zichzelf, maar het is daar via een punt dat aan dit zelf ontheven is. Een levend ding is 'raumbehauptend', een niet-levend ding is 'raumfüllend' (Stufen, p. 131). Dat een levend ding zijn grens bezit en deze zelf voltrekt, betekent in termen van tijd het overgaan van een grens in twee tegengestelde richtingen. Dit overgaan is te omschrijven als blijven wat het is en overgaan zowel in dat wat het niet is (bovenzichzelf uit) alsook in datgene wat het is (tot zichzelf in).'Bleiben, was es ist, und Übergehen sowohl in das, was es nicht ist (über ihm hinaus) als auch in das, was es ist (in ihn hinein) müssen in Einem vollzogen werden, um die Art zu ergeben, wie das Organische ist (Stufen, p. 133). De speelruimte van het levende ding houdt in, dat het levende ding actief betrokken is op wat er buiten zichzelf in de tijd gebeurt. Door het gezet-zijn krijgt het levende ding een centraal punt in een niet-ruimtelijke zin. Het levende ding wordt een zelf.</p>
+
+<p>'So ist der lebendige Körper ein Selbst oder das in der Einheit aller seiner Teile nicht allein aufgehende, sondern ebenso in dem Einheitspunkt als einen von der Einheit des Ganzen abgelösten Punkt gesetzte Sein' (Stufen, p. 158). Door het gezet zijn wordt het levende ding betrokken op een synthetisch centrum. De dubbelaspectiviteit van het levende ding is dus de absolute divergentie van de binnenwaartse richting naar de mantel die de kwaliteiten draagt. Het centrum van het levende ding is niet beschikbaar, maar verbindt wel de elementen van dit ding tot een heelheid. Het centrum, aldus Oosterwegel's weergave, is niet een kwaliteit van het levende ding, maar subject van wat dit ding heeft aan eigenschappen en kwaliteiten."Weil der Sinn seines Wesens darin liegt, Subject des Habens zu sein' (Stufen, p. 161). Het centrum is niet ergens (Die Inexistenz der Mitte, Stufen, p. 162), maar ontvouwt zijn functie als midden.</p>
+
+<p>De heelheid van een levend ding berust op twee principes:</p>
+
+<p>-organen zijn het middel waardoor het levende ding zich tot zichzelf zowel als tot zijn omgeving kan verhouden</p>
+
+<p>-het levende ding heeft een eigen tijdsstructuur</p>
+
+<p>Er is sprake van een verdubbeling van de eenheid van het levende ding. Het 'gezette' centrum verhoudt zich als nieuwe eenheid tot de eenheid van menigvuldigheid als het potentiële tot het actuele. Tussen deze potentiële en deze actuele eenheid in het levende ding is een distantie (over deze distantie heen moet tussen de eenheden van het eigen wezen bemiddeld worden). 'Die relative Selbstständigkeit der den Organismus bildenden Teile erhält ihren ursprünglichen Character erst, sobald sie als Organe, das heiszt als nicht unmittelbar einheitsbildenden Teile betrachtet werden, und der Unterschied zwischen unmittelbarer und mittelbarer Einheitsbildung ist nicht darstellbar, nicht pfysikalisch fassbar (Stufen, p. 165-166).De indirectheid stelt de organen in staat deze eenheid in zichzelf te bemiddelen en de eenheid van het levende ding op bemiddelde wijze te constitueren. Geleding in reële, relatief autonome organen maakt dus representatie van deze eenheid en van de door de autonome organen geconstitueerde eenheid in elkaar mogelijk. Het levende lichaam heeft dus organen als middel om zich als eenheid te representeren in de delen en de delen te representeren in de eenheid. Deze wederkerige representatie vormt een gerepresenteerd deel, d.i. een object, en een representerend deel, d.i. een subject. De transcendering is het teruggezet-zijn van de organen in het lichaam en het uitgaan van het lichaam naar de organen. Het lichaam heeft en is de organen.</p>
+
+<p>Plessner (Stufen, p. 174) spreekt over 'Mit-ihm Möglichkeit' teneinde de actaliteit en de potentialiteit in het lichaam te verhelderen. Een levend ding beschikt over een interne potentie om over te gaan in het volgende stadium van ontwikkeling. Het levende ding heeft in zijn eigen lichaam de nog-niet conditie. Het levende ding is in zijn potentialiteit aan zich zelf vooruit en heeft zo een interne tijdsstructuur. 'Da Ihm selbst Vorweg und das lebendige Sein besagen ein und dasselbe' (Stufen, p. 180). Het levende kenmerkt zich door zelfbemiddeling, uitgedrukt in de tijd- en ruimtebetrokkenheid van de positionaliteit. Het levende ding is in de modus van het heden, omdat het aan zichzelf vooruit is. In de organen gaat het levende ding uit zichzelf en keert het tot zichzelf terug. Plessner spreekt over 'die organbedingte Aufgeschlossnheit' (Stufen, p. 192). Het organisme, 'ist das absolut Bedürftige' (Stufen, p. 194). De organen doen dus uitendelijk het organisme als een mogelijke wereld inzelf te niet. Eerst bemiddelen de organen tot eenheid (om te leven), en vervolgens bemiddelen zij tot het omgevende medium (om te leven). De toestand van zich in zichzelf bevinden is slechts mogelijk door in zichzelf uiteen te vallen. Het organisme kan slechts heelheid zijn door datgene wat het niet zelf is. Het in zichzelf uiteenvallen is noodzakelijk voor de verbinding met de buitenwereld. Het levende lichaam kenmerkt zich door een tweeledige zelfverandering:</p>
+
+<p>-zichzelf handhaven</p>
+
+<p>-zichzelf opgeven</p>
+
+<p>Plessner wil volgens Oosterwegel aantonen 'wie der lebendige Körper durch Zerfall in ihm selber die Geschlossenheit des eigenen Systems wahrt' (Stufen, p. 194). De interne opbreking in onderling opponerende processen ontsluit het levende ding, dat in zichzelf leeft als een binnen zijn eigen grenzen vervat zelf-systeem, naar en voor de externe wereld. Er is dus sprake van afsluiting teneinde open te zijn naar de buitenwereld. Zoals het organisme in zichzelf tegenover zichzelf staat door in het eigen wezen aan zichzelf voorbij te zijn, zo staat voor het organisme het positieveld in de modus van de toekomst. 'Jede Beziehung zwischen das Organismus und den Medium geht daher mit ihm und zu ihn hin, oder in Einem gefasst: durch das Organismus zi ihn' (Stufen, p. 208). Het organisme constitueert een eigen positieveld. Omdat er een verhouding is van 'behoren tot' en 'vrij van' het positieveld is er sprake van een kwetsbaar evenwicht. Het levende ding is afgesloten en tegelijk ontsloten voor zijn omgeving; dit is een antagonistisch conflict. In apriorische zin zijn er twee wijzen waarop de levensvorm is georganiseerd (open vorm, gesloten vorm). Het levende ding van de open vorm voegt zichzelf op een onbemiddelde wijze in zijn omgeving in. Het heeft geen centrale organen die het hele lichaam representeren, geen handeling, geen gewaarwording. Het levende ding van de gesloten vorm kenmerkt zich door invoeging in de levenssfeer (op een bemiddelde wijze) en door autonomie. Bemiddelende invoeging vereist een bemiddelende laag. Dat is het 'zelf-lichaam' (de tweede 'Abhebung'), d.w.z. 'Leib', onderscheiden van 'Körper'. Het organisme krijgt zijn lichaam (waarvan het 'abgehoben' is) als bemiddelende laag tussen zichzelf en het positieveld. Het lichaam is verdubbeld in 'Körper' en 'Leib', het is nog een keer present in zijn centrum, gerepresenteerd in het centrum.</p>
+
+<p>Het lichaam is van zichzelf 'abgehoben' en daardoor tot het 'zelf-lichaam/Leib' van dit centrum geworden. Het centrum is binnen in het lichaam inzoverre het lichaam niet het 'zelf-lichaam' is en het is buiten het lichaam inzoverre het lichaam zelf-lichaam van dit centrum is. Voor het levende ding betekent het zelf-lichaam een middel dat verbindt en scheidt, dat ontsluit en sluit. Het zelf en het omgevende medium zijn op elkaar betrokken over een kloof, een hiaat, die door het eigen wezen loopt. Dit is de distantie tot het eigen lichaam als zelf-lichaam. 'Abgehoben'-zijn van het eigen lichaam maakt het contact met het andere zijn mogelijk. Dank zij de gesloten levensvorm staat het positieveld voor het dier open. Die openheid, aldus Oosterwegel, impliceert behoeftigheid (primär bedürftig, die primäre Unerfülltheit des tierischen Lebewesens', Stufen, p. 233). De gesloten levensvorm komt overeen met een open positieveld.</p>
+
+<p>Binnen het ene lichaam staat het levende ding op afstand van zichzelf, juist zoals het levende ding als geheel op afstand van zijn omgeving staat. Het zelf is dus het referentiepunt waarop zowel het lichaam als zijn omgeving convergeren. Plessner zegt: 'So ist das lebendige Ding, dessen Organisation geschlossene Form zeigt, nicht nur ein Selbst das hat, sondern ein rückbezügliches Selbst oder ein Sich. Von dem lebendigen Ding solcher Art darf man als von einem ihm selbst gegenwärtige sprechen, das aufgrund seiner Abgehobenheit von ihm in ihm den unverrückbaren Punkt bildet auf das es rückbezogen als ein Ding lebt' (Stufen, p. 238).</p>
+
+<p>Het dier is in het centrum geplaatst en gaat daarin volledig op. Dit centrum is voor het dier een ineen-zijn van tijd en ruimte. ('ein Hier-Jetzt', Stufen, p. 239). Het 'Umfeld' en het eigen lichaam zijn voor het dier concentrisch om het hier-nu punt. Dit concentrische noemt Plessner centraliteit. ('Jedes Tier ist der Möglichkeit nach ein Zentrum, Stufen, p. 240). Het dier kan keuzes maken, maar kent deze niet. Het eigen hier-nu punt is niet nogmaals 'abgehoben' en dus is het 'Umfeld' niet 'abgehoben' van de structuur en beperkingen van dit veld. Plessner noemt deze centraliteit 'frontaliteit'. De frontaliteit laat twee typen gesloten organisatie toe, te weten:</p>
+
+<p>-de centraal georganiseerde gesloten vorm</p>
+
+<p>-de decentraal georganiseerde gesloten vorm</p>
+
+<p>Of een gesloten vorm centraal dan wel decentraal georganiseerd is, hangt af van de mate waarin de stimuli en de reacties daarop door een centraal bewustzijn lopen. Centraal georganiseerd zijn betekent dat het merendeel van de stimuli en de daarop antwoordende reacties verbonden zijn door lussen die overwegend door het bewustzijn lopen. Centrale organisatie van de levensvorm betekent dat zijn 'Umfeld' en zijn 'zelf-lichaam' worden gerepresenteerd in het centrum van het dier. De wereld kan voor het dier niet reëler zijn dan het voor zichzelf is. De objecten, die het dier waarneemt, komen niet uit boven de correlatie met de sensomotorische functies van het dier. Het dier gaat op in zijn eigen ruimte-tijd-centraliteit. Het dier van de centraal gesloten vorm leeft door middel van een centrum. De 'Hiatus' decomponeert bij de mens het verleden in elementen, die het vervolgens opnieuw samenstelt. Dit is een proces van decompositie en recombinatie.</p>
+
+<p>De derde 'Abhebubg' is de excentriciteit. De mens is ook een centraal gesloten dier, maar hij is bovendien in onderscheid van het dier wel op distantie van dit centrum gesteld. 'Exzentricität ist die für den Menschen characteristische Form seiner frontalen Gestelltheit gegen das Umfeld' (Stufen, p. 292). 'Die Bedingung, dasz das Zentrum der Positionalität zu sich Selbst Distanz hat ist gegeben, lediglich im Sinne der Positionalität (Stufen, p. 290). Daarmee wordt de 'totale Reflexivität des Lebenssystem ermöglicht' (Stufen, p. 233-234). De excentrische positionaliteit bewerkstelligt, aldus Oosterwegel, een tweede hiatus, waardoor de mens aan zichzelf gegeven is.De mens kan afstand van zijn eigen centrum van binding, hij kan scheiding maken tussen de concentrisciteit van zijn ervaringen en zichzelf. De mens is aan deze én aan gene zijde van deze scheiding, gebonden in zijn lichaam én in zijn ziel, en tegelijk is hij nergens, los van alle binding in ruimte en tijd. 'Es bleibt zwar wesentlich in Hier-Jetzt gebunden, es erlebt auch ohne Blick auf sich, aber es vermag sich von sich aus zu distanzieren, zwischen sich und seine Erlebnisse eine Kluft zu setzen. Dann ist es diesseits und jenseits der Kluft, gebunden im Körper, gebunden in der Seele und zugleich nirgends, ortlos ausser aller Bindung in Raum und Zeit un so ist er Mensch' (Stufen, p. 291).De derde 'Abhebung' doet het ik geboren worden. Dit ik-punt noemt Plessner het 'achter' zichzelf liggende vluchtpunt van de eigen innerlijkheid, dat, onttrokken aan elke mogelijke voltrekking van het leven vanuit het eigen concentrische midden, de toeschouwer van de eigen binnenwereld is, een pool van subjectiviteit die niet meer voor zichzelf nogmaals objectief kan worden. 'Als Ich, dasz die volle Rückwendung des lebendigen Systems zu sich ermöglicht, steht der Mensch nicht mehr im Hier-Jetzt, sondern hinter ihm, hinter sich selbst, ortlos, im Nichts, geht er im Michts auf, im raumzeithaften Nirgendwo-Nirgendwann' (Stufen, p. 292).</p>
+
+<p>De mens kenmerkt zich, aldus Oosterwegel's weergave van Plessner, door een onbeperkte openheid voor alles; hij is concentrisch en centrisch tegelijk. Het 'ik' van de mens is een pool die de mens in staat stelt tot zichzelf terug te keren en het ik als het eigen achter zichzelf liggende vluchtpunt te ervaren. 'Das er sich aber als Etwas erlebt, das nicht mehr erlebt werden kann, nicht mehr in Gegenstandstellung tritt, als reines Ich, hat einzig und allein in der besonderen Grenzgesetztheit des Menschen seinen Grund, schärfer gesagt: bringt sie unmittelbar zum Ausdruck (Stufen, p. 292). Het ik, centrum van de excentriciteit, is in het lichaam buiten het lichaam. Het 'Doppelaspect ist radical', aldus Plessner, de interruptie in zijn eigen wezen blijft onontkoombaar.</p>
+
+<p>Als gevolg daarvan is de mens drievoudig postioneel te noemen:</p>
+
+<p>-de positionaliteit van het natuurlijk lichaam</p>
+
+<p>-de positionaliteit van het innerlijk ten opzichte van het lichaam</p>
+
+<p>-de positionaliteit van het ik</p>
+
+<p>'Ein Individuum welches positional derart dreifach charakterisiert ist, heisst Person' (Stufen, p. 293). Deze positionaliteit leidt tot het onderscheid tussen binnenwereld, buitenwereld en medewereld/Mitwelt. Ze houdt in dat de mens tegelijk zowel het ik als onbereikbaar vluchtpunt is als het menselijke levende ding op een plaats en een tijd in een tijd-ruimte continuum.</p>
+
+<p>Alles treedt op in opslitsingen, die alleen verbonden zijn in het onbereikbare ik, het centrum van de excentriciteit. DE mens kan buiten zichzelf staan of in betrekking tot zijn eigen nulpunt staan. 'Seine Existenz ist wahrhaft auf Nichts gestellt' (Stufen, p. 293). Er is sprake van een utopische positie van het ik.</p>
+
+<p>Het onderscheid tussen 'individueel ik' en 'algemeen ik' leidt tot de Mitwelt. 'Die Exzentricität bestimmt dass die individuelle Person an sich selbst individuelles und allgemeines unterscheiden musz' (Stufen, p. 300). 'Mitwelt ist die vom Menschen als Sphäre anderer Menschen erfasste Form der eigenen Position' (Stufen, p. 302). Toekenning van de eigen positie aan andere zijnden, het 'alegemene ik', is de sociale vorm van het excentrische koppel afsluiting en ontsluiting. De excentriciteit brengt de 'Mitwelt' teweeg en waarborgt haar werkelijkheid."Die Mitwelt trägt die Person, indem sie zugleich von die Person getragen und gebildet wird' (Stufen, p. 303). Deze dragende sfeer is de geest. 'Zwischen mir und mir, mir und ihm liegt die Sphäre dieser Welt der Geist' (Stufen, p. 303). Het geest-karakter van het persoon-zijn berust op de wij-vorm van het eigen ik. So beruht der geistige Charakter der Person in der Wir-form des eigenen Ichs, in dem durchaus einheitlichen Umgriffensein und Umgreifen der eigenen Lebensexistenz nach dem Modus der Exzentricität' (Stufen, p. 303). "Geist ist die Sphäre, kraft deren wir als Person leben, in der wir stehen, gerade weil unsere Postionsform sie erhält' (Stufen, p. 304).In de geest wortelt de mogelijkheid van objectivering. 'Geist ist als Wir-sphäre die Voraussetzung der Konstitution einer Wirklichkeit, die wiederum nur dann Wirklichkeit darstellt und ausmacht, wenn sie unabhängig von der Prinzipien ihrer Konstitution in einem Bewustseinsaspekt für sich konstituiert bliiebt' (Stufen, p. 304).</p>
+
+<p>Plessner onderscheidt drie antropologische wetten:</p>
+
+<p>-de Wet van de natuurlijke artificialiteit</p>
+
+<p>-de Wet van de bemiddelde onmiddellijkheid</p>
+
+<p>-de Wet van de utopische positie</p>
+
+<p>De 'Wet van de natuurlijke artificialiteit' drukt uit dat de mens van nature kunstmatig is; de 'Abhebung' van de concentriciteit heeft hem tevens de natuurlijkheid van de dieren ontnomen.</p>
+
+<p>De mens is een ontheemde ('die konstitutive Heimatlosigkeit, Stufen, p. 309). 'Mensch sein ist die Abhebung des Lebendigseins vom Sein und der Vollzug dieser Abhebung, kraft dessen die Schicht der Lebendigkeit als quasi selbständige Sphäre erscheint, die bei Pflanze und Tiere unselbstständigen Moment des Seins bleibt (Stufen, p. 310). De mens staat in een antinomie. 'Wer in der exzentrischen Postionsform ist, steht in dem Aspekt einer absoluten Antinomie: sich zu dem erst machen zu müssen, was er schon ist, das Leben führen, welches er lebt' (Stufen, p. 310). 'Dieser Daseinsmodus des in seiner Gestelltheit der Exzentricität Stehens ist nur als Vollzug vom Zentrum des Gestelltheit aus möglich. Eine derartige Weise zu sein ist nur als Realisierung durchführbar' (Stufen, p. 309-310). Bestaan is dus synoniem met voltrekking van handelen/arbeid. De mens kan slechts 'auf Umwegen über künstliche Dingen leben' (Stufen, p. 310). De mens realiseert een bestaan in een tweede natuur, 'die Ruhelage in einer zweiten Naïvität (Stufen, p. 311). Er is een elementaire behoefte aan artificiële dingen van eigen gewicht; dat is de drijvende kracht achter werktuigen en cultuur. 'Die konstitutive Gleichgewichtlosigkeit seiner besonderen Positionalitätsart ist der Anlass zur Kultur' (Stufen, p. 316). Hypertrofie is typisch menselijk, want wortelt in de excentrische levensstructuur. Plessner spreekt over 'der mit der Exzentricität gesetzte Umweg zur einem zweiten Vaterland' (Stufen, p. 316),</p>
+
+<p>In zijn levensvoering valt zijn bestaan uiteen in natuur en geest, in gebondenheid en vrijheid, in zijn en behore. 'Er muss tun um zu sein. Aber die vis a tergo reicht nicht aus. Eine vis a fronte ist nötig, eine Macht im Modus des Sollens erst entspricht der exzentrischen Struktur (Stufen, p. 317). De mens, ongelimiteerd machtswezen, tracht door zijn arbeid/handelen te bereiken wat de natuur hem ontzegt. De mens moet uitvinden. Menselijke werktuigen hebben een onuitputtelijke zijnsgrond. Uitvinden is ontdekken. 'Das Geheimnis des Schöpfertums, des Einfalls besteht in dem glücklichen Griff, in der Begegnung zwischen dem menschen und den Dingen (Stufen, p. 322).</p>
+
+<p>De 'Wet van de bemiddelde onmidellijkheid' vloeit voort uit de grensconditie van alt het levende. De relatie tussen organisme en positieveld wordt doore het organisme bemiddeld.</p>
+
+<p>Aan het centrale dier verschijnt deze relatie, hoewel bemiddeld, toch als onbemiddeld. Hoewel het dier het centrum is van de bemiddeling, ja de bemiddeling zelf, ervaart het deze bemiddeling als direct omdat het erin opgaat. Weet hebben van de bemiddeling vereist een punt buiten de centraliteit zonder de bemiddelende centraliteit te verliezen. 'Das sich selber Setzen allein konstituiert das Lebenssubject als Ich' (Stufen, p. 325). De mens voltrekt zijn eigen bemiddeling door over de bemiddeling heen te staan. De mens 'bildet die Vermittlung zwischen ihm und das Feld, geht aber nur restlos darin auf, sofern Er auch noch in ihr steht. Er steht also darüber' (Stufen, p. 327). De voltrekking van de menselijke identiteit is dus over de bemiddeling heen staan. De mens moet de bemiddeling zelf tot stand brengen door haar te voltrekken., terwijl het dier door zijn existentie alszodanig deze bemiddeling zelf reeds is.</p>
+
+<p>Het over de bemiddeling heen staan is staan achter zichzelf. Plessner zegt: 'Seine Situation ist die Bewusstseinsimmanenz. Alles was Er erfährt, erfährt Er als Bewustseinsinhalt und deshalb nicht als etwas im Bewustsein, sondern ausserhalb des Bewusstseins Seiendes' (Stufen, p. 328).</p>
+
+<p>De mens ervaart iets wat in het bewustzijn is alsof het buiten het bewustzijn is. Ook het omgekeerde, aldus Oosterwegel, geldt: de mens ervaart de dingen in de buitenwereld alsof zij in zijn binnenwereld zijn. Dubbelaspectiviteit en grensrealisering houden de wijze in, waarop een mens kent. Als iets verschijnt, dan als een gelaat dat onthult terwijl het verhult. Plessner noemt dit verhullende openbaring. In solcher verdeckende Offenbarung liegt das Spezifisches des in der Erscheinung selbst daseinden, des Verborgenen, des Für and An sich Seienden' (Stufen, p. 329).</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">Homo absconditus</h2>
+<p>Het kernthema van het mensbeeld van Helmuth Plessner is dat van de “<em>homo absconditus</em>”. Voorlopig zij voldoende dat deze <em>verborgen mens</em> de keerzijde vormt van de <em>openheid</em> van de mens ten opzichte van zijn omgeving. Eerst willen we ingaan op de achtergrond van het werk van Plessner. Die achtergrond wordt gevormd door Kantianisme, levensfilosofie, fenomenologie en, uiteraard, biologie. In het kader van de levensfilosofie moet <span class="naam">Dilthey</span> worden genoemd. In diens “Weltanschaung und Analyse des Mensen seit Renaissance und Reformation” (1970, pagina 441) spreekt hij over de antropologie als over “die Aufstellung von Gesetzen, welche den ursächlichen Zusammenhang des Seelenlebens beherrschen, so dasz die einzelnen seelischen Zustände aus dem obersten Prinzip der Selbstdarstellung eines von der Auszenwelt bedingten und auf sie reagierenden psycho-physischen Wesens abgeleitet werden”.</p>
+
+<p>Plessner wijkt in die zin van Dilthey af dat hij zich richt op de mogelijkheidsvoorwaarden van het menselijk bestaan; in die zin is zijn methode <em>transcendentaal</em>. Filosofische antropologie is in de ogen van Plessner een <em>integratieve wetenschap</em>; <span class="naam">Habermas</span> heeft zich in een brief d.d. 1972 aan Plessner hierover geuit en stelt daar dat Plessners antropologie <em>reactief</em> is. Een opvallend kenmerk van de filosofische antropologie is de radicaal doorgevoerde vergelijking tussen mens en dier. Plessner is bij de uitwerking van zijn ontwerp in zekere zin ook schatplichtig aan Max Scheler. Maar hij distancieerde zich toch ook van Scheler want “Scheler blieb jener Geistmetaphysik verhaftet, von der so wenig ein Weg zur Bodenschwere der Realfaktoren führt wie von jenen zu Erhabenheit des Geistes (Plessner, 1970, pagina 257).</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">Dubbelaspectiviteit</h2>
+<p>Het dubbelaspect van substantie en attribuut constitueert het ding als aanschouwelijk object - aldus Plessner - maar gaat als echte voorwaarde in de verschijning zelf verloren. Er zijn evenwel objecten, waaraan deze dubbelaspectiviteit zelf zichtbaar wordt als een verschijnende, aanschouwelijke grens, en daarmee staan wij reeds op het gebied van het levende. <em>Positionaliteit</em> is de elementaire kategorie welke deze specifieke verschijningswijze van het levende kenmerkt: een verschijnen van de dubbelaspectiviteit als polariteit van “binnen” en “buiten” in het ding zelf, een zichbaar worden van de “grens” juist omdat het levend wezen “über sich hinaus” is en tegelijk “ihm entgegen”: “Raumbehauptend” in plaats van slechts ruimte vullende anorganische objecten. Daarmee is dan ook het element van de “dynamische vorm” geschapen: “Ein Ding positionaler Charakter kann nur sein indem es wird”<sup>29</sup>): “Gestalt im Spielraum der Gestaltidee”. “Bleiben was es ist, und Uebergehen sowohl in das, was es nicht ist (über ihm hinaus) als auch in das, was es ist (in ihm hinein), müssen in Einem vollzogen werden, um die Art zu ergeben, wie das Organische ist”. Daarmee is de temporaliteit reeds in de elementaire bepaling van het organische opgenomen. “Organischer Körper ist nicht bloss wie jeder physische Körper ein vierdimensionales Gebilde, sondern in seiner Wesenseigenschaft, Raum und Zeit positional zu behaupten, in ihm selber absolute Union von Raum und Zeit. Das ist der Sinn jener auf Aristoteles zurückgehenden Lehre vom natürlichen Standort, vom wesenhaften Ort der Dinge, die sich nur für die lebendigen Dinge bestätigen lässt”. Als “Positionsfeld” verschijnt derhalve ook de wereld (contra v. <span class="naam">Uexküll’s</span> Umwelt) als het midden tussen “natürlicher Ort” en wat neutraal tegenover dit leven is. En deze dubbele positie keert terug in de lichamelijkheid: behorend tot het veld én tegelijk tegenover het veld geplaatst, eenheid van reeds geadapteerd zijn en van adaptievermogen, een “open systeem”.</p>
+
+<p>Breken wij hier, zegt Redeker, deze zeer summiere ontwikkeling van het positionaliteitsbeginsel af, dan valt een groot onderscheid met de existentialisten op. Plessner ontwikkelt zijn leer van excentrische positie, temporaliteit, lichamelijkheid en wereld-begrip als fundamentele filosofische biologie en vanuit het objectief gegeven zijn. De noodzaak, volgens <span class="naam">Heidegger</span>, philosophisch bij de mens te beginnen, wordt door hem niet slechts theoretisch, maar ook metterdaad ontkend. Integendeel: slechts een elementaire opheldering omtrent het levend wezen levert hem de basis vanwaar het specifiek menselijke zich eerst als een novum, een verdere complicatie benaderen laat. Plessner kiest aldus het leven als het prius, zulks in tegenstelling tot de reflexieve bewustzijnsanalyse der existentiephilosophen. Hij redt hiermee tegelijk ook zijn <em>neutraliteit</em>, voor zover de kategorie der positionaliteit, gewonnen uit een analyse van het verschijnende als object, neutraal is tegenover de tegenstelling lichaam-psyche en beide in zich bevat: wat verschijnt is het lichamelijk object, de verschijningswijze evenwel openbaart in haar onderscheid met het levenloos object tegelijk de zijde van de “ziel”, zij het ook, dat eerst de hogere animale levensvormen in hun dubbele complicatie als “gesloten organisatievorm” een voor de mens benaderbare “psychische zijde” vertonen. Aldus komt de filosofische antropologie van Plessner tussen existentialisme en <span class="naam">Hartmann’s</span> “Schichten”-leer te staan. Tegenover de existentialisten bouwt zij de theorie van de mens opstijgend vanuit de laagste levensvormen op en laat zo steeds de bewustzijnsdimensie in het organische geworteld zijn (wat belangrijke consequenties ook t.o.v. het sociale en het ethos heeft). Van Hartmanns ontologie onderscheidt zij zich, doordat door alle vormen heen mét de gelaagdheid ook het onverbrekelijk eenheidsmoment in de diverse gestalten van het leven als een centrale zijnswijze ondanks gelaagdheid en differentiatie bewaard blijft.</p>
+
+<p>Via de open organisatievorm der planten en de gesloten der dieren leidt de weg van Plessner naar de excentrische positie van de mens. De gesloten dierlijke organisatievorm geeft reeds een indirecte invoeging in het omgevende, een dubbele verhouding tot het eigen lichaam en daarmee een open horizon. Hier reeds, in de dierlijke positionaliteit grondt het dubbelaspect van <em>Körper</em> en <em>Leib</em> : lichaam zijn en tegelijk in het lichaam zijn - hier ook reeds het bewustzijn als de “hiatus tussen prikkel en reactie”, die zoiets als een handelingswereld doet ontstaan, waarin ook het “ding” optreedt als het objectief correlaat van de eigen gecentreerde organisatievorm: “Lenkbarkeit der Bewegungen mit dem eigenen Körper und dingliche Struktur des Umfeldes entsprechen einander. Zentralistische Organisation eines lebendigen Körpers und Auftreten von Dingen in seinem Merkwelt sind notwendig koexistent”. Na het frontaal tegenover de wereld geplaatste dier komt dan de mens ten slotte als het levend wezen, dat in het midden van zijn existentie geplaatst is, van dit midden weet en derhalve tegelijk ervan gedistantieerd is: de excentrische positie. De mens als peroon is aldus lichaam, in het lichaam en buiten het lichaam tegelijk en de wereld differentieert zich als buitenwereld en gemeenschapswereld - de laatste als het “wij”, dat een overwinning op de eigen subjectieve positie is en de sfeer van de geest vormt.</p>
+
+<p>De details en met name Plessners antropologische wetten der <em>natuurlijke kunstmatigheid, der indirecte directheid en van de utopische positie</em> mogen hier als genoegzaam bekend worden voorondersteld. Beslissend blijft evenwel bij dit alles het anthropologisch uitgangspunt, waardoor zij zich van het verwante der existentialistische beginselen onderscheiden. De antropologie van Plessner is gegrond in een philosophie van het leven éér zich daaruit een theorie van het menselijk bewustzijn ontwikkelt. Zij komt daarbij tot een opvatting van het geestelijk principe die reeds bij voorbaat de eenheid met het leven op het oog heeft en ook in een, in goede zin, biologische waardering van het geestelijke uitmondt. De <em>neutraliteit</em> als methodisch uitgangspunt (eerste periode) komt tot haar recht in een philosophie van de <em>proportie</em> als samenspel der componenten binnen een organisatievorm en waarop deze is aangelegd als vervulling, en mondt qua ethos uit in een leer van het “<em>juste milieu</em> ”. Alle verdere uitwerkingen van Plessners antropologie zijn door dit uitgangspunt bepaald, ook wanneer zij, zoals “Lachen und Weinen”, in grenssituaties hun toegang tot de mens kiezen. En daarmee wordt onder meer een positieve toegang gewonnen tot wat bij het existentialisme slechts in eenzijdige negatieve belichting verschijnt: het <em>wij</em> der geestelijke gemeenschap, de noodzaak van orde en uiterlijkheid, wortelend in de natuurlijke kunstmatigheid, de zin der distantie, de zône der neutrale alledaagse vervangbaarheid, de tempering van het radicalisme van existentie en gemeenschap door de stem van het hart, de irrationele fijnheid van de tact en het intuïtieve. Theoretisch schuilt bij dit alles de winst vooral in het feit, dat eerst vanuit een “neutraal” uitgangspunt ten opzichte van de dualiteit van lichaam en geest en van reflexief filosoferen van objectief analyseren, vanuit een “zijnswijze” die direct ook de lichamelijkheid en het vitale in zich bevat, zo goed als de lagere evenzeer in de mens aanwezige organisatievormen, de weg gevonden kan worden naar een filosofische antropologie, die haar historische taak, haar oorsprong en haar critische positie trouw is. Met het steeds duidelijker zichtbaar worden van het tekort in het existentialistisch beginsel als een anthropologisch beginsel verkrijgt de Plessnerse antropologie, minder “sensationeel” dan deze, juist in onze dagen het actueel karakter van een appèl: appèl tot een critisch reinigen van de filosofische antropologie als fundamentele leer van het menselijk leven aan gene zijde van het rationalisme en zijn radicalistische uitlopers.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">Mensbeeld</h2>
+<p>“Takt ist die Bereitschaft, auf die feinsten Vibrationen der Umwelt anzusprechen, die willige Geöffnetheit, andere zu sehen und zich selber dabei aus dem Blickfeld auszuschalten, andere nach ihrem Massstab und nicht dem eigenen zu messen. Takt ist der ewig wache Respekt vor der anderen Seele und damit die erste und letzte Tugend des menslichen Herzens .... Grundlosigkeit ist ein Wesensmoment des Taktes. Wie bildete er sonst die Richtschnur unseres Benehmens in den Wertaequivalenten der Alltäglichkeit?”. In deze subtiele beschrijving van tact en tederheid des harten ligt een goed stuk van Plessners filosoferen. Een filosoferen tegen de Duitse geest en zijn radicalismen in, zoals het geschrift waaruit dit citaat genomen werd een even strijdbare als uitzichtsloze verdediging van de “Gesellschaft” tegen de Duitse “Gemeinschafts”-radicalismen van links en rechts was en daarbij overigens op nog hoogst actuele wijze het sociale in de polariteit van de menselijke zijnswijze fundeerde: “Die Grenzen der Gemeinschaft” uit 1924.</p>
+
+<p>“Unsere moralische Haltung leidet an einer Ueberbetonung der Gesinnung, des Gewissens und der innerlich erfassbaren Werte”. “Unter Radicalismus verstehen wir allgemein die Ueberzeugung, dass wahrhaft Grosses und Gutes nur aus bewusstem Rückgang auf die Wurzeln der Existenz entsteht<sup>36</sup>). Het is een tijdscritiek voor Duits-gebruik, maar het zou de huidige situatie kunnen typeren. Tegen dit radicalisme van Duitsen huize stelt Plessner dan het samenspel van Gemeinschaft en Gesellschaft, van innerlijkheid en uiterlijke distantie, van onvervangbaarheid en vervangbaarheid, van prestige en ceremonie, van tact en diplomatie, op grond waarvan eerst het menselijk leven gespeeld wordt en ook in zijn innerlijke waarden gered wordt. “Der Mens muss, um sich zu vollenden und mit eigenen Mitteln aus der Verzweiflung seiner Innerlichkeit sich zu erlösen, von der Sphäre der Lebensgemeinschaft in die der Gesellschaft übergehen, um schliesslich in der Sphäre der Sachgemeinschaft, des Geistes und der Kultur, die definitive Ruhe seines Selbstbehauptungsdranges zu finden”.</p>
+
+<p>Het is in de geest van gratie, spel, mildheid en glimlach, dat de philosophie van Plessner tot een appèl en een tijdscritiek wordt en de leer der excentrische positie de grondslag vormt van een leer van het sociale. Aan het einde van alles blijft als een laatst symbool de glimlach, door liefde verzachte ironie, spel op de ondergrond van echtheid en ernst, tot natuur geworden geest, zinnebeeld van de gratie als wat zij in oorsprong was: genade. Zij is het slotwoord tot dusverre van een filosofie die het voor de natuur, de driften en de zintuigen opneemt en daarmee de door Scheler in het pathos van zijn laatste pantheïstische periode geformuleerde eis vervult: “Eine höchste metaphysische und religiöse und darum auch politisch-soziale Einigung und Versöhnung der Schichten wird nur möglich sein auf dem Boden einer Metaphysik, die Licht und Dunkel, den Geist und die Dämonie des die Schicksale bestimmenden Dranges zum Dasein und Leben umfasst - den Mensen sowohl als Geistwesen wie als Triebwesen in dem göttlichen Urgrunde verwurzelt”.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Lichamelijkheid</h2>
+<p>Er zijn vele redenen van cultuurhistorische, politieke en wetenschappelijke aard, waardoor de achttiende eeuwse visie van een superieure mens, die zich door zijn rede onderscheidt van de dieren opgebroken is. In dat idee was in het geheel geen plaats voor alle dagelijkse banale activiteiten en problemen van de mensen; De reactie op deze verheven, wereldvreemde visie was er één van een demasqué (Marx, <span class="naam">Freud</span> en <span class="naam">Nietsche</span>).Verschillende schrijvers (onder anderen: Hammer, 1967) zien in dit demaské en de, door Kants wending in de kennisleer anthropocentrisch geworden filosofie de impulsen, die geleid hebben tot de filosofische antropologie in zijn moderne vorm.</p>
+
+<p>Plessner houdt zich bezig met die ‘lagere’ regionen van het menseljk bestaan en meent dat ook deze typisch menselijk zijn en alleen vanuit de mens te begrijpen. Het begrip excentrische positie plaatst het menselijk lichaam en gedrag in een ander licht. In dit begrip is, zoals Plessner zegt: “die formale Bedingung angegeben unter der die mensliche Wesensmerkmale und Monopole in ihrer unauflöslichen Verbundenheit erscheinen, unabhängig davon, welchem Aspekt menslichen Daseins sie zugerechnet werden, ob dem körperlichen, dem seelischen oder dem geistigen Aspekt” (Plessner, 1970, pagina 49). Het zelf-bewustzijn, dat de mens door zijn excentrische positie gegeven is, maakt dat er altijd een afstand tussen hem en zijn lichaam blijft bestaan. Vanaf zijn geboorte moet de mens zijn lichaam als instrument leren beheersen. In dit opzicht is de mens de mindere van het dier, en is hij zelden even trefzeker in situaties van vitaal belang. Een dier heerst in elke vezel van zijn lichaam, het steekt er niet in als in een <em>foudraal</em>. Een dier ervaart geen scheiding tussen zijn lichaam als instrument en het lichaam dat het is, het leeft in die scheiding: geen beweging, geen sprong (waaraan een schatten van de afstand voorafgaat) zou zonder deze scheiding mogelijk zijn. Ook een dier moet zijn lichaam inschakelen, anders bereikt het zijn doel niet (Plessner, 1970, pagina 43). Maar het is zich deze scheiding niet bewust en daardoor vormt het voor hem ook geen probleem. Het ontbreken van remmingen, waardoor het dier wat betreft de beheersing van zijn lijf de meerdere is van de mens, is tegelijkertijd de oorzaak van zijn gebondenheid aan een rol, die het biologische is toebedeeld.</p>
+
+<p>De mens is juist doordat hij zijn lichaam moet leren beheersen, in staat tot zeer uiteenlopende vaardigheden als schrijven, een muziekinstrument bespelen, autorijden, koorddansen, waarbij het lijkt of het lichaam dit zelf doet. Toch zijn deze handelingen nooit volledige automatismen, zij blijven bewust opgeroepen en gecontroleerd. De <em>instrumentaliteit</em> van het lichaam geldt ook voor de dieren, met die beperking, dat zij hem tot stand brengen, zonder zich ervan bewust te zijn en er eerst een houding tegenover te moeten vinden. Maar daardoor zijn hun gedragsmogelijkheden beperkter, dan die van de mens. Een dier komt niet op het idee andere dingen met zijn lichaam te proberen, die niet door zijn motoriek zijn voorgetekend. Een dierentemmer maakt juist gebruik van die motoriek bij het aanleren van kunstjes aan zijn circusdieren.</p>
+
+<p>In de instrumentaliteit van het lichaam, in deze menselijke zin, vindt volgens Plessner het gebruik van werktuigen, de uitvindende intelligentie van de homo faber zijn oorsprong. In dezelfde onevenwichtigheid van lichaam-hebben en lichaam-zijn vindt ook de <em>expressiviteit v</em>an de menselijke lichamelijkheid zijn oorsprong. Inzoverre de mens ook een dier is - de excentrische positie impliceert de centrische van de dieren, maar geïntegreerd en opgenomen in de nieuwe organisatievormen - gedraagt hij zich qua uitdrukking niet anders dan de dieren. Dieren en mensen hebben veel uitdrukkingsgebaren gemeen. Vrees en schrik vertonen bij mens en dier dezelfde morfologie. De uiting is een naar buiten treden van het subject en de uitdrukking van een innerlijke toestand; bij dieren is echter de beperking, dat zij de expressiviteit uitoefenen zonder het te merken. De uiting is een directe uistraling van de gemoedstoestand vanuit het centrum naar de periferie van het lichaamsoppervlak. “Hun lichaam spiegelt als het ware de innerlijke toestand in de typische uitdrukkingsbewegingen (kleurenwisseling, het opzetten van de veren, geluiden), terwijl gestes, taal, lachen en wenen volledig ontbreken ...” (Plessner, 1970, pagina 50). De mens is zich zijn expressiviteit bewust, in die zin dat hij haar kan besturen. Bij de mens emancipeert zich de expressiviteit van het lichaam tot een macht, die hem tot zijn beschikking staat. Daardoor is het voor de mens mogelijk zich anders voor te doen en te simuleren. Het lichaamsoppervlak en de stem krijgen het karakter van organen van de uitdrukking. Zij zijn het materiaal, het instrument voor een beheerste expressiviteit, in <em>gestes</em> en in taal. <em>Gestes</em> en <em>taal</em> zijn beide <em>symbolische uitdrukkingsgebaren</em> van eenzelfde karakter. De gestes staan evenals de woorden voor iets anders, de geste vervangt het woord. Gestiek vindt men door zijn symbolisch karakter alleen bij de mens. De gebarentaal is geen tussenvorm tussen dieren en mensentaal, tussen uitdrukkingsbeweging en woord. Het kwispelen met de staart is een <em>uitdrukkingsbeweging</em> van de hond en geen geste zoals bijvoorbeeld het ophalen van de schouders of het schudden van het hoofd bij de mens. De <em>gestiek</em> van de gebarentaal stileert een bepaald mimisch materiaal. Daarmee blijft zij niet mimiek, maar wordt een taal, waarvan de tekens <em>gestes</em> zijn, dat wil zeggen. lichamelijke gebaren (Plessner, 1970, pagina 58).</p>
+
+<p>Van de onwillekeurige gebaren, die niet direct sociaal betrokken zijn, zijn lachen en wenen typisch menselijke gedragsvormen. Zij vormen de grenzen van het menselijk gedrag. “Lachen und Weinen sind ja der Ausdruck für den Verlust der Beherrschung im Ganzen (und nicht nur im sittlichen oder emotionalen Bereich) angesichts unbeantwortbarer, aber nicht lebensbedrohlicher Lagen. Die Person findet keinerlei Anknüpfungspunkt mehr, sollte aber dennoch auf einen äusseren Anlass reagieren. Das Leib-Seele Verhältnis wird gesprengt, der Körper verselbständigt sich und zwingt den Mensen unter seine physische Automatismen”. Het verliezen van de beheersing kan alleen degene die beheersing heeft, te weten de mens. Daarom is lachen en huilen voorbehouden aan de mens. Het handelen van de mens is nooit direkt of natuurlijk, maar gaat steeds langs een omweg. Zijn gedrag is steeds een rol, zijn gebaren meestal symbolen.</p>
+
+<p>Een grens verbindt en scheidt de begrensde grootheden (van der Kley, 1976). Wanneer nu één van deze grootheden de grens impliceert, dan realiseert deze grootheid zelf de afscheiding van en verbinding tot de andere grootheid. Een dergelijke situatie vinden we bij de levende wezens: zij zijn hun eigen grens een realiseren daardoor hun afsluiting tegen en verbinding tot het aangrenzende medium. Voor zover het levende lichaam in verbinding staat met het medium, is het “über ihm (het lichaam) hinaus” en voor zover het lichaam tevens de andere grensfunctie realiseert is het “ihm entgegen, in ihm hinein”. Bij de levende dingen wordt de dubbelaspectiviteit als polariteit van “buiten” en “binnen” zichtbaar als een verschijnende, aanschouwelijke grens. Wat verschijnt is het levende wezen als ding. In de verschijningswijze van het levende wezen als levend ding wordt het verschijnende ding echter in twee richtingen overstegen: “über ihm hinaus” en “in ihm hinein”. Het zal duidelijk zijn dat met deze “doppelsinnige Transzendierung” niets anders bedoeld wordt dan de dubbelaspectiviteit: in de aanschouwing biedt zich de verschijnende totaliteit van het levende lichaam als ding aan, maar als een ding, waarvan de waarneembare buitenkant het uiterlijk aspect van een niet-waarneembaar binnen is.</p>
+
+<p>Het levenloze ding is, voorzover het ruimtelijk reikt. Daar, waar het ding ophoudt is tevens zijn zijn ten einde. Het levende ding heeft echter een verhouding tot zijn eigen zijn: het verhoudt “zich” tot zijn grens, die het tevens is. Het levende wezen heeft een zekere distantie tot zijn eigen zijn, het maakt zich los van zijn zijn in de grensovergang (“Abgehobensein”, “Lockerung seines Seins gegen dieses Seins”, “Lockerung in ihm selber”). Het levende ding moet echter tevens in de grensovergang dit ene zijnde blijven. “Bleiben was es ist, und übergeben sowohl in das, was es nicht ist (über ihm hinaus) als auch in das, was es ist (in ihm hinein), müssen in Einem vollzogen werden, um die Art zu ergeben, wie das Organische ist”.</p>
+
+<p>Het levende wezen, het organisme, heeft dus een zeer specifieke zijnswijze: in de grensovergang, die het levende ding zelf voltrekt, moet het levende lichaam tevens dit ene ding blijven. Dit is slechts mogelijk indien het levende ding in het lichaam geponeerd is. (“Gesetztsein’). Dit geponeerd-zijn is het fundamentele kenmerk van de zijnswijze van het organisme. Plessner drukt dit als volgt uit: het levende lichaam heeft positionaliteit. <span class="naam">Günter Dux</span> geeft het kenmerkende van de positionaliteit zeer pregnant weer: “Lebendigsein heiszt...., abgehoben und in den Körper gesetzt sein, kurz: positionalen Charakter haben”.</p>
+
+<p>Door de specifieke verhouding van het levende ding tot zijn grens, die het impliceert, is het levende lichaam binnenin zijn eigen sfeer, tegen de aangrenzende, buiten hem liggende sfeer (het medium) gesteld. Het levende lichaam is echter niet alleen op het lichaam zelf betrokken in zijn tegenstelling tot het medium. Een grens heeft immers een dubbele functie: afsluitend-beschermend tegen het medium èn ontsluitend-bemiddelend ten opzichte van het medium. Vandaar dat het levende lichaam niet alleen in het lichaam, tegen het medium is gesteld, maar tevens betrokken is op het medium en inzoverre buiten het lichaam is gesteld. “In dem Bezogensein von Organismus und Umgebungsfeld, die beide gegensinnig zueinander stehen, liegt das den lebendigen vom unbelebten Körper unterscheidende Kennzeichen der Positionalität”. Het organisme stelt het lichaam dat het is tegenover de omgeving. Tevens echter is het organisme afhankelijk van de omgeving en moet het zijn relatie tot de omgeving zelf bemiddelen. Oppositie en bemiddeling zijn kenmerkend voor de positionaliteit, als formele categorie van het levende.</p>
+
+<p>De positionaliteit realiseert zich op tweevoudige wijze: dynamisch in de modus van het proces en statisch in de modus van het systeem. Voor zover het levende lichaam de grensovergang voltrekt treden de dynamische kenmerken van de positionaliteit naar voren. De statische kenmerken worden zichtbaar voor zover het levende lichaam het ding moet blijven dat het is. Vanuit een “boven” de grens gelegen punt manifesteert zich de dubbele grensfunctie van het overgaan en het blijven bestaan (Übergehen - Stehen). Vanuit een “achter” de grens gelegen punt, voor zover de grens zijn functie uitoefent in de richting van het onbegrensde gebied, is er sprake van afsluiten en ontsluiten (Abschliessen - Aufschliessen). Beide malen verenigt de grens de twee momenten. De dynamische realisering van de positionaliteit wordt begrijpelijk vanuit de synthetische vereniging van “overgaan” en “blijven bestaan”, de statische realisering vanuit de vereniging van “afsluiten” en “ontsluiten”.</p>
+
+<p>Allereerst beschouwt van der Kley (1976) de realisering van de positionaliteit in het overgaan. Het levende ding, zegt hij, voltrekt zijn grensovergang zelf. Hierdoor heeft het een zekere distantie tot zijn eigen zijnsbereik, het maakt zich los van zijn eigen grensovergang (“Abgehobensein”, “Lockerung seines Seins gegen dieses Seins”). Deze situatie is slechts mogelijk in het Worden. Een worden als pure overgang zou echter het begrensde ding vernietigen. Maar, zoals gezegd, de grens verenigt wezenlijk twee momenten: “Übergehen” èn “Stehen”. Derhalve is het worden van het ding een begrensd worden: het wordt iets. Het worden moet bepaald worden als een worden van een blijvend iets. Ofwel het blijvende bepaalt zich als het “iets” van het worden. Deze beide bepalingen zijn twee momenten van de realiseringsmodus van de positionaliteit: het proces. Plessner drukt het als volgt uit: “Im Prozess geht 1. ein Beharren in Werden über, etwas wird, ohne an dieses Werden sich aufzulösen und sein Sein ganz an dieses Werden zu verlieren, und in gleichem Sinne führt 2. das Werden zu einem Beharren, wird etwas, ohne an diesem Etwas sich zu hemmen und sein Wesen an seinem Gegenteil einzubüszen”. Het proces is het “Werden eines Etwas”, dat wil zeggen in het proces vindt een vereniging plaats van “worden” en “handhaven, hetzelfde blijven”, (“Werden und Beharren”).</p>
+
+<p>Het levende ding wordt iets, met andere woorden het verandert. Wat is nu het kenmerkende van deze verandering? Ook anorganische dingen veranderen. Een steen bijvoorbeeld verandert ten gevolge van een erosieproces. Dit proces is slechts constateerbaar als een serie accidentele veranderingen van het ding. De steen neemt zef niet deel aan het veranderingsproces. Bij de levende dingen echter, is het proces geen uitwendige bepaling van het ding, maar een kenmerkende eigenschap. Het levende ding wordt iets en heeft dit wordingsproces als echte eigenschap.</p>
+
+<p>Een ding toont zich altijd in zijn kenmerkende eigenschappen. Aangezien het proces een eigenschap is van het levende ding, blijft het kenmerkende van het levende ding als ding bewaard. Het levende ding moet echter tevens iets anders worden. Immers, proces betekent voor alles “iets worden”. Enerzijds blijft het levende ding hetzelfde in het proces, daar dit proces een echte eigenschap is van het ding. Anderzijds moet het ding veranderen in het proces. Beide momenten dienen derhalve verenigd te worden. Dit is slechts mogelijk wanneer in ieder fase van het proces in de aanwijsbare gestalte van het levende ding een constante zichtbaar wordt. Iedere gevormde fase in het dynamische proces is een realisatie van deze constante. Deze constante noemt Plessner het type of de gestalte-idee. De verandering van het levende ding verloopt typisch: in iedere fase van de organische wording is de vorm van het organisme “typisch” (geprononceerde vorm van een vormidee, “Gestalt im Spielraum der Gestaltidee”).</p>
+
+<p>Correlatief aan de notie type is de individualiteit van het levende ding. Iedere organische gestalte is een geprononceerde vorm van een vormidee. Inzoverre wordt het gekenmerkt door individualiteit. Een levend lichaam vertoont nooit absolute “Einmaligkeit”. Het is altijd deze individuele gestalte in verhouding tot een bepaalde norm: de gestalte-idee. Wat is nu, zo vraagt van der Kley zich af, het resultaat van het proces? In het proces wordt het ding anders, het wordt iets dat het aanvankelijk niet was. Voor de voortgang van het proces is de overgang in datgene wat het ding niet is (über ihm hinaus) wezenlijk. De overgang in datgene wat het ding is (in ihm hinein) is echter even wezenlijk voor de voortgang van het proces. In iedere fase van het proces moeten beide richtingen gerealiseerd worden. Het levende lichaam is betrokken in een wordingsproces en in dit proces tevens het eindproduct van het worden: het levende lichaam overstijgt het lichaam dat het is, teneinde het lichaam te worden dat het is. Een op deze wijze verlopend proces noemt Plessner ontwikkeling: “In ihr wird das, was schon ist ... Und zugleich bleibt es das, was es ist, indem es anders wird”.</p>
+
+<p>Naast de dynamische kenmerken van de positionaliteit (overgaan - worden - proces - ontwikkeling) moeten we ook aandacht besteden aan de statische realisering van de positionaliteit. Centraal staat nu niet meer het met de voltrekking van de grensovergang in verband staande “Abgehobensein” van het levende ding. Nu komt vooral de nadruk te liggen op het “in ihm Hineingesetztsein”, het in het lichaam gesteld zijn. De grens vervult haar dubbele functie (afsluiten - ontsluiten) nu met name in de richting van het omgrensde gebied. Het feit, dat het levende ding moet blijven wat het is en het lichaam dat het is moet handhaven ten opzichte van de verandering (“Beharren”), wordt nu begrijpelijk. Het levende lichaam heeft een bepaalde verhouding tot zijn eigen grens, die het tevens is. Het heeft derhalve een zekere distantie tot zijn eigen zijn. Voor zover de grens ontsluitend werkt, is het lichaam altijd buiten het lichaam zelf gesteld. Realiseert het lichaam de afsluitende grensfunctie, dan is het lichaam in het lichaam gesteld. In het eerste geval is het lichaam aan zijn grens, die het toch tevens is, niet ten einde: het staat in een verhouding met het medium. In het andere geval (de afsluitende functie) stopt het lichaam voor de grens, die het ook is. Het lichaam “...hört eher auf, als faktisch seinem Sein entspricht”.</p>
+
+<p>Men is snel geneigd zich bij deze raadselachtige formuleringen een ruimtelijke constellatie voor te stellen: de grens is de huid van het lichaam, het lichaam wordt door deze huid omsloten (het is in deze huid), terwijl de huid toch tevens een deel is van zijn lichamelijke bestaan. Een dergelijke voorstelling is echter misleidend: we moeten het “in ihm sein” niet in een ruimtelijke zin begrijpen.</p>
+
+<p>Er is slechts één manier waarop deze verhouding van het lichaam tot het lichaam manifest kan worden: het lichaam is betrokken op een niet-ruimtelijke kern, die het centrum vormt van het lichaam. De positionaliteit verwerkelijkt zich aldus op de wijze van het systeem. Het levende lichaam is een geordend geheel van samenhangende delen. Het geheel (“ein Ganzes”) heeft een zekere zelfstandigheid ten opzichte van de delen: het lichaam heeft een niet-ruimtelijke kern van waaruit het zijn delen heeft. Het lichaam heeft als “zelf” (“Selbst”, niet-ruimtelijke kern) zijn delen. De delen zijn perifeer ten opzichte van het centrum en het centrum is het punt dat de delen tot de delen van dit lichaam maakt.</p>
+
+<p>Zoals gezegd wordt het levende lichaam niet alleen samengesteld door zijn vele delen: het heeft als “zelf”, als centrale kern een zekere onafhankelijkheid ten opzichte van de vele delen. Het levende wezen bestaat op een dubbele wijze: als “Einheit in der Mannigfaltigkeit der Teile” en als een van de eenheid der vele delen onafhankelijk “Einheitspunkt”. Inzoverre heeft dit “Einheitspunkt” (kern, “zelf”) deze vele delen als object. Deze vele delen vormen echter tevens met dit “Einheitspunkt” het lichaam als een geheel. Hoe blijft de eenheid van het organisme als geheel bewaard? Welnu, deze eenheid van het geheel blijft bewaard omdat in ieder deel de eenheid van het geheel vertegenwoordigd is. Hier zien we wederom het kenmerkende van de positionaliteit: de delen staan niet alleen tegenover het geheel (oppositie), ieder deel afzonderlijk bemiddelt de eenheid van het geheel (bemiddeling). De eenheid van het geheel is ieder moment onafhankelijk èn afhankelijk van de delen. Plessners uitgangspunt was de specifieke verhouding van het levende lichaam tot zijn grens. Deze verhouding impliceert in dit geval: het levende lichaam heeft als “zelf” zijn vele delen, die het tevens als geheel is. Vanuit deze verhoudingswijze wordt een verder kenmerk van het organisme pas begrijpelijk in het licht van de karakteristieke verhouding van het levend lichaam tot zijn grens, die het tevens is.</p>
+
+<p>Het orgaan is niet alleen een samenstellend deel van het gehele organisme, zoals trappen, ramen, dak delen van een huis zijn (dat desalniettemin meer is dan de som van zijn delen). Ieder orgaan afzonderlijk vertegenwoordigt het organisme als geheel. De organen verhouden zich tot de eenheid van het organisme: zij bemiddelen de eenheid van het organisme in ieder deel tot een geheel (“ein Ganzes”). Het organisme bestaat als eenheid dankzij de bemiddeling van de “perifere” delen (organen), die het als “zelf” (kern, niet-ruimtelijk centrum) heeft en tevens als geheel is.</p>
+
+<p>Van der Kley (1976) benadrukt dat positionaliteit niet alleen het “in ihm Hineingesetztsein” betekent. Bij de statische realisering van de positionaliteit moeten immers beide grensfuncties benadrukt worden: afsluiten-beschermen èn ontsluiten-bemiddelen). Het organisme als “Ganzes” is niet alleen tegen het medium gesteld, maar tevens betrokken op het medium. Het organisme is onafhankelijk van het medium als omgeving (“Positionsfeld”), maar tegelijkertijd afhankelijk van de omgeving: het organisme moet zelf zijn relatie tot het medium bemiddelen. De positionaliteit, als realisering van de dubbele grensfunctie, maakt dus de verhouding mogelijk tussen het organisme en het “Positionsfeld”. Het levende lichaam behoort tot dit veld en is tegelijk tegenover het veld geplaatst. Ook hier geschiedt de bemiddeling tot het positionele veld dankzij de organen: “Physischer Träger der Vermittlung ist das Organ ... In seinen Organen geht der lebendige Körper aus ihm heraus und zu ihm zurück, sofern die Organe offen sind und einen Funktionskreis mit dem bilden, dem sie sich öffnen. Offen sind die Organe gegenüber dem Positionsfeld. So entsteht der Kreis des Lebens, dessen eine Hälfte vom Organismus, dessen andere vom Positionsfeld gebildet wird”.</p>
+
+<p>Het organisme en het positonele veld zijn twee polen van de biocyclus (“der Lebenskreis”). Het positionele veld is de sfeer, die op het organisme inwerkt en tevens zijn reacties verder leidt. De biocyclus toont zich bijvoorbeeld in de stofwisseling: het lichaam neemt de stoffen van de omgeving op en bouwt ze tot eigen stoffen om (assimilatie) en breekt de eigen stoffen af, die het weer aan de omgeving afstaat (dissimilatie). Door zijn positionaliteit valt het levende lichaam in twee tegengestelde processen uiteen (assimilatie en dissimilatie) en slechts op deze wijze voegt het zich in de omgeving (positionele veld) in.</p>
+
+<p>Plessner tracht in “Die Stufen des Organischen und der Mensch” een theorie van de organische modaliteiten te ontwikkelen. Hij gaat na of de onherleidbare, kwalitatieve wezenskenmerken van het levende begrijpelijk worden in het licht van de formele categorie van het levende. Welnu, zoals we hierboven hebben gezien is uit de verhouding van het levende lichaam tot zijn grens de noodzakelijkheid en samenhang van verschillende wezenskenmerken inzichtelijk geworden. Plessner “deduceert” in het licht van de positionaliteit verscheidene wezenlijke kenmerken van het levende: proceskarakter, typiciteit, individualiteit, ontwikkeling, systeemkarakter, organisatie, stofwisseling etc.</p>
+
+<p>Plessner ontkent niet dat deze kenmerken van het organische natuurwetenschappelijk verklaarbaar zijn. Integendeel: “ ...die radikale Erklärung aller für spezifisch vital gehaltenen Merkmale an organischen Dingen und Prozessen aus physikalisch-chemischen Vorgängen (ist) nur eine Frage der Zeit”. Het levende als onherleidbaar fenomeen is echter niet te verklaren door fysio-chemische processen. Ook de zintuigelijke modaliteiten (kleur, licht, geluid, geur, smaak etc.) zijn niet te verklaren door de kennis van de fysische en fysiologische voorwaarden, die aanwezig moeten zijn om een kleur etc. waar te nemen. De biologie als natuurwetenschap is onontbeerlijk. We moeten ons echter bewust zijn van haar grenzen: “Die exakte Biologie als Physik des Organischen zeigt, wenn überhaupt, nur das System der Bedingungen und Anlässe für das Auftreten der in ihrer Qualität irreduziblen organischen Modale”. Vandaar ook dat Plessner een apriori theorie van de organische modaliteiten als doel stelt. Wat een wezenlijk kenmerk van het levende is, leert ons nooit de ervaring, maar wordt altijd vóór iedere ervaring voorondersteld. De empiricus “weet” reeds wat de categorie van het levende inhoudt.</p>
+
+<p>Plessner tracht nu vervolgens de categorie van het levende, de positionaliteit, te gebruiken om de “Stufen des Organischen” begrijpelijk en inzichtelijk te maken. Op iedere “Stufe” tekent zich de positionaliteit scherper af. De “Stufen des Organischen” (plant, dier, mens) zijn niveau-verschillende en kwalitatieve differentiaties van de positionaliteit. Het gaat hier om intuïtief vatbare (“erschaubare”) organisatietypen. De empirische onderzoeker kan altijd overgangsvormen aantonen tussen de organisatiewijzen van het levende. Het gaat Plessner echter om de verschillende organisatie-ideeën zoals deze zichtbaar worden in de organisatievormen. Er zijn organisatievormen van het levende, die idealiter van elkaar verschillen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">Receptie</h2>
+<p>Limbach (1992) beoogt in “Die symbolische Vermittlung der excentrischen Position: H. Plessners filosofische Antropologie im Prospekt” een rehabilitatie van het werk van Plessner. Hij doet dat vanuit het pragmatisme en vanuit bepaalde concepties aangaande intersubjectiviteit. Plessners antropologie is pragmatisch. Hij grijpt echter ook en met name terug op de opvattingen van Kant. Het centrale thema luidt wat de mens van zichzelf maakt, wat hij van zich maken kan en wat hij van zich maken moet. Plessner is zich bewust, dat beantwoording van deze drievoudige vraag kennis vooronderstelt van de aan het handelen ten grondslag liggende situaties en van de biologie van de mens. Daarom kan Plessner zich niet als Kant tevredenstellen met het tegenover elkaar plaatsen van fysiologisch en pragmatisch. Hij heeft een uitgangspunt nodig, waarin beide onderscheidingen slechts als aspecten van dezelfde zaak worden gezien. Plessner noemt dit een overgang tussen het fysiologische en het pragmatische perspektief. Het gaat er om, rekening te houden met het principe dat ieder van deze perspectieven in even grote mate betekenis heeft voor de kennis aangaande de mens. Plessner spreekt van de “methodischen Gleichwertigkeit aller Aspekte” (Plessner, VII, pagina 38). Het gaat er dus om alle aspekten te verdisconteren die tot kennis van de mens kunnen bijdragen. In de visie van Plessner heeft de filosofische antropologie de taak om in coöperatie met de menswetenschappen de innerlijke samenhang van de kennis te bewerkstelligen. Deze integratieve poging leidt ertoe, dat de antropologie een centrale discipline wordt. Primair in de filosofische antropologie is het gezichtspunt dat de mens een handelend wezen is.</p>
+
+<p>Plessner is niet weinig schatplichtig aan Kant; echter, diens transcendentale vraag wordt verbreed en verdiept. Plessner heeft ook de invloed ondergaan van het historisme, de hermeneutiek en (zoals gezegd) de levensfilosofie (zie: Misch<strong>)</strong>. Die invloeden laten zich traceren, evenals de invloed van Dilthey. Plessner geeft echter nieuwe accenten. Limbach (pagina 3) benadrukt dat Plessner gericht is op een (nieuwe) totaalvisie. Enerzijds is die totaalvisie reactief, anderzijds beoogt ze meer te zijn. Plessner beoogt de methodische kern van de (mens-) wetenschappen manifest te maken, omdat hij het probleem van het begrijpen als fundamenteel ziet voor alle (mens-) wetenschappen. De opgave van de filosofie is om dit proces van het verstaan te begrijpen en te funderen. De mens ervaart zich als het produkt van de evolutie, fysiek aan andere levens verwant, maar ook als produkt van een (menselijke) geschiedenis. Cultuurgeschiedenis en politieke geschiedenis zijn media van de zelfkennis (Plessner, IV, pagina 59). Limbach benadrukt dat de mens de resultaten van deze ontwikkeling niet zonder meer ter kennis neemt. Zij zijn reeds antwoord en uitdrukking van de vraag naar de mens. De mens krijgt macht over het verleden, omdat hij het verleden mee helpt vormen (Plessner, V, pagina 184). De mens heeft met natuur en geschiedenis slechts te maken in de modus van het (reeds) gevormd zijn. Daarmee wordt de hermeneutiek als zelfinterpretatie fundamenteel. Het gaat er Plessner om manifest te maken dat leven in welke vorm dan ook het hermeneutische principe volgt. Daarom (Plessner, IV, pagina 63) stelt hij ook dat de theorie van de geesteswetenschappen de natuurfilosofie nodig heeft, dat wil zeggen een niet empirisch beperkte beschouwing van de lichamelijke wereld, op grondslag waarvan zich de geestelijke wereld nu eenmaal vormt, waarvan ze afhangt, waarmee ze werkt, waarop ze invloed uitoefent. Het ervaringsbegrip dat hier (IV, pagina 59) gebruikt wordt is synoniem met dat van het verstaan. Ervaren betekent bij Plessner ervaren van zin. In het gedrag toont zich een zin-geladen structuur.</p>
+
+<p>Het gaat Plessner om de koppeling of het in elkaar grijpen van de componenten zinnelijk en geestelijk; deze componenten blijken eerst na reflectie aspecten te zijn. Dit resulteert erin, dat Plessner een puur fysiologische verklaring van het gedrag afwijst. Veeleer gaat her erom gedrag primair als een verschijnsel te begrijpen. Gedrag is antwoorden (Plessner, VIII, pagina 31). Iedere omgeving is reeds soorttypisch gestructureerd.</p>
+
+<p>Plessners natuurfilosofie is primair op verstaan gericht en nog niet verklarend. Ze is neutraal tegenover iedere specifiek-wetenschappelijke verklaring van de mens. Volgens Plessner mogen structuurformules niet een afsluitend-theoretische, maar slechts een ontsluitend-tonende waarde claimen (Plessner, VIII, pagina 39). Bij Plessner is er onmiskenbaar sprake van een wending naar de levenswereld. In zijn visie wordt de mens gekarakteriseerd als “macht om te -- als kunnen” (Plessner, V, pagina 189). Dat impliceert dat volgens hem dat wat de mens is, deze pas door de geschiedenis kan ervaren. Dat opent de weg tot het relativisme (Plessner, V, pagina 221). Plessner spreekt in dat verband van een gedragen - worden, een continue kringloop van zich gedragen en weten (V, 213). Van hieruit is het nog een kleine stap naar het principe van de “Unergründlichkeit” (V, 22). Hoewel de mens tot opaciteit genoopt is (homo absconditus, VIII), leidt het zicht op de “Unergründlichkeit” ertoe, dat men de mens ziet als de creatieve levensgrond (V, 186). Het is de functie van de kennis in de zin van distantiëring, die dit inzicht mogelijk maakt. Daarmee verkrijgt de mens macht over het verleden (V, pagina 183) en tegelijk macht over zijn zelfinterpretatie. “Innerhalb seiner Perspektive auszerhalb seiner stehen” wordt daarmee het distinctieve karakter van de mens.</p>
+
+<p>Van belang is dat Plessner zowel een wending naar de natuur alsook een wending naar de geschiedenis voltrekt. Het verstaan van de natuur is ook historisch bepaald. Voorzover er over de menselijke natuur kan worden gesproken, kan dit alleen in termen van het feit, dat de mens steeds nieuwe handelingsmogelijkheden ter beschikking staan. Tegen deze achtergrond kan met Limbach (pagina 7) gesteld worden dat de sceptische antropologie (VIII, pagina 41) reeds een kritiek van de antropologie is, omdat de bestemming van het mens-zijn wordt opengehouden.</p>
+
+<p>Limbach (pagina 10) illustreert zijn visie op Plessner aan een analyse van “Der Deutung des mimischen Ausdrucks”. Hij begint met de vaststelling dat de moderne bewustzijnsfilosofie verstrikt is in de volgende problemen:</p>
+
+<p>-scheiding van res cogitans en res extensa; dat resulteert in een niet oplosbaar bemiddelingsprobleem;</p>
+
+<p>-het probleem van de psyche van anderen; de ander verschijnt primair lichamelijk en zijn psyche is ontoegankelijk;</p>
+
+<p>-het eigen bewustzijn is de uiteindelijke legitimatiebasis; daaruit resulteert echter het probleem van het solipsisme.</p>
+
+<p>Vervolgens merkt Limbach op dat in Plessners antropologie niet het zuivere bewustzijn centraal staat, maar de verhouding van organisme en omgeving (pagina 11). Plessner richt zijn aandacht op de correlatiewetten van lichaamsvorm en de vorm van de omgeving. Dat is reeds het geval in “Die Einheit der Sinne) (1923), maar met name wordt dat manifest in het (samen met <span class="naam">F.J.J. Buytendijk</span> geschreven) artikel “Die Deutung des mimischen Ausdrucks”.</p>
+
+<p>In dit artikel stellen de auteurs, dat, binnen de context van de ethologie, de bewustzijnsfilosofie tot antropomorfisme leidt. Het psychische krijgt een lokalisering op een plaats, die principieel ontoegankelijk is. Daarmee is het probleem van de psyche van anderen gegeven. De kern van dit probleem is hoe, vanuit een <em>solipsistische positie</em>, het mogelijk is andere mensen als co-subjecten te zien. Als het bewustzijn van anderen niet direkt toegankelijk en ervaarbaar is, dan is het ook moeilijk of zelfs onmogelijk duidelijk te maken hoe we met andere mensen kunnen communiceren. Het appel aan de plausibiliteit van dit inzicht, aldus Limbach (pagina 12), is voorwaarde voor Plessners kritiek op het dualisme. De vraag luidt hoe het bewustzijnsbegrip omschreven kan worden teneinde het mogelijk te maken de aporie van de <em>binnen-buiten verhouding</em> t e vermijden. Het antwoord van Plessner is dat we ons op een positie moeten terugtrekken, waar deze aporie niet optreedt. Die positie is de lichamelijkheid. Het lichaam is de eenheid waaraan zich pas reflexief aspekten, die betrekking hebben op specifieke gedragswijzen, laten kennen. Voorwaarde daarvoor is de fenomenologische beschrijving; deze beschrijving classificeert weliswaar objecten, maar op een zodanige wijze dat de eenheid gewaarborgd blijft. Voor Plessner is het criterium voor de aanwending van het predicaat lichaam zijn verhouding tot de omgeving. Hij spreekt in dat verband van de <em>omgevingsintentionaliteit</em> van het lichaam (VII, pagina 79). Gedrag of bewustzijn is niets anders dan de “Gegensinnigkeit der Leib -- Umwelt -- Relation” (VII, pagina 81). De term “gegensinnig” is moeilijk te interpreteren. Plessner wil ermee benadrukken, dat een organisme zowel van of vanuit een soort-specifieke omgeving stimuli ontvangt, maar ook daarop reageert en zich dus receptief-motorisch gedraagt. Daarmee is de dichotomie lichaam-geest opgeheven.</p>
+
+<p>Overeenkomstig Plessners opvatting, dat het lichaam zowel voor de mens als voor het dier constitutief is (VIII, pagina 355), omschrijft hij de lichamelijkheid in termen van “Gegensinnigkeit”. Het lichamelijke gedrag van welk levend wezen dan ook garandeert een oorspronkelijke verstaanbaarheid van die levende wezens. Het woord gedrag is een tweewaardig predicaat; iets is intentioneel op iets anders gericht. Het tot basis verklaren van het lichaam (niets anders dan een functiesysteem van de “Gegensinnigkeit”) is Plessners antwoord op het Cartesiaanse dualisme.</p>
+
+<p>De mens is lichaam (Leib) en heeft dit lichaam als zijn object (Körper) (VII, pagina 42). Als lichaam leeft hij gewoonweg, in de zin van een naïef voortleven; als object (Körper) is het lichaam voorwerp. Dat is echter zo in de reflexie. Het dier is een organisme, een systeem met eigen funktionaliteit, dat in de omgeving staat (om zo te zeggen). De mens “staat” ook in de omgeving, maar zijn omgeving is tegelijk een wereld van objekten. De mens wordt getekend door zijn excentrische positionaliteit; hij weet van zijn betrekking tot zijn omgeving. De overgang van de positionaliteit van het dier naar de excentrische positionaliteit van de mens is een kwestie van het niveau van de reflectie. Krachtens de capaciteit tot een dubbele reflectie staat de mens om zo te zeggen buiten, dat wil zeggen, dat hij zich kan distantiëren van zijn gebondenheid aan de omgeving.</p>
+
+<p>De kritiek op Plessner zou kunnen luiden, dat ook hij de wereld opdeelt en wel door de mens als dubbelaspect-wezen te omschrijven; de mens, die een lichaam (Körper) heeft, zodat een subject van het hebben vereist is. Honneth en Joas spreken over een principieel monologische toestand van het subject oftewel een solipsistische basis van Plessners antropologie.</p>
+
+<p>Limbach (pagina 16) citeert uit een brief van Habermas aan Plessner over het feit dat deze de intersubjectiviteit afleidt uit de excentrische positionaliteit, en niet uit de taal. Eenduidig, aldus Limbach (pagina 17), ziet Habermas de excentrische positionaliteit als taalloos (dus subjectief en daarmee solipsistisch). Habermas zijn kritiek maakt van Plessner een Cartesiaan, die zich door de wijze waarop hij de reflectie tot fundament van zijn denken maakt, zich de mogelijkheid heeft ontnomen het probleem van Descartes op te lossen. In de door Plessner opgevoerde dubbelaspectiviteit (lichaam zijn/hebben) wordt de functie van de reflectie geheel aan de kant van het hebben van het lichaam geplaatst.</p>
+
+<p>Een mens is steeds tegelijkertijd lichaam en hij heeft dit lichaam als object (Körper) (VII, pagina 238). De vraag naar het logische niveau van de reflectie schijnt, aldus Limbach (pagina 18), beslissend voor Plessners visie. Het Janus-karakter van de mens wijst op de noodzaak van kennis die de dubbelaspectiviteit van het menselijk bestaan uit één grondpositie begrijpt. Deze grondpositie is, aldus Limbach, de bemiddeling. Het gaat erom de uiterste polen van de menselijke existentie (de lijfelijk-zinnelijke en de geestelijke pool) onder één aspekt te begrijpen (IV, pagina 71). De grondpositie is op te vatten als een psychfysisch-indifferente sfeer; indifferent wil zeggen dat op dit nivea nog geen onderscheid tussen fysisch of psychisch opgeld doet. Vanuit de psychfysisch indifferente sfeer schept reflectie pas de mogelijkheid tot het beschouwen van specifieke aspekten van of aan een (oorspronkelijke) eenheid van het lichaam.</p>
+
+<p>Positionaliteit</p>
+
+<p>Met Kant spreekt Plessner van <em>kategorieën</em>. Hij verstaat onder een kategorie of wezenswet een vorm waarnaar de ervaring zich richt, maar die niet afkomstig is uit de ervaring<sup>3</sup>. In tegenstelling tot Kant stelt Plessner dat kategorieën noch uitsluitend tot het subjekt, noch tot het objekt behoren. Het zijn a-priori-vormen die het mogelijk maken dat het subjekt en het objekt op elkaar betrokken kunnen zijn<sup>4</sup>. Leven nu is voor Plessner een dergelijke kategorie. Door de wijze waarop een levend iets zichzelf begrenst, de positionaliteit, realiseert zich de kategorie leven. Hoewel leven als a-priori vorm in de ervaring zou moeten opgaan, kunnen we toch door middel van onze zintuigen onderscheid maken tussen levende en niet-levende dingen. Daarbij komt dat ons in de aanschouwing de universele kategorie “leven” gegeven is. Dit komt doordat de a-priori vormen zich realiseren in de specifieke kenmerken van het levende, zoals groei, ontwikkeling, enzovoort. Deze kenmerken zijn aanwijsbaar in de wijze waarop het levende zichzelf begrenst. Dit wordt toegelicht aan de hand van het onderscheid van lichaam en lijf in het dierlijk leven. De centrale passage in Plessners werk (pagina 230/231) waarbij dit onderscheid aan de orde komt, luidt:</p>
+
+<p>Zunächst allerdings ist es nicht ohne weiteres klar, daß der Organismus in passiv hinnehmender Beziehung Reize des Mediums “merkt”, in aktiv gestaltender Beziehung auf das Medium “einwirkt”. Man muß sich erst daran erinnern, daß diese zueinander gegensinnigen Beziehungen in ihrem morphologischen und funktionellen Dualismus die Existenz einer geschlossenen Form ermöglichen sollen. Sie tun es, weil sie das Auftreten einer zentralen Repräsentation des Organismus bedingen. Dadurch ist der lebendige Organismus als Ganzer nicht mehr unmittelbar die (in ihr selbst natürlich vermittelte!) Einheit der Organe, sondern er ist sie nur auf dem Wege über das Zentrum. Er steht also gar nicht mehr direkt mit dem Medium und den Dingen um Ihn herum in Kontakt, sondern lediglich mittels seines Körpers. Der Körper ist die Zwischenschicht zwischen dem Lebendigen und dem Medium geworden. So ergibt sich die Lösung des oben gestellten Problems seiner mittelbaren Eingliederung in den Lebenskreis: das Lebewesen grenzt mit seinem Körper an das Medium, hat eine Realität “im” Körper, “hinter” dem Körper gewonnen und kommt deshalb nicht mehr mit dem Medium in direkten Kontakt. Infolgedessen ist der Organismus auf ein höheres Seinsniveau gelangt, das mit dem vom eigenen Körper eingenommenen nicht in gleicher Ebene liegt. Er ist die über die einheitliche Repräsentation der Glieder vermittelte Einheit des Körpers, welcher eben dadurch von der zentralen Repräsentation abhängt. Sein Körper ist sein Leib geworden, jene konkrete Mitte, dadurch das Lebenssubjekt mit dem Umfeld zusammenhängt.</p>
+
+<p>In de eerste instantie is het zeker niet zonder meer duidelijk dat het organisme in een passief in zich opnemende relatie prikkels die uitgaan van het medium, “opmerkt” en met een aktief vormende relatie op het medium “inwerkt”. Men doet er goed aan zich allereerst in herinnering te brengen, dat deze betrekkingen met complementaire zin, in hun morfologisch en funktioneel dualisme, het bestaan van een gesloten vorm mogelijk moeten maken. Deze verhoudingen zijn de mogelijkheidsvoorwaarden voor het optreden van het centrale representatieorgaan van het organisme. Hierdoor is het levend organisme niet meer onmiddellijk de (in zichzelf natuurlijk bemiddelde) eenheid van de organen, maar het organisme is dit alleen via de weg door het centrum. Het organisme staat dus volstrekt niet meer in direkt kontakt met het medium en de dingen rondom, maar doet dit uitsluitend via zijn lichaam. Het lichaam is de tussenlaag tussen ding en zijn medium geworden. Dit biedt de oplossing van het bovengestelde probleem van de bemiddelde opname van een organisme in zijn leefmilieu: een levend wezen grenst met zijn lichaam aan het medium, het heeft realiteit “in” het lichaam “achter” het lichaam veroverd en komt daardoor niet langer direkt met het medium in kontakt. Daardoor is het organisme op een hoger zijnsniveau beland, een niveau dat een ander is dan het niveau dat door zijn eigen lichaam wordt ingemomen. Het organisme is de eenheid van zijn lichaam, die bemiddeld is via de als eenheid gegeven representatie van zijn ledematen; het is de eenheid van een lichaam dat juist daardoor van de centrale representatie afhangt. Het lichaam van het organisme is zijn lijf geworden, het konkrete midden waardoor het levend subjekt met zijn omgeving samenhangt.</p>
+
+<p>Es besteht ein wesensgesetzlicher Zusammenhang zwischen dem Auftreten von Zentren der Organisation eines Körpers und der Niveauverschiebung der Seinsweise dieses Körpers als eines lebendigen Dinges. Physisch betrachtet verdoppelt sich mit der Entstehung eines Zentrums der Körper: er ist noch einmahl (nämlich vertreten) im Zentralorgan. Jene “Mitte”, nun, die zum Wesen eines jeden lebendigen Körpers gehört, jene kernhafte Einheit für sich gegenüber der Mannigfaltigkeitseinheit, die doch eine rein intensive Größe bedeutet, wird natürlich nicht von einem räumlichen Gebilde ausgefüllt. Sie bleibt raumhafte Mitte als Strukturmoment der Positionalität des lebendigen Körpers. Aber der Charakter dieses Körpers, welcher sie raumhaft umschließt, hat sich geändert, weil er in ihm real vermittelt, vertreten ist. Er ist von ihm selber abgehoben und abhängig als Körper. Rein physisch schon ist er “sein Leib”. Die raumhafte Mitte, der Kern oder das Selbst “liegt” also nicht mehr unmittelbar “im” Körper. Genauer gesagt, sie nimmt eine doppelte raumhafte Lage zum Körper ein: in ihm (sofern der ganze Körper einschließlich des Zentralorgans nicht sein Leib ist und nicht von ihm abhängt) und außer ihm (sofern der Körper vom Zentralorgan als sein Leib abhängt).</p>
+
+<p>Tussen het optreden van centra van organisatie van een lichaam enerzijds en de niveauverschuiving van de zijnswijze van dit lichaam als een levend ding anderzijds bestaat een samenhang die aan wezenswetten gehoorzaamt. Fysisch gezien verdubbelt met het ontstaan van een centrum het lichaam zich; het lichaam is nl. nog een keer (namelijk gerepresenteerd) aanwezig in het centraalorgaan. Dat “midden” dat behoort tot ‘t wezen van ieder levend lichaam en dat er voor zichzelf de kernachtige eenheid van vormt tegenover de menigvuldigheidseenheid die een intensieve grootte is, wordt natuurlijk niet door een ruimtelijk iets ingenomen. Het midden blijft, als struktuurmoment van de positionaliteit van een levend lichaam, ruimte-achtig. Het karakter van dit lichaam echter, dat het midden ruimte-achtig omsluit, is veranderd omdat het lichaam in zichzelf reëel bemiddeld, gerepresenteerd is. Het organisme is van zichzelf gedistantieerd én van zichzelf, als lichaam, afhankelijk. Zuiver fysisch gezien is het organisme reeds “zijn lijf”. Het ruimte-achtig midden, de kern of het zelf, “ligt” dus niet meer onmiddellijk “in” het lichaam. Preciezer gezegd, het midden neemt een dubbele ruimte-achtige positie tegenover het lichaam in: in het lichaam (in zoverre het gehele lichaam inklusief het centraal representatie-orgaan niet zijn lijf is en daar ook niet van afhangt) en buiten het lichaam (in zoverre het lichaam van het centraalorgaan als zijn lijf afhangt).</p>
+
+<p>Auf diese Weise bekommt die Mitte, der Kern, das Selbst oder das Subjekt des Habens bei vollkommener Bindung an den lebendigen Körper Distanz zu ihm. Obwohl rein intensives Moment der Positionalität des Körpers, wird die Mitte von ihm abgehoben, wird er ihr Leib, den sie hat. Soweit nun der Körper physisch sein eigener Leib ist, tritt sie zu ihm außerdem in ein besonderes Verhältnis als zu der (ihr) unterworfenen, weil eben einer vom ganzen Körper (einschließlich des Zentrums) abhängigen Zone. Der ganze Körper selbst ist von ihr nicht abhängig, wohl aber diejenige Zone, die im Zentralorgan vertreten wird. Mit diesem Leib existiert das lebendige Ding als mit einem Mittel, einer zugleich verbindenden und trennenden, öffnenden und verdeckenden, preisgebenden und schützenden Zwischenschicht, die in seinen Besitz gegeben ist.</p>
+
+<p>Het midden, de kern, het zelf of het subjekt van een hebben, verkrijgt op deze wijze bij een volledige binding aan het lichaam tevens afstand van ditzelfde lichaam. Ofschoon het een zuiver intensief moment van de positionaliteit van het lichaam is, komt het midden op afstand van het lichaam te staan, dat wil zeggen wordt het lichaam tot een lijf dat een midden heeft. In zoverre het lichaam fysisch zijn eigen lijf is, treedt het midden bovendien tot het lijf in een bijzondere relatie, waarin dit lijf een zone is die onderworpen is aan het midden en wel omdat het hier een van het gehele lichaam (inklusief het centrum) afhankelijke zone betreft. Het gehele lichaam zelf is niet van het midden afhankelijk, wel echter die zone die in het centraalorgaan gerepresenteerd wordt. Met dit lijf existeert het levende ding als met een middel, een tegelijkertijd verbindende en scheidende, openende en verbergende, prijsvende en beschermende tussenlaag die in zijn bezit gegeven is.</p>
+
+<p>Samenvattend kunnen de attributen van a) anorganisch ding versus organisch ding, b) open organisatievorm versus gesloten organisatievorm en c) dier versus mens als volgt worden weergegeven:</p>
+
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 39%">
+<col style="width: 60%">
+</colgroup>
+<tbody>
+<tr>
+<td><strong>anorganisch ding</strong></td>
+<td><strong>organisch ding</strong></td>
+</tr>
+<tr>
+<td><p>is uit delen samengesteld</p>
+<p>heeft constituerende kern plus eigenschappen</p>
+<p>verschijnt krachtens dubbelaspectiviteit</p>
+<p>aspektdivergentie het ding ín en rondom het ding</p>
+<p>grens is ruimtegrens</p>
+<p>ondergaat invloeden van buitenaf</p>
+<p>gestalte</p></td>
+<td><p>is uit delen, die delen hebben, samengesteld</p>
+<p>konstituerende kern plus eigenschappen</p>
+<p>eenheidsstichtend centrum</p>
+<p>verschijnt in het dubbelaspekt</p>
+<p>aspektdivergentie het ding ín en rondom het ding verschijnt als eigenschap</p>
+<p>grens is ruimte en aspektgrens (=omslagpunt van richtingen)</p>
+<p>reageert op invloeden van buitenaf</p>
+<p>frontaliteit ten opzichte van omgeving</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 35%">
+<col style="width: 65%">
+</colgroup>
+<tbody>
+<tr>
+<td><strong>open organisatievorm (plant)</strong></td>
+<td><strong>gesloten organisatievorm (dier en mens)</strong></td>
+</tr>
+<tr>
+<td><p>relatief onzelfstandig</p>
+<p>open stofwisseling, waardoor meestal autotroof</p>
+<p>geen senso-motorische functies</p>
+<p>heeft een eigen natuurlijke plaats</p>
+<p>positionaliteit van de open vorm</p>
+<p>hoewel volledig gevormd, nooit af</p>
+<p>dividu</p>
+<p>geen van de plant uitgaande bewegingsimpulsen</p>
+<p>onmiddellijk contact met de omgeving</p></td>
+<td><p>relatief zelfstandig</p>
+<p>gesloten stofwisseling, waardoor differentiëring in spijsverterings- en sekretie-organen</p>
+<p>senso-motorische funkties</p>
+<p>bewegingsimpulsen, daarom driftleven</p>
+<p>individu</p>
+<p>middellijk contakt met zijn omgeving</p>
+<p>centraal zenuwstelsel</p>
+<p>centraal orgaan dat alle delen in zich representeert</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="tabel"><table>
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<tbody>
+<tr>
+<td><strong>dier</strong></td>
+<td><strong>mens</strong></td>
+</tr>
+<tr>
+<td><p>centrische positionaliteit</p>
+<p>neemt dingen waar</p>
+<p>ziet iets</p>
+<p>leeft vanuit het centrum naar het centrum</p>
+<p>gaat geheel op in het <em>hic et nunc</em></p>
+<p>is ín zichzelf geplaatst</p>
+<p>enkelvoudige transcendering</p></td>
+<td><p>excentrische positionaliteit</p>
+<p>neemt objekten waar</p>
+<p>ziet iets als iets</p>
+<p>leeft vanuit het centrum naar het centrum en als centrum</p>
+<p>is ín en buiten zichzelf geplaatst</p>
+<p>dubbele transcendering</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">Literatuur</h2>
+<p>Hoopman-de Haas, C. (1987). <em>De dubbelaspectiviteit van lichaam en lijf bij Helmuth Plessner</em>. Doctoraalscriptie filosofie. Universiteit van Amsterdam.</p>
+
+<p>Koster-Kasamoentalib, S. (1976). <em>De vraag naar de wezenskenmerken van levende dingen en zijn consequenties voor een wijsgerige visie op de mens bij Adolf Portmann, Helmuth Plessner en F.J.J. Buytendijk</em>. Doctoraalverslag Wijsgerige Biologie, Universiteit Leiden.</p>
+
+<p>Cassirer, E. (1946). <em>Language and myth</em>. New York: Harper and Brothers.</p>
+
+<p>Delfgauw, B. H. H. Holz &amp; L. Nauta (red.), <em>Philosofische Rede vom Mensen. Studien zur Antropologie Helmuth Plessners</em>, Frankfurt am Main-Bern-New York, 1986.</p>
+
+<p>Fahrenbach, H. (1990-1991). <em>Lebensfilosofische oder existenzphilosofische Antropologie ? Plessners Auseiandersetzung mit Heidegger</em>, In: Dithey-Jahrbuch, 7.</p>
+
+<p>Hammer, F. <em>Die excentrische Position des Mensen. Methode und Grunlinien der philosofischen Antropologie Hemuth Plessners</em>, Bonn, 1967.</p>
+
+<p>Hammer, F. <em>Theonome Antropologie ? Max Schelers Mensenbild und seine Grenzen</em>. Martinus Nijhoff, Den Haag, 1971.</p>
+
+<p>Hengstenberg, H. E. (1957). <em>Filosofische antropologie</em>, Kohlhammer Verlag.</p>
+
+<p>Kleij, B. van der, (1976). Excentrische positionaliteit en expressiviteit, doctoraalscriptie, Nijmegen.</p>
+
+<p>Landmann, M. <em>Der Mens als Schöpfer und geschöpf der Kultur</em>, Ernst Reinhardt Verlag, Basel, 1961.</p>
+
+<p>Lorenz, K. <em>Einführung in die filosofische Antropologie</em>. Wissenschaftliche Buchgesellschaft, Darmstadt, 1990.</p>
+
+<p>Nauta, L. W. Helmuth Plessner, wijsgerig antropoloog.<em>Wijsgerig Perspectief</em>, 4 de jaargang, 1964.</p>
+
+<p>Pannenberg, W. <em>Antropologie in theologischer Perspective</em>. Vandenhoeck &amp; Ruprecht, Göttingen, 1983.</p>
+
+<p>Strasser, S. (1975).<em>Waarom wijsgerige antropologie</em> ? Afscheidscollege.</p>
+
+<p>Ströker, E. (1986). <em>In memoriam Helmuth Plessner</em>. Göttingen.</p>
+
+<p>Struyker Boudier, H. (1993). Filosofische Wegwijzer, correspondentie van F. J. J. Buytendijk &amp; Helmuth Plessner, Kerckebos, Zeist.</p>
+
+<p>Ziegler, K. (1957). <em>Wesen und Wirklichkeit des Menschen,</em> Feestbundel voor Helmuth Plessner. Göttingen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">Bibliografie Plessner</h2>
+<p>Plessner, H. <em>Die Einheit der Sinne, Grundlinien einer Aesthesiologie des Geistes</em>. Verlag von Friedrich Cohen, Bonn, 1923.</p>
+
+<p>Plessner, H. (1913). <em>Die wissenschaftliche Idee, Ein Entwurf über ihre Form,</em> Heidelberg.</p>
+
+<p>Plessner, H. (1918). <em>Die Krisis der transzendentalen Wahrheit in Anfang,</em> Heidelberg.</p>
+
+<p>Plessner, H. (1924). <em>Grenzen der Gemeinschaft, Eine Kritik des sozialen Radikalismus,</em> Bonn, (2e druk 1972).</p>
+
+<p>Plessner, H. (1928). <em>Die Stufen des Organischen und der Mensch, Einleitung in die filosofischen Antropologie,</em> Berlin, (2e druk 1963).</p>
+
+<p>Plessner, H. (1941). <em>Lachen und Weinen, Eine Untersuchung der Grenzen menschlichen Verhaltens,</em> Bern. (opgenomen in Filosofische Antropologie, Frankfurt a. M. 1970).</p>
+
+<p>Plessner, H. (1953). <em>Zwischen Philosophie und Gesellschaft, Ausgewählte Abhandlungen und Vorträge,</em> Bern.</p>
+
+<p>Plessner, H. (1959). <em>Die verspätete Nation, Über die politische Verführbarkeit bürgerlichen Geistes,</em> Stuttgart, Frankfurt a. M.</p>
+
+<p>Plessner, H. (1964). <em>Conditio Humana,</em> Pfullingen.</p>
+
+<p>Plessner, H. (1966).<em>Diesseits der Utopie, Ausgewählte Beiträge zur Kultursoziologie,</em> Düsseldorf, (Frankfurt a. M. 1974).</p>
+
+<p>Plessner, H. (1970). <em>Filosofische Antropologie</em> (Herausgegeben und mit einem Nachwort von Günter Dux), Frankfurt a. M.</p>
+
+<p>Plessner, H. Unsere Begegnung. In: <em>Rencontre, Contributions a une psychologie humaine dédiées au Professeur F. J. J. Buytendijk</em>. Spectrum, Utrecht, MCMLVII.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a> · <a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

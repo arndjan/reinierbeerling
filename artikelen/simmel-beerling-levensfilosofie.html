@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Simmel, Beerling en de levensfilosofie — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span><ul><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a class="actief" aria-current="page" href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Simmel, Beerling en de levensfilosofie</h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p>In een intellectuele biografie van <span class="naam">Reinier Franciscus Beerling</span> is <span class="naam">Georg Simmel</span> meer dan een naam uit het pantheon van de Duitse cultuurfilosofie. Simmel fungeert als toetssteen voor Beerling’s interpretatie van moderniteit: de verschuiving van leven naar vorm, van spontane ervaring naar objectieve structuren, van innerlijke vrijheid naar een web van middelen. Dat Beerling Simmel herhaaldelijk als referentiepunt kiest, is niet louter een kwestie van academische voorkeur. Het is een teken van verwantschap in probleemstelling én in methode. Beiden denken in spanningsparen; beiden wantrouwen het gemak van een gesloten systeem; beiden kiezen voor de essayistische benadering waarin een fenomeen wordt omcirkeld totdat de innerlijke tegenstrijdigheid ervan zichtbaar wordt.</p>
+
+<p>Deze verwantschap laat zich het best begrijpen wanneer men Simmel leest vanuit zijn levensfilosofische grondintuïtie. In Beerling’s eigen woorden is de levensfilosofie ‘de grote, sterk naar het irrationalisme en enigszins naar het relativisme neigende reactie op het intellectualisme, zoals die tegen het einde van de negentiende eeuw begon door te breken<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a>’. In deze formulering klinkt tegelijk distantie en fascinatie door: distantie, omdat Beerling het risico van irrationalisme en relativisme onderkent; fascinatie, omdat juist in deze beweging een krachtige diagnose van de moderne cultuur besloten ligt. Simmel wordt bij Beerling dan ook geen vlag voor een ‘stroming’, maar een denker die de tragische structuur van cultuur met een ongebruikelijke scherpte zichtbaar maakt.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> R. F. Beerling, <em>De sociologie van Georg Simmel</em>, J. H. De Bussy, MCMLXIX, Amsterdam.</aside>
+<p>Het doel van dit hoofdstuk is daarom geen encyclopedische samenvatting van Simmel’s oeuvre, maar een reconstructie van de levensfilosofische probleemconstellatie waarin Beerling Simmel plaatst. Daarbij komt het erop aan drie lijnen samen te brengen: (1) de levensfilosofie als historische tegenbeweging tegen Verlichting en rationalisme; (2) Simmel’s eigen dialectiek van leven en vorm, die uitloopt op de thematiek van objectieve en subjectieve cultuur; (3) Beerling’s lezing van Simmel als geestverwant, waarin de levensfilosofie niet eindpunt is, maar vertrekpunt voor een nuchtere cultuur- en samenlevingsanalyse. Daarbij geldt een methodische afspraak. Omdat Beerling’s interesse niet primair filologisch is, maar interpretatief, wordt Simmel hier gelezen zoals Beerling hem leest: als cultuurfilosoof die sociologische, psychologische en metafysische registers in elkaar schuift. De winst van die benadering is dat Simmel’s analyses van geld, stad, mode, sociaal verkeer en modern bewustzijn niet uiteenvallen in losse onderwerpen, maar samenkomen in één vraag: hoe kan leven zichzelf uitdrukken in vormen zonder zichzelf te verliezen?<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Voor Simmel’s centrale probleemstelling zie o.a. Georg Simmel, <em>Lebensanschauung. Vier metaphysische Kapitel</em>, München/Leipzig: Duncker &amp; Humblot, 1918.</aside>
+<p>De term ‘levensfilosofie is, historisch gezien, een verzamelnaam. Hij bundelt uiteenlopende pogingen om het primaat van abstractie, logica en systeemdenken te doorbreken ten gunste van het onmiddellijke leven: ervaring, wording, tijdelijkheid, scheppende spontaniteit. Als tegenbeweging richt zij zich tegen twee verwante tegenstanders: enerzijds het rationalistische intellectualisme (dat de werkelijkheid meent te kunnen vatten in begrippen), anderzijds een cultuurpraktijk die de mens vastzet in objectieve vormen, instituties en rollen. Het protest is dus tegelijk epistemologisch en existentieel: het gaat om kennis én om levensvorm. De genealogie van dit protest is ouder dan het begrip. Men kan voorlopers aanwijzen in <span class="naam">Rousseau’s</span> kritiek op beschaving, in de Sturm-und-Drang-gevoeligheid voor natuur en oorspronkelijkheid, en zelfs in de provocatieve anti-conventie van het antieke cynisme. Maar in de negentiende eeuw krijgt het protest een nieuwe intensiteit door <span class="naam">Schopenhauer’s</span> metafysica van de wil en vooral door <span class="naam">Nietzsche’s</span> aanval op de gevestigde cultuurwaarden. Nietzsche’s formule van de ‘Unschuld des Werdens’ markeert een verschuiving: leven wordt niet langer beoordeeld vanuit een vast moreel of metafysisch substraat, maar verschijnt als wording die zichzelf niet hoeft te rechtvaardigen<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a>.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> F. Nietzsche, Jenseits von Gut und Böse, 1886; en Zur Genealogie der Moral, 1887.</aside>
+<p>De vroege twintigste eeuw radicaliseert deze verschuiving. <span class="naam">Bergson</span><a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a> stelt de ‘duur’ (durée) tegenover de meetbare, ruimtelijk gemaakte tijd van de wetenschap: tijd is ondeelbare stroom, geen reeks identieke momenten. <span class="naam">Dilthey</span> ontwikkelt, in de context van de <em>Geisteswissenschaften</em>, een vocabulaire waarin leven zichzelf begrijpt via ‘ervaring’, ‘uitdrukking’en ‘begrijpen’ (Verstehen), in plaats van via natuurwetenschappelijke verklaring<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a>. Beerling wijst – in lijn met Bollnow’s klassieke analyse – op de structurele dubbelheid van deze benadering. Levensfilosofie gebruikt ‘leven’ op twee manieren: als object waarover men spreekt én als subject van waaruit men spreekt. Dat wordt kernachtig samengevat in Dilthey’s motto: ‘Leben erfasst Leben’<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a>.De paradox is duidelijk: zodra het leven zichzelf thematiseert, treedt het al buiten zichzelf. Wie het leven tegen het denken uitspeelt, heeft taal en begrip nodig om dat verzet überhaupt uit te drukken. Daarmee ontstaat het objectiveringsprobleem dat in deze traditie telkens terugkeert: hoe kan het vloeiende leven in begrippen verschijnen zonder vastgenageld te worden aan statische categorieën?</p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> H. Bergson, Essai sur les données immédiates de la conscience, 1889 en L’évolution créatrice, 1907.</aside>
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> W. Dilthey, <em>Einleitung in die Geisteswissenschaften</em>, 1883) en <em>Der Aufbau der geschichtlichen Welt in den Geisteswissenschaften</em>, 1910.</aside>
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> F. Bollnow, <em>Die Lebensphilosophie</em>, Stuttgart: Kohlhammer, 1958, m.n. de bespreking van Dilthey’s formule ‘Leben erfasst Leben’.</aside>
+<p>De levensfilosofie heeft verschillende antwoorden geprobeerd. Bergson zoekt naar vloeiende begrippen en metaforen die de beweging niet verraden; Dilthey gebruikt levenscategorieën zoals samenhang, geheel en ontwikkeling; Lipps<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> experimenteert met een hermeneutische logica waarin oordelen geen loutere verbinding van begrippen zijn, maar handelingen waarin leven zichzelf vormt. Voor Beerling is deze spanning geen defect dat men moet wegredeneren, maar juist een diagnose-instrument: zij legt bloot dat moderniteit een cultuur van objectivering is, waarin leven voortdurend in vormen moet treden om zichtbaar, deelbaar en bestuurbaar te worden. Hier wordt ook het heraklitische motief verstaanbaar dat Beerling expliciet oproept: alles stroomt, maar stroom is niet chaos; stroom is ritme en spel. Herakleitos’ logos is geen statisch fundament achter de verandering, maar een ordenend principe ín de verandering. Simmel, zo zal blijken, maakt van dit motief een modern cultuurdiagnostisch schema: vorm is niet de vijand van leven, maar het medium waarin leven zich verwerkelijkt – en tegelijk het gevaar dat leven zich in zijn eigen producten verliest.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Th. Lipps, o.a. <em>Leitfaden der Psychologie</em>, 1903 en werken rond Einfühlung en verstehend denken; voor de bredere hermeneutische context: Hans-Georg Gadamer, <em>Wahrheit und Methode</em>, 1960.</aside>
+<p>Simmel’s plaats in de geschiedenis van de moderne filosofie is dubbelzinnig. Hij wordt tegelijk gelezen als socioloog, cultuurtheoreticus, neokantiaans beïnvloede denker en levensfilosoof. Juist die dubbelzinnigheid vormt een sleutel tot Beerling’s waardering. Voor Beerling is Simmel geen systeembouwer, maar een denker die het moderne leven in zijn fragmentarische veelheid ernstig neemt en daarom ook geen eenheidsleer wil afdwingen. Simmel’s denken beweegt zich essayistisch: het kiest een fenomeen (geld, mode, geheim, stedelijkheid), beschrijft de vormstructuur ervan en laat vervolgens zien hoe die vormstructuur teruggrijpt op fundamentele spanningen in het leven.</p>
+
+<p>Die spanningen keren bij Simmel terug als polariteiten. Beerling somt ze op en daarmee raakt hij de kern: vorm en proces, vrijheid en binding, cultuur en leven, denken en aanschouwing, continuïteit en stabiliteit, leven en dood, a priori en tijdelijkheid. Het zijn geen losse tegenstellingen, maar variaties op één grondconflict: leven wil uitdrukking, maar elke uitdrukking stolt; leven wil vrijheid, maar vrijheid wordt alleen concreet binnen vormen; leven wil totaliteit, maar moet zich realiseren in fragmenten.</p>
+
+<p>Simmel’s stijl is daarmee inhoud. Wie de moderniteit wil begrijpen als veld van wisselende vormen, kan niet doen alsof hij over een tijdloze architectuur beschikt. Daarom is het essay bij Simmel geen literaire gril, maar een methodische keuze. Het is de vorm die past bij een werkelijkheid waarin de betekenissen niet vastliggen, maar in netwerken van relaties ontstaan. Simmel’s ‘miniaturistiek’– zijn vermogen om in kleine fenomenen (bijvoorbeeld de etiquette van het gesprek, het geheim, de flirt) een algemene structuur van modern leven te herkennen – is precies de eigenschap die Beerling als cultuurfilosoof aanspreekt.</p>
+
+<p>In deze optiek krijgt ook Simmel’s bekende diagnose van de tragiek van de cultuur<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> haar plaats. Cultuur ontstaat wanneer leven zich objectiveert: in taal, kunst, wetenschap, techniek, recht, economie. Deze objectiveringen zijn aanvankelijk middelen van verrijking; zij maken het leven groter dan het onmiddellijke bestaan. Maar zodra objectieve cultuur zich verzelfstandigt, drukt zij het individu neer. De producten van de geest groeien boven hun producenten uit; het individu raakt overweldigd door een wereld van objectieve vormen die het niet meer kan toe-eigenen. Juist hier ligt de levensfilosofische grondslag. Want wat bij Simmel cultuurtragiek heet, is uiteindelijk een variant van het objectiveringsprobleem uit de levensfilosofie. Leven moet vormen scheppen om duurzaam te worden; maar precies daardoor wordt het geconfronteerd met zijn eigen vreemdheid. De vorm is tegelijk noodzakelijk en bedreigend. Beerling herkent in dit schema een fundamentele moderniteitsdiagnose: moderniteit is niet enkel bevrijding (meer keuze, meer middelen, meer mogelijkheden), maar ook een groeiende afstand tussen subjectieve zin en objectieve systemen. Simmel’s levensfilosofie is echter niet eenvoudig anti-modern. Hij staat ambivalent tegenover de moderniteit. Dezelfde objectivering die vervreemding veroorzaakt, kan ook innerlijke vrijheid mogelijk maken. Wanneer afhankelijkheden minder persoonlijk worden (minder directe afhankelijkheid van concrete personen, meer afhankelijkheid van algemene structuren), kan dat een nieuw type autonomie scheppen: afstand maakt ruimte<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a>. Die dubbele blik – tegelijk kritisch en nuchter, tegelijk tragisch en analytisch – is opnieuw een punt van verwantschap met Beerling, die eveneens weigert moderniteit te reduceren tot vooruitgang óf verval.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> G. Simmel, <em>Der Begriff und die Tragödie der Kultur</em>,1911, in: Philosophische Kultur, Leipzig: Kröner, 1911.</aside>
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Dit ambivalente motief komt terug in Simmel’s analyses van geld en stedelijkheid; zie G. Simmel, <em>Philosophie des Geldes</em>, Leipzig: Duncker &amp; Humblot, 1900.</aside>
+<p>In de levensfilosofische traditie wordt Simmel soms als “aatkomer gezien: hij neemt de taal van leven en wording over, maar wil haar tegelijk filosofisch disciplineren. Dat blijkt vooral in zijn late poging om de vijandigheid tussen leven en vorm te verzachten door een dialectische herinterpretatie van het levensbegrip. In het al genoemde <em>Lebensanschauung</em> verschijnt leven niet enkel als ‘stroom’ die door vormen wordt tegengehouden, maar als kracht die zichzelf overschrijdt en zich in hogere gestaltes herneemt. In dat late werk komen de begrippen <em>Mehr-Leben</em> (meer-leven) en <em>Mehr-als-Leben</em> (meer-dan-leven) naar voren: leven is niet alleen biologische drang, maar zelftranscenderende beweging die normativiteit, zin en geest mogelijk maakt.</p>
+
+<p>Beerling leest Simmel niet als een neutrale historisch geïnteresseerde. Hij leest hem als iemand die in Simmel’s werk een spiegel van de eigen intellectuele zorgen vindt. Dat blijkt al uit de manier waarop Beerling de levensfilosofie introduceert: niet als een curiositeit, maar als een krachtig protest ‘in naam van het oorspronkelijke, directe en scheppende leven’ tegen een cultuur die vrijheid en spontaniteit bedreigt. Daarmee is de inzet meteen gezet: de vraag naar samenleving en cultuur is uiteindelijk een vraag naar leven, en omgekeerd. In Beerling’s lezing verschuift Simmel’s sociologie daarom naar de achtergrond ten gunste van zijn cultuurfilosofie. Niet omdat Beerling de sociologie onbelangrijk vindt, maar omdat de sociologische onderscheidingen (vorm/in­houd, interactiepatronen, vermaatschappelijking) voor hem de concrete plaats zijn waar de levensfilosofische spanning zichtbaar wordt. Simmel’s sociologie wordt dan een diagnostisch instrument: zij laat zien hoe leven zich in sociale vormen uitdrukt, hoe individuen zich via interactie tot maatschappij weven, en hoe deze weefsels vervolgens een eigen objectiviteit krijgen. Een tweede accent bij Beerling is de nadruk op Simmel’s polariserende wijze van denken. Waar een systeemdenker tegenstellingen wil opheffen, laat Simmel ze werken. Beerling onderstreept dat Simmel’s oeuvre ‘om polariteiten cirkelt’ en dat dit geen zwakte is maar een methode: de werkelijkheid zelf is polair omdat zij tegelijk proces en gestalte is, vrijheid en binding, innerlijkheid en objectiviteit.Ten derde: Beerling ziet in Simmel een denker van de moderne cultuur, niet van de maatschappij als abstract geheel. Dat is een belangrijk punt, omdat Simmel (en later <span class="naam">Max Weber</span>) bij Beerling vooral interessant is als uitlegger van de manier waarop sociale vormen op cultuur inwerken. Simmel’s vraag is niet: hoe is samenleving als systeem georganiseerd? maar: hoe verandert de ziel in een wereld van geld, stedelijkheid, versnelling en objectieve cultuur? Dit psychologisch-culturele perspectief maakt het mogelijk de moderniteit te begrijpen als een verandering van levenshouding. Daarmee raakt Beerling aan een overeenkomst in temperament. Simmel’s werk is doortrokken van een waarnemende, soms ironische, vaak tragische gevoeligheid voor de details van het moderne bestaan. Beerling, die in zijn eigen essays eveneens graag vanuit concrete cultuurfenomenen naar algemene structuren beweegt, herkent hier een verwante intellectuele stijl. De vergelijking dringt zich op: zoals Simmel het moderne leven in miniaturen ontleedt, zo zoekt Beerling vaak via één scherp gekozen tegenstelling (of antithese) toegang tot een grotere diagnose<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a>.</p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Voor Beerling’s antithetische schrijfwijze in vroeg werk: R. F. Beerling, <em>Antithesen. Vier studies</em>, Haarlem: Tjeenk Willink, 1935.</aside>
+<p>Tot slot is er een filosofisch raakvlak: de poging om levensfilosofische intuïties te disciplineren zonder ze te verraden. Beerling is niet de apologeet van irrationalisme; hij wil de levensfilosofie begrijpen, begrenzen en productief maken. Dat is precies de beweging die hij in Simmel’s late werk waardeert: het biologistisch aangezette levensbegrip ‘van binnenuit vergeestelijken’ en interpreteren in termen van zelfoverschrijding of zelftrancendentie. Daarmee wordt Simmel niet de tegenstander van begrippen, maar de denker die de vraag stelt welke begrippen recht doen aan het levende. In die zin is Simmel voor Beerling geen eindstation, maar een doorgang: van levensfilosofie naar een cultuur- en samenlevingsfilosofie die de moderniteit serieus neemt.</p>
+
+<p>Simmel’s sociologie is beroemd om haar formeel perspectief. Het uitgangspunt is eenvoudig maar radicaal: de sociologie kan geen nieuw object naast economie, geschiedenis, recht of politiek aanwijzen; zij moet een eigen gezichtspunt ontwikkelen op hetzelfde maatschappelijke leven. Dat gezichtspunt ontstaat wanneer men, analytisch, onderscheid maakt tussen inhoud en vorm. Inhouden zijn drijfveren en doelen (behoeften, belangen, neigingen); vormen zijn de patronen waarin interactie zich structureert (boven- en onderschikking, concurrentie, samenwerking, partijvorming, arbeidsdeling). Beerling gebruikt deze onderscheiding niet om Simmel tot formalistisch te reduceren, maar om precies het levensfilosofische probleem zichtbaar te maken. Want in de vorm-inhoud-analogie ligt een variatie op leven en vorm besloten. Leven is de stroom van drijfveren en energieën; vorm is de gestalte waarin deze energieën sociaal werkelijkheid worden. Zoals leven niet zonder vorm kan verschijnen, zo kunnen inhouden niet zonder vormen sociaal worden. En omgekeerd: zoals vorm leven kan bevriezen, zo kan een vorm zich verzelfstandigen en de inhoud overvleugelen. De formele sociologie is dan een microscopie van objectivering: zij maakt zichtbaar hoe het sociale leven zich stolt tot patronen die eigen wetmatigheden krijgen. Simmel is zich bewust van het kunstmatige karakter van deze analytische operatie. In werkelijkheid zijn vorm en inhoud niet te scheiden; zij zijn altijd verweven. Het onderscheid is een methode, geen ontologie. Maar juist deze methode opent een nieuw terrein: het onderzoek naar kleine, intieme en vaak over het hoofd geziene interactievormen. Simmel verwacht van deze microsociologie voor de maatschappelijke wetenschappen iets vergelijkbaars als wat de microscopie voor de biologie heeft betekend: zichtbaar maken van de ‘tere draden’ waaruit grotere structuren zijn geweven<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a>. Hier komen de bekende Simmeliaanse thema’s in beeld: discretie, gezelligheid, mode, koketterie, schaamte, geheim. Op het eerste gezicht lijken dit randverschijnselen; bij Simmel worden ze vensters op de basisvormen van modern samenleven. In elk van deze fenomenen verschijnt een spanning tussen nabijheid en afstand, tussen individu en groep, tussen spontaniteit en regel. Daarmee wordt de sociologie opnieuw een cultuurdiagnose: zij beschrijft niet alleen wat mensen doen, maar hoe moderniteit een specifieke houding tot anderen voortbrengt. Beerling ziet Simmel’s dubbelzinnigheid niet als tekort, maar als kracht: Simmel spreekt om zo te zeggen met twee monden, een sociologische en een filosofische, omdat zijn onderwerp zelf dubbel is: sociale vormen zijn tegelijk empirische patronen én dragers van zin.</p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> In Simmel’s eigen terminologie: de analyse van ‘die feinsten Fäden’ en ‘Wechselwirkungen’; zie <em>Soziologie,</em> 1908, verspreid.</aside>
+<p>In dit verband bespreekt Beerling het in Simmel’s werk terugkerende begrip <em>Vergesellschaftung</em>. Vermaatschappelijking is bij Simmel geen ding maar een proces: een dynamiek van <em>Wechselwirkung</em> waarin individuen elkaar vormen en door die wederkerige beïnvloeding een relatief stabiele structuur produceren. De maatschappij is dus geen substantie, maar een knoop van relaties. Dit relationele begrip past bij de levensfilosofische achtergrond: het sociale is geen mechanisme dat boven het leven uitstijgt, maar een vorm waarin leven zich onderling uitdrukt.Tegelijk maakt dit relationele model duidelijk waarom Simmel’s sociologie zowel bewondering als kritiek oproept. Wie sociologie definieert als verklaring van concrete historische processen, zal Simmel’s abstractie over vormpatronen als scholastisch ervaren. Wie sociologie begrijpt als analyse van interactievoorwaarden, zal juist de moderniteit van Simmel zien. De verdeeldheid in de receptie – van lof (bijvoorbeeld in de Amerikaanse receptie van Simmel) tot harde afwijzing (in een positivistisch-kritische traditie) – is dus niet toevallig: zij weerspiegelt de spanning tussen twee wetenschapsidealen die Simmel zelf belichaamt<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a>.</p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Over de receptie van Simmel in de vroege Amerikaanse sociologie: D. N. Levine, <em>Simmel at a Distance: On the History and Systematics of the Sociology of Georg Simmel</em>, in: Georg Simmel, <em>On Individuality and Social Forms</em>, Chicago: University of Chicago Press, 1971.</aside>
+<p>Een bijzonder kruispunt van sociologie en filosofie vormt Simmel’s essay<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> <em>Wie ist Gesellschaft möglich?</em> In dit stuk verschuift hij van empirische beschrijving naar een vraag naar mogelijkheidsvoorwaarden. De formulering is niet toevallig Kantiaans: zoals <span class="naam">Kant</span> vroeg naar de voorwaarden waaronder natuur als object van kennis mogelijk is, zo vraagt Simmel naar de voorwaarden waaronder samenleving als objectieve vorm van subjectieve zielen mogelijk is. Simmel ziet onmiddellijk dat de analogie met Kant slechts gedeeltelijk opgaat. Bij Kant wordt de eenheid van de natuur geconstitueerd door het kennende subject; bij samenleving is de eenheid het resultaat van de activiteiten van de elementen zelf: individuen die elkaar beïnvloeden. Toch blijft de Kantiaanse inzet vruchtbaar: ook samenleving veronderstelt voorwaarden die niet pas door afzonderlijke inhouden worden geleverd, maar die als structurele regels van samenleven functioneren. Simmel noemt zulke voorwaarden a priori in sociologische zin: niet als tijdloze vormen van kennis, maar als noodzakelijke structuren van sociaal zijn.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> G. Simmel, <em>Wie ist Gesellschaft möglich?</em>, 1894/1895), opgenomen in: <em>Soziologie</em>, 1908) en in verzamelbundels.</aside>
+<p>Beerling benadrukt vooral drie van die structuren. Ten eerste: in sociale omgang zien mensen elkaar nooit in totale individualiteit; zij zien elkaar via typen, rollen en generalisaties. Iedereen verschijnt als drager van een bepaald type (collega, vreemde, buur, ambtenaar), en het unieke blijft gedeeltelijk verborgen. Dat is geen moreel tekort, maar een sociale voorwaarde: zonder typisering geen voorspelbaarheid, zonder voorspelbaarheid geen duurzame interactie. Simmel anticipeert hier op wat later in de sociologie als roltheorie<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a> gemeengoed wordt: het individu is tegelijk zichzelf en een functionele gestalte binnen een netwerk van verwachtingen.</p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Voor roltheorie in latere sociologie: R. Linton, <em>The Study of Man</em>, 1936; T. Parsons, <em>The Social System</em> (1951). Simmel biedt een vroege intuïtie die Beerling terecht benadrukt.</aside>
+<p>Ten tweede: de mens is nooit totaal socialiseerbaar. Er blijft altijd een rest die niet opgaat in de sociale relatie. Juist deze rest maakt socialiteit mogelijk, omdat zij ruimte schept voor afstand, geheim, innerlijkheid en autonomie. Als de mens volledig in de sociale vorm zou samenvallen, zou er geen spanning meer zijn tussen binnen en buiten – en daarmee ook geen dynamiek van vrijheid en binding die Simmel overal onderzoekt. Hier raakt Simmel opnieuw aan de levensfilosofische kern: leven heeft een binnenkant die zich niet volledig laat objectiveren.</p>
+
+<p>Ten derde: samenleving is opgebouwd uit ongelijkheid. Niet iedereen neemt dezelfde plaats in, niet iedereen beschikt over dezelfde ervaring of macht. Zelfs wanneer een maatschappij gelijkheid als norm formuleert, blijft de feitelijke differentiatie van posities bestaan. Simmel gebruikt dit gegeven om de samenleving te beschrijven als een kosmos van functies: posities liggen als het ware klaar en worden door individuen bezet, waardoor de structuur als geheel zichzelf reproduceert. Beerling signaleert hier al een gedachtegang die later in systeemtheoretische beschrijvingen terugkeert: structuren hebben een eigen logica die individuele intenties overstijgt.</p>
+
+<p>Deze a priori-structuren maken duidelijk waarom Simmel voor Beerling zo aantrekkelijk is. Zij verbinden twee perspectieven die vaak gescheiden worden: (1) het micro-perspectief van concrete interactie, waarin ‘zielen’ elkaar beïnvloeden; (2) het macro-perspectief van objectieve vormen, waarin rollen, typen en posities een eigen werkelijkheid krijgen. De overgang van het ene naar het andere is precies het punt waarop de levensfilosofische spanning van leven en vorm sociaal concreet wordt. De maatschappij is niet het tegendeel van leven, maar leven in gestalte – en juist daarom een bron van tragiek.</p>
+
+<p>Beerling plaatst Simmel geregeld naast Max Weber. Dat is inhoudelijk begrijpelijk: beiden behoren tot de generatie die sociologie in Duitsland vormgeeft, beiden maken cultuur tot kernprobleem, en beiden weigeren de samenleving te reduceren tot economie of tot natuurwetmatige causaliteit. Maar tegelijk zijn hun methodische intuïties verschillend. Het contrast helpt Beerling om Simmel’s specifieke profiel te scherpen. Diens sociologie abstraheert vormen uit een veelheid van inhoudelijke domeinen. Weber daarentegen definieert sociologie als <em>Wirklichkeitswissenschaft</em>: interpretatieve wetenschap die concrete historische constellaties wil begrijpen en verklaren vanuit zin (Sinn) en betekenis (Bedeutung). Weber’s analyses – bijvoorbeeld van religie, rationalisering en economische ethiek – zijn daarom minder vorm-theoretisch en sterker historisch gericht<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a>. Voor Beerling is dit verschil niet het bewijs dat één van beiden ongelijk heeft. Het laat eerder zien dat moderniteit twee complementaire analyses vraagt: (1) een analyse van abstracte vormpatronen die overal terugkeren (Simmel), en (2) een analyse van historische processen waarin specifieke levensmachten (religie, economie, politiek) concrete cultuurvormen vormen (Weber). In die zin is Simmel bij Beerling de fijnzinnige diagnost van het sociale weefsel, Weber de historicus van grote cultuurprocessen.</p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> M. Weber, <em>Gesammelte Aufsätze zur Religionssoziologie</em>, 1904-1920; en <em>Wirtschaft und Gesellschaft</em>, postuum 1922).</aside>
+<p>Toch is de verwantschap sterker dan het verschil. Zowel Simmel als Weber benaderen samenleving via cultuur: niet de maatschappij als object op zichzelf, maar de manier waarop sociale verhoudingen zich uitdrukken in waarden, vormen van leven, stijlen, instituties. Deze focus op cultuurbetekenis maakt hun werk voor Beerling relevant in een biografie waarin sociale filosofie niet losstaat van beschrijving, maar een normatieve zelfinterpretatie van een samenleving vormt. Simmel’s vormanalyse en Weber’s betekenisanalyse convergeren bij Beerling in één vraag: welke moderniteit vormt ons, en hoe kunnen we ons daarin tot onszelf verhouden? Hier raakt Beerling aan een meer algemene stelling: de strijd om de zelfstandigheid van de cultuurwetenschappen loopt parallel met de levensfilosofie, maar valt er niet mee samen. Levensfilosofie levert een gevoeligheid voor ervaring en tijdelijkheid; cultuurwetenschap vraagt om methodische discipline in interpretatie en begrip. Beerling ziet bij Simmel een zeldzame combinatie: een levensfilosofische intuïtie die niet capituleert voor irrationalisme, maar zich laat omzetten in analytische onderscheidingen. Daardoor kan Simmel, in Beerling’s ogen, tegelijk levensfilosoof en socioloog zijn – precies omdat zijn onderwerp, modern leven, beide registers vereist.</p>
+
+<p>Als er één werk is waarin Simmel’s levensfilosofische diagnose van moderniteit concreet wordt, dan is het <em>Philosophie des Geldes</em><a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a>. Het boek is geen technisch-economische studie, maar een cultuurfilosofische analyse van een vorm die het moderne leven doordringt. Geld is bij Simmel niet enkel ruilmiddel; het is een principe van objectivering. Het maakt waarden vergelijkbaar, herleidt kwalitatieve verschillen tot kwantitatieve verhoudingen en bevordert zo een wereld waarin relaties steeds vaker door abstracte maatstaven worden bemiddeld. Simmel vertrekt bij een eenvoudige gedachte: ruil veronderstelt afstand. Wie ruilt, ziet af van onmiddellijke bevrediging en accepteert bemiddeling. Die bemiddeling creëert objectiviteit: het begeerde object komt tegenover het subject te staan als iets met een eigen waarde. In die beweging ontstaan niet alleen economische prijzen, maar ook een bepaalde geesteshouding: de bereidheid om het directe te vervangen door het vergelijkbare. Geld is de uiterste vorm van deze bemiddeling, omdat het de verhouding tussen waarden tot een zelfstandig symbool maakt. Het is, zoals Simmel suggereert, het sublimaat van relativiteit: het belichaamt verhouding, niet inhoud.</p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> G. Simmel, <em>Philosophie des Geldes</em>, 1900.</aside>
+<p>In levensfilosofisch licht krijgt deze analyse extra scherpte. Geld is een vorm die leven mogelijk maakt (het opent mobiliteit, keuze, onafhankelijkheid), maar tegelijk een vorm die leven dreigt te reduceren tot berekenbaarheid. Precies daarom kan Simmel geld in één adem verbinden met vrijheid en vervreemding. Vrijheid: omdat geld persoonlijke afhankelijkheden kan vervangen door algemene relaties; vervreemding: omdat geld de wereld van middelen laat uitgroeien tot een decor dat het doel verdringt. Beerling vat deze gedachte kernachtig: de wereld is ‘in een overvloed van middelen verstrekt geraakt en dreigt daarin te verstikken’; de periferie van het leven voert heerschappij over het centrum. De middelen-doelen-problematiek is bij Simmel psychologisch. Geld is het absolute middel: het kan in principe alles bemiddelen, en juist daardoor kan het tot doel op zichzelf worden. In een complexere economie verdwijnen einddoelen uit het zicht; de keten van middelen wordt langer. Modern leven wordt dan gekenmerkt door een specifieke dynamiek: men werkt om geld te verdienen, verdient geld om middelen te kopen, koopt middelen om nieuwe doelen na te jagen die opnieuw middelen vereisen. De structuur is circulair en kan de ervaring van zin ondermijnen. Simmel’s analyse is hier opvallend actueel, omdat zij niet afhankelijk is van een specifieke economische fase; zij beschrijft een formalisering die in verschillende gedaanten terugkeert. Simmel is, zoals gezegd, ambivalent. Hij herkent pathologische vormen van geldrelatie – hebzucht, gierigheid, geldzucht – maar hij ziet ook de mogelijkheid van innerlijke autonomie. Wanneer relaties worden verzakelijkt, kan dat ruimte creëren voor een persoonlijker innerlijk. De paradox is scherp: het geld dat de mens van zichzelf vervreemdt, kan tegelijk ‘poortwachter van het innerlijkste’ zijn. Beerling laat dit spanningsvolle oordeel staan, zonder het te verzoenen, en precies daarin komt zijn verwantschap met Simmel tot uitdrukking: de moderniteit is geen eenduidig verhaal.</p>
+
+<p>Het is verleidelijk om Simmel’s geldanalyse uitsluitend te lezen als burgerlijke cultuurkritiek. Maar Simmel’s kracht is dat hij niet moraliseert, maar structureert. Hij ziet hoe een economische vorm zich vertaalt in psychologische houdingen: calculatie, distantie, objectieve vergelijking. In die houdingen verschijnen ook verschijnselen als cynisme en blasé-heid: de neiging om alle waarden als vervangbaar en daardoor als uiteindelijk onverschillig te ervaren. In een vol ontwikkelde geldcultuur worden waarden gemakkelijk gereduceerd tot prijs. Cynisme is dan niet louter slechte gezindheid, maar een cultuurproduct: de keerzijde van een wereld waarin alles meetbaar is. Hier kruist Simmel onvermijdelijk het terrein van <span class="naam">Marx</span>. Beide denkers analyseren de moderniteit als wereld van objectivering en verzelfstandiging van producten. Maar Simmel trekt andere conclusies. Waar Marx de analyse van geld en warenfetisjisme in een kritische theorie van kapitalistische uitbuiting inschakelt, blijft Simmel een cultuurfilosoof: hij beschrijft de vormstructuur en de psychologische gevolgen, zonder een revolutionair programma te formuleren. Dat verschil verklaart waarom latere marxistische critici, zoals <span class="naam">Lukács</span>, Simmel kunnen beschuldigen van ‘burgerlijk’ denken: Simmel analyseert reificatie, maar radicaliseert haar niet tot een theorie van klassenstrijd. Toch is de diagnose zelf scherp. Wanneer Simmel spreekt over de groei van objectieve cultuur en de vervreemding van het subject van zijn voortbrengselen, raken zijn woorden aan dezelfde werkelijkheid die in andere tradities als reificatie, vervreemding of systeemautonomie wordt benoemd<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a>. Beerling benut deze spanning productief. Simmel’s geldfilosofie is voor hem een voorbeeld van hoe levensfilosofie kan overgaan in empirisch scherpe cultuurkritiek. Het ‘leven’ waarover de levensfilosofie spreekt, verschijnt hier niet als romantisch natuurbegrip, maar als historisch gesitueerde ervaring: het leven in een geldgedreven, stedelijke, geobjectiveerde cultuur. Daarmee wordt Simmel voor Beerling een schakel: hij brengt het grote levensfilosofische protest terug naar de concrete vormen waarin modern leven wordt geleefd.</p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> G. Lukács, <em>Geschichte und Klassenbewusstsein</em>, 1923 en de latere polemiek in <em>Die Zerstörung der Vernunft</em>, 1954/1955.</aside>
+<p>Simmel structureert <em>Philosophie des Geldes</em> zelf als een beweging van analyse naar synthese. In het analytische register onderzoekt hij hoe waarde in ruilrelaties ontstaat: niet als eigenschap van een ding, maar als verhouding die in afstand en offer wordt gevormd. In het synthetische register verschuift hij naar de levensvormen die door geld worden beïnvloed: vrijheid, individualiteit, stijl, tempo van het bestaan. Deze opbouw is geen redactionele keuze, maar een filosofische: geld is niet alleen een economisch medium, maar een cultuurvorm die het hele leven doortrekt. Wie geld alleen economisch leest, mist daarom precies wat Simmel wil laten zien.</p>
+
+<p>De overgang van analyse naar synthese is opnieuw relationeel gedacht. Een waardeoordeel is nooit puur innerlijk; het ontstaat in een sociale wereld van vergelijkingen. Geld maakt deze vergelijkingen voortdurend mogelijk en versnelt ze. Daardoor verandert ook het gevoel voor afstand: waar ruil zich uitbreidt, worden objecten losgemaakt van directe nabijheid. De mens leert wensen uit te stellen, te plannen, te rekenen. In die zin werkt geld als opvoedings-mechanisme: het disciplineert de impuls en versterkt het intellect. Voor de levensfilosofie is dit een provocerende gedachte, omdat zij het intellect vaak als vijand van het leven ziet. Simmel laat zien dat het intellect ook een levensbeschermende functie heeft: het maakt complexiteit hanteerbaar.</p>
+
+<p>In het synthetische deel onderzoekt Simmel vervolgens hoe geld vrijheid kan vergroten. Vrijheid is hier niet metafysisch, maar sociaal: minder afhankelijkheid van concrete personen, meer bewegingsruimte in een abstract netwerk. Iemand kan zich losmaken uit een lokale binding, zich verplaatsen, nieuwe kringen betreden. Tegelijk ontstaat een nieuwe afhankelijkheid: niet van personen, maar van systemen. De vrijheid is daarom ambivalent: zij groeit in mogelijkheden, maar ook in kwetsbaarheid. Wie van het algemene afhankelijk wordt, kan niet meer op persoonlijke loyaliteit rekenen, maar ook niet eenvoudig ontsnappen aan het systeem waarvan hij afhankelijk is. Simmel koppelt deze ambivalentie aan het probleem van persoonlijke stijl. In een wereld waarin waarden geobjectiveerd en vergelijkbaar worden, ontstaat de verleiding tot nivellering: alles wordt equivalent, niets uniek. Daartegenover zoekt het individu naar vormen van distinctie: smaak, levensstijl, esthetische keuzes, culturele voorkeuren. Ook dat is een vormspel: men kiest binnen codes die sociaal herkenbaar zijn. De moderne levensstijl wordt daardoor een plaats waar leven zich probeert terug te winnen uit de macht van objectieve middelen. Tegelijk kan levensstijl zelf tot consumptiepatroon worden en zo opnieuw door geld worden gekoloniseerd. Dit is de reden waarom Simmel’s geldanalyse niet eindigt in economie, maar uitloopt op cultuurkritiek. Beerling’s verwantschap met Simmel wordt op dit punt bijna tastbaar. Beiden lezen moderniteit als een strijd om innerlijkheid binnen objectieve vormen. Beiden zien dat vrijheid geen vanzelfsprekend bezit is, maar een fragiel evenwicht van distantie, selectie en toe-eigening. En beiden begrijpen dat de moderniteit de mens niet alleen ‘onderdrukt’ maar ook ‘vormt’: zij produceert nieuwe mogelijkheden van zelfverhouding, maar doet dat via vormen die zich gemakkelijk verzelfstandigen. In die spanning ligt de actualiteit van Simmel en de reden waarom Beerling hem een centrale plaats geeft.</p>
+
+<p>De moderniteit wordt bij Simmel niet alleen gedacht, maar ook waargenomen: in de stad, in de verkeersdrukte, in de intensiteit van prikkels, in de anonimiteit van omgang. In het beroemde essay over de grootstad beschrijft Simmel hoe de moderne metropool een specifiek type bewustzijn produceert. De stad overlaadt de mens met indrukken; om zich te beschermen ontwikkelt hij een houding van distantie: het intellect wordt een schild tegen overprikkeling. Daarmee verschijnt het intellect – de ‘gezworen vijand’ van de levensfilosofie – als noodzakelijke aanpassing aan modern leven<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a>.</p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> G. Simmel, <em>Die Großstädte und das Geistesleben</em>, 1903, opgenomen in: <em>Die Großstädte in der Geistesgeschichte</em>, Dresden: Petermann, 1903.</aside>
+<p>De blasé-houding is een kernbegrip in deze diagnose. Zij is geen individuele karakterfout, maar een sociale vorm van gevoeligheid: een afstomping die ontstaat wanneer verschillen te snel op elkaar volgen. Waar alles mogelijk is, wordt alles ook gelijkwaardig; waar alles te koop is, wordt alles vergelijkbaar; waar alles voorbij flitst, wordt niets meer duurzaam. De blasé-houding is dus de subjectieve tegenhanger van de objectieve cultuur: zij is de manier waarop het individu de groei van objectiveringen psychisch verwerkt. Beerling herkent in deze analyse opnieuw de levensfilosofische spanning. Het leven wil intensiteit, maar intensiteit bedreigt de psyche; het leven wil openheid, maar openheid vereist bescherming; het leven wil nabijheid, maar nabijheid in de stad vraagt om afstand. In die paradoxen ligt de kern van Simmel’s moderniteitsdiagnose: moderniteit produceert vrijheid door distantie, maar tast zin aan door dezelfde distantie. Wie Simmel langs deze lijn leest, begrijpt waarom Beerling hem niet slechts als socioloog, maar als levensfilosoof waardeert.</p>
+
+<p>Ook Simmel’s analyse van mode behoort hier thuis. Mode is een sociale vorm waarin individualisering en conformisme tegelijk optreden. Zij geeft het individu de illusie van keuze en originaliteit, terwijl zij juist door imitatie werkt. Mode is daarmee een schoolvoorbeeld van wat Simmel overal onderzoekt: de dialectiek van vrijheid en binding. Het individu wil zich onderscheiden, maar onderscheid is alleen herkenbaar binnen gedeelde codes. Mode is dus een vorm waarin leven (de drang tot zelfexpressie) zich objectiveert in tekens die meteen sociaal worden<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a>. Dezelfde dialectiek verschijnt in Simmel’s notities over geheim, gesprek en gezelligheid. Het geheim schept innerlijkheid door selectie: niet alles wordt gedeeld; juist daardoor ontstaat een binnenruimte. Het gesprek is een vorm waarin mensen zich tegelijk uitdrukken en beschermen; het is een spel van nabijheid en afstand. Gezelligheid (Geselligkeit) is bij Simmel de zuivere vorm van sociabiliteit: omgang die haar doel in zichzelf heeft, losgemaakt van externe belangen. Beerling leest deze miniaturen als aanwijzingen dat modern samenleven niet alleen door instituties wordt bepaald, maar door subtiele vormregels waarin leven zich ordent.</p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> G. Simmel, <em>Philosophie der Mode</em>, 1905, opgenomen in: <em>Philosophische Kultur</em>,1911 en andere bundels.</aside>
+<p>Simmel’s sociologie der zintuigen sluit hierbij aan. Moderne cultuur is niet alleen een systeem van ideeën, maar ook een regime van waarneming: zien, horen, aanraken, afstand, ritme. De grote stad verandert de verhouding van zintuigen tot elkaar en daarmee de ervaring van werkelijkheid. Deze zintuiglijke dimensie versterkt Beerling’s punt dat Simmel’s sociologie altijd al cultuurfilosofie is: zij gaat over de vorming van leven, niet enkel over sociale structuren.</p>
+
+<p>Simmel verbindt deze stedelijke houding bovendien met een verandering in het tempo van het leven. Geld, vervoer, communicatie en arbeidsdeling versnellen niet alleen processen, maar veranderen de ervaren tijd. Het dagelijkse bestaan wordt een reeks schakelingen tussen contexten: werk, verkeer, consumptie, ontspanning. Het gevolg is dat continuïteit moeilijker wordt; de mens moet zichzelf telkens opnieuw ‘instellen’. De levensfilosofie kan dit verstaan als een verschuiving van leven als organische duur naar leven als gearticuleerde reeks. Simmel’s moderniteitsdiagnose is daarom ook een tijdsdiagnose: zij laat zien hoe sociale vormen een nieuwe temporaliteit produceren.</p>
+
+<p>Tegen deze achtergrond krijgt Simmel’s nadruk op kwantificering extra gewicht. In een geld- en stedelijke cultuur worden verschillen vaak als hoeveelheden ervaren: meer of minder geld, meer of minder status, sneller of langzamer, dichter of verder. De zintuiglijke wereld raakt doordrongen van maat en vergelijking. Maar precies daar kan de levensfilosofische tegenbeweging opnieuw opvlammen: als verlangen naar kwaliteit, naar intensiteit die niet in aantallen opgaat. Veel modern kunst- en levensstijlexperimenten kunnen worden gelezen als pogingen om kwaliteit terug te winnen. Beerling’s interesse in Simmel sluit hier aan, omdat Simmel laat zien dat het conflict tussen kwantiteit en kwaliteit geen smaakverschil is, maar een structurele spanning van modern leven.</p>
+
+<p>Simmel’s late werk <em>Lebensanschauung</em> (1918) kan worden gelezen als een poging tot filosofische concentratie. De eerdere analyses van cultuur, geld en stedelijkheid worden hier niet verlaten, maar in een meer expliciete metafysische horizon geplaatst. Beerling noemt het terecht Simmel’s ‘filosofisch testament’. De centrale inzet is: hoe kan het leven zichzelf begrijpen zonder zichzelf te verraden?</p>
+
+<p>De sleutel ligt in Simmel’s onderscheid tussen <em>Mehr-Leben en Mehr-als-Leben</em>. Met Mehr-Leben doelt Simmel op de expansieve kracht van leven: leven wil meer leven, meer intensiteit, meer mogelijkheden. Deze drang verklaart de voortdurende productie van vormen: instituties, technieken, kunstwerken, concepten. Maar juist omdat leven meer wil, creëert het ook iets dat boven het louter vitale uitstijgt: <em>Mehr-als-Leben</em>. Daarmee doelt Simmel op de dimensie van betekenis, normativiteit en geest die niet te herleiden is tot biologische drang, maar die door het leven zelf wordt voortgebracht en vervolgens een eigen aanspraak doet gelden. Hier blijkt hoe Simmel zich onderscheidt van een romantisch naturalisme. Leven is niet simpelweg natuur; leven is de kracht die natuur in cultuur omzet. Dat betekent ook dat vormen niet alleen vijanden van leven zijn. Zij zijn de wijze waarop leven zichzelf boven zichzelf uittilt. In deze optiek is de cultuurtragiek niet het bewijs dat cultuur verkeerd is, maar dat cultuur structureel dubbelzinnig is: zij vergroot het leven en bedreigt het leven tegelijk. De tragiek is geen ongeluk, maar constitutie.</p>
+
+<p>Simmel herneemt in dit late werk bovendien de verhouding tussen a priori en tijdelijkheid. Het moderne bewustzijn zoekt naar vaste punten, maar vindt zichzelf in de stroom. De filosofie kan daarom niet volstaan met tijdloze categorieën; zij moet ook begrijpen hoe categorieën functioneren binnen tijdelijkheid. Dat is een subtiele correctie op zowel neokantianisme als levensfilosofie: tegen het neokantianisme benadrukt Simmel de historiciteit van ervaring; tegen de levensfilosofie benadrukt hij dat historiciteit niet zonder vorm, onderscheid en concept kan worden gedacht.</p>
+
+<p>In deze context krijgt ook Simmel’s thematisering van dood en grens haar plaats. De dood is voor Simmel niet slechts biologisch einde, maar een vorm die het leven van binnenuit structureert: omdat het leven eindig is, krijgt het een contour; omdat het een grens heeft, kan het zichzelf als geheel ervaren. Daarmee verschijnt de dood paradoxaal als voorwaarde van zin. De levensfilosofie, die het leven tegen abstractie wil beschermen, wordt zo gedwongen de grenservaring ernstig te nemen. Beerling’s eigen belangstelling voor grensbegrippen (vrijheid/gebondenheid, zin/geschiedenis) sluit hier nauw op aan.</p>
+
+<p>Belangrijk is dat Simmel’s vergeestelijking van het levensbegrip ook het waarheidsprobleem raakt. In een levensfilosofische context wordt waarheid niet primair gedefinieerd als correspondentie met een statisch feit, maar als betekenisvolheid voor leven: wat draagt bij aan verheldering, verrijking, groei? Simmel neemt dit pragmatische motief gedeeltelijk over, maar radicaliseert het niet tot een subjectivistische willekeur. Waarheid is ook vorm: zij moet communiceerbaar, deelbaar, controleerbaar worden. Daarmee keert het objectiveringsprobleem terug in epistemologische gedaante: waarheid is levensbevorderend, maar vereist objectieve vorm. Beerling herkent in deze spanning de reden waarom levensfilosofie tegelijk aantrekkelijk en riskant is: zij wil het leven redden, maar kan het niet redden zonder begrippen. In de reeds genoemde tekst <em>Lebensanschauung</em> wordt dus zichtbaar wat in Simmel’s hele oeuvre meespeelt: leven is zelftranscenderend. Het produceert vormen die het overstijgen en die vervolgens terugwerken op het leven. Dat cirkelproces is de kern van Simmel’s dialectiek. Beerling’s affiniteit met Simmel wordt precies op dit punt begrijpelijk: ook Beerling ziet cultuur als een normatieve zelfinterpretatie van samenlevingen, een proces waarin leven zichzelf begrijpt door vormen te scheppen en te bekritiseren.</p>
+
+<p>Beerling’s vertelde dikwijls een korte, veelzeggende anekdote: Dilthey’s reactie op <span class="naam">Husserl’s</span> poging om een vast punt te vinden door op ideeën terug te grijpen. Dilthey antwoordt ironisch dat <span class="naam">Plato</span> eerst de vloeiende dingen in het begrip vastzet en vervolgens een begrip van het vloeien ernaast plaatst. Het is een samenvatting van een centrale inzet van de levensfilosofie: men wantrouwt een filosofie die tijdelijkheid neutraliseert door haar in tijdloze begrippen te gieten. Simmel deelt dit wantrouwen, maar hij trekt er een eigen conclusie uit. Tijdelijkheid is onvermijdelijk, maar zonder vorm is tijdelijkheid niet denkbaar. Verstehen (begrijpen) is daarom geen onmiddellijke samenvloeiing met het leven, maar een geordende interpretatie. Simmel’s sociologische methode – het onderscheiden van vorm en inhoud, het analyseren van interactiepatronen – kan worden gelezen als een poging om begrip te geven aan tijdelijkheid zonder haar te ontkennen. Begrijpen wordt zo een discipline: geen vlucht uit de tijd, maar een manier om in de tijd greep te krijgen.</p>
+
+<p>In deze optiek wordt ook het relativisme-probleem helder. Levensfilosofie lijkt te neigen naar relativisme, omdat zij vaste waarheden wantrouwt en waarheid relateert aan leven. Maar bij Simmel is relativiteit niet louter ‘alles is even waar’; zij is een structureel gegeven van moderne cultuur: waarden, normen en betekenissen ontstaan in netwerken van relaties. De vraag is niet of relativiteit bestaat, maar hoe men ermee leeft. Simmel’s antwoord is opnieuw dubbel: relativiteit kan bevrijden, maar zij kan ook tot cynisme leiden.</p>
+
+<p>Beerling’s belangstelling voor Simmel past in zijn eigen bredere engagement met de cultuurwetenschappen. In de menswetenschappen is begrip altijd interpretatief; men werkt met betekenissen, niet met loutere causaliteit. Tegelijk kan interpretatie niet willekeurig zijn; zij moet zich laten verantwoorden. De levensfilosofie levert gevoeligheid voor ervaring, maar zij moet, wil zij wetenschappelijk vruchtbaar zijn, worden gekoppeld aan een methode van verantwoord begrijpen. In de manier waarop Beerling Simmel presenteert – als een denker die levensfilosofische intuïtie omzet in analytische vormbeschrijving – ligt precies die koppeling besloten. De kern kan men zo formuleren: moderniteit confronteert ons met een wereld waarin objectiveringen domineren. Wie dat wil begrijpen, kan niet volstaan met een romantisch beroep op ‘leven’ tegen ‘vorm’; hij moet analyseren hoe vormen ontstaan, welke functies ze vervullen, en hoe ze terugwerken op leven. Simmel is voor Beerling interessant omdat hij dat doet zonder de levensfilosofische vraag op te geven. Daarmee wordt hij een model voor een filosofie die zowel existentieel als analytisch is.</p>
+
+<p>Dat Simmel een figuur is die sterke reacties oproept, is een constante in de geschiedenis van zijn receptie. Enerzijds is er de bewondering voor zijn originaliteit: zijn vermogen om nieuwe objecten voor sociologische reflectie te openen en om in kleine vormen grote structuren te herkennen. Anderzijds is er de kritiek op zijn gebrek aan systeem en op de abstractie van zijn vorm-perspectief. Beerling signaleert deze verdeeldheid en maakt er geen probleem van; integendeel, de verdeeldheid bevestigt dat Simmel niet netjes in de academische vakdiscipline past – precies omdat zijn onderwerp (moderne cultuur) disciplinaire grenzen doorbreekt.</p>
+
+<p>In de Amerikaanse sociologie werd Simmel vroeg gelezen als inspirator. Zijn analyses van interactie, stedelijkheid en geld sloten aan bij een empirische belangstelling voor <em>urban life</em> en sociale vormen. In andere tradities, vooral waar sociologie zich sterk positivistisch of causalistisch definieerde, werd Simmel’s werk als te essayistisch en te literair ervaren. Het contrast tussen dergelijke beoordelingen is instructief: het zegt evenveel over de beoordelaars als over Simmel.</p>
+
+<p>Voor Beerling is Simmel’s blijvende actualiteit niet te verklaren uit tijdloze genialiteit, maar uit de structuur van de moderniteit zelf. Zolang modern leven wordt gekenmerkt door groei van objectieve cultuur, bemiddeling door geld, versnelling van prikkels en complexiteit van sociale netwerken, blijven Simmel’s vormanalyses resoneren. Zijn begrippen zijn geen historische curiosa; zij zijn instrumenten om terugkerende patronen in de moderniteit te herkennen. Tegelijk bewaart Beerling afstand. Simmel’s vorm-inhoud-onderscheid kan, wanneer het te streng wordt toegepast, tot mythologische abstracties leiden: vormen worden dan quasi-zelfstandige entiteiten die boven de geschiedenis zweven. Beerling leest Simmel daarom het liefst in zijn beste vorm: niet als leverancier van een sluitende theorie, maar als diagnost die de lezer dwingt om fenomenen opnieuw te zien. Het essay is daarbij geen gebrek, maar een methode: het toont hoe denken zelf een beweging is, niet een eindproduct. Deze balans – waardering zonder idolatrie – is opnieuw een teken van verwantschap. Beerling is geen Simmel-epigoon, maar een verwante lezer. Hij gebruikt Simmel om moderniteit te begrijpen, en hij gebruikt moderniteit om Simmel te toetsen. Zo ontstaat een wederkerige interpretatie: Simmel helpt Beerling om cultuur als vormprobleem te zien; Beerling helpt de lezer om Simmel’s vormprobleem in levensfilosofische diepte te verstaan.</p>
+
+<p>Wanneer men Beerling’s lezing van Simmel in één formule wil samenvatten, dan is het deze: leven kan niet zonder vorm, maar vorm kan leven verstikken. De levensfilosofie levert de gevoeligheid voor de eerste helft van die formule; Simmel’s sociologie en cultuurfilosofie leveren de analyse van de tweede helft. Beerling benadrukt daarom terecht Simmel’s levensfilosofische basis: zij verklaart waarom Simmel telkens terugkeert naar beweging, tijd, stroom en wording, en waarom hij moderne cultuur niet als neutraal vooruitgangsverhaal kan lezen. De verwantschap tussen Beerling en Simmel ligt niet in identieke conclusies, maar in een gedeelde problematiek en een gedeelde stijl. Beiden wantrouwen het systeem als einddoel; beiden kiezen voor een denken dat spanningen zichtbaar maakt. Beiden nemen moderniteit ernstig als levensvorm: niet alleen als institutionele ordening, maar als vorming van gevoeligheid, ervaring en zin. En beiden zoeken een positie die kritiek en nuchterheid combineert: kritiek op de verzelfstandiging van objectieve cultuur, nuchterheid over het feit dat leven zichzelf alleen via objectiveringen kan verwerkelijken. Simmel’s late gedachte van <em>Mehr-als-Leben</em> biedt een bijzonder passende afsluiting. Zij suggereert dat leven niet in zijn eigen spontaniteit opgesloten blijft, maar zichzelf boven zichzelf uittilt in geest, cultuur en normativiteit. Dat is tegelijk hoopvol en tragisch: hoopvol, omdat het leven zo meer wordt dan natuur; tragisch, omdat die ‘meerheid’ steeds het risico draagt het levende te overheersen. Beerling’s biografie van zichzelf en zijn tijd kan op dit punt Simmel als compagnon gebruiken: niet om Beerling te verklaren uit Simmel, maar om zichtbaar te maken hoe beiden, ieder op eigen wijze, dezelfde moderne vraag onder woorden brengen: hoe kan een mens in een wereld van vormen vrij blijven leven?</p>
+
+<p>Simmel’s levensfilosofische achtergrond wordt pas volledig zichtbaar wanneer men haar naast zijn neokantiaanse erfenis legt. De tweede helft van de negentiende eeuw heeft, vooral via het neokantianisme, het begrip ‘vorm’ nieuw gewicht gegeven: niet de dingen als substanties staan centraal, maar de ordeningswijzen waarin ervaring betekenis krijgt. In dat klimaat leert Simmel denken in termen van vormstructuren die zich niet uit de inhoud laten afleiden. Dat verklaart waarom hij later, in de sociologie, sociale vormen uit uiteenlopende domeinen durft te abstraheren. Tegelijk weigert Simmel de neokantiaanse verleiding van tijdloze zekerheid: modern leven laat zich niet reduceren tot een set vaste categorieën die buiten de geschiedenis staan. Deze dubbele positie – vormdenken zonder tijdloosheid – is bij uitstek verwant aan Beerling’s manier van lezen. Beerling waardeert in de levensfilosofie de aandacht voor ervaring, tijd en wording, maar hij blijft gevoelig voor de noodzaak van conceptuele discipline. Simmel biedt hem een model om beide te verbinden: vorm is noodzakelijk, maar vormen zijn historisch; a priori werkt in de geschiedenis, niet ernaast. In die zin is Simmel’s a priori in het sociologische essay over de mogelijkheid van samenleving geen stap terug naar Kant, maar een stap vooruit: hij verschuift de vraag naar mogelijkheidsvoorwaarden van kennis naar mogelijkheidsvoorwaarden van sociaal bestaan.</p>
+
+<p>Simmel’s eigen term ‘relativiteit’ (en de daarmee samenhangende reputatie van relativisme) hoort in dit kader thuis. Voor Simmel betekent relativiteit in de eerste plaats relationisme: waarden en betekenissen bestaan niet als geïsoleerde entiteiten, maar in verhoudingen. Geld is daarvan het meest pregnante voorbeeld: het vertegenwoordigt niet een intrinsieke waarde, maar een verhouding van ruil. Maar dezelfde relationele structuur ziet Simmel ook in culturele waarderingen, in sociale rangordes, in modes en stijlen. Relativiteit is dus geen sceptische conclusie, maar een formele beschrijving van hoe moderniteit functioneert. Dat relationisme verklaart ook de typische Simmeliaanse verschuiving van substantie naar functie. Moderne cultuur is niet langer gebouwd op vaste ‘wezens’, maar op circulerende functies: rollen, posities, middelen, tekens. In <em>Philosophie des Geldes</em> beschrijft Simmel hoe geld in de geschiedenis steeds minder als stoffelijk substraat en steeds meer als pure functie opereert; in de sociologie laat hij zien hoe sociale realiteit niet bestaat uit vaste groepen, maar uit patronen van <em>Wechselwirkung</em>. Hetzelfde schema keert terug: het moderne leven is in hoge mate functioneel geworden. Daarmee is het leven tegelijk beweeglijker en onpersoonlijker. Een levensfilosofische lezing zou kunnen zeggen: functie is vorm in beweging. Maar precies daar ontstaat de tragiek. Wanneer functies zich verzelfstandigen, wordt het individu ondergeschikt aan een functioneel web dat het niet heeft gekozen en niet kan overzien. Het moderne subject ervaart zich als knooppunt in een netwerk van middelen. Simmel’s analyse is hier verwant aan latere beschrijvingen van rationalisering en systeemdynamiek, maar zij blijft dichter bij de ervaring: hij laat zien hoe abstracte vormen (geld, tijdschema’s, stedelijke ritmes) in de ziel doorwerken.</p>
+
+<p>Beerling’s verwantschap met Simmel blijkt juist in de manier waarop hij deze problematiek niet tot één oordeel reduceert. Vorm is voor Simmel geen ‘kwaad’ dat men moet afschaffen; vorm is voorwaarde van vrijheid. Zonder rol geen ruimte om zich te bewegen; zonder distantie geen innerlijk. Maar vorm is ook gevaar: zij kan het leven in zijn eigen producten gevangen zetten. Het relationisme is daarom tegelijk bevrijdend en bedreigend. En precies in deze ambivalentie herkent Beerling een nuchtere, niet-romantische levensfilosofie. In dat licht krijgt ook Simmel’s essayistische methode een tweede betekenis. Het essay is een vorm die bij een relationele wereld past. Waar de werkelijkheid zich als netwerk voordoet, moet ook het denken relationeel worden: het beweegt van fenomeen naar fenomeen en laat verbanden oplichten zonder ze te fixeren. Beerling sluit daarbij aan wanneer hij Simmel niet als theorie maar als diagnose presenteert. Niet de sluitende constructie, maar de verhelderende beweging is de kern van het denken.</p>
+
+<p>Een laatste aanwijzing voor deze middenpositie is Simmel’s omgang met ‘metafysica’. Hij schrijft metafysisch, maar niet in de klassieke zin van een leer over een boventijdelijke grond. Zijn metafysica is eerder een reflectie op grensbegrippen die in de ervaring zelf oplichten: leven en dood, zin en toevalligheid, individu en totaliteit. Daarmee verschuift metafysica van dogma naar interpretatie. Dit is, vanuit Beerling’s perspectief, beslissend: het maakt mogelijk om grote vragen (zin, vrijheid, geschiedenis) te stellen zonder te vervallen in een systeem dat zich aan controle onttrekt. Simmel’s metafysische ‘kapittels’ zijn dan geen fundamenten, maar concentratiepunten van ervaring. In die zin is zijn levensfilosofie niet anti-wetenschappelijk, maar anti-reductionistisch: zij weigert het menselijk bestaan te reduceren tot één verklaringsschema, en zoekt daarom naar begrippen die aan pluraliteit recht doen.</p>
+
+<p>Een van Simmel’s meest vruchtbare intuïties is dat sociale vormen vaak grensvormen zijn. Een grens is geen loutere scheidslijn; zij is een relationele structuur die tegelijk scheidt en verbindt. Juist daardoor wordt grens een kernmotief van modern leven: het individu beweegt zich tussen kringen, tussen nabijheid en afstand, tussen binnen en buiten. Simmel’s sociologische miniaturen laten zien hoe zulke grensvormen het leven organiseren. Beerling kan hierin een levensfilosofische les lezen: leven is nooit pure stroom, maar stroom in contour. De figuur van ‘de vreemdeling’ (der Fremde) is het klassieke voorbeeld. De vreemdeling behoort tot de groep, maar niet volledig; hij is nabij en toch ver weg. Juist door deze positie kan hij functies vervullen die voor insiders moeilijk zijn: hij kan objectiever lijken, hij kan bemiddelen, hij kan handel drijven, hij kan nieuwe impulsen brengen. Simmel’s analyse van de vreemdeling is daarmee niet alleen sociologisch, maar ook existentieel: zij toont hoe identiteit in moderniteit vaak een grensidentiteit is<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a>. Levensfilosofisch gelezen laat de vreemdeling zien dat innerlijkheid niet buiten de samenleving staat, maar door sociale distantie wordt mogelijk gemaakt. De moderne mens is in zekere zin altijd deels vreemdeling: hij is lid van vele kringen, maar gaat in geen ervan volledig op. Dit motief sluit direct aan bij Simmel’s stelling dat de mens niet totaal socialiseerbaar is. De rest die niet in de rol opgaat, is geen tekort, maar de plaats waar vrijheid, geheim en persoonlijke stijl ontstaan. Beerling’s belangstelling voor autonomie binnen culturele vormen raakt hier een concreet sociologisch patroon.</p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> G. Simmel, <em>Der Fremde</em>, in: Soziologie, 1908.</aside>
+<p>Een tweede grensmotief verschijnt in Simmel’s beroemde essay over ‘brug’ en ‘deur’. De brug symboliseert verbinding: zij overwint afstand en maakt passage mogelijk. De deur symboliseert keuze: zij maakt scheiding mogelijk, maar ook toegang. Beide zijn culturele objectiveringen van een elementaire levensbeweging: het vermogen om relaties te vormen én af te sluiten. In moderniteit wordt dit vermogen tot een dagelijks ritueel: men beweegt door ruimtes, rollen en netwerken, en elk van die passages vraagt om een vorm die het leven geleidt<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a>. Deze grenssymboliek is ook een sleutel tot Simmel’s stedelijkheidsanalyse. De stad is een systeem van deuren en bruggen: ingangen, passages, oversteken, vervoerslijnen, communicatiekanalen. Maar zij is ook een systeem van afsluitingen: private ruimtes, sociale segmenten, professionele rollen. De blasé-houding kan dan worden gezien als een psychische ‘deur’: zij sluit af om de innerlijke ruimte te beschermen. De objectieve cultuur (geld, techniek, instituties) is het bruggenstelsel; de subjectieve cultuur zoekt voortdurend naar deuren om niet overspoeld te worden. Daarmee verschijnt distantie als levensfilosofisch motief: niet als koude afstand, maar als vorm van zelfbehoud. Simmel laat zien dat modern leven niet kan bestaan zonder distantie, omdat de prikkelintensiteit anders onleefbaar wordt. Tegelijk laat hij zien dat distantie zin kan aantasten, omdat nabijheid en betrokkenheid afnemen. Beerling’s verwantschap met Simmel blijkt in de manier waarop hij deze distantie niet moralisert, maar begrijpt als structureel antwoord op moderniteit.</p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> G. Simmel, <em>Brücke und Tür</em>, 1909, opgenomen in latere bundels, o.a. <em>Philosophische Kultur</em>.</aside>
+<p>Een derde grensmotief is Simmel’s analyse van het geheim. Het geheim is een sociale vorm die innerlijkheid produceert: door iets niet te zeggen, schept men een binnenruimte. In moderne samenlevingen groeit het geheim niet alleen door wantrouwen, maar ook door differentiatie: niet iedereen hoeft alles te weten. Het geheim is daarmee een functionele vorm, maar ook een existentiële. Het laat zien dat menselijk leven altijd meer is dan wat in objectieve vormen kan worden uitgedrukt. Het leven blijft een rest houden; en juist die rest maakt cultuur mogelijk. Wanneer Beerling Simmel levensfilosofisch leest, kan hij dit grensdenken vertalen naar een bredere cultuurdiagnose: moderne cultuur is een cultuur van grensbeheer. Zij produceert vormen die toegang en afsluiting reguleren: geld, contract, recht, stedelijke infrastructuur, sociale etiquette. In al die vormen probeert leven zichzelf te beschermen en te verrijken. Maar dezelfde vormen kunnen tot verstarring leiden. Simmel’s grensmotieven tonen dus opnieuw de tragische dubbelheid: cultuur is zowel brug als muur.</p>
+
+<p>Een terugkerend probleem in de levensfilosofie is het waarheidsbegrip. Als men het leven als oorsprong en maatstaf neemt, lijkt waarheid te verschuiven van ‘wat is het geval?’ naar ‘wat betekent het voor het leven?’. In Beerling’s oeuvre wordt dit aangestipt: waarheid krijgt een pragmatische kleur, omdat zij wordt verbonden met bevordering, verrijking en opstuw van het leven. Dat motief heeft duidelijke raakvlakken met het Amerikaanse pragmatisme van <span class="naam">William James</span> en <span class="naam">John Dewey</span>, waar waarheid als ‘working’ en ‘warranted assertability’ wordt gedacht<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a>. Simmel staat echter op afstand van zowel dogmatisme als pragmatische willekeur. Zijn relationisme maakt duidelijk dat waarheden altijd in een netwerk van voorwaarden functioneren, maar het ontneemt waarheid niet haar aanspraak op geldigheid. Een uitspraak moet vorm krijgen: zij moet zich kunnen handhaven in communicatie, ze moet toetsbaar worden in ervaring, ze moet zich voegen in een samenhang van redenen. Daarom is Simmel’s waarheidsprobleem altijd ook een vormprobleem. Waarheid is niet alleen inhoud (een ‘juist’ inzicht), maar ook een culturele vorm: wetenschap, argument, bewijs, interpretatie.</p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> W. James, <em>Pragmatism,</em> 1907; J. Dewey, Logic: <em>The Theory of Inquiry</em>,1938.</aside>
+<p>Dit is precies het punt waarop Beerling’s sympathie en reserve samenkomen. Beerling voelt de aantrekkingskracht van levensfilosofie omdat zij het leven tegen dode abstractie verdedigt. Maar hij onderkent ook dat zonder begrippen, zonder methode en zonder verantwoording de levensfilosofie gemakkelijk vervalt tot retoriek. Simmel’s werk biedt hem een voorbeeld van hoe men het leven filosofisch ernstig neemt zonder de eisen van verheldering op te geven. Het essay wordt dan een disciplinerende vorm: vrij in beweging, maar niet vrij van verantwoordelijkheid.</p>
+
+<p>Het relativisme-probleem kan in dit kader opnieuw worden geformuleerd. Relativisme wordt pas destructief wanneer het de mogelijkheid van kritiek ondermijnt. Als alle waarden en waarheden louter ‘relatief’ zijn, vervalt ook de mogelijkheid om een cultuur te beoordelen. Maar Simmel’s tragiek van cultuur is zelf al een vorm van kritiek: zij laat zien dat objectieve cultuur het individu kan overweldigen. Die kritiek veronderstelt een normatieve maat: het leven moet zichzelf kunnen toe-eigenen; cultuur moet het leven niet vernietigen. Daarmee is de levensfilosofie bij Simmel niet normloos, maar normatief vanuit een impliciet idee van toe-eigening en zin. Beerling kan dit normatieve moment expliciteren door Simmel’s analyses te koppelen aan de vraag naar vrijheid. Vrijheid is bij Simmel geen abstract recht, maar een levensvorm: een verhouding tot vormen. Vrijheid betekent niet vormloosheid, maar het vermogen om vormen te hanteren, te wisselen, te kiezen, te bekritiseren. In die zin is Simmel’s levensfilosofie compatibel met een nuchtere moderniteitsanalyse: zij is geen nostalgie naar natuur, maar een reflectie op de voorwaarden waaronder modern leven leefbaar blijft. Dat brengt ons terug bij Beerling’s eigen formulering dat levensfilosofie een reactie is op intellectualisme en tegelijk een protest tegen een cultuur die in uiterlijkheden vastloopt. De sleutel is het woord ‘uiterlijkheden’: het gaat niet om vorm als zodanig, maar om vormen die hun verband met leven verliezen en daardoor leeg worden. Simmel’s diagnose van geld als absolute middel, van stedelijkheid als prikkelregime, van mode als imitatie-onderscheidingsmechanisme: al deze analyses laten zien hoe vormen kunnen verzelfstandigen. Beerling’s verwantschap met Simmel is hier principieel: beiden willen begrijpen hoe dat gebeurt, om de mogelijkheid van vrijheid en zin binnen moderniteit open te houden.</p>
+
+<p>Beerling’s inzet is niet om Simmel tot een biografische episode te reduceren, maar om via Simmel een filosofisch profiel van moderniteit te tekenen. Simmel’s levensfilosofische basis levert het grondmotief: leven is wording, tijd, stroming; cultuur is de noodzaak om die stroom te objectiveren. Vanuit dat grondmotief ontvouwt Simmel zijn sociologische en cultuurfilosofische analyses: vermaatschappelijking als vormproces, de tragiek van objectieve cultuur, de dubbelzinnigheid van geld en stedelijkheid, de grensmotieven van vreemdeling, geheim, brug en deur. De verwantschap tussen Beerling en Simmel blijkt dan in drie punten: (1) een gedeelde probleemstelling (leven en vorm, vrijheid en binding, cultuur en innerlijkheid); (2) een gedeelde methode (essayistisch, polair denken, diagnose via fenomenen); (3) een gedeeld temperament (kritisch zonder moralistische vereenvoudiging). Daardoor is Simmel in Beerling’s biografie niet alleen een referentie, maar een compagnon: iemand met wie Beerling mee-denkt om de moderniteit in haar tragische dubbelheid te verstaan.Wie Simmel langs Beerling’s weg leest, ziet bovendien dat levensfilosofie geen eindpunt hoeft te zijn. Zij kan, bij voldoende discipline, uitgroeien tot een scherpe analyse van moderne vormen. In dat opzicht is Simmel’s werk voor Beerling een voorbeeld van hoe filosofie tegelijk existentieel en analytisch kan zijn: een denken dat het leven niet verraadt, maar ook niet romanticiseert. Deze nuchterheid is ook zichtbaar in Beerling’s woordkeus wanneer hij de levensfilosofie typeert als ‘polemisch parool’. Het polemische karakter wijst op strijd: tegen intellectualisme, tegen starre moraal, tegen systeemdwang. Maar een parool is nog geen theorie. Beerling lijkt daarmee te suggereren dat levensfilosofie pas vruchtbaar wordt wanneer zij zich laat vertalen in analyse: in begrippen, onderscheidingen, methoden. Simmel is precies zo’n vertaler. Hij behoudt het pathos van leven en wording, maar hij zet het om in beschrijving van vormen: geldvormen, stadsformen, interactieformen. Daarmee wordt levensfilosofie bij Simmel niet minder radicaal, maar concreter. En juist dat concrete maakt haar bruikbaar voor Beerling’s eigen project: een filosofie van samenleving en cultuur die niet zweeft, maar in de moderniteit zelf haar materiaal vindt.</p>
+
+<p>Simmel’s tegenstelling tussen objectieve en subjectieve cultuur vormt één van de meest directe bruggen tussen levensfilosofie en sociologie. Objectieve cultuur omvat de producten waarin geest zich buiten het individu verwerkelijkt: wetenschap, kunst, techniek, recht, economie, instituties, infrastructuren, taal. Subjectieve cultuur is daarentegen het vermogen van een individu om deze producten toe te eigenen, te begrijpen, te integreren in een persoonlijke levensvorm. In moderne samenlevingen groeit objectieve cultuur explosief, terwijl subjectieve cultuur niet in hetzelfde tempo kan meegroeien. Het individu kan onmogelijk alles opnemen wat de cultuur voortbrengt. De uitkomst is een structureel onevenwicht dat Simmel als tragisch ervaart: de geest wordt rijker, maar de persoon wordt relatief armer<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a>. Deze diagnose is levensfilosofisch omdat zij het probleem van objectivering in het hart van de moderniteit plaatst. Cultuur is de verhoging van leven boven het onmiddellijke; maar zodra de verhoging een zelfstandige massa wordt, keert zij zich tegen het leven dat haar voortbracht. In <em>Philosophie des Geldes</em> verschijnt dit als dominantie van het middel; in de grootstad-analyse als dominantie van prikkels; in de sociologie als dominantie van rollen en posities. Overal is de structuur dezelfde: vormen groeien uit tot omgevingen die het individu niet meer beheerst, maar waarin het moet functioneren. Een cruciale motor achter dit proces is arbeidsdeling en specialisering. Simmel bespreekt hoe modern productie- en kennisproces uiteenvalt in deelhandelingen en deelcompetenties. Het resultaat is, paradoxaal genoeg, zowel groei van collectieve mogelijkheden als verlies van individuele totaliteit. Niemand overziet het geheel; iedereen beheerst een fragment. Daarmee wordt subjectieve cultuur kwetsbaar: de persoon ervaart zichzelf als functie. De moderniteit produceert dus een hoog niveau van objectieve rationaliteit, maar zij kan tegelijk de ervaring van zin fragmenteren. Simmel weigert echter om deze ontwikkeling uitsluitend negatief te duiden. Specialisering kan ook bevrijden: zij kan nieuwe talenten ontsluiten, creativiteit concentreren, en het individu losmaken uit traditionele afhankelijkheden. De vraag is daarom niet of objectieve cultuur slecht is, maar hoe subjectieve toe-eigening mogelijk blijft. Daarmee verschuift het probleem van een cultuurkritiek naar een cultuurpraktijk: zelfcultivering (Bildung) in een wereld van overvloed. Hier raakt Simmel aan een oud humanistisch thema, maar in een moderne variant: <em>Bildung</em> is geen vanzelfsprekendheid meer, maar een opgave onder druk.</p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> G. Simmel, <em>Der Begriff und die Tragödie der Kultur</em>, 1911.</aside>
+<p>In de latere cultuurkritiek van de twintigste eeuw keren varianten van dit motief terug. <span class="naam">Norbert Elias</span> beschrijft hoe lange-termijn processen van staatsvorming en civilisering gedragsvormen, affecten en zelfcontrole structureren. Ook daar ontstaat een spanning tussen individuele ervaring en objectieve figuraties waarin mensen verstrengeld raken<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a>. Graaf Hermann Keyserling, in zijn reisdagboek<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a>, noteert een verwante ervaring van moderne ‘overcultivering’ die het innerlijk dreigt te verdunnen. Zulke echo’s tonen dat Simmel’s diagnose niet louter historisch is, maar een patroon blootlegt dat verschillende auteurs onder verschillende namen beschrijven. Ook in existentieel-filosofische registraties verschijnt het probleem. <span class="naam">Gabriel Marcel</span> onderscheidt ‘hebben’ en ‘zijn’ en laat zien hoe bezit, beschikbaarheid en functionalisering de ervaring van zelf kunnen vervangen<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a>. Simmel’s analyse van geld en middelen kan, zonder anachronisme, in deze richting worden gelezen: waar middelen domineren, wordt het bestaan ‘hebben’-achtig, en moet het individu actief ruimte maken voor ‘zijn’. Daarmee wordt subjectieve cultuur niet enkel een cognitieve, maar ook een moreel-existentiële opgave.</p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> N. Elias, Über den Prozess der Zivilisation, 1939.</aside>
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> H. Graf Keyserling, <em>Das Reisetagebuch eines Philosophen</em>, 1919.</aside>
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> G. Marcel, <em>Être et Avoir</em>, 1935 en <em>Homo viator</em>, 1944.</aside>
+<p>Beerling’s verwantschap met Simmel is op dit punt bijzonder vruchtbaar voor een biografie. Beerling is, net als Simmel, geïnteresseerd in cultuur als zelfinterpretatie en in de normatieve vraag wat een samenleving met haar mensen doet. Simmel biedt hem een fijnzinnig schema om te laten zien hoe moderniteit tegelijk emancipatie en overmacht is: emancipatie omdat objectieve vormen nieuwe mogelijkheden openen; overmacht omdat dezelfde vormen zich verzelfstandigen. De biografische inzet is dan: Beerling’s denken kan worden begrepen als een poging om die spanning filosofisch hanteerbaar te maken, zonder haar weg te poetsen. Men kan Simmel’s tegenstelling ten slotte ook lezen als een aanwijzing voor een nuchter ideaal: niet terugkeer naar een premoderne ‘eenheid’, maar een vorm van modern zelfbeheer. Subjectieve cultuur is het vermogen om selectief te leven, om niet alles te willen, om ritme en begrenzing te ontwikkelen. Daarmee sluit de cirkel: het grensmotief (deur, geheim, distantie) wordt een praktische cultuurvorm. De moderne vrijheid vereist grenzen; de moderne overvloed vereist selectie. Dat is, in levensfilosofische taal, de manier waarop leven zichzelf vorm geeft zonder zichzelf te verliezen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Geciteerde literatuur (selectie)</h2>
+<blockquote>
+<p>Beerling, R. F. Antithesen. Vier studies. Haarlem: Tjeenk Willink, 1935.</p>
+<p>Beerling, R. F. “De sociologie van Georg Simmel”. (Essay/college-tekst; zoals aangeleverd in concept, 1969/1959).</p>
+<p>Bergson, Henri. Essai sur les données immédiates de la conscience. Paris: Alcan, 1889.</p>
+<p>Bergson, Henri. L’évolution créatrice. Paris: Alcan, 1907.</p>
+<p>Bollnow, O. F. Die Lebensphilosophie. Stuttgart: Kohlhammer, 1958.</p>
+<p>Dilthey, Wilhelm. Einleitung in die Geisteswissenschaften. Leipzig: Duncker &amp; Humblot, 1883.</p>
+<p>Dilthey, Wilhelm. Der Aufbau der geschichtlichen Welt in den Geisteswissenschaften. Leipzig/Berlin: Teubner, 1910.</p>
+<p>Frisby, David. Georg Simmel. London: Routledge, 1984.</p>
+<p>Kaesler, Dirk. Max Weber. Eine Einführung in Leben, Werk und Wirkung. Frankfurt am Main: Campus, 2011.</p>
+<p>Kirk, G. S., J. E. Raven &amp; M. Schofield. The Presocratic Philosophers. Cambridge: Cambridge University Press, 1983.</p>
+<p><span class="naam">Luhmann</span>, Niklas. Soziale Systeme. Frankfurt am Main: Suhrkamp, 1984.</p>
+<p>Lukács, Georg. Geschichte und Klassenbewusstsein. Berlin: Malik, 1923.</p>
+<p>Marx, Karl. Das Kapital. Kritik der politischen Ökonomie. Bd. I. Hamburg: Otto Meissner, 1867.</p>
+<p>Nietzsche, Friedrich. Jenseits von Gut und Böse. Leipzig: Naumann, 1886.</p>
+<p>Simmel, Georg. Philosophie des Geldes. Leipzig: Duncker &amp; Humblot, 1900.</p>
+<p>Simmel, Georg. “Die Großstädte und das Geistesleben”. 1903.</p>
+<p>Simmel, Georg. Soziologie. Untersuchungen über die Formen der Vergesellschaftung. Leipzig: Duncker &amp; Humblot, 1908.</p>
+<p>Simmel, Georg. Philosophische Kultur. Leipzig: Kröner, 1911.</p>
+<p>Simmel, Georg. Lebensanschauung. Vier metaphysische Kapitel. München/Leipzig: Duncker &amp; Humblot, 1918.</p>
+<p>Weber, Max. Gesammelte Aufsätze zur Religionssoziologie. Tübingen: Mohr, 1920.</p>
+<p>Weber, Max. Wirtschaft und Gesellschaft. Tübingen: Mohr, 1922.</p>
+</blockquote>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a> · <a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 26 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

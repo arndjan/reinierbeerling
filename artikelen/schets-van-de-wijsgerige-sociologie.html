@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schets van de wijsgerige sociologie — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">14</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">15</span><ul><li><a class="actief" aria-current="page" href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">2</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Schets van de wijsgerige sociologie</h1>
+    
+
+<p>'Sociale filosofie (of 'sociaalfilosofie'), zoals <span class="naam">Beerling</span> schrijft,<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> is geen gemakkelijk te omschrijven genre of in te vullen rubriek. D.w.z., het is niet zomaar te zeggen waarmee zij zich bezighoudt of zou moeten bezighouden. Er zijn overgangen en uitlopers naar alle kanten (sociologische theorie, politicologie, sociale psychologie, antropologie, enz.). Sociale filosofie kan als uitgangspunt nemen de mens in zijn sociale bestaan of beschouwd naar de sociale aspecten of dimensies van dat bestaan. Zij kan ook als uitgangspunt nemen de sociale werkelijkheid, waarmee hij wordt geconfronteerd en in het reine moet zien te komen. Het individualisme (ook wel 'atomisme' genoemd) is geneigd de mens als enkeling voorop te stellen en zijn maatschappelijkheid daarvan af te leiden. 'Samenleving' is krachtens dit gezichtspunt iets abstracts en kunstmatigs. Het collectivisme (ook wel 'holisme' of 'organicisme' genoemd) benadrukt daartegenover de prioriteit van het sociale en is geneigd het individu als daarvan afgeleid of geabstraheerd voor te stellen. De relatie enkeling-samenleving hoort dan ook tot de klassieke thema's van de sociale filosofie.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> R. F. Beerling, <em>Sociale filosofie I</em>, In: Wijsgerig Perspectief, 13<sup>e</sup> jrg., no. 4, 1972,’73, pag. 206-208.</aside>
+<p>Het allesbeheersende punt is de vraag naar wat wel de ontologische status van maatschappij of samenleving wordt genoemd. Kan daaraan een 'eigen werkelijkheid' worden toegekend of is zij alleen maar een theoretisch concept en kunnen als 'werkelijk' alleen maar handelende enkelingen worden beschouwd? Bestaat zij alleen maar in de hoofden der mensen of, op wat voor manier ook, eveneens daarbuiten (bijv. in de vorm van relaties)? Moet de samenleving onder interactioneel of onder institutioneel gezichtspunt worden benaderd? Hebben alleen enkelingen doeleinden of kunnen die ook in instituties zijn ingebouwd, geobjectiveerd? Zijn er specifieke 'societal facts' of kunnen en moeten die teruggebracht en begrepen worden -zoals de z.g. reductionisten willen -tot strevingen, bedoelingen, gedragingen van enkelingen? Moet de samenleving of een samenleving als eenheid of totaliteit worden opgevat dan wel als veelheid of conglomeraat? Kan de maatschappij met een levend organisme vergeleken worden of beter een organisatie, subsysteem worden genoemd?</p>
+
+<p>Aan de sociale filosofie liggen dus, zoals aan alle filosofie, controversen ten grondslag. Zij zou niet zijn ontstaan, indien het 'sociale zijn' van en voor de mens probleemloos was. Het is, integendeel, vol vragen, conflicten en disharmonieën. In sociale utopieën worden die als opgelost voorgesteld. De mens is op sociaal ingerichte werkelijkheid aangewezen, maar stoot zich aan de grenzen, die zij altijd stelt. Hij kan zich tegenover de 'sociale feiten’ conformistisch, maar ook revolutionair opstellen. Hij verinnerlijkt niet alleen gangbare sociale normen, maar overschrijdt ze ook door het bestaande aan nieuwe te meten en met een beroep daarop te verbeteren of omver te werpen. Hij begeeft zich in instituties, maar wil zich daardoor niet laten verslinden. Hij speelt rollen, maar wil daarin niet opgaan en speelt zijn vrijheid ertegen uit (<span class="naam">Dahrendorf</span>). Maar is vrijheid iets, waarover in ernst buiten instellingen om gesproken kan worden? Daarvan losgemaakt schijnt zij tot een abstractie te vervluchtigen’. Beerling zelf kiest in deze controverses een dialectische positie, dat wil zeggen dat er zijnsinziens altijd sprake is van spanningen tussen de persoon en diens buitenwereld, tussen subject en de aan hem opgelegde regels van de buitenwereld, tussen de door hem ontworpen maatschappij en de terugslag daarvan op hemzelf.</p>
+
+<p>‘De controversen, zo gaat Beerling verder, zijn vele: Deel of geheel. <em>Gemeinschaft</em> of <em>Gesellschaft,</em> Orde of vrijheid. De maatschappij als een antagonistisch strijdperk of beschouwd naar het harmoniemodel. In haar totaalontwikkeling door vooruitgang of door herhaling (om niet te zeggen achteruitgang) beheerst. Dynamisch of stationair. Idealistisch of materialistisch, spiritualistisch of naturalistisch geïnterpreteerd. Overmacht van structuren en anonimiteit van enkelingen of beroep op door enkelingen gelanceerde en in groeien belichaamde idealen. Conformisme of opstandigheid. Met als aan alle hedendaagse sociale filosofie ten grondslag liggend uitgangspunt: dat de samenleving de plaats is waar door mensen over geluk en ongeluk van mensen wordt beslist. Zij is ook de plaats waar het soort tekens dat wij symbolen noemen een fundamentele rol speelt en cultuur ontstaat. Waar met een beroep op ideologieën heerschappijen en hiërarchieën worden gelegitimeerd of uitgedaagd. Waar godsdiensten verschijnen en weer verdwijnen. Waar aan kunst, wetenschap en techniek wordt gedaan en topwaarden (vrijheid, goedheid, gerechtigheid, orde, liefde, vooruitgang, gelijkheid, ontplooiing, enz.) om de voorrang strijden. Waar recht wordt gedaan en (ook met beroep daarop onrecht wordt gepleegd. Waar arbeidend op de natuur wordt ingegaan en in de loop der geschiedenis de weg van vuistbijl tot computer is afgelegd. Alles wat de mens bedenkt en onderneemt is sociaal in de zin, dat het buiten enig maatschappelijk verband om bedacht noch ondernomen kan worden, -ook wanneer het er zich tegen afzet’.</p>
+
+<p>Sociale filosofie II</p>
+
+<p>In: De Froe, A, et al; Wijsgerig denken, Meulenhof Educatief, Pagina 84-102.</p>
+
+<p>Tweeërlei werkelijkheid</p>
+
+<p>Er is nauwelijks een gebied van werkelijkheid te noemen waarover niet filosofisch is nagedacht. Daarom is de wijsbegeerte geen specialisme. Natuurlijk zijn er altijd filosofen geweest -tegenwoordig veel meer dan vroeger -die zich op de doordenking van speciale gebieden of problemen hebben toegelegd. Voorzover de filosofie aansluiting zoekt bij de z.g. bijzondere wetenschappen (natuur, cultuur, biologie, geschiedenis, enz.) is dat zelfs een noodzakelijkheid geworden. Het is dus niet alleen maar een kwestie van persoonlijke voorkeur of aanleg. De tijd dat één man alle wetenschap- pen kon overzien en daarover met enige deskundigheid kon oordelen is lang voorbij en keert niet meer terug. Dus spreken wij tegenwoordig over filosofie van de kennis, van de taal, van de waarden, van de geschiedenis enz. Dat schijnt in strijd met wat daareven werd gezegd, nl. dat de wijsbegeerte geen specialisme is. Toch kan dat worden volgehouden. De wijsgerige bezinning als zodanig is nl. niet op enig bepááld voorwerp gelicht. Zij is beter te vergelijken met een draaiend zoeklicht waarmee de hele werkelijkheid beschenen wordt. De hele werkelijkheid: dat wil dus zeggen a) de onafhankelijk van de mens bestaande en b) de door menselijke activiteiten teweeggebrachte. De onafhankelijk van de mens bestaande kunnen we met een algemene term 'natuur' noemen. Ter aanduiding van het andere werkelijkheidsgebied, uit menselijke werkzaamheid ontstaan, wordt dikwijls het woord 'cultuur' gebruikt. Zo aangewend is dat woord natuurlijk nog rijkelijk vaag. Maar om te beginnen is dat niet zo erg.</p>
+
+<p>Cultuur is in elk geval nooit iets dat 'van nature' gegeven is, zoals een landschap waaraan door mensen nog niets is veranderd of een in het wild groeiende plant. Zodra de mens daarmee iets gaat 'doen' -b. v. door een stuk land te ontginnen en te bebouwen -kunnen wij in de daareven aangeduide zeer algemene zin van cultuur spreken. Het latijnse woord <em>cultura</em> betekent inderdaad oorspronkelijk de bewerking van de grond. Wij vinden die oorspronkelijke betekenis nog terug in woorden als agricultuur en horticultuur. Er zit ook direct het betekeniselement in van wat wij kweek of veredeling noemen: tabakscultuur, bananencultuur, oestercultuur, bacillencultuur. Dit betekeniselement kan natuurlijk ook overdrachtelijk worden opgevat. Zo noemt Cicero de filosofie <em>cultura animi,</em> veredeling van de ziel. Dat is natuurlijk nog iets heel anders dan wat wij bedoelen wanneer wij het hebben over de Chinese, de Indische, de Griekse, de moderne cultuur of de cultuur van een z.g. primitief volk. In deze nu algemeen gehanteerde betekenis heeft het woord pas betrekkelijk laat ingang gevonden en wel in de 18de eeuw.</p>
+
+<p>Dit hoofdstuk gaat uitsluitend over wat de door menselijke werkzaamheid teweeggebrachte werkelijkheid werd genoemd. Wij moeten evenwel steeds bedenken dat samenleving en cultuur niet op zichzelf kunnen bestaan. Zij kunnen natuurlijk wel op zichzelf bekeken worden door degenen die zich met het onderzoek ervan bezighouden. Ook dit op zichzelf bekijken heeft echter nog rekening te houden met het feit dat samenlevingen en culturen om zo te zeggen afsteken tegen een bepaalde, zonder meer gegeven natuurwerkelijkheid. Daarvan zijn ze, om het anders uit te drukken, door menselijke initiatieven losgemaakt. Maar nooit zodanig dat de natuurlijke omstandigheden (geografische, klimatologische) nu verder zonder meer kunnen worden 'weggedacht' of uitgeschakeld als zonder enige betekenis voor het kenmerkende van een bepaalde samenleving of cultuur. Hier komen wij direct al op moeilijk terrein, dat de onderzoekers en theoretici elkaar betwisten. Men kan twee uiterste standpunten innemen: Volgens het ene bepalen de z.g. natuurlijke omstandigheden wat voor soort samenleving en cultuur er zal ontstaan. Zo zou het patriarchale familietype een product van de steppe zijn; de z.g. onstabiele familie zou een product van het oerwoud en de particularistische familie een product van de fjorden en daarmee vergelijkbare 'voorwaarden' zijn. Dit standpunt -dat in de I9de eeuw een niet te onderschatten invloed heeft gehad -staat bekend als geografisch determinisme. Determinisme wil in het algemeen zeggen dat een bepaald verschijnsel door een bepaald ander verschijnsel noodzakelijk wordt veroorzaakt, zodat ze altijd en onveranderlijk samengaan. Wie dus een samenleving en een cultuur wil 'verklaren' moet van het milieu uitgaan waarin ze zijn ontstaan. Aldus de hier bedoelde opvatting.</p>
+
+<p>Volgens het tegenovergestelde standpunt kunnen samenlevingen en culturen principieel op zichzelf, dus los van hun natuurlijke basis of ondergrond, worden begrepen. Want zij bestaan uit systemen of complexen van gewoonten, instellingen, regels, denkbeelden, enz. die de mensen uit zichzelf hebben ontwikkeld en die hun door geen natuurlijke omstandigheden opgedrongen zijn. Het zijn menselijke vrijheidswerken en die kunnen niet gedicteerd zijn door de natuurwerkelijkheid, waarin voor vrijheid (nog) geen plaats is.</p>
+
+<p>Zoals gewoonlijk doen we het beste de waarheid ergens tussen de uitersten te zoeken. Dat aan bepaalde geografische en klimatologische omstandigheden bepaalde (en geen andere) sociale organisaties beantwoorden is met de werkelijkheid in strijd. Natuurlijke omstandigheden zijn m.a.w. geen strikte veroorzakers of determinanten. Zij bieden zekere mogelijkheden aan en sluiten andere uit. Waar geen water is kan men niet vissen. Maar wanneer er mineralen in de grond zitten is het niet gezegd, dat die eruit zullen worden gehaald. De vraag is dus hoe de mens de gegeven mogelijkheden aanpakt. In overeenkomstige geografisch-klimatologische omstandigheden kunnen wij verschillende economische bedrijvigheden en samenlevingsvormen zien ontstaan en het omgekeerde geldt evengoed. Een woestijn is ongeschikt voor tuinbouw. Maar zij kan er door irrigatie geschikt voor worden gemaakt. Het is dus, zoals de bekende historicus Toynbee het noemt, een kwestie van <em>challenge and response,</em> uitdaging en antwoord. Dit mag natuurlijk niet tot het andere uiterste leiden: dat in wat voor omstandigheden of onder wat voor natuurlijke voorwaarden ook alles mogelijk is. De hier bedoelde omstandigheden en voorwaarden mogen bepaalde mogelijkheden uitsluiten. Maar zij maken niet uit welke van de niet-uitgesloten mogelijkheden zal of zullen worden gerealiseerd. Dat is mensenwerk.</p>
+
+<p>Sociale filosofie</p>
+
+<p>De mens is volgens een bekende definitie een sociaal wezen. Hij is samen met anderen'. Met die anderen staat hij in allerlei soorten van betrekkingen of verhoudingen. Die betrekkingen of verhoudingen breiden zich naar gelang hij opgroeit voortdurend uit. Hij komt niet 'zonder meer' maar altijd in een bepaalde samenleving ter wereld. Deze kan zo eenvoudig of 'primitief' niet zijn of zekere fundamentele verhoudingen zijn daarin al 'normatief' geregeld. Normatief geregeld wil zeggen dat er bepaalde opvattingen aan ten grondslag liggen, die in acht dienen te worden genomen. Zij worden elk nieuw groepslid ingeprent, zodat hij ze zich eigen maakt en als vanzelfsprekend leert hanteren. Men noemt dit verinnerlijking of internalisering van sociale normen. Daarvoor beschikt elke samenleving over bepaalde pedagogische middelen.</p>
+
+<p>De mens leeft niet, zoals het dier, uit instinctief aangeboren en overgeërfde reacties die het in staat stellen direct zijn weg te vinden. Hij moet die weg leren vinden en hem zich door anderen (ouderen) laten wijzen, zodat hij hem later zelfstandig kan gaan. Wanneer de daareven bedoelde pedagogische middelen altijd en onveranderlijk op dezelfde doeleinden waren gericht en onfeilbaar werkten zou een duurzame innerlijke eenvormigheid van de groep daarvan het gevolg zijn. Maar het is zoals gezegd hun functie de tot zelfstandigheid gekomen mens te leren hoe hij zich maatschappelijk heeft te gedragen. Van de meesten kan men misschien zeggen dat zij die les voor hun hele verdere leven goed ter harte nemen. Zelfstandigheid veronderstelt evenwel zoiets als eigen oordeel. Zodra de mens er, als individu of persoon, een eigen oordeel op na gaat houden is de mogelijkheid gegeven, dat hij afstand begint te nemen van het vertrouwde, aangeleerde en overgeleverde. De zich uitbreidende eigen ervaring kan hem met andere wegen in aanraking brengen dan die voor hemzelf werden gebaand. Hij leert begrijpen dat de mensen bij de inrichting van een samenleving niet op eenrichtingsverkeer aangewezen zijn maar verschillende kanten uit kunnen. Dit hoeft nog niet noodzakelijk te betekenen dat zijn verbondenheid of solidariteit met de eigen groep wordt verzwakt of ondermijnd. Wel betekent het een uitbreiding van zijn gezichtsveld, die het 'hier' en 'elders', het 'vroeger' en 'nu' leert onderscheiden en gegeven werkelijkheid als de realisering van een bepáálde mogelijkheid doet begrijpen.</p>
+
+<p>Wij bevinden ons hier aan de oorsprong zowel van de sociale filosofie als van allerlei vormen van tegen de gevestigde samenleving ingaand praktisch gedrag. Het zou gemakkelijk zijn wanneer wij die twee konden vergelijken door te zeggen: de eerste, de sociale filosofie, leidt alleen tot vrijblijvende speculatie of bespiegeling en het tweede -in het uiterste geval- tot revolutie of omwenteling. Voor revoluties is nl. herhaaldelijk een beroep gedaan op denkbeelden die door sociaal-politieke filosofen ontwikkeld waren. Wel kan men natuurlijk blijven volhouden, dat filosofie wezenlijk bezinning is en revolutie even wezenlijk daad. Maar een daad, die niet door denkbeelden is geïnspireerd blijft krachteloos en zo valt het -al blijft het eenzijdig -te begrijpen, dat een dichter als <span class="naam">Heine</span> de Franse revolutionairen als 'niets dan onbewuste handlangers van de gedachten-mannen' beschouwde.</p>
+
+<p>De mening dat wijsgerige denkbeelden alleen maar 'over' de werkelijkheid gaan, maar deze verder laten voor wat zij is, klopt in elk geval niet. Zij gaat nog het allerminst op voor wat wij sociale filosofie noemen. Filosofen lanceren denkbeelden en denkbeelden zijn in zekere zin het gevaarlijkste zaad dat onder mensen kan worden uitgestrooid. Een sociale filosofie kan dienen om de bestaande orde te rechtvaardigen of te beredeneren. Zij vervult dan wat men een ideologische functie kan noemen. Maar een sociale filosofie kan ook de strekking hebben de betrekkelijkheid van een heersende orde te laten zien en haar zo te relativeren of uit haar voegen te lichten. Dan vervult zij een kritische, eventueel revolutionaire functie. Wat <span class="naam">Socrates</span> in zijn omgang met de Atheense jeugd verkondigde werd namens de gemeenschap met de gifbeker afgestraft en <span class="naam">Plato</span> verzeilde als gevolg van zijn herhaalde pogingen om op Sicilië een staat naar zijn denkbeelden te helpen vestigen op de slavenmarkt. Beide voorbeelden kloppen niet bepaald met de voorstelling van de wijsgeer als een in theoretische beschouwelijkheid verloren figuur.</p>
+
+<p>Wel kan de filosoof door de idealistische stoutmoedigheid van zijn denken ver boven elke sociaal-politieke werkelijkheid uitstijgen. Hij kan er één construeren waarvan nergens een voorbeeld te vinden is. Zo'n geconstrueerde werkelijkheid noemen wij een uto- pie, dat is dus iets dat nergens een plaats heeft. Maar ook de meest onwerkelijke utopieën kunnen nog als uiterste reacties worden beschouwd op wat de ontwerper ervan uit eigen ervaring bekend was. Zowel de politiek-sociale ideeën van Plato als die van <span class="naam">Aristoteles</span> kunnen worden beschouwd als (vergeefse) pogingen om het verval van de Griekse staatsvorm, de polis tegen te houden. In Plato's <em>Politeia</em> is het hoogste gezag toevertrouwd aan filosofenkoningen als kenners en hoeders der eeuwige waarheden. Maar hij zegt zelf, dat de door hem uitgedachte staat in de 'hemel' te vinden is voor wie daarop wensen te letten. En tegen het eind van zijn leven legde hij in de 'Wetten' het beeld van een sociale gemeenschap vast, waarvan hij aannam dat het behalve denkbaar ook nog bereikbaar was, zoiets als een 'op één na beste utopie'.</p>
+
+<p>In beide geschriften staan allerlei naar hedendaagse opvattingen vreemde, maar ook verschillende zeer modern aandoende dingen. Plato wordt door sommigen beschouwd als de eigenlijke geestelijke vader van de totalitaire staat. De individuele vrijheid heeft in zijn utopieën in elk geval praktisch geen speelruimte. Zij rekenen ook af met de gedachte -die fundamenteel was voor de Atheense democratie -dat iedere burger in beginsel geschikt en gerechtigd was om zich in de politiek te mengen. De strafheid van organisatie en strenge geleding in standen met vaste taken, die Plato bedenkt, waren bedoeld als remedies tegen het verval van de polis.</p>
+
+<p>Wanneer dit verval beklonken en het houvast van de vroegere kleine gemeenschappen verdwenen is (het wereldrijk van Alexander de Grote I) ontstaan er ook nieuwe sociale denkbeelden. Deze houden zich veel meer bezig met de vraag wat de individuele mens te doen staat dan met het probleem hoe de samenleving het beste kan worden georganiseerd. Hij moet met een kleine kring van geestverwante vrienden buiten het rumoer der grote wereld de bereiking van innerlijke gemoedsrust nastreven (Epicurus), vóór alles op zichzelf vertrouwen en de andere door de volle ontwikkeling van zijn redelijke wilsvermogens ten voorbeeld strekken (Stoa). Beide richtingen propageren het ideaal van de zelfgenoegzame wijze en de filosofie als <em>medicina mentis,</em> heilmiddel voor de geest. Maar terwijl de epicurist 'in het verborgene leeft' en zich van wereldse zaken afzijdig houdt treedt de stoïcijn dikwijls in de openbaarheid om zich daarin te mengen of er leiding aan te geven (Seneca, keizer <span class="naam">Marcus Aurelius</span>). Zijn devies is niet het leven in de verborgenheid maar 'overeenkomstig de natuur', d.w.z. door de wil geleid redelijk inzicht. De invloed van de Stoa is enorm geweest. Het is, evenals het epicurisme, een wijsgerig gefundeerde wereldbeschouwing, maar veel universeler van strekking. De mens wordt naar zijn wezen niet als volksgenoot of vreemde, vrije of slaaf, maar als wereldburger opgevat. De kosmos als wetmatige orde is voor inzicht toegankelijk. Dienovereenkomstig leven is het hoogste zedelijke gebod. Dit inzicht leert ook de rechten begrijpen die de mens onvervreemdbaar toekomen en waarop hij zich tegen onbillijk wetgeversrecht kan beroepen. Deze z.g. natuurrechtsleer is tot één der machtigste 'ideologieën' van de moderne wereld uitgegroeid.</p>
+
+<p>Drie typen</p>
+
+<p>De tot dusver besproken voorbeelden zijn vanzelfsprekend lang niet voldoende om te laten zien wat sociale filosofie eigenlijk is. Deze, kan men in het algemeen zeggen, komt pas op met de ontwikkeling van het kritische vermogen en in een samenleving, die daaraan althans een zekere speelruimte toestaat. Sociale filosofie kan zich toespitsen op de vraag wat de eigenlijke of uiteindelijke grondslagen of voorwaarden van menselijke gemeenschap of samenleving 'als zodanig' zijn. Slaagt men erin deze laatste grondslagen of voorwaarden bloot te leggen dan is er een antwoord gevonden op de vraag hoe samenleving of gemeenschap 'mogelijk' is en als zodanig kan worden begrepen. Een dergelijke sociale filosofie zou men met een vakterm 'transcendentaal' kunnen noemen. Sociale filosofie kan zich ook concentreren op de vraag aan welke hoogste normen of waarden een samenleving of gemeenschap, die op deze titel aanspraak wil maken, dient te beantwoorden. Een dergelijke sociale filosofie kan men normatief noemen.</p>
+
+<p>Of zij kan een bestaande, actuele orde als uitgangspunt nemen en, daarop ingaand, zekere evolutionaire of revolutionaire conclusies ontwikkelen die, eenmaal bewaarheid, deze orde in een andere zou- den veranderen. Dat zou kritische sociale filosofie kunnen worden genoemd. Dergelijke indelingen of 'typologieën' hebben natuurlijk iets kunstmatigs. De werkelijkheid vertoont alleen overgangen en mengvormen. Ook daaruit komt iets fundamenteels tevoorschijn, dat sociale filosofie zelf weer mogelijk maakt. Dat is het feit dat de mens als sociaal wezen weliswaar onveranderlijk in een bepaalde samenleving geboren wordt, maar daardoor niet geheel en al of on- veranderlijk wordt bepaald. Hij maakt er deel van uit, maar kan praktisch en theoretisch de verplichtingen van dit deelhebberschap opzeggen. Hij kan theoretisch andere samenlevingsvormen bedenken of deze praktisch nastreven. Hij meet wat is af aan wat behoorde te zijn. Is er anarchie dan zal hij een strenge orde ontwerpen die duurzame stabiliteit waarborgt (<span class="naam">Machiavelli</span>, <span class="naam">Hobbes</span>); is er dwang of despotie dan zal hij zich op de vrijheidsrechten van het individu beroepen (<span class="naam">Locke</span>); is er een systeem in zwang dat op de uitbuiting van de ene klasse door de andere berust dan zal hij in haam van de menselijke waardigheid revolutionaire veranderingen bepleiten of voorspellen (<span class="naam">Marx</span>). Hoezeer deze 'ontwerpen' onderling ook mogen verschillen, in alle bemerken wij iets dat wij als vrijheid onderkennen. Want vrijheid is de mogelijkheid om tegen gegeven werkelijkheid alternatieven uit te spelen, alwéér: zowel praktisch als theoretisch. En in alle praxis steekt, zoals <span class="naam">Goethe</span> zei, al theorie.</p>
+
+<p>Wat er van de door filosofen gelanceerde sociale denkbeelden in de praktijk terechtkomt is een andere zaak. Daarover zijn zij, soms nog bij hun leven, maar zeker na hun dood geen meesters. <span class="naam">Rousseau</span> ging ervan uit dat de mens vrij geboren werd maar dat de historisch aanwijsbare maatschappijvormen die oorspronkelijke vrijheid hadden bedorven, geperverteerd. Het gevolg was geweest dat er overal ketenen voor in de plaats gekomen waren. Hij bedacht een systeem dat de individuele vrijheid zou moeten terugbrengen door haar als collectieve vrijheid voor te stellen, nl. als algemene wil <em>(volonté générale).</em> Die algemene wil is de Uitdrukking van de zedelijke gemeenschapswil, zoals die in het van nature goede volk - de bron van alle soevereiniteit -leeft. De enkelingen die niet vermogen in te zien dat een bepaald besluit de algemene wil inderdaad vertolkt, moeten tot dit inzicht gedwongen worden -zij moeten, om het paradoxaal uit te drukken, gedwongen worden vrij te zijn, omdat zij (nog) niet kunnen begrijpen wat zij 'eigenlijk' willen. Rousseau construeerde, anders gezegd, een totalitaire staat, deels uit rancune en deels uit idealisme. De belangrijkste bron van zijn inspiratie was ongetwijfeld de antieke polis met zijn z.g. directe democratie en verder het Zwitserse plebiscietsysteem. Van vrijheid in de zin van individueel voorbehoud tegenover de staat is bij hem geen sprake. Zo gooide hij, teneinde de oorspronkelijke vrijheid te redden, het kind met het badwater weg om op de bodem van de kuip niets dan terreur over te houden. Robespierre, die zich daarvan tijdens de Franse revolutie ijverig bediende, zei dat hem niets anders voor ogen stond dan 'remplir les voeux de la nature, accomplir les destins de l'humanité, tenir les promesses de la philosophie'.</p>
+
+<p>Wanneer men die woorden verwerkt begrijpt men beter wat Rousseau met zijn veel aangehaalde slagzin 'terug naar de natuur’ bedoelde dan door daarbij te denken aan het terugdraaien van de hele historisch-maatschappelijke ontwikkeling in de richting van een primitief, onbekommerd en onbedorven paradijsbestaan -een ideaal dat thuishoort in de romantische verbeelding. Het ging er Rousseau veel meer om hoe de natuurlijk-oorspronkelijke goedheid en vrijheid in een samenleving vol instellingen die tot dusver alleen maar tot het bederf daarvan hadden bijgedragen weer zouden kunnen worden hersteld. Maar dat terreurapostelen als Robespierre en St. Just het leerstuk van de algemene wil overeenkomstig zijn bedoelingen in praktijk brachten zou hij, indien hij het had meegemaakt, ongetwijfeld met de grootste heftigheid hebben ontkend. Nemen wij een ander voorbeeld. Tot de invloedrijkste sociale filosofen mag John Locke gerekend worden, de woordvoerder van een empiristische, d.w.z. op ervaring gebaseerde wijsbegeerte: Hij was niet alleen een theoreticus maar nauw betrokken bij de politieke verwikkelingen van zijn land. Na het vervullen van openbare ambten ging hij in ballingschap naar Holland, keerde na de <em>Glorious Revolution</em> van 1688 naar Engeland terug en werd onder Willem III Commissioner for Appeals.</p>
+
+<p>Behalve een beroemde verhandeling over het menselijke kenvermogen publiceerde hij o.m. 'Two Treatises of Civil Government' en 'Letters on Toleration'. Daarin verdedigde hij het beginsel van de burgerlijke ongehoorzaamheid tegen tiranniek gezag. Het sleutelbegrip van zijn politiek-sociale filosofie is <em>consént.</em> Daarmee hielp hij een eind maken aan de opvatting, dat het gezag van vorsten of regeerders geen nadere rechtvaardiging be- hoefde dan het 'bij de gratie Gods'. Voor die transcendente (van ervaring onafhankelijke, daar boven uit wijzende) grondslag stelde hij een immanente (op ervaring berustende) in de plaats: de toestemming der onderdanen. Dus is gezagsuitoefening opzegbaar en berust zij op een intrekbaar mandaat.</p>
+
+<p>De vraag waarom er <em>überhaupt</em> regeringen of staten of machthebbers zijn, beantwoordt hij, als zoveel anderen, met argumenten ontleend aan de leer van het sociale verdrag, het 'contrat social'. Volgens een andere aanhanger van die beroemde leer, Hobbes, betekende eenmaal door de onderdanen aan de soeverein overgedragen gezag eens en voor altijd overgedragen gezag. Bij Locke is het voorwaardelijk toevertrouwd gezag en de voornaamste voorwaarde is dat het ter verzekering of bescherming van ieders vrijheid en eigendom wordt uitgeoefend. De belangen der individuen zijn dus primair en daarom geldt Locke terecht als een der geestelijke vaders van het liberalisme. Als politiek-sociaal filosoof is hij de theoreticus van de private eigendom als voorwaarde van werkelijke vrijheid. De staat of maatschappij schept geen eigendomsrecht maar heeft dit, als een onvervreemdbaar goed, te beschermen. En wanneer een heerser of regeerder zich te buiten gaat aan 'inconstant, uncertain, unknown and arbitrary government' (zoals Jacobus II had gedaan) dan mag hij, desnoods gewapender hand, opzij worden gezet.</p>
+
+<p>Locke, kan men zeggen, fungeerde als spreekbuis van een maat- schappelijke klasse -de omhoog strevende burgerij -waarvan hij zelf deel uitmaakte. Maar dat zijn denkbeelden de 'ideologische vertolkingen' van bepaalde groepsbelangen waren, zag hij niet in of kon hij niet inzien en hij schreef er algemene geldigheid aan toe. Men heeft hem de conservatiefste van alle revolutionairen genoemd. Hij was een kampioen van wat tegenwoordig kolonialisme en imperialisme heet. Aan een revolutie, zoals de Franse, die iets zou brengen wat nog nooit was vertoond, heeft hij nimmer gedacht. De <em>Glorious Revolution</em> was een beweging die het herstel van oorspronkelijke, door een tyranniek bewind met voeten getreden rechten beoogde. Daarom begroette Locke Willem III als 'our great Restorer'. Hij vond het vanzelfsprekend dat zowel Ierland als Amerika aan de Engelse kroon onderworpen waren en bleven. De Amerikaanse kolonisten hebben zich later met een beroep op de door hemzelf gepropageerde denkbeelden en in naam van hun aanvankelijk toekomende rechten van het Britse oppergezag bevrijd. Dat heeft Locke evenmin kunnen voorzien als Rousseau het gebruik dat de Franse revolutionairen naderhand van zijn ideeën zouden maken. Daar zit iets in van wat wij dialectiek noemen’.</p>
+
+<p>‘Een derde en laatste voorbeeld. De invloedrijkste sociale filosoof of sociaal-theoreticus van de 19de eeuw is ongetwijfeld Karl Marx. Hij was een leerling van de grote idealistische filosoof <span class="naam">Hegel</span>. Van hem nam hij de dialectische methode over. Het gebruik van die methode hangt samen met een bepaalde opvatting van de werkelijkheid, ook die van de maatschappij en de geschiedenis. Die is in onophoudelijke beweging, dus een dynamisch proces. Een bepaalde vorm of gestalte der historisch-maatschappelijke werkelijkheid ruimt met noodzakelijkheid het veld voor een andere -en tegelijk hogere -omdat er zich innerlijke tegenspraken in ontwikkelen tot een punt, dat haar niet langer houdbaar maakt. Regel, zoals gezegd een vertegenwoordiger van het idealisme, vatte elke vorm of gestalte op als een uitdrukking of liever zelfuitdrukking van wat hij de Idee of het Absolute noemde. Die zelfuitdrukking of zelfrealisering van de Idee of het Absolute is de 'zin der geschiedenis'. Wanneer men wat Regel de Idee of het Absolute noemt in religieuze taaloverzet moet men zeggen: God. Marx, met alle respect voor de dialectiek, vond dit een dwaling, een mystificatie. Regel had het over tegenspraken. Daarvoor gebruikte hij de termen these en antithese. Die twee vonden hun oplossing of verzoening in een synthese, een hogere eenheid. Zij dreven daar als het ware uit zichzelf naar toe. Maar elke synthese wordt door nieuwe tegenspraken weer uiteengedreven. Het proces als gehéél moet zowel in het licht van die tegenspraken als in het licht van de eenheid aller tegenspraken (in of áls het Absolute) worden uitgelegd. De filosofie leert het Absolute begrijpen en wie de werkelijkheid' zo begrepen heeft raakt er door inzicht mee verzoend’.</p>
+
+<p>‘Marx was met de werkelijkheid echter in het geheel niet verzoend en vond dat zij evenmin met zichzelf verzoend was. De dialectiek van Regel was geheel en al een dialectiek van abstracte, werkelijkheidsvreemde begrippen. De verzoening waarover hij het had was een denkbeeldige. De historisch-maatschappelijke werkelijkheid moet niet 'van bovenaf' d. w .z. vanuit de Idee, maar 'van onderop' worden uitgelegd. Het idealisme of spiritualisme moet door materialisme vervangen worden. Niet wat de mensen denken of zich verbeelden is primair, maar de manier waarop zij in hun directe levensbehoeften voorzien. Zo'n manier is nooit een vrije improvisatie maar een bij gegeven omstandigheden aansluitend systeem. Daarbinnen komen de mensen in bepaalde relaties tot elkaar te staan. Dat is de 'onderbouw'. En om de 'bovenbouw' (gangbare instellingen, heersende ideeën enz.) te kunnen begrijpen moet men eerst weten hoe de lagere verdiepingen er uitzien.</p>
+
+<p>Marx is de invloedrijkste criticus van het z.g. burgerlijk kapitalistische stelsel. De diepste tegenspraak waaraan dat stelsel laboreert is die tussen bezitters en niet-bezitters (van productiemiddelen). Het is gebaseerd op het antagonisme (tegenstelling) van klassen. Volgens Marx was de hele geschiedenis tot dusver als een geschiedenis van klasseconflicten verlopen. Maar de 'zin der geschiedenis' was de uiteindelijke verdwijning of opheffing daarvan. Daartoe moeten de productiemiddelen eerst aan de staat en na de afsterving daarvan aan de hele gemeenschap worden overgedragen ('communisme'). Wat Marx de voorgeschiedenis der mensheid noemde zou daarmee beëindigd zijn. Het verschil tussen bezitters en niet-bezitters, onderdrukkers en onderdrukten, uitbuiters en uitgebuiten zou verdwijnen. In de nieuwe, ware of vrije gemeenschap zou de mens uiteindelijk in zijn waardigheid zijn hersteld en zijn vermogens onder de gunstigste omstandigheden naar alle zijden kunnen ontplooien.</p>
+
+<p>Marx legde de geschiedenis zoals zij zich tot dusver heeft afgespeeld dus wel materialistisch uit ('historisch materialisme' of zoals men tegenwoordig meestal zegt 'dialectisch materialisme' = Diamat), maar zijn visie op de toekomst kan moeilijk anders dan idealistisch worden genoemd. Door zijn vertrouwen in mens en mensheid hoort hij in de rij der grote optimisten, zoals de moderne beschaving vooral tijdens en na de z.g. Verlichting (I8de eeuw) er zoveel heeft opgeleverd. Het historische proces is erop aangelegd dat de mensheid zich geleidelijk emancipeert en haar lot in eigen hand neemt. Vandaar Marx' strijd tegen de godsdienst. Daarvan vond hij dat deze de mens van zichzelf vervreemdde of afleidde door zijn verwachtingen naar een hiernamaals te verschuiven. Die verwachtingen moeten worden gericht op de enige wereld die ons uit ervaring bekend is: de historisch-maatschappelijke. Al het andere is illusie. Zo beschouwd moeten wij Marx rekenen tot de machtigste woordvoerders van de z.g. seculariseringsbeweging (secularisering = verwereldlijking), die de laatste twee eeuwen bezig is de christelijke visie op de wereld te ondergraven.</p>
+
+<p>Evenmin als Locke, Rousseau of wie ook had Marx het in de hand hoe lateren in zijn naam zijn denkbeelden in praktijk zouden brengen. Wat dit betreft zijn, om vrij naar <span class="naam">Sartre</span> te spreken, alle doden de prooi der levenden. Zijn boezemvriend en medestrijder Engels heeft hem geruime tijd overleefd. Lenin voegde aan wat tegenwoordig marxisme heet nieuwe elementen toe, die gedeeltelijk uit Russische achtergronden te verklaren zijn. 'Diamat' is zodoende uitgegroeid tot een allesomvattende wereldbeschouwing. Deze treedt tegelijk op met de pretentie wetenschap te zijn. Ook de natuur wordt dialectisch uitgelegd. De partij fungeert als hoogste instantie Voor de handhaving van de leer. En de strijd om de ware uitleg van die leer is tegenwoordig op internationale schaal uitgebroken (de Sovjetunie en China). Men kan dus de vraag stellen wie Marx gelijk zou geven indien hij nog eens als arbiter zou kunnen optreden. Misschien wel geen van beiden. En waarom niet? Omdat hij in de twistpunten tussen de rivalen te weinig zou herkennen van wat hij een eeuw geleden zelf had bedoeld. En: omdat het strijdtoneel zelf, de wereld, intussen zo ingrijpend veranderd is. Maar de hier bedoelde vraag kan ten aanzien van alle stichters of veroorzakers van 'grote bewegingen' worden gesteld. Wat zou Boeddha denken van wat zich na verloop van eeuwen als Boeddhisme in de Wereld heeft genesteld of 'geïnstitutionaliseerd' en wat <span class="naam">Jezus</span> van wat zich christendom noemt?</p>
+
+<p>De menselijke positie</p>
+
+<p>‘Van de sociale filosofie kan men zeggen dat zij voortkomt uit de merkwaardige positie van de mens tegenover de wereld, zoals hij die zelf heeft ingericht. Deze positie kan dubbelzinnig (ambigu) of tegenstrijdig (ambivalent) worden genoemd. De wereld is, zoals men dat tegenwoordig graag zegt, zijn tehuis. Maar zij is nooit zodanig ingericht dat hij er zich helemaal of definitief in thuis voelt. Hij is haar voortdurend aan het vertimmeren. Dat is niet mogelijk zonder een idee of ontwerp dat hem voorzweeft en waardoor hij zich laat leiden. Daarin zit altijd iets van neen-zeggen tegen de werkelijkheid zoals zij feitelijk is. Die moet veranderd worden in de richting van hoe zij zou moeten zijn. Een werkelijkheid (wereld, samenleving, maatschappij) die overeenstemt met wat zij Zou moeten zijn noemen wij een ideale werkelijkheid. Beelden of ontwerpen van ideale werkelijkheid zijn grote aandrijvers van de geschiedenis. Wij noemen het dier onhistorisch omdat het van gegeven werkelijkheid wel op een bepaalde manier gebruik maakt maar haar niet overschrijdt ('transcendeert') met de bedoeling haar voortdurend te veranderen. Het dier is aangewezen op wat men zijn specifieke <em>Umwelt</em> noemt. De mens mankeert het aan die organische inpassing. Hij moet middelen uitdenken en vervaardigen om behoeften te bevredigen en de verwerkelijking van doeleinden na te streven. Samenlevingen en culturen zijn systemen van zulke doeleinden en middelen. De mensheid is een experimentator-in-het-groot. Het woord wereld, op haar toegepast, moet eigenlijk in het meervoud worden gezet. Zo spreken wij er ook over: de wereld van de arbeid, de wereld van de kunst, de wereld van de misdaad, de innerlijke tegenover de uiterlijke wereld, enz.’</p>
+
+<p>‘De daareven genoemde dubbelzinnige of tegenstrijdige positie van de mens tegenover de door hemzelf ingerichte wereld is door veel filosofen en sociólogen, zij het niet altijd met gebruikmaking van deze termen, opgemerkt. Alles speelt zich tussen de polen van solidariteit en opstandigheid, vereenzelviging met en afwijzing van gegeven sociaal-politieke werkelijkheid af. Men kan dit op kleine en op grote schaal bekijken. Men kan letten op hetgeen zich in een bepaalde samenleving of groep daarbinnen voordoet. <em>Of</em> men kan het verschijnsel 'samenleving' in een groot historisch verband plaatsen en zich de vraag stellen of er uit dit proces eigenlijk iets bepaalds kan worden opgemaakt. Wanneer men de dingen op te kleine schaal of te korte afstand bekijkt raakt men verbijsterd. Maar misschien past wat men zo waarneemt wel in een groot 'plan', dat God of de natuur of de geschiedenis met de mensheid heeft? Een dergelijk plan valt met een beroep op de ervaring natuurlijk nooit streng te bewijzen. Maar de ervaring dringt de gedachte eraan als het ware op en men kan er argumenten aan ontlenen om die gedachte nader te beredeneren en zo aannemelijk te maken’.</p>
+
+<p>‘Een dergelijke gedachte -om daarmee te besluiten -heeft de grote filosoof <span class="naam">Kant</span> ontwikkeld in een klein geschrift dat hij 'Ideen zu einer allgemeinen Geschichte in weltbürgerlicher Absicht' noemde. Hij formuleert daarin een aantal stellingen over wat de 'natuur' met mens en mensheid eigenlijk 'wil'. De natuur wil, dat de mens 'geen andere gelukzaligheid of volmaaktheid deelachtig zal worden dan die hij zichzelf, vrij van instinct, door de eigen rede heeft verschaft'. Bij deze stelling laat Kant een andere aansluiten, waarin hij een interessante sociaal-filosofische gedachte ontwikkelt. Hij zegt nl., dat het middel waarvan de natuur zich bedient om de ontwikkeling van alle menselijke mogelijkheden tot stand te brengen het menselijke antagonisme in de samenleving is. Onder antagonisme verstond Kant wat hij noemt de 'ongezellige gezelligheid' der mensen, d.w.z. hun neiging om deel van de samenleving uit te maken vermengd met een neiging om er zich uit los te maken of ertegen te opponeren. De aanleg daartoe zocht hij in de menselijke aard. 'De mens heeft een neiging om zich te vermaatschappelijken omdat hij zich in een dergelijke toestand meer mens voelt. Hij heeft evenwel ook een uitgesproken neiging om zich te isoleren, omdat hij tegelijk in zich de ongezellige eigenschap vaststelt alles alleen naar eigen inzicht te willen richten en daarom van alle kanten tegenstand verwacht, zoals hij van zichzelf weet zijnerzijds geneigd te zijn tegen anderen in te gaan'.</p>
+
+<p>Kant wil dus eigenlijk zeggen: de mensen zijn elkaars rivalen. Wanneer zij elkaars rivalen niet waren zouden zij hun talenten niet ontwikkelen. Wanneer zij hun talenten niet ontwikkelden zou er geen samenleving en cultuur ontstaan. Door allerlei op zichzelf niet bepaald beminnenswaardige eigenschappen zoals eerzucht, hebzucht en heerszucht bewerkstelligen zij precies wat de natuur bedoelt: de totstandkoming van de samenleving als een zedelijk geheel. Wat Kant hier beredeneert kan men gerust een verheven denkwijze noemen. Het valt ons, hedendaagse mensen, moeilijk de stellingen waarop die redenering is gebaseerd nog te onderschrijven. Maar in wat hij met de eigenaardige term 'ongezellige gezelligheid' omschrijft herkennen wij iets dat aan de menselijke positie tegenover de sociale werkelijkheid wezenlijk eigen schijnt te zijn en dat als de diepste aandrift der sociale wijsbegeerte mag worden beschouwd. De mens kan alleen binnen een samenleving tot zichzelf komen. Elke samenleving is het resultaat van menselijke initiatieven. Maar ieder individu komt ter wereld in een samenleving die buiten zijn toedoen is ontstaan. Dat is zijn uitgangspunt of startplaats. Maar op die startplaats kan hij veren of een aanloop nemen om het bestaande te veranderen en te verbeteren. Dat noemen wij zijn vrijheid, waaraan de sociale filosofie op haar wijze uitdrukking geeft.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Peter Berger en Thomas Luckmann: De sociale constructie van de werkelijkheid</h2>
+<p>Dit hoofdstuk reconstrueert de sociologie van <span class="naam">Peter L. Berger</span> en <span class="naam">Thomas Luckmann</span> en analyseert hun klassieke werk <em>The Social Construction of Reality</em> (1966). Centraal staat de vraag hoe subjectieve betekenissen in processen van externalisering, objectivering en internalisering tot objectieve maatschappelijke werkelijkheden worden. Het artikel bespreekt de fenomenologische grondslag bij <span class="naam">Alfred Schütz</span>, de verwerking van <span class="naam">Weber</span>, <span class="naam">Durkheim</span>, Marx en <span class="naam">Mead</span>, en de theorieën van alledaagse kennis, institutionalisering, legitimatie, symbolische universa, socialisatie en identiteit. Bijzondere aandacht gaat uit naar de antropologische vooronderstellingen die Berger en Luckmann ontlenen aan <span class="naam">Helmuth Plessner</span> en <span class="naam">Arnold Gehlen</span>. Plessners excentrische positionaliteit en natuurlijke kunstmatigheid verklaren de culturele bemiddeling van het menselijk bestaan; Gehlens begrippen Mängelwesen, ontlasting en institutie verklaren de noodzaak van stabiele handelingspatronen. Tevens wordt de Nederlandse receptie onderzocht. Reinier F. Beerling en <span class="naam">Anton C. Zijderveld</span> behoorden tot de nabije intellectuele kring van het boek en ontwikkelden verwante theorieën van instelling, institutionalisering, abstractie en reïficatie. Ten slotte behandelt het artikel de internationale ontvangst, de brede verspreiding van het begrip sociale constructie en de kritiek vanuit machtstheorie, feministische kennissociologie, kritisch realisme en discoursanalyse. De conclusie luidt dat het boek geen relativistisch constructivisme verdedigt, maar een dialectische theorie van sociale objectiviteit: sociale werelden zijn menselijk gemaakt, objectief werkzaam en vormend voor de identiteit van hun makers.</p>
+
+<h4>Werkelijkheid als menselijke en maatschappelijke prestatie</h4>
+<p>Toen Peter L. Berger en Thomas Luckmann in 1966 <em>The Social Construction of Reality</em> publiceerden, gaven zij hun boek de ondertitel <em>A Treatise in the Sociology of Knowledge</em>.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> Die ondertitel is van doorslaggevend belang. Het boek wilde niet aantonen dat de wereld slechts een verzinsel is, noch dat feiten naar believen door taal kunnen worden gemaakt. Het wilde de klassieke kennissociologie herformuleren door te onderzoeken hoe mensen in het alledaagse leven een gemeenschappelijke wereld voortbrengen, hoe die wereld een objectief en dwingend karakter verkrijgt, en hoe zij vervolgens in de socialisatie opnieuw tot subjectieve werkelijkheid wordt. De centrale vraag luidt: hoe kunnen subjectieve betekenissen objectieve feitelijkheden worden?</p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Peter L. Berger en Thomas Luckmann, The Social Construction of Reality: A Treatise in the Sociology of Knowledge (Garden City, NY: Doubleday, 1966). In dit artikel wordt, tenzij anders vermeld, verwezen naar de Penguin-uitgave: Harmondsworth: Penguin, 1991.</aside>
+<p>De reikwijdte van deze vraag verklaart de uitzonderlijke loopbaan van het boek. <em>The Social Construction of Reality</em> werd een van de meest gelezen sociologische werken van de twintigste eeuw, verspreidde zich ver buiten de kennissociologie en leverde een formule die in psychologie, antropologie, pedagogiek, communicatiewetenschap, organisatietheorie, genderstudies en wetenschapsonderzoek een eigen leven ging leiden.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> Die verspreiding was vruchtbaar, maar veroorzaakte ook misverstanden. De term ‘sociale constructie’ werd soms vereenzelvigd met relativisme, talig idealisme of de bewering dat alles willekeurig veranderbaar is. Berger en Luckmann hebben zich later juist van dergelijke interpretaties gedistantieerd. Hun theorie is een sociologische analyse van de productie, objectivering en overdracht van betekenissen, niet een ontkenning van een van mensen onafhankelijke natuur.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> De International Sociological Association plaatste het boek in 1998 op de vijfde plaats van de belangrijkste sociologische boeken van de twintigste eeuw. Zie ook Hubert Knoblauch en René Wilke, ‘The Common Denominator: The Reception and Impact of Berger and Luckmann’s The Social Construction of Reality’, Human Studies 39, nr. 1 (2016): 51-69.</aside>
+<p>Voor de Nederlandse wijsgerige sociologie is het boek bovendien van bijzondere betekenis. R. F. Beerling en zijn leerling Anton C. Zijderveld behoorden tot de kring die de totstandkoming van de theorie van nabij volgde. Zij worden in het voorwoord bedankt voor hun kritische belangstelling. Beiden hadden reeds vóór of rond 1966 uitvoerig over instituties en institutionalisering geschreven.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a> Daardoor kan de Nederlandse receptie niet worden beschreven als een late import van een Amerikaanse bestseller. Zij was mede ingebed in een trans-Atlantisch netwerk waarin Leiden, de New School for Social Research, Frankfurt en later Konstanz met elkaar verbonden waren.</p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> R. F. Beerling, Wijsgerig-sociologische verkenningen (Arnhem: Van Loghum Slaterus, 1964), vooral het uitvoerige essay over instellingen; Anton C. Zijderveld, Institutionalisering: een studie over het methodologisch dilemma der sociale wetenschappen (Hilversum: Paul Brand, 1966).</aside>
+<p>Dit artikel reconstrueert de sociologie van Berger en Luckmann met vijf vragen als leidraad. Ten eerste: welke intellectuele tradities en methodische vooronderstellingen liggen aan het boek ten grondslag? Ten tweede: hoe verloopt het proces waarin de werkelijkheid van het dagelijks leven, instituties, legitimaties en identiteiten worden gevormd? Ten derde: wat ontlenen Berger en Luckmann aan de filosofische antropologie van Helmuth Plessner en Arnold Gehlen? Ten vierde: hoe functioneerde hun theorie in het werk van Beerling en Zijderveld? Ten vijfde: hoe is het boek door vakgenoten ontvangen en welke bezwaren zijn er tegen ingebracht?</p>
+
+<p>De centrale stelling luidt dat de blijvende kracht van <em>The Social Construction of Reality</em> ligt in een bijzondere synthese. Berger en Luckmann verbinden de fenomenologische analyse van de leefwereld met een dialectische theorie van maatschappij, een antropologie van menselijke wereldopenheid en een sociaalpsychologie van internalisering. Daardoor kunnen zij laten zien dat samenleving tegelijk product en voorwaarde van menselijk handelen is. Hun zwakte ligt in de relatieve verwaarlozing van macht, conflict, materiële infrastructuur en historische breuken. Het boek biedt daarom geen volledige maatschappijtheorie, maar wel een uitzonderlijk vruchtbare grammatica voor de analyse van sociale werkelijkheid.</p>
+
+<h4>Berger, Luckmann en de intellectuele ruimte van de New School</h4>
+<p>Berger en Luckmann waren Europese emigranten die hun sociologische vorming in New York ontvingen. Peter Ludwig Berger werd in 1929 in Wenen geboren en emigreerde in 1946 naar de Verenigde Staten. Thomas Luckmann werd in 1927 geboren in Jesenice, in een meertalige regio die achtereenvolgens tot Joegoslavië en verschillende politieke constellaties behoorde. Ook hij kwam na de oorlog naar de Verenigde Staten. Hun biografische ervaring van migratie, taalwisseling en politieke ontwrichting droeg bij aan een sociologische gevoeligheid voor de contingentie van vanzelfsprekendheden: wat in de ene wereld natuurlijk lijkt, kan in een andere wereld vreemd of zelfs onbegrijpelijk zijn.</p>
+
+<p>De New School for Social Research vormde het institutionele centrum van hun denken. Deze instelling bood sinds de jaren dertig onderdak aan uit Europa gevluchte geleerden en verenigde sociologie, fenomenologie, politieke theorie, economie en filosofie. Alfred Schütz, de Oostenrijkse fenomenoloog en socioloog, was er de beslissende leermeester. Zijn werk bood een antwoord op een probleem dat Max Weber had opengelaten: hoe is het mogelijk dat handelende individuen elkaars subjectieve betekenissen begrijpen en op grond daarvan een sociale wereld vormen? Schütz analyseerde de typificaties, relevanties en kennisvoorraden waarmee actoren zich in de leefwereld oriënteren.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Berger en Luckmann, The Social Construction of Reality, 13-30.</aside>
+<p>Luckmann stond bijzonder dicht bij Schütz. Na diens dood in 1959 werkte hij mee aan de systematisering van de nagelaten manuscripten, wat uiteindelijk resulteerde in <em>The Structures of the Life-World</em>.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> Berger deelde de fenomenologische oriëntatie, maar bezat een meer essayistische en historisch-sociologische stijl. In <em>Invitation to Sociology</em> presenteerde hij sociologie als een vorm van ontmaskering: de socioloog kijkt achter officiële definities, onderzoekt de onbedoelde gevolgen van handelen en leert de eigen samenleving met de ogen van een vreemdeling te zien.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a> Deze houding blijft in het gezamenlijke boek herkenbaar, al is de toon er systematischer.</p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Thomas Luckmann studeerde en doceerde aan de New School for Social Research en werkte na Alfred Schütz’ dood mee aan de uitgave van diens nalatenschap. Zie Alfred Schütz en Thomas Luckmann, The Structures of the Life-World, 2 dln. (Evanston: Northwestern University Press, 1973 en 1989).</aside>
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Peter L. Berger, Invitation to Sociology: A Humanistic Perspective (Garden City, NY: Doubleday, 1963); idem, The Sacred Canopy: Elements of a Sociological Theory of Religion (Garden City, NY: Doubleday, 1967).</aside>
+<p>Beide auteurs waren aanvankelijk sterk betrokken bij de godsdienstsociologie. Berger onderzocht de sociale voorwaarden van religieuze plausibiliteit en de wijze waarop religieuze symbolen een betekenisvolle kosmos boven de kwetsbare menselijke orde plaatsen. Luckmann ontwikkelde een functionele godsdienstsociologie waarin religie niet beperkt blijft tot kerken, dogma’s en rituelen, maar betrekking heeft op processen van transcendentie en wereldvorming.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> Hun gezamenlijke artikel uit 1963 over godsdienst- en kennissociologie bevat reeds de gedachte dat sociale werelden worden geproduceerd, gelegitimeerd en geïnternaliseerd.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a> Het boek van 1966 verbreedde dit model van religie naar de sociale werkelijkheid in het algemeen.</p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Thomas Luckmann, Das Problem der Religion in der modernen Gesellschaft (Freiburg: Rombach, 1963); Engelse, uitgebreide versie: The Invisible Religion: The Problem of Religion in Modern Society (New York: Macmillan, 1967).</aside>
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Peter L. Berger en Thomas Luckmann, ‘Sociology of Religion and Sociology of Knowledge’, Sociology and Social Research 47 (1963): 417-427.</aside>
+<p>De samenwerking was intensief maar tijdelijk. Berger en Luckmann kwamen wekelijks bijeen, bespraken schema’s en schreven vervolgens delen die zij gezamenlijk herwerkten.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a> Het resultaat was geen compromis tussen twee volledig verschillende projecten. Beiden deelden Schütz’ fenomenologie, een humanistische afkeer van positivistisch reductionisme en belangstelling voor de maatschappelijke productie van zin. Toch zouden hun latere wegen uiteenlopen. Berger ontwikkelde een brede cultuur- en godsdienstsociologie, met aandacht voor secularisering, modernisering, kapitalisme en pluralisme. Luckmann werkte systematischer aan de fenomenologische sociologie, communicatie, taal, kennis en reconstructieve onderzoeksmethoden.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Peter L. Berger, Adventures of an Accidental Sociologist: How to Explain the World Without Becoming a Bore (Amherst, NY: Prometheus Books, 2011), 76-96; Jochen Dreher en Hector Vera, ‘The Social Construction of Reality, A Four-Headed, Two-Fingered Book: An Interview with Thomas Luckmann’, Cultural Sociology 10, nr. 1 (2016): 30-36.</aside>
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Jochen Dreher en Andreas Göttlich, ‘Structures of a Life-Work: A Reconstruction of the Oeuvre of Thomas Luckmann’, Human Studies 39, nr. 1 (2016): 27-49.</aside>
+<p>Deze divergentie helpt verklaren waarom <em>The Social Construction of Reality</em> geen school in strikte zin stichtte. Het boek leverde een gemeenschappelijke theoretische architectuur, maar de auteurs bouwden die niet gezamenlijk uit tot een onderzoeksprogramma met vaste methoden, instituten en leerlingen. Juist daardoor kon het in zeer verschillende disciplines worden toegeëigend. Het was voldoende systematisch om als theorie te functioneren en voldoende open om uiteenlopende vervolgvragen toe te laten.</p>
+
+<p>Van klassieke kennissociologie naar kennis van het dagelijks leven</p>
+
+<p>De kennissociologie ontstond in het eerste derde van de twintigste eeuw uit de vraag hoe denken maatschappelijk is gesitueerd. <span class="naam">Max Scheler</span> gebruikte de term <em>Wissenssoziologie</em> voor een onderzoek naar de sociale voorwaarden waaronder verschillende kennisvormen ontstaan, terwijl <span class="naam">Karl Mannheim</span> vooral analyseerde hoe politieke en historische standpunten het denken structureren.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a> Bij beiden lag het accent op ideeën, wereldbeschouwingen, intellectuelen en theoretische systemen. Berger en Luckmann vonden deze beperking sociologisch onhoudbaar. Theoretische kennis is slechts een klein en vaak weinig doorslaggevend deel van wat een samenleving als werkelijk beschouwt.</p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Max Scheler, Die Wissensformen und die Gesellschaft (Leipzig: Der Neue Geist, 1926); Karl Mannheim, Ideologie und Utopie (Bonn: Cohen, 1929).</aside>
+<p>Hun eerste programmatische beslissing is daarom een radicale uitbreiding van het object. De kennissociologie moet zich bezighouden met alles wat in een samenleving voor kennis doorgaat, ongeacht of die kennis wetenschappelijk waar, filosofisch coherent of ideologisch verdacht is.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> De praktische recepten van een ambachtsman, de vanzelfsprekende verdeling van mannen- en vrouwenrollen, de beleefdheidsregels van een klasse, medische categorieën, religieuze verhalen, juridische ficties en alledaagse verklaringen behoren alle tot de maatschappelijke kennisvoorraad. Zij sturen handelen doordat mensen ze als werkelijk en geldig ervaren.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Berger en Luckmann, The Social Construction of Reality, 15-18. De auteurs willen de kennissociologie uitbreiden van ideeën en theorieën naar ‘alles wat in een samenleving voor kennis doorgaat’.</aside>
+<p>Deze uitbreiding heeft een democratiserend effect. De kennissocioloog richt zich niet langer uitsluitend op de grote denkers, maar op het kennende vermogen van gewone actoren. Daarmee verschuift de aandacht van de productie van theorieën naar de reproductie van werelden. De vraag is niet alleen waarom een intellectueel een bepaalde ideologie aanhangt, maar hoe kinderen leren wat familie is, hoe beroepsbeoefenaren een gespecialiseerde werkelijkheid internaliseren en hoe afwijking als zonde, ziekte, misdaad of dwaasheid wordt gedefinieerd.</p>
+
+<p>De tweede beslissing is dialectisch. Berger en Luckmann nemen van Marx de gedachte over dat mensen hun maatschappelijke wereld voortbrengen, maar voegen eraan toe dat dit product tegenover hen een zelfstandige, objectieve macht verkrijgt.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a> De mens maakt instellingen, maar wordt vervolgens door die instellingen gevormd. Hier wordt Marx verbonden met Durkheims nadruk op de buitenindividuele dwang van sociale feiten en met Webers analyse van subjectieve zingeving.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a> De auteurs willen Durkheim en Weber dus niet simpelweg verzoenen door beide perspectieven naast elkaar te plaatsen. Zij reconstrueren een proces waarin subjectieve handelingen objectieve structuren voortbrengen en objectieve structuren subjectieve identiteiten vormen.</p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Karl Marx en Friedrich Engels, Die deutsche Ideologie (1845-1846), in Marx-Engels-Werke, dl. 3 (Berlijn: Dietz, 1969); Berger en Luckmann, The Social Construction of Reality, 19-20.</aside>
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Max Weber, Wirtschaft und Gesellschaft (Tübingen: Mohr, 1922); Émile Durkheim, Les règles de la méthode sociologique (Parijs: Alcan, 1895).</aside>
+<p>De derde beslissing is fenomenologisch. De sociologie moet beginnen met de werkelijkheid zoals zij in het dagelijks leven wordt ervaren, vóórdat wetenschappelijke theorieën haar abstraheren. Dit betekent geen verheerlijking van naïef bewustzijn. Het betekent dat de onderzoeker eerst moet begrijpen hoe actoren hun wereld ordenen, welke vanzelfsprekendheden zij hanteren en hoe zij de realiteit van objecten, personen en instituties onderscheiden. Schütz’ analyse van de leefwereld levert hiervoor de begrippen: typificatie, kennisvoorraad, relevantiestructuur, intersubjectiviteit en natuurlijk standpunt.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Alfred Schütz, Der sinnhafte Aufbau der sozialen Welt (Wenen: Springer, 1932); idem, Collected Papers I: The Problem of Social Reality (Den Haag: Martinus Nijhoff, 1962).</aside>
+<p>Ten slotte nemen Berger en Luckmann van Mead en het symbolisch interactionisme het idee over dat het zelf sociaal ontstaat. Identiteit is geen innerlijke substantie die pas later relaties aangaat; zij wordt gevormd doordat het individu de houdingen van significante anderen en uiteindelijk van de gegeneraliseerde ander overneemt.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a> De sociologie van kennis wordt zo tegelijk een sociologie van instituties en een sociologie van identiteit.</p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> George Herbert Mead, Mind, Self, and Society, red. Charles W. Morris (Chicago: University of Chicago Press, 1934).</aside>
+<p>Deze eclectische samenstelling is geen toevallig bronnenmengsel. Elke traditie beantwoordt een noodzakelijke vraag. Schütz verklaart hoe een gedeelde leefwereld mogelijk is; Weber hoe handelen op subjectieve zin is georiënteerd; Durkheim hoe sociale vormen objectieve dwang verkrijgen; Marx hoe menselijke praxis in vervreemde objectiviteit kan omslaan; Mead hoe de maatschappelijke orde in het zelf wordt geïnternaliseerd; Plessner en Gehlen waarom een biologisch onvastgelegd wezen überhaupt op cultuur en instituties is aangewezen. De originaliteit van het boek ligt minder in afzonderlijke begrippen dan in de architectuur waarmee deze vragen aan elkaar worden gekoppeld.</p>
+
+<h4>De werkelijkheid van het dagelijks leven</h4>
+<p>Het eerste deel van <em>The Social Construction of Reality</em> analyseert de grondslagen van kennis in het dagelijks leven. De alledaagse werkelijkheid verschijnt als de werkelijkheid bij uitstek. Zij dringt zich op als een geordende wereld die reeds vóór het individu bestaat, door taal is benoemd en met anderen wordt gedeeld.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a> Men kan dromen, theoretiseren, religieuze extase ervaren of kunst beschouwen, maar men keert steeds terug naar de praktische wereld van lichaam, arbeid, tijd, plaats en gesprek. Deze wereld bezit een ‘paramount reality’: zij heeft voorrang omdat zij handelen onmiddellijk vereist.</p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Berger en Luckmann, The Social Construction of Reality, 33-42.</aside>
+<p>De alledaagse werkelijkheid is lichamelijk en pragmatisch georganiseerd. Het hier van mijn lichaam en het nu van mijn handelen vormen het centrum van mijn aandacht. Niet alles is even nabij of relevant. Een defecte waterleiding kan op een bepaald moment werkelijker zijn dan een politieke crisis aan de andere kant van de wereld. Relevantie is echter niet puur individueel. Beroep, klasse, familiepositie, taal en historische situatie structureren wat als urgent of vanzelfsprekend geldt.</p>
+
+<p>De face-to-face-situatie is het prototype van sociale interactie.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a> In directe ontmoeting verschijnen twee bewustzijnen voor elkaar via stem, gebaar, mimiek en lichamelijke aanwezigheid. De ander is nooit volledig transparant, maar corrigeert voortdurend mijn typering. Iemand die ik als afstandelijk beschouw, kan plotseling lachen; een vermeende ondergeschikte kan deskundiger blijken dan ik. Naarmate de afstand toeneemt, worden typeringen anoniemer. ‘Mijn buurvrouw’ wordt ‘een oudere’, ‘een ambtenaar’, ‘een kiezer’ of ‘een consument’. Moderne samenlevingen kunnen juist functioneren doordat actoren op grote schaal met zulke typen werken.</p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Ibid., 43-48. De face-to-face-situatie geldt als het prototype van sociale interactie; andere vormen zijn daarvan afgeleid of gemedieerd.</aside>
+<p>Typificatie is geen vervalsing die men eenvoudig kan afschaffen. Zonder typen zou iedere ontmoeting een onoverzichtelijke singulariteit zijn en zou gecoördineerd handelen onmogelijk worden. Het probleem begint wanneer typen verstarren, ongelijk verdeeld zijn of door machtige instituties als natuurlijke eigenschappen worden opgelegd. Berger en Luckmann leggen de basis voor zo’n kritiek, maar werken de machtsdimensie nog nauwelijks uit.</p>
+
+<p>Taal is het belangrijkste objectiveringssysteem van de alledaagse wereld.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a> Zij maakt ervaringen overdraagbaar, bewaart betekenissen buiten het onmiddellijke moment en stelt mensen in staat afwezige of abstracte werkelijkheden te bespreken. Een woord brengt een ervaring onder in een algemeen type. Daarmee verliest de ervaring iets van haar unieke rijkdom, maar zij wordt sociaal communiceerbaar. Taal is tegelijk geheugen, classificatie en handelingscoördinatie.</p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Ibid., 49-61; Alfred Schütz, ‘Common-Sense and Scientific Interpretation of Human Action’, Philosophy and Phenomenological Research 14, nr. 1 (1953): 1-38.</aside>
+<p>In taal wordt een maatschappelijke kennisvoorraad opgebouwd. Zij bevat praktische recepten: wie men moet aanspreken, hoe een formulier wordt ingevuld, welke symptomen gevaarlijk zijn, welke instanties bevoegd zijn. Deze kennis is ongelijk verdeeld. De gewone burger weet waar een arts voor dient, maar niet hoe een complexe diagnose wordt gesteld. De expert bezit gespecialiseerde kennis, terwijl anderen vooral moeten weten welke expert op welk moment betrouwbaar is. Moderne differentiatie vergroot daarom zowel kennis als afhankelijkheid.</p>
+
+<p>De alledaagse wereld is intersubjectief, maar niet homogeen. Klassen, beroepen, generaties en subculturen beschikken over verschillende kennisvoorraden. Toch moet er voldoende overlap bestaan om een gemeenschappelijke werkelijkheid te behouden. Het gesprek vervult daarbij een fundamentele functie. Door alledaagse bevestigingen - ‘natuurlijk’, ‘dat spreekt vanzelf’, ‘zo doen wij dat’ - wordt de werkelijkheid voortdurend onderhouden. Wat niet meer in gesprek, ritueel, routine of institutioneel handelen wordt bevestigd, kan aan vanzelfsprekendheid verliezen.</p>
+
+<h4>Maatschappij als objectieve werkelijkheid: institutionalisering</h4>
+<p>Het tweede deel van het boek beschrijft hoe de vluchtige betekenissen van handelen tot een objectieve maatschappelijke orde worden. Het beginpunt is antropologisch. De mens beschikt volgens Berger en Luckmann niet over een sterk gespecialiseerd instinctapparaat dat zijn gedrag in een vaste omgeving volledig regelt. Zijn driften zijn plastisch, zijn ontwikkeling is langdurig en zijn verhouding tot de wereld is open.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a> Daarom moet hij zelf stabiliteit produceren.</p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> Berger en Luckmann, The Social Construction of Reality, 65-70.</aside>
+<p>De eerste stap is habituatie. Elke vaak herhaalde handeling kan tot gewoonte worden. Gewoonte vernauwt keuzes en ontlast van voortdurende besluitvorming. Wie een handeling op een vertrouwde wijze uitvoert, hoeft niet telkens alle alternatieven af te wegen. Deze ontlasting is zowel cognitief als emotioneel: zij maakt de wereld voorspelbaar. Hoewel habituatie individueel mogelijk is, wordt zij sociologisch beslissend wanneer handelingen wederzijds worden getypeerd.</p>
+
+<p>Institutionalisering treedt op wanneer actoren verwachten dat typen personen typen handelingen verrichten.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a> De figuren A en B in het beroemde gedachtenexperiment leren elkaars gedrag kennen, bouwen wederzijdse verwachtingen op en kunnen tegen een nieuwe generatie zeggen: ‘zo doen wij dat’. Op dat moment verschijnt de orde niet langer als toevallige afspraak tussen twee individuen, maar als historische werkelijkheid. Kinderen treffen instituties aan als feiten die er ‘altijd al’ waren.</p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Ibid., 70-85. De vaak geciteerde definitie luidt dat institutionalisering optreedt zodra wederzijdse typeringen van gehabitualiseerde handelingen door typen actoren ontstaan.</aside>
+<p>De objectiviteit van instituties berust dus niet op onafhankelijkheid van menselijk handelen, maar op historiciteit, herhaling en overdracht. Een huwelijk, rechtbank of universiteit bestaat slechts door menselijke praktijken, maar geen afzonderlijk individu kan ze naar believen veranderen. Zij hebben namen, gebouwen, regels, sancties, rollen en verhalen. Hun door mensen gemaakte oorsprong verdwijnt uit het zicht. Dit proces kan culmineren in reïficatie: menselijke producten worden ervaren alsof zij natuurkrachten, goddelijke ordeningen of onveranderlijke essenties zijn.</p>
+
+<p>Sedimentatie en traditie bewaren ervaringen.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a> Niet elke ervaring wordt collectief herinnerd. Er zijn tekens, verhalen, documenten en institutionele dragers nodig. Zodra betekenissen in taal, ritueel of materiaal zijn vastgelegd, kunnen zij van de oorspronkelijke context worden losgemaakt. Een juridische regel blijft gelden nadat de wetgever is overleden; een religieus verhaal wordt verteld door generaties die de oorspronkelijke ervaring niet deelden.</p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> Ibid., 85-109.</aside>
+<p>Rollen verbinden instituties met concrete personen. Een rechter, leraar of arts representeert niet slechts zichzelf, maar een institutioneel handelingspatroon. De rol schrijft verwachtingen voor en biedt tegelijk een identiteit. Rollen maken complexe maatschappijen mogelijk doordat niemand de totale orde hoeft te kennen. Men hoeft niet te begrijpen hoe alle onderdelen van de gezondheidszorg samenhangen om als patiënt naar een huisarts te gaan.</p>
+
+<p>Berger en Luckmann verwerpen de gedachte dat een institutionele orde noodzakelijk één functioneel geïntegreerd systeem vormt. Sectoren kunnen los van elkaar ontstaan, elkaar tegenspreken of door verschillende groepen worden gedragen. Integratie is zelf een probleem dat door legitimatie moet worden opgelost. Op dit punt onderscheiden zij zich van sterk harmoniserende lezingen van het structureel functionalisme. De maatschappelijke orde is geen organisch geheel dat vanzelf evenwicht zoekt; zij moet voortdurend betekenisvol worden gemaakt.</p>
+
+<p>De theorie van institutionalisering overbrugt micro- en macroniveau. Grote structuren worden niet gereduceerd tot individuele beslissingen, maar hun objectiviteit wordt evenmin als een mysterieuze bovenpersoonlijke substantie behandeld. Zij ontstaat uit herhaalde interactie, overdracht en objectivering. Tegelijk erkent het model dat instellingen, eenmaal gevormd, handelen begrenzen en identiteiten produceren. Deze wederkerigheid verklaart waarom het boek later aantrekkelijk werd voor structuratietheorie, organisatiewetenschap en institutionalisme.</p>
+
+<h4>Legitimering, symbolische universa en macht</h4>
+<p>Instituties kunnen een eerste generatie nog als praktische oplossingen begrijpen. Voor volgende generaties is uitleg nodig. Waarom bestaat deze taakverdeling? Waarom mag de ene persoon bevelen en moet de andere gehoorzamen? Waarom is een bepaald huwelijk geldig en een ander verboden? Legitimering produceert antwoorden die de institutionele orde objectief beschikbaar en subjectief aannemelijk maken.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Ibid., 110-146.</aside>
+<p>Berger en Luckmann onderscheiden verschillende niveaus. Het eenvoudigste niveau bestaat uit taal en elementaire uitspraken: ‘zo hoort het’. Een tweede niveau omvat spreekwoorden, morele regels en praktische wijsheid. Een derde niveau bevat expliciete theorieën die door specialisten worden beheerd: recht, theologie, pedagogiek, managementleer. Het hoogste niveau wordt gevormd door symbolische universa, omvattende kaders waarin instituties, biografieën, grenssituaties en de geschiedenis als één betekenisvolle totaliteit verschijnen.</p>
+
+<p>Religie is het klassieke voorbeeld van een symbolisch universum, maar ook wetenschap, natie, vooruitgangsideologie of revolutionaire doctrine kunnen een vergelijkbare functie vervullen. Zij plaatsen afzonderlijke rollen in een kosmische of historische orde. De dood van een soldaat wordt offer voor het vaderland; beroepsarbeid wordt roeping; opvoeding wordt voorbereiding op burgerschap; lijden krijgt betekenis als beproeving, klasse-ervaring of therapeutisch trauma.</p>
+
+<p>Symbolische universa zijn niet alleen overtuigingen. Zij worden gedragen door organisaties en experts. Priesters, juristen, wetenschappers, therapeuten en ideologen bewaken definities van werkelijkheid. Wanneer alternatieve universa ontstaan, zijn conceptuele onderhoudsmechanismen nodig: ontkenning, therapie, polemiek, ketterbestrijding, assimilatie of vertaling. Berger en Luckmann laten daarmee zien dat kennis en sociale organisatie nauw verbonden zijn.</p>
+
+<p>Toch blijft macht in hun analyse onderontwikkeld. Zij erkennen dat wie over ‘de grotere stok’ beschikt meer kans heeft zijn werkelijkheidsdefinitie op te leggen, maar behandelen macht niet als een constitutief element van elke institutionaliseringsgeschiedenis. Het model suggereert vaak dat instituties geleidelijk uit wederzijdse habituatie ontstaan. In werkelijkheid kunnen verovering, kolonisatie, staatsdwang, economische afhankelijkheid en bureaucratisch decreet instellingen tot stand brengen voordat zij in het alledaagse leven zijn gehabitualiseerd.</p>
+
+<p>Een tweede beperking betreft ongelijkheid in toegang tot objectiveringsmiddelen. Niet elke groep kan even gemakkelijk scholen, archieven, media, wetenschappelijke instituten of juridische categorieën inzetten. Sommige ervaringen worden duurzaam gesedimenteerd, andere verdwijnen uit het officiële geheugen. De theorie biedt begrippen om dit te onderzoeken, maar legt de nadruk op integratie en plausibiliteit boven strijd om representatie.</p>
+
+<p>Juist hier hebben latere theorieën aanvullingen geleverd. <span class="naam">Bourdieu</span> analyseert symbolische macht en de ongelijke verdeling van cultureel kapitaal; <span class="naam">Foucault</span> onderzoekt de institutionele productie van waarheid en normaliteit; feministische kennissociologie laat zien hoe de alledaagse wereld vanuit dominante posities als universeel wordt voorgesteld.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a><a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a><a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a> Deze kritieken vernietigen het model van Berger en Luckmann niet. Zij maken zichtbaar welke vragen het openlaat: wie construeert, met welke middelen, onder welke dwang en met welke mogelijkheid tot tegenspraak?</p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Pierre Bourdieu, Le sens pratique (Parijs: Minuit, 1980); idem, Language and Symbolic Power, red. John B. Thompson (Cambridge: Polity, 1991).</aside>
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Michel Foucault, L’archéologie du savoir (Parijs: Gallimard, 1969); idem, Discipline and Punish: The Birth of the Prison (New York: Pantheon, 1977).</aside>
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Dorothy E. Smith, The Everyday World as Problematic: A Feminist Sociology (Boston: Northeastern University Press, 1987); Sandra Harding, Whose Science? Whose Knowledge? (Ithaca: Cornell University Press, 1991).</aside>
+<h4>Maatschappij als subjectieve werkelijkheid: socialisatie en identiteit</h4>
+<p>Een maatschappelijke wereld kan slechts voortbestaan wanneer zij in individuen wordt geïnternaliseerd. Het derde deel van het boek behandelt daarom primaire en secundaire socialisatie.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a> Internalisering is geen mechanische opname van normen. Het individu neemt een betekenisvolle wereld over via concrete anderen met wie het emotioneel is verbonden.</p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Ibid., 149-182.</aside>
+<p>Primaire socialisatie vindt plaats in de kindertijd. Het kind ontmoet de wereld niet als één mogelijke cultuur naast vele andere, maar als de werkelijkheid zelf. Significante anderen - ouders, verzorgers, verwanten - bemiddelen de maatschappelijke orde. Hun definities zijn geladen met affect, afhankelijkheid en identificatie. Het kind leert niet alleen dat een bepaalde handeling verboden is; het wordt het soort persoon voor wie die handeling schaamte, angst of schuld oproept.</p>
+
+<p>In dit proces wordt de gegeneraliseerde ander gevormd. Eerst geldt ‘moeder is boos wanneer ik dit doe’, later ‘men doet dit niet’. De norm wordt losgemaakt van een specifieke persoon en verschijnt als algemene geldigheid. Taal is opnieuw cruciaal: zij maakt rollen, categorieën en biografische verhalen beschikbaar. Het kind leert zichzelf benoemen in termen die de samenleving aanbiedt.</p>
+
+<p>Secundaire socialisatie introduceert het individu in institutionele deelwerelden: school, beroep, leger, wetenschap, religieuze organisatie of digitale gemeenschap. Zij is doorgaans minder emotioneel totaal dan primaire socialisatie en kan expliciete pedagogische technieken vereisen.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a> Een medisch student leert niet alleen feiten, maar een professionele blik, vocabulaire, omgang met lichamen en hiërarchische codes. Een nieuwkomer internaliseert wie bevoegd spreekt, welke problemen als relevant gelden en hoe twijfel wordt geuit.</p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Ibid., 183-194.</aside>
+<p>De subjectieve werkelijkheid moet voortdurend worden onderhouden. Het alledaagse gesprek bevestigt de identiteit: anderen spreken ons aan als echtgenoot, collega, deskundige of vriend. Routinematige interacties herstellen de plausibiliteit van onze wereld. In crises kan deze onderhoudsfunctie falen. Migratie, bekering, verlies, oorlog of institutionele ineenstorting kunnen een biografie ontregelen.</p>
+
+<p>Berger en Luckmann noemen een radicale transformatie van identiteit en werkelijkheid ‘alternatie’.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a> Religieuze bekering is het klassieke voorbeeld. Een plausibiliteitsstructuur van nieuwe relaties, taal en rituelen maakt het mogelijk het verleden opnieuw te interpreteren. Wat vroeger vrijheid heette, wordt nu zonde; wat eerst waanzin leek, wordt openbaring. Alternatie toont dat identiteit historisch veranderlijk is, maar ook dat verandering sociale ondersteuning vereist.</p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Ibid., 194-208.</aside>
+<p>De verhouding tussen organisme en identiteit vormt het slot van de analyse. Sociale definities kunnen de lichamelijkheid niet willekeurig herscheppen, maar zij organiseren de betekenis en uitdrukking ervan. Seksualiteit, agressie, leeftijd en ziekte hebben organismische voorwaarden, terwijl de concrete patronen waarin zij worden beleefd en gereguleerd maatschappelijk variëren. De auteurs vermijden daarmee zowel biologisch determinisme als een onbegrensd cultureel voluntarisme.</p>
+
+<p>De theorie van identiteit is relationeel en procesmatig. Het zelf is werkelijk, maar geen vooraf gegeven kern. Het wordt gevormd in erkenning, rolverwachting en biografische interpretatie. Daardoor kan het individu afstand nemen van rollen en tegelijk zonder sociale bevestiging desintegreren. Deze spanning tussen rolgebondenheid en reflexiviteit vormt een brug naar Plessners analyse van excentrische positionaliteit en naar Zijdervelds latere cultuurkritiek van de abstracte samenleving.</p>
+
+<h4>De fundamentele vooronderstellingen van het boek</h4>
+<p>De argumentatie van Berger en Luckmann steunt op een aantal vooronderstellingen die niet altijd expliciet als axioma’s worden geformuleerd. De eerste is dat samenleving een dialectisch proces is. Hun bekende samenvatting luidt: samenleving is een menselijk product; samenleving is een objectieve werkelijkheid; de mens is een sociaal product.<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a> Geen van de drie uitspraken mag geïsoleerd worden. Wie alleen de eerste benadrukt, vervalt in voluntarisme; wie alleen de tweede benadrukt, reïficeert structuren; wie alleen de derde benadrukt, maakt van personen passieve producten.</p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> Berger en Luckmann, The Social Construction of Reality, 207-208. De formule ‘society is a human product; society is an objective reality; man is a social product’ vat de dialectiek samen.</aside>
+<p>De tweede vooronderstelling is dat externalisering, objectivering en internalisering gelijktijdige momenten van maatschappelijke reproductie zijn.<a class="ref" href="#noot-32" id="ref-32" aria-label="noot 32"><sup>32</sup></a> Mensen drukken zich uit in handelingen en tekens; die uitdrukkingen krijgen een van hun makers losgemaakt bestaan; nieuwe en bestaande actoren nemen de objectieve wereld in hun bewustzijn op. De dialectiek kent geen definitief eindpunt. Ook stabiele instituties moeten worden uitgevoerd, gelegitimeerd en geïnternaliseerd.</p>
+
+<aside class="kant" id="noot-32"><a class="nr" href="#ref-32" aria-label="terug naar de tekst">32</a> Ibid., 207. ‘Externalisering’, ‘objectivering’ en ‘internalisering’ zijn analytisch te onderscheiden momenten, niet opeenvolgende historische stadia.</aside>
+<p>De derde vooronderstelling is een methodologisch humanisme. Sociologie moet sociale objectiviteit verklaren zonder de menselijke oorsprong ervan te vergeten.<a class="ref" href="#noot-33" id="ref-33" aria-label="noot 33"><sup>33</sup></a> Dit humanisme verzet zich zowel tegen positivisme als tegen idealisme. Positivisme behandelt sociale feiten alsof zij dezelfde ontstaanswijze hebben als natuurverschijnselen; idealisme vergeet de institutionele en lichamelijke voorwaarden van bewustzijn. Berger en Luckmann zoeken een middenweg waarin betekenissen werkelijk causaal en dwingend zijn omdat zij sociaal zijn geobjectiveerd.</p>
+
+<aside class="kant" id="noot-33"><a class="nr" href="#ref-33" aria-label="terug naar de tekst">33</a> Berger en Luckmann, The Social Construction of Reality, 207-208; vgl. Peter L. Berger, The Sacred Canopy, 3-28.</aside>
+<p>De vierde vooronderstelling is de prioriteit van de alledaagse leefwereld. Wetenschappelijke kennis is een gespecialiseerde deelwerkelijkheid die voortbouwt op taal, vertrouwen, lichamelijke routines en intersubjectiviteit. De socioloog kan de leefwereld theoretiseren, maar leeft zelf eveneens in een alledaagse wereld. Volledige ontsnapping aan sociale situering is onmogelijk. Dit leidt niet tot scepticisme; het vraagt reflexiviteit over de eigen begrippen en instituties.</p>
+
+<p>De vijfde vooronderstelling is de sociale distributie van kennis. Geen individu bezit de volledige kennisvoorraad van een complexe samenleving. Weten omvat daarom ook weten wie weet. Vertrouwen in experts, documenten, certificaten en organisaties is constitutief voor modern handelen. Deze gedachte is in een tijd van digitale platforms, algoritmen en mondiale kennisketens nog belangrijker geworden.</p>
+
+<p>De zesde vooronderstelling is antropologisch: menselijke wereldopenheid maakt cultuur noodzakelijk.<a class="ref" href="#noot-34" id="ref-34" aria-label="noot 34"><sup>34</sup></a> De sociale orde is geen dunne laag boven een volledig gevormde biologische natuur. De mens ontwikkelt zich in een culturele omgeving en produceert de stabiele patronen die zijn biologisch ongespecialiseerde bestaan mogelijk maken. Hiermee betreden Berger en Luckmann het terrein van Plessner en Gehlen.</p>
+
+<aside class="kant" id="noot-34"><a class="nr" href="#ref-34" aria-label="terug naar de tekst">34</a> Berger en Luckmann, The Social Construction of Reality, 65-70 en 207-208.</aside>
+<p>De zevende vooronderstelling is een gematigd realisme. ‘Constructie’ betekent niet dat er niets buiten interpretatie bestaat. De auteurs definiëren werkelijkheid juist als de eigenschap van verschijnselen die onafhankelijk van onze wil bestaan en niet eenvoudig kunnen worden weggewild. Sociale werkelijkheden zijn afhankelijk van collectieve menselijke activiteit, maar eenmaal geobjectiveerd zijn zij niet afhankelijk van de wil van één actor. Geld, recht en staatsgrenzen zijn sociaal gemaakt en toch zeer reëel in hun gevolgen.</p>
+
+<p>De achtste vooronderstelling is historische openheid. Instituties zijn duurzaam, maar niet onomkeerbaar. De-institutionalisering, pluralisering en concurrerende werkelijkheden zijn mogelijk. Het boek denkt orde daarom niet als statisch evenwicht, maar als kwetsbare prestatie. Juist omdat werkelijkheid wordt onderhouden, kan zij veranderen.</p>
+
+<h4>Helmuth Plessner: excentriciteit en natuurlijke kunstmatigheid</h4>
+<p>Berger en Luckmann verklaren expliciet dat hun antropologische vooronderstellingen sterk zijn beïnvloed door de jonge Marx en door de antropologische implicaties die Plessner, Gehlen en anderen uit de menselijke biologie trokken.<a class="ref" href="#noot-35" id="ref-35" aria-label="noot 35"><sup>35</sup></a> Deze passage is geen bijkomstige erudiete verwijzing. Zonder filosofische antropologie zou onduidelijk blijven waarom menselijke socialiteit zo diep in de levensvorm is verankerd.</p>
+
+<aside class="kant" id="noot-35"><a class="nr" href="#ref-35" aria-label="terug naar de tekst">35</a> Ibid., 18-20, 65-70. De auteurs noemen expliciet de vroege Marx en de antropologische implicaties van de menselijke biologie bij Plessner en Gehlen.</aside>
+<p>Plessners hoofdwerk <em>Die Stufen des Organischen und der Mensch</em> ontwikkelt een filosofische biologie van planten, dieren en mensen.<a class="ref" href="#noot-36" id="ref-36" aria-label="noot 36"><sup>36</sup></a> Het centrale begrip is positionaliteit: levende wezens verhouden zich actief tot hun grens en omgeving. Het dier leeft vanuit een centrum, maar de mens kan tegelijk vanuit dat centrum leven en er afstand van nemen. Hij is lichaam en heeft een lichaam; hij neemt een positie in en kan die positie als positie ervaren. Plessner noemt dit excentrische positionaliteit.</p>
+
+<aside class="kant" id="noot-36"><a class="nr" href="#ref-36" aria-label="terug naar de tekst">36</a> Helmuth Plessner, Die Stufen des Organischen und der Mensch (Berlijn/Leipzig: De Gruyter, 1928), vooral 288-346.</aside>
+<p>Deze excentriciteit maakt zelfbewustzijn, rolgedrag, taal en medewereld mogelijk. De mens valt nooit volledig samen met zijn onmiddellijke ervaring. Hij kan zichzelf zien door de ogen van anderen, zijn lichaam als object behandelen en zijn eigen cultuur relativeren. Identiteit is daarom principieel bemiddeld. Berger en Luckmanns analyse van de internalisering van de gegeneraliseerde ander en van de afstand tussen rol en persoon past binnen deze structuur.</p>
+
+<p>Plessner formuleert drie antropologische grondwetten.<a class="ref" href="#noot-37" id="ref-37" aria-label="noot 37"><sup>37</sup></a> De eerste is natuurlijke kunstmatigheid: de mens moet kunstmatige middelen, technieken en instituties voortbrengen om natuurlijk te kunnen leven. De tweede is bemiddelde onmiddellijkheid: zelfs directe ervaring wordt door lichaam, uitdrukking, taal en conventie gedragen. De derde is de utopische standplaats: de mens kan elke feitelijke orde overschrijden en naar een laatste grond vragen, zonder ooit definitief met die grond samen te vallen.</p>
+
+<aside class="kant" id="noot-37"><a class="nr" href="#ref-37" aria-label="terug naar de tekst">37</a> Plessner, Die Stufen des Organischen und der Mensch, 309-346: de wetten van natuurlijke kunstmatigheid, bemiddelde onmiddellijkheid en utopische standplaats.</aside>
+<p>In <em>The Social Construction of Reality</em> zijn vooral de eerste twee grondwetten herkenbaar. De sociale orde is een menselijke productie, maar geen willekeurige toevoeging aan een complete natuur. Zij is de noodzakelijke kunstmatigheid van een wereldopen wezen. Taal bemiddelt onmiddellijke ervaring; instituties stabiliseren gedrag; symbolische universa beantwoorden aan het vermogen de feitelijke wereld in een omvattende betekenis te plaatsen.</p>
+
+<p>De invloed van Plessner liep ook via persoonlijke contacten. Luckmann schreef later een encyclopedisch artikel over Plessner en redigeerde samen met <span class="naam">Günter Dux</span> een Festschrift.<a class="ref" href="#noot-38" id="ref-38" aria-label="noot 38"><sup>38</sup></a> Monika Plessner vertaalde de Duitse editie van het boek, die in 1969 verscheen in de reeks <em>Conditio humana</em>.<a class="ref" href="#noot-39" id="ref-39" aria-label="noot 39"><sup>39</sup></a> De keuze voor deze reeks onderstreepte dat het boek niet slechts als kennissociologie, maar ook als theorie van de menselijke conditie werd gelezen.</p>
+
+<aside class="kant" id="noot-38"><a class="nr" href="#ref-38" aria-label="terug naar de tekst">38</a> Thomas Luckmann, ‘Helmuth Plessner’, in The Encyclopedia of Philosophy, red. Paul Edwards, dln. 5-6 (New York/Londen: Macmillan, 1967), 350-353; Günter Dux en Thomas Luckmann (red.), Sachlichkeit: Festschrift für Helmuth Plessner (Opladen: Westdeutscher Verlag, 1974).</aside>
+<aside class="kant" id="noot-39"><a class="nr" href="#ref-39" aria-label="terug naar de tekst">39</a> De Duitse vertaling, Die gesellschaftliche Konstruktion der Wirklichkeit (Frankfurt am Main: S. Fischer, 1969), werd verzorgd door Monika Plessner en verscheen in de reeks Conditio humana.</aside>
+<p>Toch nemen Berger en Luckmann Plessner selectief over. Zijn fijnzinnige analyses van expressie, tact, publieke afstand en de grenzen van gemeenschap spelen nauwelijks een rol.<a class="ref" href="#noot-40" id="ref-40" aria-label="noot 40"><sup>40</sup></a> Evenmin ontwikkelen zij zijn politieke waarschuwing tegen totale identificatie van persoon en gemeenschap. Hun aandacht ligt bij de algemene mogelijkheid van wereldvorming, niet bij de normatieve betekenis van maskers, diplomatie en pluraliteit.</p>
+
+<aside class="kant" id="noot-40"><a class="nr" href="#ref-40" aria-label="terug naar de tekst">40</a> Helmuth Plessner, Grenzen der Gemeinschaft: Eine Kritik des sozialen Radikalismus (Bonn: Cohen, 1924); idem, Lachen und Weinen: Eine Untersuchung der Grenzen menschlichen Verhaltens (Arnhem: Van Loghum Slaterus, 1941).</aside>
+<p>Daarom kan men zeggen dat Plessner de formele antropologische ruimte levert waarin hun sociologie mogelijk wordt. Excentriciteit verklaart waarom mensen zichzelf via sociale objectiveringen kunnen begrijpen en waarom geen enkele objectivering hun identiteit volledig uitput. Berger en Luckmann vertalen deze formele structuur in processen van taal, rol, socialisatie en biografie.</p>
+
+<h4>Arnold Gehlen: tekort, ontlasting en institutie</h4>
+<p>Waar Plessner de menselijke levensvorm analyseert vanuit excentrische positionaliteit, begint Gehlen bij biologische ongespecialiseerdheid. De mens is een <em>Mängelwesen</em>: hij mist gespecialiseerde organen, sterke instinctsturing en een vaste soortspecifieke omgeving.<a class="ref" href="#noot-41" id="ref-41" aria-label="noot 41"><sup>41</sup></a> Deze tekorten vormen geen negatieve rest. Zij maken plasticiteit, leren, techniek en cultuur mogelijk.</p>
+
+<aside class="kant" id="noot-41"><a class="nr" href="#ref-41" aria-label="terug naar de tekst">41</a> Arnold Gehlen, Der Mensch: Seine Natur und seine Stellung in der Welt (Berlijn: Junker und Dünnhaupt, 1940; herziene edities); idem, Urmensch und Spätkultur (Bonn: Athenäum, 1956).</aside>
+<p>De wereldopen mens wordt geconfronteerd met een overvloed aan prikkels en handelingsmogelijkheden. Om niet voortdurend te worden overbelast, ontwikkelt hij ontlastingsmechanismen.<a class="ref" href="#noot-42" id="ref-42" aria-label="noot 42"><sup>42</sup></a> Gewoonten automatiseren gedrag, taal maakt situaties op afstand hanteerbaar en instituties reduceren de noodzaak om telkens opnieuw te beslissen. Gehlens begrip <em>Entlastung</em> is vrijwel rechtstreeks herkenbaar in Berger en Luckmanns behandeling van habituatie.</p>
+
+<aside class="kant" id="noot-42"><a class="nr" href="#ref-42" aria-label="terug naar de tekst">42</a> Arnold Gehlen, Der Mensch, de hoofdstukken over Entlastung; idem, Die Seele im technischen Zeitalter (Hamburg: Rowohlt, 1957).</aside>
+<p>Ook hun institutietheorie vertoont een Gehleniaanse structuur. Instituties zijn geen louter juridische organisaties, maar duurzame handelingspatronen die verwachtingen stabiliseren en individuele motieven overstijgen. Berger had zich reeds vóór het gezamenlijke boek expliciet met Gehlen beziggehouden. Samen met <span class="naam">Hansfried Kellner</span> publiceerde hij in 1965 een artikel over Gehlens theorie van instituties.<a class="ref" href="#noot-43" id="ref-43" aria-label="noot 43"><sup>43</sup></a> <span class="naam">Joachim Fischer</span> heeft daarom treffend opgemerkt dat Berger sterker naar Gehlen en Luckmann sterker naar Plessner neigde, terwijl het gezamenlijke boek beide lijnen combineerde.<a class="ref" href="#noot-44" id="ref-44" aria-label="noot 44"><sup>44</sup></a></p>
+
+<aside class="kant" id="noot-43"><a class="nr" href="#ref-43" aria-label="terug naar de tekst">43</a> Peter L. Berger en Hansfried Kellner, ‘Arnold Gehlen and the Theory of Institutions’, Social Research 32, nr. 1 (1965): 110-115.</aside>
+<aside class="kant" id="noot-44"><a class="nr" href="#ref-44" aria-label="terug naar de tekst">44</a> Joachim Fischer, ‘Philosophische Anthropologie. Ein Theorie- und Forschungsprogramm in der deutschen Soziologie nach 1945 bis in die Gegenwart’, in Soziologische Denkschulen in der Bundesrepublik Deutschland, red. Stephan Moebius en Andrea Ploder (Wiesbaden: Springer VS, 2018), 181-247.</aside>
+<p>Er zijn echter belangrijke verschillen. Gehlen benadrukt de normatieve noodzaak van sterke, duurzame instituties en bekritiseert moderne subjectivering en permanente reflectie. Zijn latere cultuurkritiek heeft een conservatieve strekking. Berger en Luckmann maken van instituties daarentegen historische producten die kunnen veranderen, conflicteren en deinstitutionaliseren. Zij nemen de antropologische noodzaak van stabilisering over, maar niet Gehlens politieke voorkeur voor institutionele autoriteit.</p>
+
+<p>Bovendien verklaren zij instituties uit wederzijdse typering en overdracht. Daarmee voegen zij aan Gehlens macro-antropologische these een microsociologische ontstaansanalyse toe. Gehlen zegt waarom mensen instituties nodig hebben; Berger en Luckmann proberen te laten zien hoe institutionele objectiviteit uit interactie ontstaat. De combinatie is theoretisch krachtig: menselijke openheid vereist vorm, maar de concrete vorm is historisch en sociaal geproduceerd.</p>
+
+<p>Toch blijft een Gehleniaans risico aanwezig. Omdat instituties als noodzakelijke ontlasting worden beschreven, kan hun onderdrukkende of uitsluitende werking uit beeld verdwijnen. <span class="naam">Habermas</span> heeft Gehlens institutionalisme juist bekritiseerd omdat het gevestigde orde te gemakkelijk antropologisch legitimeert.<a class="ref" href="#noot-45" id="ref-45" aria-label="noot 45"><sup>45</sup></a> Berger en Luckmann vermijden deze conclusie, maar hun neutralere taal over plausibiliteit en integratie kan de normatieve strijd rond instituties onderschatten.</p>
+
+<aside class="kant" id="noot-45"><a class="nr" href="#ref-45" aria-label="terug naar de tekst">45</a> Jürgen Habermas bekritiseerde Gehlens institutionalisme als normatief conservatief. Zie Habermas, Philosophisch-politische Profile (Frankfurt am Main: Suhrkamp, 1971), het portret van Arnold Gehlen.</aside>
+<p>De verhouding tot Plessner en Gehlen kan daarom als een productieve spanning worden samengevat. Van Plessner komt het inzicht dat de mens niet met zichzelf samenvalt en via culturele bemiddeling leeft. Van Gehlen komt het inzicht dat een ongespecialiseerd wezen door gewoonte en institutie moet worden ontlast. Het boek verenigt excentriciteit en institutionalisering: de mens is open genoeg om werelden te maken en behoeft tegelijk de objectiviteit van die werelden om een stabiele identiteit te vormen.</p>
+
+<h4>Beerling en Zijderveld: de Nederlandse wijsgerig-sociologische receptie</h4>
+<p>De band met Beerling en Zijderveld is zowel biografisch als inhoudelijk. In het voorwoord noemen Berger en Luckmann hen bij naam en bedanken zij beiden voor hun voortdurende kritische belangstelling.<a class="ref" href="#noot-46" id="ref-46" aria-label="noot 46"><sup>46</sup></a> Dat is opmerkelijk, omdat het boek gewoonlijk wordt voorgesteld als een product van de New School en de Duits-Amerikaanse fenomenologische sociologie. De verwijzing laat zien dat ook Leiden tot de intellectuele omgeving behoorde.</p>
+
+<aside class="kant" id="noot-46"><a class="nr" href="#ref-46" aria-label="terug naar de tekst">46</a> Berger en Luckmann, The Social Construction of Reality, voorwoord. Zij bedanken R. F. Beerling en Anton Zijderveld voor hun voortdurende kritische belangstelling voor de ontwikkeling van de ideeën van het boek.</aside>
+<p>R. F. Beerling ontwikkelde een wijsgerige sociologie die zich verzette tegen zowel abstract idealisme als sociologisch positivisme. In zijn <em>Wijsgerig-sociologische verkenningen</em> behandelde hij instellingen als menselijke voortbrengselen die een eigen objectiviteit en historische duur verwerven.<a class="ref" href="#noot-47" id="ref-47" aria-label="noot 47"><sup>47</sup></a> De mens leeft niet buiten vormen, maar kan evenmin volledig met vormen worden geïdentificeerd. Deze dialectische opvatting sluit nauw aan bij de latere formule van Berger en Luckmann: de mens produceert de samenleving en wordt door de samenleving geproduceerd.</p>
+
+<aside class="kant" id="noot-47"><a class="nr" href="#ref-47" aria-label="terug naar de tekst">47</a> Beerling, Wijsgerig-sociologische verkenningen, 129-215. Voor zijn bredere wetenschapsfilosofische kader: R. F. Beerling e.a., Inleiding tot de wetenschapsleer (Utrecht: Bijleveld, 1970).</aside>
+<p>Bij Beerling is het institutionele probleem ingebed in een bredere filosofische vraag naar vervreemding, vrijheid en historiciteit. Instellingen zijn noodzakelijk omdat handelen zonder vaste verwachtingen onbestendig blijft. Zij zijn gevaarlijk wanneer hun menselijke oorsprong wordt vergeten en zij als absolute machten gaan functioneren. Daarmee nadert Beerling het begrip reïficatie. Zijn benadering bevat tevens een existentiële dimensie: de mens zoekt in objectieve vormen houvast, maar ervaart diezelfde vormen als bedreiging van singulariteit en vrijheid.</p>
+
+<p>Anton C. Zijderveld maakte deze problematiek tot onderwerp van zijn proefschrift <em>Institutionalisering</em> uit 1966.<a class="ref" href="#noot-48" id="ref-48" aria-label="noot 48"><sup>48</sup></a> Hij onderzocht het methodologische dilemma van de sociale wetenschappen: sociale feiten zijn objectief en dwingend, maar bestaan slechts door betekenisvol menselijk handelen. Een zuiver positivistische methode reïficeert instituties; een zuiver subjectivistische methode verklaart niet hoe zij boven individuele bedoelingen uitstijgen. Institutionalisering is bij Zijderveld daarom een voortdurend dialectisch proces.</p>
+
+<aside class="kant" id="noot-48"><a class="nr" href="#ref-48" aria-label="terug naar de tekst">48</a> Zijderveld, Institutionalisering, vooral 166 en 187 e.v.; idem, ‘Instituties en geschiedenis’, Mens en Maatschappij 42, nr. 5 (1967): 377-402.</aside>
+<p>De chronologie is belangrijk. Zijdervelds proefschrift verscheen in hetzelfde jaar als <em>The Social Construction of Reality</em> en berustte op contacten die aan de publicatie voorafgingen. Hij werkte in de Verenigde Staten als assistent van Berger en verklaarde later dat Berger hem de dialectische verhouding tussen mens en samenleving had leren zien. Het Nederlandse werk is dus geen eenvoudige toepassing van het boek, maar een parallelle uitwerking binnen dezelfde intellectuele constellatie.</p>
+
+<p>In <em>The Abstract Society</em> werkte Zijderveld de cultuurkritische gevolgen uit.<a class="ref" href="#noot-49" id="ref-49" aria-label="noot 49"><sup>49</sup></a> Moderne instituties worden abstracter: bureaucratie, markt, media en organisaties functioneren door rollen en procedures die steeds minder met persoonlijke ervaring samenvallen. Abstractie is noodzakelijk voor complexe samenlevingen, maar kan betekenis uithollen. Mensen bewegen door functionele systemen waarin zij als dossier, werknemer, cliënt of consument worden aangesproken.</p>
+
+<aside class="kant" id="noot-49"><a class="nr" href="#ref-49" aria-label="terug naar de tekst">49</a> Anton C. Zijderveld, The Abstract Society: A Cultural Analysis of Our Time (Garden City, NY: Doubleday, 1970), voorwoord en hoofdstukken 1-3.</aside>
+<p>Zijderveld verbond dit probleem later met zijn sociologie van het cliché.<a class="ref" href="#noot-50" id="ref-50" aria-label="noot 50"><sup>50</sup></a> Clichés zijn gestolde taalvormen die communicatie ontlasten, maar ook ervaring vervangen door voorspelbare formules. Hier komen Gehlens ontlasting, Berger en Luckmanns objectivering en <span class="naam">Simmels</span> cultuurkritiek samen. Het cliché is niet alleen een slechte zin; het is een institutionele microvorm waarin functie de levende betekenis kan verdringen.</p>
+
+<aside class="kant" id="noot-50"><a class="nr" href="#ref-50" aria-label="terug naar de tekst">50</a> Anton C. Zijderveld, On Clichés: The Supersedure of Meaning by Function in Modernity (Londen: Routledge &amp; Kegan Paul, 1979).</aside>
+<p>De relatie met Berger bleef langdurig. In 2009 publiceerden Berger en Zijderveld gezamenlijk <em>In Praise of Doubt</em>, een pleidooi voor overtuiging zonder fanatisme.<a class="ref" href="#noot-51" id="ref-51" aria-label="noot 51"><sup>51</sup></a> Het boek kan worden gelezen als een normatieve pendant van de kennissociologie: wie beseft dat werkelijkheidsdefinities sociaal en historisch zijn, hoeft niet in relativisme te vervallen, maar behoort institutionele ruimte voor twijfel, pluraliteit en wederzijdse correctie te verdedigen.</p>
+
+<aside class="kant" id="noot-51"><a class="nr" href="#ref-51" aria-label="terug naar de tekst">51</a> Peter L. Berger en Anton C. Zijderveld, In Praise of Doubt: How to Have Convictions Without Becoming a Fanatic (New York: HarperOne, 2009).</aside>
+<p>Beerling en Zijderveld legden ieder een ander accent. Beerling verbond institutionalisering met wijsgerige vragen naar objectiviteit, vervreemding en vrijheid. Zijderveld ontwikkelde een cultuur- en institutiesociologie van moderniteit. Samen tonen zij dat de Nederlandse receptie van Berger en Luckmann geen oppervlakkige terminologische mode was. Zij sloot aan bij een reeds bestaande traditie van wijsgerige sociologie en droeg via persoonlijke contacten aan de vorming van het boek bij.</p>
+
+<h4>Receptie: klassiek succes en beperkte schoolvorming</h4>
+<p>De receptie van <em>The Social Construction of Reality</em> kent een paradoxaal patroon. Het boek werd een bestseller en een canonieke tekst, maar leidde vooral in de Verenigde Staten niet tot een herkenbare school die het volledige programma systematisch voortzette. Berger beschreef de positie later als kamermuziek op een rockfestival: een subtiele Europese theoretische compositie in een discipline die in de jaren zestig steeds sterker door kwantitatieve methoden, structureel functionalisme, conflicttheorie en snel wisselende theoretische modes werd bepaald.<a class="ref" href="#noot-52" id="ref-52" aria-label="noot 52"><sup>52</sup></a></p>
+
+<aside class="kant" id="noot-52"><a class="nr" href="#ref-52" aria-label="terug naar de tekst">52</a> Silke Steets, ‘Playing Chamber Music at a Rock Festival? The Social Construction of Reality in US Sociology’, Human Studies 39, nr. 1 (2016): 71-91.</aside>
+<p>De vroege ontvangst was overwegend positief. Recensenten prezen de herformulering van de kennissociologie, de verbinding van macro- en microniveau en de humanistische toegankelijkheid. Het boek bood een alternatief voor zowel <span class="naam">Parsons’</span> abstracte systeemtheorie als een sociologie die sociale feiten uitsluitend als meetbare variabelen behandelde. Tegelijk was het theoretisch genoeg om filosofisch geïnteresseerde lezers aan te spreken.</p>
+
+<p>De term uit de titel verspreidde zich sneller dan de inhoud. <span class="naam">Knoblauch</span> en Wilke laten zien dat ‘social construction’ in talrijke disciplines een gemeenschappelijke noemer werd voor zeer verschillende benaderingen.<a class="ref" href="#noot-53" id="ref-53" aria-label="noot 53"><sup>53</sup></a> Vaak verdween de verwijzing naar het boek geheel. Men sprak over de sociale constructie van ziekte, gender, technologie, risico, jeugd, natuur of wetenschap zonder nog gebruik te maken van de dialectiek van externalisering, objectivering en internalisering.</p>
+
+<aside class="kant" id="noot-53"><a class="nr" href="#ref-53" aria-label="terug naar de tekst">53</a> Knoblauch en Wilke, ‘The Common Denominator’, 51-69.</aside>
+<p>Deze open verspreiding is zowel succes als verlies. Het succes bestaat erin dat het boek een nieuwe sensibiliteit vestigde: categorieën die natuurlijk lijken hebben een sociale geschiedenis, worden institutioneel gedragen en zijn veranderbaar. Het verlies bestaat erin dat ‘constructie’ een los etiket werd. Soms betekende het slechts dat betekenissen cultureel variëren; soms dat taal de werkelijkheid produceert; soms dat een verschijnsel politiek betwist is.</p>
+
+<p>Het vijftigjarig jubileum in 2016 leidde tot speciale nummers van <em>Cultural Sociology</em> en <em>Human Studies</em>.<a class="ref" href="#noot-54" id="ref-54" aria-label="noot 54"><sup>54</sup></a><a class="ref" href="#noot-55" id="ref-55" aria-label="noot 55"><sup>55</sup></a> Daarin werd het boek opnieuw gelezen tegen zijn ontstaanscontext. De auteurs benadrukten dat Berger en Luckmann geen postmoderne taaltheorie schreven. Hun constructiebegrip is procesmatig, institutioneel en antropologisch. Het gaat om de productie van sociale objectiviteit, niet uitsluitend om discours.</p>
+
+<aside class="kant" id="noot-54"><a class="nr" href="#ref-54" aria-label="terug naar de tekst">54</a> Hector Vera, ‘Rebuilding a Classic: The Social Construction of Reality at 50’, Cultural Sociology 10, nr. 1 (2016): 3-20.</aside>
+<aside class="kant" id="noot-55"><a class="nr" href="#ref-55" aria-label="terug naar de tekst">55</a> De bibliografische en receptiegegevens zijn geverifieerd aan de hand van de jubileumnummers van Human Studies 39, nr. 1 (2016) en Cultural Sociology 10, nr. 1 (2016).</aside>
+<p>In Duitsland en het Duitstalige gebied was de invloed directer op kwalitatief onderzoek. Luckmanns terugkeer naar Duitsland, zijn werk in Frankfurt en Konstanz en de vorming van een fenomenologisch-hermeneutische kennissociologie creëerden een institutioneel vervolg.<a class="ref" href="#noot-56" id="ref-56" aria-label="noot 56"><sup>56</sup></a> Onderzoekers als <span class="naam">Hans-Georg Soeffner</span> en Hubert Knoblauch ontwikkelden methoden voor de interpretatie van alledaagse kennis, communicatie, ritueel en sociale genres.<a class="ref" href="#noot-57" id="ref-57" aria-label="noot 57"><sup>57</sup></a> Daar werd het boek niet alleen als algemene theorie, maar als basis voor empirisch reconstructief onderzoek gelezen.</p>
+
+<aside class="kant" id="noot-56"><a class="nr" href="#ref-56" aria-label="terug naar de tekst">56</a> René Tuma en René Wilke, ‘Zur Rezeption des Sozialkonstruktivismus in der deutschsprachigen Soziologie’, in Handbuch Geschichte der deutschsprachigen Soziologie, red. Stephan Moebius en Andrea Ploder (Wiesbaden: Springer VS, 2017).</aside>
+<aside class="kant" id="noot-57"><a class="nr" href="#ref-57" aria-label="terug naar de tekst">57</a> Hubert Knoblauch, Wissenssoziologie (Konstanz: UVK, 2005); Hans-Georg Soeffner, Auslegung des Alltags - Der Alltag der Auslegung (Frankfurt am Main: Suhrkamp, 1989).</aside>
+<p>Ook in toegepaste velden was de invloed groot. Organisatietheorie, sociaal werk en onderwijskunde gebruikten het model om te analyseren hoe professionele werkelijkheden, probleemdefinities en cliëntcategorieën ontstaan. Nigel Parton beschreef hoe het boek zijn begrip van de verhouding tussen individu, structuur en professionele interventie blijvend vormde.<a class="ref" href="#noot-58" id="ref-58" aria-label="noot 58"><sup>58</sup></a> David Silverman gebruikte het voor een handelingsgericht alternatief in de organisatietheorie.<a class="ref" href="#noot-59" id="ref-59" aria-label="noot 59"><sup>59</sup></a></p>
+
+<aside class="kant" id="noot-58"><a class="nr" href="#ref-58" aria-label="terug naar de tekst">58</a> Nigel Parton, bespreking van The Social Construction of Reality, British Journal of Social Work 38, nr. 4 (2008): 823-824.</aside>
+<aside class="kant" id="noot-59"><a class="nr" href="#ref-59" aria-label="terug naar de tekst">59</a> David Silverman, The Theory of Organisations: A Sociological Framework (Londen: Heinemann, 1970), waarin een handelingsperspectief wordt ontwikkeld dat mede door Berger en Luckmann is geïnspireerd.</aside>
+<p>Het boek werd daarmee een ‘klassieker’ in een specifieke zin: niet omdat één orthodoxe uitleg domineert, maar omdat telkens nieuwe generaties er een probleemtaal in vinden. Klassieke status betekent hier semantische productiviteit. Het werk blijft citeerbaar bij zeer uiteenlopende vragen, ook wanneer de oorspronkelijke argumentatie slechts gedeeltelijk wordt overgenomen.</p>
+
+<h4>Kritiek: macht, realisme, taal en historische verandering</h4>
+<p>De meest fundamentele kritiek betreft macht. Berger en Luckmann beschrijven hoe werkelijkheidsdefinities institutioneel worden georganiseerd, maar analyseren onvoldoende hoe bezit, staatsmacht, geweld, ras, klasse en gender bepalen welke definities dominant worden. Hun voorbeelden hebben vaak de vorm van geleidelijke wederzijdse typering. Koloniale wetgeving, gedwongen arbeid of bureaucratische classificatie ontstaan echter niet primair uit symmetrische interactie.</p>
+
+<p>Bourdieu vult deze lacune aan met het begrip symbolische macht. Classificaties werken omdat instituties en groepen over ongelijk verdeeld gezag beschikken.<a class="ref" href="#noot-60" id="ref-60" aria-label="noot 60"><sup>60</sup></a> Een diploma, diagnose of juridische uitspraak is niet slechts gedeelde kennis, maar een geautoriseerde handeling. Foucault gaat verder door kennis en macht als onderling constitutief te analyseren.<a class="ref" href="#noot-61" id="ref-61" aria-label="noot 61"><sup>61</sup></a> Gevangenis, kliniek en seksualiteitswetenschap produceren de objecten die zij beweren te beschrijven. Berger en Luckmann bieden hiervoor het procesmodel, maar niet de historische genealogie van disciplinering.</p>
+
+<aside class="kant" id="noot-60"><a class="nr" href="#ref-60" aria-label="terug naar de tekst">60</a> Pierre Bourdieu, Le sens pratique (Parijs: Minuit, 1980); idem, Language and Symbolic Power, red. John B. Thompson (Cambridge: Polity, 1991).</aside>
+<aside class="kant" id="noot-61"><a class="nr" href="#ref-61" aria-label="terug naar de tekst">61</a> Michel Foucault, L’archéologie du savoir (Parijs: Gallimard, 1969); idem, Discipline and Punish: The Birth of the Prison (New York: Pantheon, 1977).</aside>
+<p>Feministische kritiek wijst erop dat ‘de alledaagse werkelijkheid’ gemakkelijk het perspectief van dominante groepen kan reproduceren. Dorothy Smith vertrekt eveneens van het dagelijks leven, maar onderzoekt hoe teksten en bestuursrelaties lokale ervaring organiseren vanuit een elders gelegen institutioneel standpunt.<a class="ref" href="#noot-62" id="ref-62" aria-label="noot 62"><sup>62</sup></a> De vraag is niet alleen hoe een gedeelde werkelijkheid ontstaat, maar wiens ervaring als algemene werkelijkheid wordt geïnstitutionaliseerd.</p>
+
+<aside class="kant" id="noot-62"><a class="nr" href="#ref-62" aria-label="terug naar de tekst">62</a> Dorothy E. Smith, The Everyday World as Problematic: A Feminist Sociology (Boston: Northeastern University Press, 1987); Sandra Harding, Whose Science? Whose Knowledge? (Ithaca: Cornell University Press, 1991).</aside>
+<p>Een tweede kritiek komt uit het kritisch realisme. Bhaskar en Archer stellen dat sociale structuren voorafgaan aan veel concrete handelingen en causale vermogens bezitten die niet volledig in actuele interpretaties opgaan.<a class="ref" href="#noot-63" id="ref-63" aria-label="noot 63"><sup>63</sup></a> Zij vrezen dat constructivistische taal de onafhankelijkheid van materiële en structurele mechanismen verzwakt. Elder-Vass probeert een synthese: sociale entiteiten zijn afhankelijk van mensen, maar als georganiseerde gehelen bezitten zij emergente krachten.<a class="ref" href="#noot-64" id="ref-64" aria-label="noot 64"><sup>64</sup></a> Deze positie ligt feitelijk dicht bij Berger en Luckmanns objectiveringsbegrip, maar formuleert de ontologie explicieter.</p>
+
+<aside class="kant" id="noot-63"><a class="nr" href="#ref-63" aria-label="terug naar de tekst">63</a> Roy Bhaskar, The Possibility of Naturalism (Brighton: Harvester, 1979); Margaret S. Archer, Realist Social Theory: The Morphogenetic Approach (Cambridge: Cambridge University Press, 1995).</aside>
+<aside class="kant" id="noot-64"><a class="nr" href="#ref-64" aria-label="terug naar de tekst">64</a> Dave Elder-Vass, The Reality of Social Construction (Cambridge: Cambridge University Press, 2012).</aside>
+<p>Een derde kritiek betreft de verhouding tussen constructie en waarheid. Wanneer alle kennis sociaal is gesitueerd, hoe kan de socioloog geldige uitspraken doen over het constructieproces? Berger en Luckmann beantwoorden dit impliciet door onderscheid te maken tussen de sociale herkomst en de epistemische geldigheid van kennis. Kennissociologie onderzoekt waarom een overtuiging als kennis functioneert, niet of elke overtuiging even waar is. Toch blijft de normatieve epistemologie grotendeels buiten het boek.</p>
+
+<p>Een vierde kritiek richt zich op taal. Latere sociale constructionisten, vooral in psychologie en discoursanalyse, leggen veel sterker de nadruk op taalhandelingen, retoriek en discursieve positionering.<a class="ref" href="#noot-65" id="ref-65" aria-label="noot 65"><sup>65</sup></a> Zij verwijten Berger en Luckmann soms dat hun actoren eerst ervaringen hebben die daarna in taal worden geobjectiveerd. Omgekeerd zouden Berger en Luckmann bezwaar maken tegen een reductie van sociale werkelijkheid tot tekst. Lichamen, objecten, routines en instituties zijn voor hen onmisbaar.</p>
+
+<aside class="kant" id="noot-65"><a class="nr" href="#ref-65" aria-label="terug naar de tekst">65</a> Vivien Burr, Social Constructionism, 3e ed. (Londen: Routledge, 2015). Berger en Luckmann moeten worden onderscheiden van latere, vaak linguïstisch georiënteerde constructionismen.</aside>
+<p>Een vijfde kritiek betreft historische snelheid. Het model is overtuigend voor langzame sedimentatie en intergenerationele overdracht, maar minder uitgewerkt voor snelle institutionele innovatie, digitale schaalvergroting en door organisaties ontworpen verandering. Recente auteurs stellen daarom voor legitimering en institutionalisering als afzonderlijke processen te behandelen die in verschillende volgorden kunnen optreden.<a class="ref" href="#noot-66" id="ref-66" aria-label="noot 66"><sup>66</sup></a> Een overheid kan een instelling wettelijk creëren voordat routinisering en brede legitimiteit bestaan.</p>
+
+<aside class="kant" id="noot-66"><a class="nr" href="#ref-66" aria-label="terug naar de tekst">66</a> Hedendaagse herformuleringen wijzen erop dat institutionalisering en legitimering niet steeds in de door Berger en Luckmann veronderstelde volgorde verlopen. Zie Heather Fraser e.a., ‘Reconstructing the Social Construction of Reality’, British Journal of Sociology 76 (2025): 153-174.</aside>
+<p>Een zesde kritiek betreft de face-to-face-situatie. Digitale communicatie heeft vormen van copresentie geschapen die niet eenvoudig afgeleiden van fysieke ontmoeting zijn.<a class="ref" href="#noot-67" id="ref-67" aria-label="noot 67"><sup>67</sup></a> Profielen, algoritmen en platforms typeren actoren voordat zij elkaar ontmoeten. Toch blijft de fundamentele vraag van het boek geldig: hoe worden deze gemedieerde objectiveringen geïnternaliseerd en als werkelijkheid ervaren?</p>
+
+<aside class="kant" id="noot-67"><a class="nr" href="#ref-67" aria-label="terug naar de tekst">67</a> Berger en Luckmann, The Social Construction of Reality, 43-48. De prioriteit van fysieke copresentie vraagt in een gedigitaliseerde samenleving om aanvulling, niet noodzakelijk om volledige verwerping.</aside>
+<p>Alan Sica heeft bovendien betoogd dat het uitzonderlijke succes van het boek oudere kennissociologische tradities overschaduwde en dat sommige uitgangspunten sterk aan de vroege jaren zestig gebonden zijn.<a class="ref" href="#noot-68" id="ref-68" aria-label="noot 68"><sup>68</sup></a> Zijn kritiek herinnert eraan dat een klassieker niet als tijdloze autoriteit moet worden behandeld. De vruchtbaarste receptie is reconstructief: men behoudt de dialectische kern, maar corrigeert de theorie met inzichten over macht, materialiteit, verschil en media.</p>
+
+<aside class="kant" id="noot-68"><a class="nr" href="#ref-68" aria-label="terug naar de tekst">68</a> Alan Sica, ‘Social Construction as Fantasy: Reconsidering Peter Berger and Thomas Luckmann’s The Social Construction of Reality after 50 Years’, Cultural Sociology 10, nr. 1 (2016): 37-52.</aside>
+<h4>Berger en Luckmann na 1966: divergentie binnen een gedeelde grondstructuur</h4>
+<p>Na het gezamenlijke boek ontwikkelden Berger en Luckmann verschillende onderzoekslijnen. Berger paste de dialectiek van objectivering en internalisering vooral toe op religie. In <em>The Sacred Canopy</em> beschreef hij religie als de stoutmoedigste poging om een heilige kosmos over de kwetsbare menselijke wereld te leggen. Nomisering ordent ervaring; anomie bedreigt de vanzelfsprekendheid van de orde. Secularisering en pluralisering verzwakken traditionele plausibiliteitsstructuren, maar vernietigen de menselijke behoefte aan betekenis niet.</p>
+
+<p>Later corrigeerde Berger zijn vroege seculariseringsthese. De moderne wereld bleek niet eenvoudig steeds minder religieus; veeleer pluraliseerde het aanbod en werd keuze onvermijdelijker. Deze ontwikkeling past bij de constructietheorie: wanneer meerdere werkelijkheidsdefinities naast elkaar zichtbaar zijn, verliest één universum zijn vanzelfsprekende monopolie. Berger noemde de moderne noodzaak te kiezen de ‘ketterse imperatief’.<a class="ref" href="#noot-69" id="ref-69" aria-label="noot 69"><sup>69</sup></a></p>
+
+<aside class="kant" id="noot-69"><a class="nr" href="#ref-69" aria-label="terug naar de tekst">69</a> Peter L. Berger, The Heretical Imperative: Contemporary Possibilities of Religious Affirmation (Garden City, NY: Anchor Press, 1979); Luckmann, The Invisible Religion.</aside>
+<p>Luckmann verdiepte de fenomenologische analyse. In <em>The Invisible Religion</em> verlegde hij de aandacht van kerkelijke instituties naar processen waarin individuen transcendente betekenis vormen. Samen met Schütz werkte hij de structuur van de leefwereld uit, inclusief tijd, ruimte, sociale relaties en kennisvoorraden. Later richtte hij zich op communicatie als de concrete plaats waar sociale werkelijkheid wordt gevormd en overgedragen.</p>
+
+<p>Deze divergentie maakt zichtbaar dat <em>The Social Construction of Reality</em> twee zwaartepunten bevat. Het Bergeriaanse zwaartepunt ligt bij institutionele plausibiliteit, religie, moderniteit en cultuur. Het Luckmanniaanse zwaartepunt ligt bij fenomenologie, communicatie, kennis en methodische reconstructie. Beide blijven verbonden door dezelfde dialectiek van menselijk handelen en maatschappelijke objectiviteit.</p>
+
+<p>De auteurs waren kritisch over de latere term ‘constructivisme’. Zij meenden dat hun boek ten onrechte werd opgenomen in stromingen die werkelijkheid uitsluitend als cognitieve of talige constructie behandelen.<a class="ref" href="#noot-70" id="ref-70" aria-label="noot 70"><sup>70</sup></a> Hun keuze voor ‘construction’ verwees naar arbeid, productie en institutionalisering. Constructie is sociaal omdat zij door interactie en overdracht plaatsvindt; werkelijkheid is reëel omdat de resultaten actoren als objectieve feiten tegemoet treden.</p>
+
+<aside class="kant" id="noot-70"><a class="nr" href="#ref-70" aria-label="terug naar de tekst">70</a> Dreher en Vera, ‘A Four-Headed, Two-Fingered Book’; Berger, Adventures of an Accidental Sociologist, 92-96. Beide auteurs verklaarden later nadrukkelijk dat zij zichzelf niet als constructivisten beschouwden.</aside>
+<p>Juist deze zelfinterpretatie is belangrijk voor de beoordeling van de vooronderstellingen. Het boek is geen epistemologisch systeem, maar een algemene sociologische theorie. Het beantwoordt niet de vraag of natuurwetenschappelijke kennis waar is door te zeggen dat zij geconstrueerd is. Het vraagt hoe wetenschappelijke gemeenschappen, opleidingen, instrumenten en instituties bepaalde uitspraken als kennis produceren en handhaven. Die vraag kan samengaan met realisme over de onderzochte werkelijkheid.</p>
+
+<h4>Actuele betekenis en systematische beoordeling</h4>
+<p>Zestig jaar na verschijnen blijft het boek relevant omdat de maatschappelijke productie van werkelijkheid zichtbaarder en sneller is geworden. Digitale platforms objectiveren reputaties in scores, likes en zoekresultaten. Algoritmen typeren personen als consument, risico, patiënt of kiezer. Institutionele kennisvoorraden worden in databanken opgeslagen en door systemen toegepast die voor betrokkenen slechts gedeeltelijk begrijpelijk zijn. De centrale dialectiek is intact: mensen bouwen systemen, systemen verkrijgen objectieve macht en vormen vervolgens menselijke verwachtingen en identiteiten.</p>
+
+<p>Het model helpt ook bij de analyse van polarisatie. Concurrerende plausibiliteitsstructuren onderhouden verschillende werkelijkheden via media, experts, rituelen en gemeenschappen. Het probleem is niet dat groepen letterlijk in afzonderlijke universa zonder gedeelde wereld leven, maar dat hun relevanties, bronnen van gezag en definities van geloofwaardigheid uiteenlopen. Berger en Luckmann maken begrijpelijk waarom een feitenconflict zelden door één los feit wordt opgelost: het feit moet passen in een institutioneel gedragen kennisvoorraad.</p>
+
+<p>Tegelijk voorkomt hun antropologische grondslag een naïef voluntarisme. Mensen kunnen werkelijkheden veranderen, maar niet zonder lichaam, geschiedenis, materiaal en institutionele gevolgen. Een sociale constructie is geen fantasie. Een munt, grens, diagnose of academische titel kan uitsluitend door collectieve erkenning bestaan en toch levens beslissend sturen. De theorie maakt juist zichtbaar hoe door mensen gemaakte vormen hardheid verkrijgen.</p>
+
+<p>De verbinding met Plessner en Gehlen verdiept dit inzicht. Plessner verklaart waarom mensen nooit volledig in een sociale rol opgaan en daarom tot kritiek, ironie en transformatie in staat blijven. Gehlen verklaart waarom zij tegelijk routines en instituties nodig hebben om niet door openheid te worden overweldigd. Een adequate sociale theorie moet beide momenten bewaren: de mens is institutioneel afhankelijk en excentrisch vrij.</p>
+
+<p>De Nederlandse lijn van Beerling en Zijderveld voegt een normatieve waarschuwing toe. Institutionalisering is noodzakelijk, maar kan in reïficatie, abstractie en functieverlies van betekenis omslaan. De taak van wijsgerige sociologie is daarom niet instituties simpelweg te verdedigen of af te breken. Zij moet hun menselijke oorsprong, stabiliserende functie, machtswerking en veranderbaarheid tegelijk onderzoeken.</p>
+
+<p>Systematisch beoordeeld zijn er vier grote prestaties. Ten eerste overbrugt het boek handelings- en structuurtheorie. Ten tweede verbindt het kennis, institutie en identiteit in één model. Ten derde biedt het een niet-reductionistische naturalisering van cultuur: menselijke biologie maakt culturele wereldvorming noodzakelijk zonder concrete cultuurvormen te bepalen. Ten vierde levert het een theorie van veranderbaarheid zonder de objectiviteit van sociale feiten te ontkennen.</p>
+
+<p>Daartegenover staan vier beperkingen. Macht en ongelijkheid blijven te marginaal; materiële artefacten en technologie krijgen weinig zelfstandige aandacht; historische catastrofes en door dwang ingevoerde instituties passen moeizaam in het geleidelijke model; de criteria voor waarheid en normatieve kritiek worden niet uitgewerkt. Geen van deze bezwaren maakt de theorie overbodig. Zij bepalen veeleer het programma voor een hedendaagse reconstructie.</p>
+
+<p>Zo’n reconstructie moet allereerst nauwkeuriger onderscheiden tussen ontologische, epistemologische en institutionele vragen. Dat iets sociaal wordt geclassificeerd, betekent niet dat het zonder menselijk handelen niet zou bestaan; omgekeerd kunnen classificaties wel degelijk bepalen welke eigenschappen praktisch relevant worden en welke gevolgen een verschijnsel krijgt. Ziekteprocessen, lichamelijke verschillen en ecologische grenzen zijn niet op dezelfde wijze geconstrueerd als geld, burgerschap of academische graden. Toch worden ook de eerstgenoemde verschijnselen benaderd via categorieën, meetpraktijken en organisaties. Het model van Berger en Luckmann is het sterkst wanneer het deze bemiddeling onderzoekt en niet wanneer de formule ‘sociale constructie’ als universele ontologische uitspraak wordt gebruikt. Het kritische realisme en de sociale ontologie hebben dit onderscheid later scherper geformuleerd.<a class="ref" href="#noot-71" id="ref-71" aria-label="noot 71"><sup>71</sup></a></p>
+
+<aside class="kant" id="noot-71"><a class="nr" href="#ref-71" aria-label="terug naar de tekst">71</a> Dave Elder-Vass, The Reality of Social Construction (Cambridge: Cambridge University Press, 2012).</aside>
+<p>Ten tweede verdient de tijdsdimensie meer nadruk. Voor afzonderlijke actoren verschijnt de institutionele wereld als reeds aanwezig: taal, recht, eigendom en beroepsrollen zijn ouder dan hun huidige deelnemers. Deze historische asymmetrie begrenst de gedachte dat mensen hun werkelijkheid eenvoudig naar keuze kunnen herscheppen. Verandering vergt collectieve organisatie, alternatieve legitimaties, materiële middelen en vaak een lange overgang waarin oude en nieuwe typificaties naast elkaar bestaan. Instituties kunnen bovendien doelbewust worden ontworpen, juridisch worden opgelegd of door technische infrastructuren in hoog tempo worden ingevoerd. Recente herformuleringen laten daarom zien dat institutionalisering, objectivering en legitimering niet altijd één geleidelijke en vaste volgorde volgen.<a class="ref" href="#noot-72" id="ref-72" aria-label="noot 72"><sup>72</sup></a></p>
+
+<aside class="kant" id="noot-72"><a class="nr" href="#ref-72" aria-label="terug naar de tekst">72</a> Hedendaagse herformuleringen wijzen erop dat institutionalisering en legitimering niet steeds in de door Berger en Luckmann veronderstelde volgorde verlopen. Zie Heather Fraser e.a., ‘Reconstructing the Social Construction of Reality’, British Journal of Sociology 76 (2025): 153-174.</aside>
+<p>Ten derde kan het oorspronkelijke model sterker comparatief worden benut. De algemene begrippen zijn geen vervanging voor historisch onderzoek, maar vragen juist hoe verschillende samenlevingen geboorte, familie, arbeid, ziekte, religie, expertise en dood institutioneel ordenen. Vergelijking maakt zichtbaar welke elementen breed menselijk zijn en welke uitsluitend binnen een bepaalde kennisvoorraad plausibel worden. Zij voorkomt ook dat de moderne westerse ervaring van individualisering en bureaucratie ongemerkt als algemeen ontwikkelingsmodel fungeert. Op dit punt sluit een vernieuwde kennissociologie aan bij antropologie, historische sociologie en mediastudies. Ook digitale interactie vereist niet de afschaffing van het primaat van de leefwereld, maar een analyse van nieuwe vormen van gemedieerde aanwezigheid, geautomatiseerde typering en gedeelde aandacht.<a class="ref" href="#noot-73" id="ref-73" aria-label="noot 73"><sup>73</sup></a></p>
+
+<aside class="kant" id="noot-73"><a class="nr" href="#ref-73" aria-label="terug naar de tekst">73</a> Berger en Luckmann, The Social Construction of Reality, 43-48. De prioriteit van fysieke copresentie vraagt in een gedigitaliseerde samenleving om aanvulling, niet noodzakelijk om volledige verwerping.</aside>
+<p>Een actuele voortzetting zou Berger en Luckmann moeten verbinden met kritische machtsanalyse, sociale ontologie, mediatheorie en belichaamde cognitie. Zij zou institutionalisering niet alleen als sedimentatie, maar ook als ontwerp, platformisering en juridische macht bestuderen. Zij zou internalisering aanvullen met affect, algoritmische classificatie en meervoudige identiteiten. En zij zou Plessners ondoorgrondelijkheid gebruiken als normatieve grens tegen elke institutionele pretentie de mens volledig te kennen.</p>
+
+<h4>Conclusie</h4>
+<p><em>The Social Construction of Reality</em> is een klassieker omdat het een eenvoudig klinkende stelling uitwerkt tot een veelomvattende sociologische architectuur. Werkelijkheid wordt sociaal geconstrueerd doordat mensen in het dagelijks leven typen, handelen, spreken en gewoonten vormen; doordat deze praktijken institutioneel worden geobjectiveerd en gelegitimeerd; en doordat nieuwe generaties de aldus gevormde wereld als subjectieve werkelijkheid internaliseren. De samenleving is tegelijk menselijk product, objectieve realiteit en producent van mensen.</p>
+
+<p>De vooronderstellingen van het boek zijn fenomenologisch, dialectisch, sociaalpsychologisch en antropologisch. Schütz levert de leefwereld en intersubjectiviteit; Weber de subjectieve zin; Durkheim de objectiviteit van sociale feiten; Marx de productieve en vervreemdende dialectiek; Mead de sociale vorming van het zelf. Plessner en Gehlen verklaren waarom de mens op wereldvorming is aangewezen. Van Plessner komt de gedachte van excentrische, cultureel bemiddelde openheid; van Gehlen de theorie van ongespecialiseerdheid, ontlasting en institutie.</p>
+
+<p>De invloed van Plessner en Gehlen is daarom niet decoratief. Zij vormt het antropologische scharnier tussen organisme en samenleving. Berger en Luckmann nemen echter selectief over. Plessners politieke filosofie van afstand en Gehlens conservatieve institutionalisme worden niet integraal gevolgd. Het gezamenlijke boek historiciseert en sociologiseert hun antropologie: mensen hebben instituties nodig, maar de concrete instituties zijn contingente producten en kunnen worden veranderd.</p>
+
+<p>Beerling en Zijderveld behoren tot de nabije Nederlandse receptie- en ontstaanscontext. Beerling had de dialectiek van mens en instelling wijsgerig onderzocht; Zijderveld maakte institutionalisering tot methodologisch kernprobleem en werkte de gevolgen uit in een cultuurkritiek van abstractie en clichés. Hun werk laat zien dat Berger en Luckmann in Nederland vooral werden gelezen als theoretici van de wisselwerking tussen vrijheid, objectiviteit en institutionele vorm.</p>
+
+<p>De ontvangst door vakgenoten was uitzonderlijk breed en tegelijk fragmentarisch. Het boek werd gecanoniseerd, maar de titel raakte vaak los van de inhoud. Latere kritiek op macht, ongelijkheid, taal, materialiteit en historische snelheid is terecht. Toch blijft de dialectische kern overtuigend. Sociale werkelijkheden zijn niet natuurlijk gegeven, maar evenmin louter verzonnen. Zij zijn menselijke producten die objectieve macht verwerven en mensen vormen.</p>
+
+<p>De blijvende betekenis van het boek ligt precies in deze dubbele beweging. Het bevrijdt de sociologie van reïficatie door te herinneren aan de menselijke productie van instituties. Tegelijk beschermt het tegen naïef voluntarisme door te tonen hoe sterk objectiveringen, socialisatie en kennisvoorraden het handelen begrenzen. In een tijd waarin werkelijkheidsdefinities via staten, wetenschappen, media en digitale platforms met ongekende snelheid worden geproduceerd, is die dubbele les eerder urgenter dan verouderd.</p>
+
+<h4>Bibliografie</h4>
+<p>Archer, Margaret S. <em>Realist Social Theory: The Morphogenetic Approach</em>. Cambridge: Cambridge University Press, 1995.</p>
+
+<p>Balkız, Bekir, en Vefa Saygın Öğütle. ‘Peter L. Berger and Thomas Luckmann’s Theory of The Social Construction of Reality and Its Critique’. <em>Sosyoloji Dergisi</em> 27 (2012): 33-49.</p>
+
+<p>Beerling, R. F. <em>Wijsgerig-sociologische verkenningen (Deel I en II)</em>. Arnhem: Van Loghum Slaterus, 1964.</p>
+
+<p>Beerling, R. F., S. Kwee, J. J. A. Mooij en C. A. van Peursen. <em>Inleiding tot de wetenschapsleer</em>. Utrecht: Bijleveld, 1970.</p>
+
+<p>Berger, Peter L. <em>Adventures of an Accidental Sociologist: How to Explain the World Without Becoming a Bore</em>. Amherst, NY: Prometheus Books, 2011.</p>
+
+<p>Berger, Peter L. <em>Invitation to Sociology: A Humanistic Perspective</em>. Garden City, NY: Doubleday, 1963.</p>
+
+<p>Berger, Peter L. <em>The Heretical Imperative: Contemporary Possibilities of Religious Affirmation</em>. Garden City, NY: Anchor Press, 1979.</p>
+
+<p>Berger, Peter L. <em>The Sacred Canopy: Elements of a Sociological Theory of Religion</em>. Garden City, NY: Doubleday, 1967.</p>
+
+<p>Berger, Peter L., en Hansfried Kellner. ‘Arnold Gehlen and the Theory of Institutions’. <em>Social Research</em> 32, nr. 1 (1965): 110-115.</p>
+
+<p>Berger, Peter L., en Thomas Luckmann. <em>The Social Construction of Reality: A Treatise in the Sociology of Knowledge</em>. Garden City, NY: Doubleday, 1966; Harmondsworth: Penguin, 1991.</p>
+
+<p>Berger, Peter L., en Thomas Luckmann. <em>Die gesellschaftliche Konstruktion der Wirklichkeit: Eine Theorie der Wissenssoziologie</em>. Vert. Monika Plessner. Frankfurt am Main: S. Fischer, 1969.</p>
+
+<p>Berger, Peter L., en Thomas Luckmann. ‘Sociology of Religion and Sociology of Knowledge’. <em>Sociology and Social Research</em> 47 (1963): 417-427.</p>
+
+<p>Berger, Peter L., en Anton C. Zijderveld. <em>In Praise of Doubt: How to Have Convictions Without Becoming a Fanatic</em>. New York: HarperOne, 2009.</p>
+
+<p>Bhaskar, Roy. <em>The Possibility of Naturalism</em>. Brighton: Harvester, 1979.</p>
+
+<p>Bourdieu, Pierre. <em>Language and Symbolic Power</em>. Red. John B. Thompson. Cambridge: Polity, 1991.</p>
+
+<p>Bourdieu, Pierre. <em>Le sens pratique</em>. Parijs: Minuit, 1980.</p>
+
+<p>Burr, Vivien. <em>Social Constructionism</em>. 3e ed. Londen: Routledge, 2015.</p>
+
+<p>Döbler, Thomas. ‘Social Constructivism: The Social Construction of Reality’. In <em>Key Works: Theories in Communication Studies</em>, 157-170. Wiesbaden: Springer VS, 2026.</p>
+
+<p>Dreher, Jochen, en Andreas Göttlich. ‘Structures of a Life-Work: A Reconstruction of the Oeuvre of Thomas Luckmann’. <em>Human Studies</em> 39, nr. 1 (2016): 27-49.</p>
+
+<p>Dreher, Jochen, en Hector Vera. ‘The Social Construction of Reality, A Four-Headed, Two-Fingered Book: An Interview with Thomas Luckmann’. <em>Cultural Sociology</em> 10, nr. 1 (2016): 30-36.</p>
+
+<p>Durkheim, Émile. <em>Les règles de la méthode sociologique</em>. Parijs: Alcan, 1895.</p>
+
+<p>Dux, Günter, en Thomas Luckmann, red. <em>Sachlichkeit: Festschrift für Helmuth Plessner</em>. Opladen: Westdeutscher Verlag, 1974.</p>
+
+<p>Elder-Vass, Dave. <em>The Reality of Social Construction</em>. Cambridge: Cambridge University Press, 2012.</p>
+
+<p>Fischer, Joachim. ‘Philosophische Anthropologie. Ein Theorie- und Forschungsprogramm in der deutschen Soziologie nach 1945 bis in die Gegenwart’. In <em>Soziologische Denkschulen in der Bundesrepublik Deutschland</em>, red. Stephan Moebius en Andrea Ploder, 181-247. Wiesbaden: Springer VS, 2018.</p>
+
+<p>Foucault, Michel. <em>Discipline and Punish: The Birth of the Prison</em>. New York: Pantheon, 1977.</p>
+
+<p>Foucault, Michel. <em>L’archéologie du savoir</em>. Parijs: Gallimard, 1969.</p>
+
+<p>Fraser, Heather, e.a. ‘Reconstructing the Social Construction of Reality’. <em>British Journal of Sociology</em> 76 (2025): 153-174.</p>
+
+<p>Gehlen, Arnold. <em>Der Mensch: Seine Natur und seine Stellung in der Welt</em>. Berlijn: Junker und Dünnhaupt, 1940.</p>
+
+<p>Gehlen, Arnold. <em>Die Seele im technischen Zeitalter</em>. Hamburg: Rowohlt, 1957.</p>
+
+<p>Gehlen, Arnold. <em>Urmensch und Spätkultur</em>. Bonn: Athenäum, 1956.</p>
+
+<p>Giddens, Anthony. <em>The Constitution of Society: Outline of the Theory of Structuration</em>. Cambridge: Polity, 1984.</p>
+
+<p>Habermas, Jürgen. <em>Philosophisch-politische Profile</em>. Frankfurt am Main: Suhrkamp, 1971.</p>
+
+<p>Harding, Sandra. <em>Whose Science? Whose Knowledge?</em> Ithaca: Cornell University Press, 1991.</p>
+
+<p>Knoblauch, Hubert. <em>Wissenssoziologie</em>. Konstanz: UVK, 2005.</p>
+
+<p>Knoblauch, Hubert, en René Wilke. ‘The Common Denominator: The Reception and Impact of Berger and Luckmann’s The Social Construction of Reality’. <em>Human Studies</em> 39, nr. 1 (2016): 51-69.</p>
+
+<p>Luckmann, Thomas. <em>Das Problem der Religion in der modernen Gesellschaft</em>. Freiburg: Rombach, 1963.</p>
+
+<p>Luckmann, Thomas. ‘Helmuth Plessner’. In <em>The Encyclopedia of Philosophy</em>, red. Paul Edwards, dln. 5-6, 350-353. New York/Londen: Macmillan, 1967.</p>
+
+<p>Luckmann, Thomas. <em>The Invisible Religion: The Problem of Religion in Modern Society</em>. New York: Macmillan, 1967.</p>
+
+<p>Mannheim, Karl. <em>Ideologie und Utopie</em>. Bonn: Cohen, 1929.</p>
+
+<p>Marx, Karl, en Friedrich Engels. <em>Die deutsche Ideologie</em>. In <em>Marx-Engels-Werke</em>, dl. 3. Berlijn: Dietz, 1969.</p>
+
+<p>Mead, George Herbert. <em>Mind, Self, and Society</em>. Red. Charles W. Morris. Chicago: University of Chicago Press, 1934.</p>
+
+<p>Parton, Nigel. Bespreking van <em>The Social Construction of Reality</em>. <em>British Journal of Social Work</em> 38, nr. 4 (2008): 823-824.</p>
+
+<p>Plessner, Helmuth. <em>Die Stufen des Organischen und der Mensch</em>. Berlijn/Leipzig: De Gruyter, 1928.</p>
+
+<p>Plessner, Helmuth. <em>Grenzen der Gemeinschaft: Eine Kritik des sozialen Radikalismus</em>. Bonn: Cohen, 1924.</p>
+
+<p>Plessner, Helmuth. <em>Lachen und Weinen: Eine Untersuchung der Grenzen menschlichen Verhaltens</em>. Arnhem: Van Loghum Slaterus, 1941.</p>
+
+<p>Scheler, Max. <em>Die Wissensformen und die Gesellschaft</em>. Leipzig: Der Neue Geist, 1926.</p>
+
+<p>Schütz, Alfred. <em>Collected Papers I: The Problem of Social Reality</em>. Den Haag: Martinus Nijhoff, 1962.</p>
+
+<p>Schütz, Alfred. <em>Der sinnhafte Aufbau der sozialen Welt</em>. Wenen: Springer, 1932.</p>
+
+<p>Schütz, Alfred. ‘Common-Sense and Scientific Interpretation of Human Action’. <em>Philosophy and Phenomenological Research</em> 14, nr. 1 (1953): 1-38.</p>
+
+<p>Schütz, Alfred, en Thomas Luckmann. <em>The Structures of the Life-World</em>. 2 dln. Evanston: Northwestern University Press, 1973 en 1989.</p>
+
+<p>Sica, Alan. ‘Social Construction as Fantasy: Reconsidering Peter Berger and Thomas Luckmann’s The Social Construction of Reality after 50 Years’. <em>Cultural Sociology</em> 10, nr. 1 (2016): 37-52.</p>
+
+<p>Silverman, David. <em>The Theory of Organisations: A Sociological Framework</em>. Londen: Heinemann, 1970.</p>
+
+<p>Smith, Dorothy E. <em>The Everyday World as Problematic: A Feminist Sociology</em>. Boston: Northeastern University Press, 1987.</p>
+
+<p>Soeffner, Hans-Georg. <em>Auslegung des Alltags - Der Alltag der Auslegung</em>. Frankfurt am Main: Suhrkamp, 1989.</p>
+
+<p>Steets, Silke. ‘Playing Chamber Music at a Rock Festival? The Social Construction of Reality in US Sociology’. <em>Human Studies</em> 39, nr. 1 (2016): 71-91.</p>
+
+<p>Tuma, René, en René Wilke. ‘Zur Rezeption des Sozialkonstruktivismus in der deutschsprachigen Soziologie’. In <em>Handbuch Geschichte der deutschsprachigen Soziologie</em>, red. Stephan Moebius en Andrea Ploder. Wiesbaden: Springer VS, 2017.</p>
+
+<p>Vera, Hector. ‘Rebuilding a Classic: The Social Construction of Reality at 50’. <em>Cultural Sociology</em> 10, nr. 1 (2016): 3-20.</p>
+
+<p>Weber, Max. <em>Wirtschaft und Gesellschaft</em>. Tübingen: Mohr, 1922.</p>
+
+<p>Zijderveld, Anton C. <em>Institutionalisering: een studie over het methodologisch dilemma der sociale wetenschappen</em>. Hilversum: Paul Brand, 1966.</p>
+
+<p>Zijderveld, Anton C. ‘Instituties en geschiedenis’. <em>Mens en Maatschappij</em> 42, nr. 5 (1967): 377-402.</p>
+
+<p>Zijderveld, Anton C. <em>On Clichés: The Supersedure of Meaning by Function in Modernity</em>. Londen: Routledge &amp; Kegan Paul, 1979.</p>
+
+<p>Zijderveld, Anton C. <em>The Abstract Society: A Cultural Analysis of Our Time</em>. Garden City, NY: Doubleday, 1970.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="aforismen.html">Aforismen</a> · <a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 73 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>
