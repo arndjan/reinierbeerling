@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De psychologie van de moderniteit — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst p,.tekst li{overflow-wrap:break-word}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">15</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">18</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a href="cassirer-versus-plessner.html">Ernst Cassirer versus Helmuth Plessner: een vergelijking</a></li><li><a href="radcliffe-richards-human-nature-after-darwin.html">De menselijke natuur na Darwin</a></li><li><a class="actief" aria-current="page" href="peter-gay-hobsbawm-historiografie.html">De psychologie van de moderniteit</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">5</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>De psychologie van de moderniteit<span class="ondertitel">Het oeuvre van Peter Gay in historiografische dialoog met Eric Hobsbawm, Johan Huizinga en Fernand Braudel in het licht van het historisch perspectivisme</span></h1>
+    <details class="inhoud"><summary>Inhoud · 11 secties</summary><ol><li><a href="#s1">Inleiding: De constructie van de moderne tijd</a></li><li><a href="#s2">De architectuur van Peter Gays oeuvre: van Verlichting tot Modernisme</a></li><li><a href="#s3">De Verlichting als 'modern paganisme'</a></li><li><a href="#s4">De herwaardering van de negentiende-eeuwse burgerij</a></li><li><a href="#s5">Het modernisme als de 'lokroep van de ketterij'</a></li><li><a href="#s6">Historiografische confrontatie: Gay versus Hobsbawm, Huizinga en Braudel</a></li><li><a href="#s7">Peter Gay versus Eric Hobsbawm: Psychologie tegenover klassenstrijd</a></li><li><a href="#s8">Johan Huizinga en Fernand Braudel als aanvullende contrapunten</a></li><li><a href="#s9">Tabel 1: Historiografische vergelijking van methodologische en kentheoretische uitgangspunten</a></li><li><a href="#s10">Synthese: Het historisch perspectivisme van R.F. Beerling als toetssteen</a></li><li><a href="#s11">Literatuuroverzicht</a></li></ol></details>
+
+<div class="tabel"><table>
+<tbody>
+<tr>
+<td><strong>Samenvatting —</strong> <em>Dit essay analyseert het cultuurhistorische oeuvre van <span class="naam">Peter <span class="naam">Gay</span></span>, met bijzondere aandacht voor zijn studies naar de Verlichting, de negentiende-eeuwse burgerij en het modernisme. Gays psychohistorische en individugerichte benadering wordt gecontrasteerd met de marxistische sociaaleconomische geschiedschrijving van <span class="naam">Eric Hobsbawm</span>, de esthetische cultuurgeschiedenis van <span class="naam">Johan Huizinga</span> en de structuralistische longue durée van <span class="naam">Fernand Braudel</span>. Deze historiografische vergelijking wordt vervolgens geduid aan de hand van het begrip 'historisch perspectivisme', zoals geformuleerd door de Nederlandse filosoof <span class="naam">R.F. Beerling</span>. Betoogd wordt dat de uiteenlopende reconstructies van de moderne tijd niet voortkomen uit feitelijke onjuistheden, maar uit fundamenteel verschillende kentheoretische invalshoeken.</em></td>
+</tr>
+</tbody>
+</table>
+</div>
+<hr>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">Inleiding: De constructie van de moderne tijd</h2>
+<p>De geschiedschrijving over de westerse moderniteit – grofweg het tijdvak vanaf de achttiende-eeuwse Verlichting tot aan het midden van de twintigste eeuw – vormt een van de meest betwiste terreinen binnen de moderne historiografie. De wijze waarop een historicus dit tijdperk duidt, hangt onlosmakelijk samen met zijn kentheoretische uitgangspunten en mensbeeld. De Nederlandse geschiedfilosoof R.F. Beerling (1905–1979) vatte deze standplaatsgebondenheid in zijn hoofdwerk <em>Heden en verleden: denken over geschiedenis</em> (1962) samen onder de noemer historisch perspectivisme. Voortbouwend op de fenomenologie van <span class="naam">Edmund Husserl</span> en het existentialisme van <span class="naam">Martin Heidegger</span> stelde Beerling dat het verleden niet als een zelfstandig, objectief gegeven bestaat, maar pas betekenis krijgt door de gerichte vraagstelling van de historicus in het heden.</p>
+
+<p>Nergens komt deze perspectivische veelvormigheid scherper tot uitdrukking dan wanneer het omvangrijke oeuvre van de Duits-Amerikaanse cultuurhistoricus Peter Gay (1923–2015) wordt geplaatst naast dat van zijn tijdgenoot en intellectuele tegenvoeter Eric Hobsbawm (1917–2012), aangevuld met de invalshoeken van Johan Huizinga (1872–1945) en Fernand Braudel (1902–1985). Waar Hobsbawm de moderne geschiedenis analyseert als een macro-economisch proces van industrialisatie, imperialisme en klassenstrijd, benadert Gay diezelfde periode vanuit de binnenwereld van het individu, de erotische en agressieve driften, en de artistieke verbeelding.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">De architectuur van Peter Gays oeuvre: van Verlichting tot Modernisme</h2>
+<p>Het intellectuele project van Peter Gay kenmerkt zich door een opmerkelijke thematische coherentie. Geboren als Peter Fröhlich in een geassimileerd Joods gezin in Berlijn, ontvluchtte hij in 1939 nazi-Duitsland. Deze biografische breuk vormde het fundament voor zijn levenslange onderzoek naar de voorwaarden en kwetsbaarheid van een rationele, humane beschaving. Methodologisch verbond Gay een klassieke, op tekstkritiek gerichte ideengeschiedenis met de psychoanalyse van <span class="naam">Sigmund Freud</span>, een synthese die hij theoretisch onderbouwde in <em>Freud for Historians</em> (1985). Voor Gay zijn culturele uitingen en politieke beslissingen nimmer louter rationele constructies, maar de resultante van een voortdurend spanningsveld tussen onbewuste driften, maatschappelijke normen en ego-structuren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3"><em>De Verlichting als 'modern paganisme'</em></h2>
+<p>In zijn tweedelige standaardwerk <em>The Enlightenment: An Interpretation</em> (1966–1969) brak Gay met de destijds gangbare opvatting dat de achttiende-eeuwse <em>philosophes</em> naïeve rationalisten waren die blind geloofden in onstuitbare vooruitgang. Gay typeerde de Verlichting daarentegen als een vorm van 'modern paganisme' (<em>modern paganism</em>): een bewuste teruggrijpen op de kritische, seculiere geest van de klassieke oudheid om zich te bevrijden van het christelijke dogma. Volgens Gay waren denkers als <span class="naam">Voltaire</span>, <span class="naam">Diderot</span> en <span class="naam">Hume</span> zich scherp bewust van de menselijke irrationaliteit en de broosheid van de rede. Hun beroep op kritische wetenschap en tolerantie was geen uiting van hoogmoed, maar een noodzakelijk verdedigingsmechanisme tegen religieus fanatisme en politieke willekeur.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4"><em>De herwaardering van de negentiende-eeuwse burgerij</em></h2>
+<p>In zijn vijfdelige magnum opus <em>The Bourgeois Experience: Victoria to Freud</em> (1984–1998) – later gecondenseerd in <em><span class="naam">Schnitzler's</span> Century</em> (2002) – richtte Gay zijn psychoanalytische blik op de negentiende eeuw. Hier nam hij stelling tegen zowel de marxistische geschiedschrijving, die de bourgeoisie reduceerde tot een uitbuitende economische klasse, als de literaire karikatuur van de 'Victoriaanse' burger als preuts, hypocriet en bekrompen. Op basis van intieme egodocumenten, dagboeken en medische verslagen betoogde Gay dat het negentiende-eeuwse burgerlijke leven werd gekenmerkt door een diepe sensuele nieuwsgierigheid, innerlijke conflicten rond seksualiteit en agressie, en een opmerkelijke openheid voor wetenschappelijke en artistieke vernieuwing. De burgerij fungeerde in zijn analyse niet als de rem op de moderniteit, maar als haar voornaamste voedingsbodem.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5"><em>Het modernisme als de 'lokroep van de ketterij'</em></h2>
+<p>Het sluitstuk van Gays cultuurhistorische trilogie wordt gevormd door <em>Modernism: The Lure of Heresy</em> (2008). In deze studie traceert hij de opkomst en evolutie van de artistieke avant-garde vanaf het midden van de negentiende eeuw (<span class="naam">Baudelaire</span> en <span class="naam">Manet</span>) tot aan de late twintigste eeuw (<span class="naam">Beckett</span> en <span class="naam">Warhol</span>), over de grenzen van literatuur, beeldende kunst, muziek en architectuur heen. Gay definieert het modernisme aan de hand van twee kernkenmerken: een radicale drang tot ketterij (de bewuste provocatie van gevestigde esthetische en morele conventies) en een onverbiddelijke concentratie op de eigen innerlijke subjectiviteit. Cruciaal in zijn interpretatie is dat hij het modernisme niet beschouwt als een totale breuk met de negentiende eeuw, maar als haar dialectische voortzetting. De modernistische kunstenaar zette de burgerlijke drang naar authenticiteit en zelfonderzoek voort, zij het met middelen die diezelfde burgerij aanvankelijk schokten. Na de Tweede Wereldoorlog constateert Gay echter de institutionalisering en commercialisering van het modernisme in New York, waardoor de oorspronkelijke subversieve kracht – de 'ketterij' – geleidelijk verdampte.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">Historiografische confrontatie: Gay versus Hobsbawm, Huizinga en Braudel</h2>
+<p>De specifieke aard van Gays psychologische cultuurgeschiedenis wordt pas ten volle zichtbaar wanneer zij wordt afgezet tegen andere dominante paradigma's binnen de twintigste-eeuwse geschiedschrijving. Elk van deze benaderingen belicht een andere dimensie van de historische werkelijkheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7"><em>Peter Gay versus Eric Hobsbawm: Psychologie tegenover klassenstrijd</em></h2>
+<p>De vergelijking tussen Peter Gay en de Britse historicus <strong>Eric Hobsbawm</strong> is historiografisch bijzonder verhelderend, aangezien beiden een vergelijkbare Joods-Centraal-Europese achtergrond deelden en dezelfde periodes bestudeerden. Waar Gay echter een psychohistoricus van het individu was, bleef Hobsbawm een overtuigd marxistisch sociaaleconomisch historicus. In zijn beroemde vierluik over de 'Lange Negentiende Eeuw' (<em>The Age of Revolution</em>, <em>The Age of Capital</em>, <em>The Age of Empire</em>) en de 'Korte Twintigste Eeuw' (<em>The Age of Extremes</em>) verklaart Hobsbawm historische verandering vanuit de 'dubbele revolutie': de Britse Industriële Revolutie en de Franse politieke revolutie.</p>
+
+<p>Het contrast tussen beiden manifesteert zich op drie fundamentele niveaus:</p>
+
+<blockquote>
+<p><strong>• Primaire verklaringsgrond:</strong> Voor Hobsbawm vormen materiële productieverhoudingen, kapitaalaccumulatie en klassenstrijd de dieptestructuur (onderbouw) van de geschiedenis. Cultuur, kunst en ideologie zijn grotendeels afgeleiden (bovenbouw) hiervan. Gay draait deze hiërarchie om: voor hem zijn mentale structuren, onbewuste driften en intellectuele tradities autonome historische krachten die niet tot economische belangen kunnen worden gereduceerd.</p>
+<p><strong>• De aard van de bourgeoisie:</strong> Hobsbawm analyseert de negentiende-eeuwse burgerij als een klasse die haar economische hegemonie consolideert en uiteindelijk in de crisis van het imperialisme en de Eerste Wereldoorlog ten onder gaat. Gay ziet de burgerij primair als een cultuurdragende en psychologisch complexe groep mensen wier innerlijke spanningen de moderne wetenschap en kunst mogelijk maakten.</p>
+<p><strong>• De duiding van het modernisme:</strong> In Hobsbawms optiek is het vroeg-twintigste-eeuwse modernisme vooral een symptoom van de diepe crisis van de burgerlijke samenleving vóór en na 1914 – een voorbode van maatschappelijke desintegratie. Gay daarentegen waardeert het modernisme als een triomf van artistieke vrijheid en menselijke zelfexpressie, die ondanks de politieke catastrofes van de twintigste eeuw standhield.</p>
+</blockquote>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8"><em>Johan Huizinga en Fernand Braudel als aanvullende contrapunten</em></h2>
+<p>Naast het werk van Hobsbawm verhelderen ook de benaderingen van <strong>Johan Huizinga</strong> en Fernand Braudel de positie van Gay. Hoewel Huizinga en Gay beiden cultuurhistorici bij uitstek zijn, verschillen hun epistemologische en esthetische uitgangspunten aanzienlijk. Huizinga benaderde het verleden via de morfologie van cultuurvormen, rituelen en het spelelement (<em>Homo Ludens</em>, 1938), waarbij hij grote waarde hechtte aan de intuïtieve 'historische sensatie'. Waar Gay echter een erfgenaam van de Verlichting bleef die het modernisme verwelkomde als een vitale vernieuwing, ontpopte Huizinga zich in <em>In de schaduwen van morgen</em> (1935) tot een uitgesproken cultuurpessimist die in de moderne massacultuur en het rationalisme een verlies aan stijl, vormbeheersing en geestelijk evenwicht ontwaarde.</p>
+
+<p>Fernand Braudel, boegbeeld van de tweede generatie van de Franse <em>Annales</em>-school, vormt op een geheel andere wijze een antipode van Gay. In <em>La Méditerranée</em> (1949) en <em>Civilisation matérielle, économie et capitalisme</em> (1979) degradeerde Braudel de geschiedenis van individuele denkers, kunstenaars en politieke gebeurtenissen (<em>histoire événementielle</em>) tot slechts 'schuim op de golven'. De werkelijke drijfveren van de geschiedenis lagen volgens Braudel in de <em>longue durée</em>: de bijna onbeweeglijke structuren van geografie, klimaat, demografie en trage economische cycli. Waar Braudel de menselijke agency grotendeels oplost in ecologische en materiële structuren, plaatst Gay juist het creatieve, vaak weerbarstige individu in het centrum van het historische proces.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">Tabel 1: Historiografische vergelijking van methodologische en kentheoretische uitgangspunten</h2>
+<div class="tabel"><table style="width:99%;">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 16%">
+<col style="width: 22%">
+<col style="width: 24%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>Historicus</strong></th>
+<th style="text-align: left;"><strong>Paradigma &amp; Methode</strong></th>
+<th style="text-align: left;"><strong>Primaire historische drijfveer</strong></th>
+<th style="text-align: left;"><strong>Duiding van de 19e/20e eeuw</strong></th>
+<th style="text-align: left;"><strong>Verhouding tot Beerlings perspectivisme</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Peter Gay<br>
+(1923–2015)</strong></td>
+<td style="text-align: left;">Psychohistorie &amp; cultuurgeschiedenis (Freudiaanse lens)</td>
+<td style="text-align: left;">Innerlijke driften, ego-conflicten, intellectuele en artistieke creativiteit</td>
+<td style="text-align: left;">Continuïteit tussen burgerlijke zelfreflectie en modernistisch verzet</td>
+<td style="text-align: left;">Erkent eigen standplaats en lens, maar verdedigt objectieve waarheidsvinding (Style in History)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Eric Hobsbawm<br>
+(1917–2012)</strong></td>
+<td style="text-align: left;">Marxistische sociaaleconomische geschiedschrijving</td>
+<td style="text-align: left;">Productieverhoudingen, kapitaal, industrialisatie en klassenstrijd</td>
+<td style="text-align: left;">Dubbele revolutie leidt tot burgerlijke hegemonie en de crisis van de 20e eeuw</td>
+<td style="text-align: left;">Beschouwt eigen marxistisch kader als wetenschappelijk objectief; impliciet perspectivist</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Johan Huizinga<br>
+(1872–1945)</strong></td>
+<td style="text-align: left;">Esthetische en morfologische cultuurgeschiedenis</td>
+<td style="text-align: left;">Cultuurvormen, symboliek, ritueel en het spelelement (Homo Ludens)</td>
+<td style="text-align: left;">Vervlakking, verlies van vorm en stijl; cultuurpessimisme (1935)</td>
+<td style="text-align: left;">Volmondig geestverwant: geschiedenis als geestelijke vorm waarin een cultuur zich rekenschap geeft</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Fernand Braudel<br>
+(1902–1985)</strong></td>
+<td style="text-align: left;">Annales-school; structurele totaalgeschiedenis</td>
+<td style="text-align: left;">Geografie, klimaat, demografie en trage economische cycli (longue durée)</td>
+<td style="text-align: left;">Snelle moderne gebeurtenissen zijn oppervlakkig ten opzichte van diepe structuren</td>
+<td style="text-align: left;">Tracht standplaatsgebondenheid te overstijgen via bovenpersoonlijke structuren</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">Synthese: Het historisch perspectivisme van R.F. Beerling als toetssteen</h2>
+<p>Wanneer deze vier uiteenlopende geschiedbeelden worden getoetst aan R.F. Beerlings <em>Heden en verleden</em>, wordt duidelijk dat hun onderlinge verschillen geen tekortkomingen zijn, maar een noodzakelijke consequentie van de menselijke historiciteit. Volgens Beerling verkeert de historicus nimmer in een archimedisch punt buiten de tijd. Elk historisch oordeel is het resultaat van een <em>horizonversmelting</em> (in aansluiting op <span class="naam">Wilhelm Dilthey</span> en <span class="naam">Hans-Georg Gadamer</span>): het verleden spreekt slechts voor zover het vanuit het heden wordt ondervraagd.</p>
+
+<p>In het zelfbeeld van deze historici openbaart zich echter een opmerkelijke kentheoretische spanning. Johan Huizinga onderschrijft Beerlings perspectivisme zonder voorbehoud; zijn beroemde definitie van geschiedenis als 'de geestelijke vorm waarin een cultuur zich rekenschap geeft van haar verleden' vormt er zelfs de directe voorloper van. Eric Hobsbawm en Fernand Braudel daarentegen maken aanspraak op een hogere mate van wetenschappelijke objectiviteit – Hobsbawm via de wetmatigheden van het historisch materialisme, Braudel door het menselijk perspectief te overstijgen richting de geografie en de <em>longue durée</em>. Vanuit Beerlings fenomenologische kritiek zijn echter ook deze totaalmodellen onmiskenbaar standplaatsgebonden keuzes uit het midden van de twintigste eeuw.</p>
+
+<p>Peter Gay neemt in dit debat een subtiele middenpositie in. Enerzijds is hij een uitgesproken perspectivist: hij erkent ruiterlijk dat zijn persoonlijke geschiedenis als vluchteling uit nazi-Duitsland en zijn keuze voor Freuds psychoanalyse zijn blikrichting bepalen. Anderzijds verzet Gay zich in <em>Style in History</em> (1974) krachtig tegen het postmoderne relativisme dat stelt dat elk perspectief even willekeurig is. Volgens Gay fungeert een welgekozen theoretische lens – zoals de psychoanalyse – niet als een vervormend filter, maar als een optisch instrument dat verborgen lagen van de historische werkelijkheid zichtbaar maakt. Daarmee biedt Gay een vruchtbare brug tussen Beerlings existentiële perspectivisme en de klassieke eis van empirische waarheidsvinding.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">Literatuuroverzicht</h2>
+<p>Beerling, R.F. (1962). <em>Heden en verleden: denken over geschiedenis</em>. Arnhem: Van Loghum Slaterus.</p>
+
+<p>Braudel, F. (1949). <em>La Méditerranée et le monde méditerranéen à l'époque de Philippe II</em>. Paris: Armand Colin.</p>
+
+<p>Braudel, F. (1979). <em>Civilisation matérielle, économie et capitalisme, XVe–XVIIIe siècle</em>. Paris: Armand Colin.</p>
+
+<p>Gay, P. (1966–1969). <em>The Enlightenment: An Interpretation</em> (2 dln.). New York: Alfred A. Knopf.</p>
+
+<p>Gay, P. (1974). <em>Style in History</em>. New York: Basic Books.</p>
+
+<p>Gay, P. (1984–1998). <em>The Bourgeois Experience: Victoria to Freud</em> (5 dln.). New York/Oxford: Oxford University Press.</p>
+
+<p>Gay, P. (1985). <em>Freud for Historians</em>. New York/Oxford: Oxford University Press.</p>
+
+<p>Gay, P. (2002). <em>Schnitzler's Century: The Making of Middle-Class Culture, 1815–1914</em>. New York: W.W. Norton &amp; Company. (Ned. vert.: <em>De eeuw van Schnitzler</em>).</p>
+
+<p>Gay, P. (2008). <em>Modernism: The Lure of Heresy. From Baudelaire to Beckett and Beyond</em>. New York: W.W. Norton &amp; Company. (Ned. vert.: <em>Het modernisme: de schok der vernieuwing</em>).</p>
+
+<p>Hobsbawm, E.J. (1962). <em>The Age of Revolution: Europe 1789–1848</em>. London: Weidenfeld &amp; Nicolson.</p>
+
+<p>Hobsbawm, E.J. (1975). <em>The Age of Capital: 1848–1875</em>. London: Weidenfeld &amp; Nicolson.</p>
+
+<p>Hobsbawm, E.J. (1987). <em>The Age of Empire: 1875–1914</em>. London: Weidenfeld &amp; Nicolson.</p>
+
+<p>Hobsbawm, E.J. (1994). <em>The Age of Extremes: The Short Twentieth Century, 1914–1991</em>. London: Michael Joseph.</p>
+
+<p>Huizinga, J. (1935). <em>In de schaduwen van morgen: een diagnose van het geestelijk lijden van onzen tijd</em>. Haarlem: H.D. Tjeenk Willink.</p>
+
+<p>Huizinga, J. (1938). <em>Homo Ludens: proeve eener bepaling van het spel-element der cultuur</em>. Haarlem: H.D. Tjeenk Willink.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="radcliffe-richards-human-nature-after-darwin.html">De menselijke natuur na Darwin</a> · <a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

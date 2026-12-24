@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beelden van de dood in de middeleeuwen — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst p,.tekst li{overflow-wrap:break-word}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">15</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">18</span></li><li><a class="actief" href="./#d">Leven en dood</a> <span class="n">5</span><ul><li><a href="dood-en-moderniteit.html">Dood en moderniteit</a></li><li><a href="beerling-en-de-moderne-doodsproblematiek.html">Moderne doodsproblematiek</a></li><li><a href="groethuysen-en-beerling.html">Bernard Groethuysen en de dood van de burger</a></li><li><a class="actief" aria-current="page" href="beelden-van-de-dood-in-de-middeleeuwen.html">Beelden van de dood in de middeleeuwen</a></li><li><a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a></li></ul></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#d">Leven en dood</a></p>
+    <h1>Beelden van de dood in de middeleeuwen<span class="ondertitel">Literatuur, ritueel en beeldcultuur vanuit Alois M. Haas</span></h1>
+    <details class="inhoud"><summary>Inhoud · 12 secties</summary><ol><li><a href="#s1">1. Inleiding</a></li><li><a href="#s2">2. Haas en het onderzoek naar middeleeuwse doodsbeelden</a></li><li><a href="#s3">3. Ziel en lichaam tussen sterfbed en Laatste Oordeel</a></li><li><a href="#s4">4. Sterven als handeling en de aanwezigheid van de doden</a></li><li><a href="#s5">5. De held en de geliefde in de hoofse literatuur</a></li><li><a href="#s6">6. Mystiek sterven en sterven in liefde</a></li><li><a href="#s7">7. De kunst van het sterven</a></li><li><a href="#s8">8. De doden tegenover de levenden</a></li><li><a href="#s9">9. Pest en laatmiddeleeuwse doodsverbeelding</a></li><li><a href="#s10">10. De Dood voor het gerecht en de mens voor zijn rekening</a></li><li><a href="#s11">11. Conclusie</a></li><li><a href="#s12">Bibliografie</a></li></ol></details>
+
+<p><strong>Samenvatting.</strong> In <em>Todesbilder im Mittelalter</em> verbindt <span class="naam">Alois M. Haas</span> de voorstelling van de dood in de Duitse literatuur met christelijke denkbeelden en historische sterfgebruiken. Dit artikel werkt die benadering uit aan de hand van Oudhoogduitse eschatologie, het hoofse epos, de mystiek en laatmiddeleeuwse sterfboeken, dodendansen en grafmonumenten. Het betoogt dat de dood in deze bronnen geen vaststaand beeld krijgt. Het laatste oordeel stelt de dode onder een gemeenschappelijke maatstaf, het heldenverhaal maakt sommige doden gedenkwaardiger dan andere en de dodendans zet de standen in het gelid om hun gedeelde sterfelijkheid te tonen. Een vergelijking tussen het sterfbed in de <em>Ars moriendi</em>, de rechtsstrijd in <em>Der Ackermann aus Böhmen</em> en de rekening in <em>Elckerlijc</em> laat zien hoe het individuele sterven juist via gemeenschappelijke vormen een eigen betekenis krijgt. Ook de betekenis van de pest en de grenzen van het begrip ‘middeleeuwse doodsmentaliteit’ komen aan de orde.</p>
+
+<p><strong>Trefwoorden</strong> — middeleeuwen · Alois M. Haas · doodsbeeld · eschatologie · memoria · <em>ars moriendi</em></p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s1">1. Inleiding</h2>
+<p>In een laatmiddeleeuws handschrift van <em>Der Ackermann aus Böhmen</em> staan een rouwende man en een geraamte tegenover elkaar. Bij de volgende voorstelling zijn hun posities verwisseld. Het geraamte heeft zich niet uit de voeten gemaakt nadat het de vrouw van de man heeft weggenomen. Het blijft aanwezig om te antwoorden op de beschuldiging die de achterblijver tegen hem inbrengt. In een geïllustreerde <em>Ars moriendi</em> uit dezelfde eeuw is de inzet anders. De lezer ziet een bed, een stervende, een kruisbeeld en engelen die een kleine menselijke figuur ontvangen. Wat in het ene boek voor de nabestaande een niet te rechtvaardigen verlies is, kan in het andere voor de stervende als een hoopvolle overgang worden voorgesteld. Het verschil betreft meer dan toon of genre. De boeken wijzen verschillende personen aan die het recht of de plicht hebben iets over de dood te zeggen.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Johannes von Tepl, <em>Der Ackermann aus Böhmen</em>, Heidelberg, Universitätsbibliothek, Cod. Pal. germ. 76, omstreeks 1470, in het bijzonder de openingsminiaturen en het hoofdstuk over Gods oordeel. Zie voor het sterfbed <em>Ars moriendi</em>, Cambridge University Library, Inc.3[4246], sig. 11v, ‘The Art of Dying’, <em>Remembering the Reformation</em>.</aside>
+<p>Een vertrekpunt voor de studie van zulke verschillen is <em>Todesbilder im Mittelalter. Fakten und Hinweise in der deutschen Literatur</em> (1989) van Alois M. Haas. Zijn boek gaat uit van de Duitstalige literatuur en gebruikt religieuze voorstellingen en sterfgebruiken om gedichten en verhalen historisch leesbaar te maken. Het is geen inventaris van afbeeldingen. Een gedicht kan immers een beeld van de dood oproepen zonder een geraamte ten tonele te voeren. Een liturgische formule kan een gestorvene laten ‘rusten’ zonder te ontkennen dat zijn lichaam vergaat. De ondertitel begrenst het materiaal en maakt tegelijk duidelijk waarom het naast monumenten en prenten bestudeerd kan worden. Het woord ‘doodsbeeld’ slaat hier zowel op de middelen waarmee men de dood voorstelt als op de denkbare plaats die men hem in het leven geeft.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Alois M. Haas, <em>Todesbilder im Mittelalter. Fakten und Hinweise in der deutschen Literatur</em> (Darmstadt: Wissenschaftliche Buchgesellschaft, 1989), in het bijzonder de onderdelen over de dood van helden (vanaf p. 123), de hoofse roman (vanaf p. 141) en mystiek en erotiek (vanaf p. 148). Voor de opzet en plaats in de historiografie zie Bettina Albert, <em>Der Tod in Worten</em> (Marburg: Tectum, 2014), pp. 10–11, en Manuel Kamenzin, <em>Die Tode der römisch-deutschen Könige und Kaiser (1150–1349)</em> (Ostfildern: Thorbecke, 2020), pp. 24–25.</aside>
+<p>De hoofdvraag is hoe middeleeuwse voorstellingen de verhouding tussen stervende, dode en overlevenden vormgeven. Daartoe worden drie vragen aan iedere bron gesteld. Wie heeft de dood in beeld, wie kan er nog handelen en welk tijdsperspectief is beslissend? Voor een stervende aan de rand van het bed telt de volgende minuut. Voor een gemeenschap die een jaargetijde instelt is de herhaling van het gebed belangrijk. Bij een afbeelding van het Laatste Oordeel wordt ieders lot zichtbaar binnen één toekomst waarin de geschiedenis zelf wordt afgesloten. Het zijn verschillende schalen, die wel tegelijk in één voorstelling kunnen werken. Het uitgangspunt van dit artikel is dat juist het schuiven tussen die schalen verklaart waarom vergelijkbare motieven tegengestelde dingen kunnen doen.</p>
+
+<p>Het zwaartepunt ligt tussen de negende en het einde van de vijftiende eeuw in het Latijns-christelijke Westen, met de Duitse literatuur als ruggengraat. Voorbeelden uit Frankrijk, Engeland, Italië en de Nederlanden dienen ter vergelijking. Zij worden niet gebruikt om van de Latijns-christelijke traditie een Europese norm te maken. Joodse en islamitische dodenculturen maken geen deel uit van dit corpus. Ook binnen het gekozen gebied zijn de bronnen ongelijk verdeeld. Wie een kostbaar getijdenboek kon bestellen, laat een ander spoor na dan wie uitsluitend voorkomt in de aantekening van een parochie of helemaal geen naam heeft nagelaten. De zichtbaarheid van de dood in het overgeleverde materiaal is daarom geen rechtstreekse maat voor het gewicht dat hij voor verschillende bevolkingsgroepen had.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Alexander Patschovsky, ‘Tod im Mittelalter. Eine Einführung’, in Arno Borst e.a. (red.), <em>Tod im Mittelalter</em> (Konstanz: Universitätsverlag Konstanz, 1993), pp. 9–24. Over het verschil tussen monumentale zichtbaarheid en sociale praktijk zie ook Paul Binski, <em>Medieval Death. Ritual and Representation</em> (London: British Museum Press, 1996).</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">2. Haas en het onderzoek naar middeleeuwse doodsbeelden</h2>
+<h3>2.1. Van denktraditie naar sterfpraktijk en literatuur</h3>
+<p>Haas’ boek begint niet bij het eerste bewaarde Duitse gedicht. In de reconstructie van <span class="naam">Bettina Albert</span> behandelt het eerst de bredere denkgeschiedenis, met onder anderen <span class="naam">Epicurus</span>, <span class="naam">Plato</span> en <span class="naam">Augustinus</span> en met uitlopers tot <span class="naam">Hegel</span>. Daarop volgen de middeleeuwse thanatologie en het sterfgebruik, waarna Haas literaire voorstellingen behandelt van de vroege middeleeuwen tot de laatmiddeleeuwse verbeelding van verval. Die opzet voorkomt dat een verwijzing naar de ziel of een zichtbaar teken van ontbinding als een los motief wordt behandeld. Een literair beeld krijgt pas historische betekenis wanneer duidelijk is welke opvattingen en handelingen het veronderstelt. Haas’ voorwoord omschrijft het onderzoek, zoals <span class="naam">Kamenzin</span> laat zien, als een reeks schetsen en aanwijzingen. De opbouw biedt een verband tussen uiteenlopende bronnen zonder te suggereren dat elk tijdvak even volledig is gedocumenteerd.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Albert, <em>Der Tod in Worten</em>, pp. 10–11. Kamenzin, <em>Die Tode</em>, p. 24 en n. 61, verwijzend naar het voorwoord van Haas. Zie ook de uitgeversbeschrijving bij de heruitgave van <em>Todesbilder im Mittelalter</em> (Darmstadt: Wissenschaftliche Buchgesellschaft, 2015).</aside>
+<p>Die brede voorgeschiedenis is nuttig mits de filosoof die doodsangst onderzoekt niet wordt verward met de auteur die een ziel laat oordelen. Voor Epicurus bestaat het probleem onder meer daarin dat de levende een toestand vreest die hij, eenmaal dood, niet kan ondervinden. Plato’s <em>Phaedo</em> en Augustinus’ <em>De civitate Dei</em> stellen andere vragen over het uiteengaan van lichaam en ziel en over de toekomst van de persoon. In boek XIII beschrijft Augustinus de lichamelijke dood niet simpelweg als een bevrijding. Het uiteengaan van ziel en lichaam blijft een kwaad, ook wanneer de dood door de genade niet het laatste woord heeft. De verrijzenis verhindert dat verlossing gelijkgesteld wordt met het afwerpen van het lichaam. Die spanning helpt verklaren waarom een en dezelfde traditie aandacht heeft voor het lichaam dat vergaat én voor het lichaam dat zal opstaan.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Epicurus, <em>Brief aan Menoikeus</em>, §§124–125. Plato, <em>Phaedo</em>, 64a–67e. Augustinus, <em>De civitate Dei</em>, XIII, 6–8 en 20–23, en XXII, 12–21. Het gaat hier om het verschil tussen deze posities, niet om een directe invloed van Epicurus op de hier besproken middeleeuwse teksten.</aside>
+<p>Onder <em>thanatologie</em> wordt hier het geheel van verwoorde opvattingen over sterfelijkheid, oordeel en voortbestaan verstaan. <em>Thanatopraxis</em> betreft handelingen die het sterven en de omgang met de doden ordenen. Een priester die de stervende bijstaat, verricht een handeling en maakt daarbij een bepaald begrip van het sterven hoorbaar. Een hoofse auteur die zijn held op een herkenbare wijze laat sterven, ontleent aan die praktijk gezag, maar kan tegelijkertijd een literaire conventie volgen. Een fictief sterfbed bewijst dus niet dat mensen in een overeenkomstige situatie werkelijk zo stierven. Het laat wel zien hoe handelingen voor een bepaald publiek als betekenisvol voorgesteld konden worden.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Haas, <em>Todesbilder im Mittelalter</em>, uitgeversbeschrijving van de heruitgave. Over liturgische handelingen als veranderlijke, plaatsgebonden praktijk zie Frederick S. Paxton, <em>Christianizing Death. The Creation of a Ritual Process in Early Medieval Europe</em> (Ithaca: Cornell University Press, 1990).</aside>
+<h3>2.2. Wat het gekozen materiaal wel en niet bewijst</h3>
+<p>Een sterfboek vertelt wat er gedaan behoort te worden. Een kroniek geeft een publiek verhaal over wat volgens haar is gebeurd. Een grafsteen verklaart wie herinnerd moet worden. Geen van drieën biedt zonder meer toegang tot de angst, de opluchting of het geloof van een individuele stervende. De bedoeling van een beeld, de omstandigheden waarin het te zien was en de reacties van toeschouwers zijn afzonderlijke vragen. Een kapel met een dodendans kan als morele aansporing zijn ingericht zonder dat alle bezoekers dezelfde angst voelden. Andersom bewijst het ontbreken van macabere kunst in een bepaalde streek niet dat de dood er minder ingrijpend was.</p>
+
+<p>Albert noemt het vroege deel van Haas’ corpus betrekkelijk klein. Naast het <em>Muspilli</em> en de Beierse bewerking van Psalm 138 behandelt hij enkele kleinere, al Middelhoogduitse teksten. Zij waardeert dat Haas in christelijke teksten ook naar andere overgeleverde elementen kijkt, maar wijst op de beperkte aandacht voor de literaire vorm van het geheel. Dat bezwaar heeft een concrete consequentie. Men kan vaststellen dat in het <em>Muspilli</em> zowel zielenstrijd als wereldbrand voorkomt. Maar om te verklaren waarom die verbinding voor een toehoorder werkt, moet men ook de volgorde onderzoeken waarin het gedicht de luisteraar van de stervende naar de hele wereld en terug naar diens verantwoording voert. Een motievencatalogus levert de bestanddelen, niet de werking van de compositie.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Albert, <em>Der Tod in Worten</em>, pp. 10–11. Haar kritiek richt zich in dit verband op het vroege corpus. Voor de waarde van Haas’ brede bronnenkeuze zie Kamenzin, <em>Die Tode</em>, pp. 24–25.</aside>
+<p>Van belang is verder de aanvulling uit het hoofse-literatuuronderzoek. <span class="naam">Susanne Knaeble</span>, Silvan Wagner en Viola Wittmann plaatsen Haas onder de onderzoekers die doodsvoorstellingen in functionele samenhang met de hoofse cultuur onderzoeken. Dat opent de vraag wat een hoofse tekst met christelijke taal doet wanneer zijn onmiddellijke onderwerp niet het onderricht in de geloofsleer is, maar bijvoorbeeld het verlies van een verwant of een geliefde. Religieuze taal kan wereldlijke eer legitimeren, maar kan haar ook problematisch maken. Een stervende held hoeft dus niet volledig verklaard te worden vanuit zijn vroomheid of, aan de andere kant, uit een verondersteld heidens verleden. Dezelfde episode kan iets te zeggen hebben over genade, trouw en het falen van een politieke gemeenschap.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Susanne Knaeble, Silvan Wagner en Viola Wittmann, ‘Gott und Tod in der höfischen Kultur des Mittelalters. Einleitung’, in dezelfde (red.), <em>Gott und Tod. Tod und Sterben in der höfischen Kultur des Mittelalters</em> (Berlin: LIT, 2011), pp. 9–32.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">3. Ziel en lichaam tussen sterfbed en Laatste Oordeel</h2>
+<h3>3.1. Twee tijdstippen van oordeel</h3>
+<p><span class="naam">Paulus</span> verbindt in 1 Korintiërs 15 het geloof in de opstanding van de doden met de opstanding van Christus. Daarmee staat niet alleen de duur van de ziel ter discussie. Ook de verhouding tussen het gestorven lichaam en de toekomstige persoon is in het geding. Het beeld van het zaad dat sterft en in een andere gedaante opkomt, maakt continuïteit zonder lichamelijke onveranderlijkheid voorstelbaar. In Matteüs 25 ligt het accent elders. De Mensenzoon scheidt de volken en vraagt verantwoording voor daden die tijdens het leven weinig indrukwekkend leken, zoals het voeden van de hongerige en het bezoeken van de gevangene. Het eschatologische tafereel maakt het onopgemerkte zichtbaar. Het oordeel heeft zo een uitwerking op het leven dat eraan voorafgaat.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> 1 Korintiërs 15:12–28 en 35–54. Matteüs 25:31–46. Vgl. Augustinus, <em>De civitate Dei</em>, XXII, voor de lichamelijkheid van de verrijzenis.</aside>
+<p>Het verschil tussen het lot van de gestorvene onmiddellijk na de dood en het algemene oordeel aan het einde van de tijd vroeg om uitleg. Verhalen over de ziel die het lichaam verlaat en meteen wordt opgewacht, plaatsen de beslissende overgang bij één persoon. Een Laatste Oordeel boven een kerkportaal omvat daarentegen de mensheid. In de veertiende eeuw bepaalde Benedictus XII in <em>Benedictus Deus</em> (1336) onder meer dat de zaligen die geen verdere zuivering nodig hebben God vóór de algemene verrijzenis en het algemene oordeel aanschouwen. De twee tijdstippen sluiten elkaar dus niet noodzakelijk uit. Voor de interpretatie van vroege teksten is de omgekeerde redenering onjuist. Het bestaan van een laatmiddeleeuwse definitie geeft nog geen grond om de tijdsvolgorde in een ouder gedicht volgens die definitie vast te leggen.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Benedictus XII, <em>Benedictus Deus</em> (1336), in Heinrich Denzinger en Peter Hünermann (red.), <em>Enchiridion symbolorum</em>, nrs. 1000–1002. Over de lange voorgeschiedenis van de zuivering na de dood zie Isabel Moreira, <em>Heaven’s Purge. Purgatory in Late Antiquity</em> (Oxford: Oxford University Press, 2010).</aside>
+<h3>3.2. Het Muspilli en de schaal van de wereldbrand</h3>
+<p>Het Oudhoogduitse <em>Muspilli</em> is fragmentarisch bewaard in een Latijnse verzamelcodex. De handschriftelijke context alleen al bemoeilijkt een strikte scheiding tussen de ‘volkstaal’ en de wereld van de geleerde traditie. Aan het begin van het bewaarde gedicht wordt de ziel na de dood inzet van een strijd tussen bovennatuurlijke machten. Later komt het gevecht tussen Elia en de antichrist aan de orde. Wanneer Elia’s bloed op de aarde valt, ontstaat de brand die de vertrouwde wereld verwoest. Tegenover het vuur kunnen bezit en wereldlijke banden geen bescherming bieden. De overgeleverde tekst mondt uit in de oproep tot verantwoording bij het gericht. Het gedicht maakt het verlaten van het lichaam en het verdwijnen van de wereld binnen hetzelfde kader voorstelbaar, zonder beide gebeurtenissen te laten samenvallen.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Anoniem, <em>Muspilli</em>, München, Bayerische Staatsbibliothek, Clm 14098. Digitale beschrijving en facsimile via het Handschriftenportal. Zie de leeseditie van Heinz Mettke, vss. 1–18 en 38 e.v. Voor de plaats van het gedicht in Haas’ vroege corpus zie Albert, <em>Der Tod in Worten</em>, p. 11.</aside>
+<p>De overgang van de ziel naar de brand maakt een theologische verhouding voelbaar. Eerst verliest iemand het lichaam en daarmee het gewone vermogen om zelf in te grijpen. Vervolgens verliest de wereld haar bestaanszekerheid. De verschuiving heeft ook een retorisch doel. Een toehoorder kan zich aanvankelijk voorstellen dat het gedicht over de dood van een ander gaat. Wie het wereldvuur in de redenering volgt, bevindt zich vervolgens binnen het gezichtsveld van dezelfde rechter. Het kosmische tafereel maakt de dood van een enkel mens niet onbelangrijk. Het ontneemt de toeschouwer juist de veilige plaats van waaruit hij andermans lot zou kunnen bekijken. Omdat de tekst fragmentarisch is, moet deze lezing beperkt blijven tot de beweging van het bewaarde gedicht.</p>
+
+<p>Een woord of motief dat buiten de Bijbel parallellen heeft, hoeft niet het overblijfsel van een compleet voorchristelijk doodsgeloof te zijn. De vorm waarin het <em>Muspilli</em> een vuur oproept, kan aansluiten bij verschillende tradities. De rol van het vuur wordt echter ook bepaald door wat het in dit gedicht doet. Het verplaatst de aandacht van de bestemming van een ziel naar de ontmaskering van ieder vertrouwen op aardse bescherming. De vraag naar de herkomst van een voorstelling blijft relevant, maar gaat vooraf aan de vraag naar haar functie. Alleen de tweede kan verklaren waarom een auteur of bewerker haar juist hier laat optreden.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Voor de verhouding van christelijke en Germaanse elementen bij Haas en voor de methodische kritiek op een uitsluitend inhoudelijke lezing zie Albert, <em>Der Tod in Worten</em>, pp. 10–11.</aside>
+<h3>3.3. Het oordeel boven de kerkdeur</h3>
+<p>In het timpaan van Sainte-Foy te Conques, doorgaans in de eerste helft van de twaalfde eeuw gedateerd, bevindt Christus zich centraal tussen de uiteenlopende bestemmingen van de doden. De plaats van de figuren is deel van de betekenis. Christus’ rechterzijde, voor de kijker links, is de zijde van de geredden. Aan de andere zijde krijgen wanorde en bestraffing gestalte. Een bezoeker die door het portaal gaat, passeert niet alleen een voorstelling van een verre toekomst. Hij gaat onder de rechter door. De bouwkundige plaats verbindt het tafereel met de intrede in een ruimte voor eredienst. Dat wil niet zeggen dat iedere bezoeker een vast ritueel van zelfonderzoek uitvoerde. Het geeft wel aan wat een gebeeldhouwd oordeel kan doen dat de regels van een gedicht niet op dezelfde wijze kunnen doen.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Abdijkerk Sainte-Foy, Conques, westportaal, timpaan van het Laatste Oordeel. Zie de objectbeschrijving ‘The Tympanum of the Last Judgment’, Office de tourisme Conques-Marcillac, en voor de relatie tussen monument, oordeel en publiek Binski, <em>Medieval Death</em>.</aside>
+<p>Het timpaan en het <em>Muspilli</em> hebben een gemeenschappelijk onderwerp zonder illustraties van elkaar te zijn. De luisteraar volgt een volgorde en kan pas achteraf overzien hoe sterfbed en wereldbrand bij elkaar horen. De bezoeker van Conques ziet uit elkaar lopende bestemmingen gelijktijdig in steen. Niet elk detail is vanuit iedere positie leesbaar, maar de hoofdverdeling is in één oogopslag beschikbaar. Het verschil in medium heeft een inhoudelijk gevolg. Het gedicht maakt de weg naar verantwoording voelbaar in de tijd. Het timpaan geeft die verantwoording ruimtelijke ordening en koppelt haar aan de beweging van de bezoeker.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">4. Sterven als handeling en de aanwezigheid van de doden</h2>
+<h3>4.1. Het goede einde was een zaak van meer dan één persoon</h3>
+<p>Sterven wordt gemakkelijk gezien als het laatste moment dat uitsluitend aan het individu behoort. De liturgische overlevering laat een andere kant zien. Een stervende kon woorden horen die hij zelf niet langer kon uitspreken. Omstanders konden een gebed voortzetten nadat zijn stem was weggevallen. <span class="naam">Frederick Paxton</span> laat voor de vroege middeleeuwen zien hoe de handelingen rondom dood en begrafenis tot een samenhangend christelijk ritueel proces werden gevormd. Dat proces had een geschiedenis en was niet overal tegelijk voltooid. Het is dus onjuist de bekende laatmiddeleeuwse sterfbedscène met priester, kaars en kruisbeeld in haar geheel op iedere vroegmiddeleeuwse gemeenschap te projecteren.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Paxton, <em>Christianizing Death</em>, met name de inleiding en de afsluitende bespreking van de vorming van het rituele proces. Zie voor verschillen tussen perioden en bronnen ook Norbert Ohler, <em>Sterben und Tod im Mittelalter</em> (München: Artemis, 1990), en Albert, <em>Der Tod in Worten</em>, pp. 9–11.</aside>
+<p>Het ritueel maakte het mogelijk aan een machteloos lichaam een handelende persoon te blijven toeschrijven. Dat gebeurde niet doordat de omstanders het oordeel konden afdwingen. Zij konden wel ruimte maken voor belijdenis en verzoening en de stervende nabij blijven. Dat aan de stervende een eigen verantwoordelijkheid werd toegeschreven, betekende dus niet dat de omgeving uit het beeld verdween. De laatste handeling van een mens kon door anderen worden ondersteund zonder dat die anderen haar geheel overnamen. Een laatmiddeleeuws sterfboek maakt die verdeling expliciet wanneer het naast de beproevingen van de stervende ook het gedrag van vrienden en familie bespreekt.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> <em>Ars moriendi</em>, lange teksttraditie, onderdeel over de bijstand van naasten. Zie Cambridge University Library, ‘The Art of Dying’, en Nancy Lee Beaty, <em>The Craft of Dying. A Study of the Literary Traditions of the Ars Moriendi in England</em> (New Haven: Yale University Press, 1970).</aside>
+<p>Bronnen waarin een vorst voorbeeldig sterft, leveren een bijzonder geval. Wie wordt geroepen, wat de vorst zegt en hoe zijn lichaam wordt behandeld, raken aan de legitimiteit van degenen die hem opvolgen. Een kroniekschrijver kan de laatste ogenblikken zo ordenen dat de heerser ook na zijn dood als rechtmatig bestuurder zichtbaar blijft. Een goed sterfbed kan dan een politiek oordeel ondersteunen. Een onvoorbereid of gewelddadig einde kan een chroniqueur juist gelegenheid geven om het bestuur achteraf te veroordelen. Kamenzins onderzoek naar de dood van koningen en keizers is ook daarom methodisch van belang. De vaststelling dat een kroniek een passend sterven construeert, maakt het verhaal niet waardeloos. Zij helpt preciezer bepalen wat voor bewijs het biedt.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Kamenzin, <em>Die Tode</em>, inleiding, in het bijzonder het onderdeel ‘Tod (des Königs)’. Vgl. D. L. D’Avray, <em>Death and the Prince. Memorial Preaching before 1350</em> (Oxford: Clarendon Press, 1994), over de representatie van overleden vorsten in de prediking.</aside>
+<h3>4.2. Memoria en de veranderlijke grens tussen levenden en doden</h3>
+<p>De begraving beëindigde niet noodzakelijk de verhouding tot de overledene. De <em>memoria</em> die Otto Gerhard Oexle beschrijft, houdt meer in dan het bewaren van een persoonlijke herinnering. Een naam in een dodenboek biedt een aanknopingspunt voor herhaling. Op de betreffende dag kan de naam in het gebed van een gemeenschap terugkeren. Een schenking maakt de voortzetting van dat gebed materieel mogelijk. Daarmee krijgt een betrekking met de dode een plaats in de kalender, het bezit en de werkzaamheden van levenden. De dode oefent geen gewoon gezag meer uit, maar zijn naam kan nog bepalen wat op een bepaalde dag gedaan wordt.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Otto Gerhard Oexle, ‘Die Gegenwart der Toten’, in Herman Braet en Werner Verbeke (red.), <em>Death in the Middle Ages</em> (Leuven: Leuven University Press, 1983), pp. 19–77. Zie ook Oexle, ‘Mahl und Spende im mittelalterlichen Totenkult’, <em>Frühmittelalterliche Studien</em> 18 (1984), pp. 401–415.</aside>
+<p>In voorstellingen van het vagevuur wordt die verhouding nog concreter. Wie zuivering nodig heeft, is niet in dezelfde toestand als een verdoemde. De levenden kunnen met gebed en andere voorbeden iets doen waarvan zij hopen dat het de dode helpt. Jacques Le Goff legde veel gewicht op de vorming van het vagevuur als afzonderlijk benoemde plaats in de hoge middeleeuwen. Isabel Moreira heeft daartegenover de lange voorgeschiedenis van zuiveringsvoorstellingen in de late oudheid naar voren gehaald. Die benaderingen sluiten elkaar niet uit wanneer men onderscheid maakt tussen het geloof dat een dode nog kan worden gezuiverd, de voorstelling van een aanwijsbare plaats en de vastlegging van die voorstelling in geleerde of kerkelijke teksten. Het verschil is van belang omdat gebeden voor doden ouder zijn dan de scherp afgebakende topografie van het vagevuur.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Jacques Le Goff, <em>La naissance du Purgatoire</em> (Paris: Gallimard, 1981). Moreira, <em>Heaven’s Purge</em>. Voor de institutionele betekenis van gebed, maaltijd en aalmoes zie Oexle, ‘Die Gegenwart der Toten’, pp. 19–77, en ‘Mahl und Spende’, pp. 401–415.</aside>
+<p>De mogelijkheid om te helpen ging gepaard met verschillen in middelen. Wie een stichting kon bekostigen, kon de duur, plaats en herhaling van zijn gedachtenis in grotere mate regelen dan wie geen bezit naliet. Het vermogen van nabestaanden om een naam in het openbaar te laten uitspreken was evenmin gelijk verdeeld. De christelijke gedachte dat alle mensen rekenschap moeten afleggen en het sociale feit dat sommige personen veel beter werden herdacht dan andere, kunnen dus niet tot elkaar worden herleid. Zij bestonden naast elkaar en konden in één object zichtbaar zijn, bijvoorbeeld op een vorstelijk graf dat zowel tot gebed oproept als het aanzien van de overledene tentoonstelt.</p>
+
+<p>Verhalen over terugkerende doden beproeven dezelfde verhouding. Jean-Claude Schmitt behandelt verschijningen die een levende om hulp vragen, een vroegere schuld bekendmaken of juist angst en onzekerheid veroorzaken. De uitleg van zo’n verschijning stond niet altijd vast. Een bericht over een dode die om voorbede vraagt, kan bij een kerkelijke uitleg van zuivering passen. Een dode die als gevaar terugkeert, is niet zonder meer een illustratie van dezelfde leer. Het verhaal opent ook de vraag wie een verschijning mag uitleggen en wie daaruit verplichtingen mag afleiden. In die zin laat de terugkeer van de dode zien dat de grens tussen de twee gemeenschappen bewaakt en geïnterpreteerd moest worden.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Jean-Claude Schmitt, <em>Ghosts in the Middle Ages. The Living and the Dead in Medieval Society</em>, vert. Teresa Lavender Fagan (Chicago: University of Chicago Press, 1998). C. S. Watkins, ‘Sin, Penance and Purgatory in the Anglo-Norman Realm’, <em>Past &amp; Present</em> 175 (2002), pp. 3–33.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">5. De held en de geliefde in de hoofse literatuur</h2>
+<h3>5.1. De zichtbaarheid van de heldendood</h3>
+<p>De hoofdstukken van Haas over de dood van christelijke en heidense helden en over de hoofse roman maken duidelijk waarom literaire voorstellingen niet opgaan in de geschiedenis van het sterfritueel. Een heldendood krijgt door zijn plaats in het verhaal een publiek dat langer blijft bestaan dan de kameraden van de held. De verteller kan de laatste handelingen vertragen, er gebaren aan toevoegen of de omgeving laten reageren. Het onderscheid tussen ‘christelijk’ en ‘heidens’ vraagt daarbij voorzichtigheid. Een verhaal kan zijn tegenstanders als heidenen opvoeren om het eigen optreden te rechtvaardigen. Dat is een functie van het verhaal en geen neutrale beschrijving van de godsdienst van historische tegenstanders.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Haas, <em>Todesbilder im Mittelalter</em>, onderdelen vanaf pp. 123 en 141. Knaeble, Wagner en Wittmann, ‘Gott und Tod’, pp. 9–32.</aside>
+<p>In het Oudfranse <em>Chanson de Roland</em> probeert Roland eerst te verhinderen dat zijn zwaard Durendal in handen van de vijand valt. Vervolgens keert hij zich in de sterfscène in de richting van het vijandelijke land, belijdt hij zijn schuld en biedt hij God zijn handschoen aan. Het laatste gebaar kan in de taal van dienst en trouw worden gelezen, maar het wordt verricht voor God. Engelen ontvangen zijn ziel. Zo blijft het optreden van de krijger herkenbaar terwijl het onder een ander gezag komt te staan. Dit maakt Rolands sterven voorbeeldig binnen het epos, maar haalt de voorafgaande spanning niet weg. De herinnering aan de discussie over het blazen op de hoorn blijft op de achtergrond aanwezig. Het literaire beeld kan eer toekennen aan een held van wie het handelen eerder omstreden is.<a class="ref" href="#noot-21" id="ref-21" aria-label="noot 21"><sup>21</sup></a></p>
+
+<aside class="kant" id="noot-21"><a class="nr" href="#ref-21" aria-label="terug naar de tekst">21</a> <em>La Chanson de Roland</em>, Oxfordse versie, laisses CLXX–CLXXVI, in het bijzonder de laatste gebeden en de opname van de ziel. Voor de Duitstalige bewerking door de Pfaffe Konrad en de rol van angst en vertrouwen zie Ralf Schlechtweg-Jahn, ‘Zwischen Todesangst und Gottvertrauen’, in Knaeble, Wagner en Wittmann (red.), <em>Gott und Tod</em>, vanaf p. 193.</aside>
+<p>De Duitstalige bewerking door de Pfaffe Konrad kan naast het Franse gedicht worden gelezen zonder te veronderstellen dat beide sterfscènes hetzelfde doen. Voor een vergelijking is eerst nodig vast te stellen waar een bewerker de verhoudingen tussen strijd, gebed en genade verschuift. Het verschil tussen een handschoen die bij een bekende wereldlijke code hoort en een ziel die door engelen wordt ontvangen, biedt daarvoor een vertrekpunt. De overgang van het ene naar het andere register wordt niet verteld als het opgeven van de vroegere identiteit. De daad van overgave laat juist zien hoe ridderlijke dienst tot taal voor het eigen sterven kan worden omgevormd. Een bewerking kan die samenhang aanscherpen, terwijl zij de toehoorder tegelijk ruimte laat om het handelen van de held te beoordelen.<a class="ref" href="#noot-22" id="ref-22" aria-label="noot 22"><sup>22</sup></a></p>
+
+<aside class="kant" id="noot-22"><a class="nr" href="#ref-22" aria-label="terug naar de tekst">22</a> Pfaffe Konrad, <em>Das Rolandslied</em>, uitg. Dieter Kartschoke (Stuttgart: Reclam, 1993). Schlechtweg-Jahn, ‘Zwischen Todesangst und Gottvertrauen’.</aside>
+<p>Het <em>Nibelungenlied</em> zet een andere verhouding tussen dood en herinnering op scherp. De moord op Siegfried verleent hem postuum betekenis, maar herstelt de geschonden trouw niet. Zijn lichaam blijft een twistpunt in de wereld van de levenden. Bij de baar begint de wond opnieuw te bloeden wanneer Hagen nadert. Dat motief geeft de dode in het verhaal bewijskracht die de levenden niet rechtstreeks willen of kunnen leveren. Toch leidt het teken niet tot een rechtspraak die het conflict afsluit. In de slotavonturen worden de gevolgen van de eerdere daad zo uitgebreid dat de ondergang zelf onderwerp wordt. De tekst geeft de dood een getuigenisfunctie en laat tegelijk zien dat een getuigenis de keten van wraak niet hoeft te onderbreken.<a class="ref" href="#noot-23" id="ref-23" aria-label="noot 23"><sup>23</sup></a></p>
+
+<aside class="kant" id="noot-23"><a class="nr" href="#ref-23" aria-label="terug naar de tekst">23</a> <em>Das Nibelungenlied</em>, zestiende en zeventiende <em>Aventiure</em> en slotavonturen. Viola Wittmann, ‘Gottes Werk und Teufels Beitrag’, in Knaeble, Wagner en Wittmann (red.), <em>Gott und Tod</em>, vanaf p. 169.</aside>
+<h3>5.2. Het verlies van de ander in Tristan</h3>
+<p>Het woord ‘liefdesdood’ verbergt gemakkelijk een probleem van tekstoverlevering. Gottfried von Straßburgs <em>Tristan</em> is onvoltooid. Het eigenlijke sterven van de geliefden kan daarom niet als slot van Gottfrieds tekst worden geciteerd. Voor de slotscène in de overlevering is onder meer Thomas van Brittannië van belang, wiens Oudfranse <em>Tristan</em> fragmentarisch is bewaard. De Middelhoogduitse vervolgen vormen daarnaast afzonderlijke versies. De verschillende verhalen laten zich vergelijken, maar wat in een vervolg staat, mag niet achteraf als een voltooide bedoeling van Gottfried gelden. Haas’ behandeling van het hoofse verhaal en zijn vraag naar de verhouding van mystiek en erotiek geven een kader om precies dat onderscheid te maken.<a class="ref" href="#noot-24" id="ref-24" aria-label="noot 24"><sup>24</sup></a></p>
+
+<aside class="kant" id="noot-24"><a class="nr" href="#ref-24" aria-label="terug naar de tekst">24</a> Gottfried von Straßburg, <em>Tristan</em>, uitg. Rüdiger Krohn, 3 dln. (Stuttgart: Reclam, 1980). Thomas, <em>Les fragments du Roman de Tristan</em>, uitg. Bartina H. Wind (Genève: Droz, 1960), slotfragment. Haas, <em>Todesbilder im Mittelalter</em>, onderdelen vanaf pp. 141 en 148.</aside>
+<p>Bij Thomas wordt het dodelijke verloop mede georganiseerd door gebrekkige informatie. Tristan verwacht de komst van Isolde. De kleur van het zeil moet laten weten of zij zich aan boord bevindt. De leugen over die kleur maakt het verschil tussen wachten en het opgeven van de hoop. Isolde bereikt Tristan wel, maar te laat. Het verhaal stelt zo een wereld voor waarin de geliefden niet meer zelf bepalen of hun woorden of tekens op tijd aankomen. Dat is iets anders dan een leer volgens welke liefde door de dood noodzakelijk voltooid wordt. De vertelling kan de volharding van de geliefden bevestigen en tegelijk laten zien dat het einde door achterdocht, misleiding en afstand is gevormd.</p>
+
+<p>Gottfrieds <em>Tristan</em> biedt ook zonder het slot een aanknopingspunt voor de verhouding tussen liefde en sterfelijkheid. De proloog brengt de herinnering aan Tristan en Isolde in verband met het voortleven van hun verhaal bij mensen die voor de dubbelzinnigheid van liefde ontvankelijk zijn. Hun leven wordt door vertelling opnieuw toegankelijk, hoewel de verteller zijn publiek geen feitelijk voortbestaan van het paar hoeft te beloven. De lezer houdt zich niet alleen met de gebeurtenis bezig, maar leert een verhouding tot de gestorven geliefden innemen. Dat literaire voortleven kan naast liturgische <em>memoria</em> worden gelegd. Het medium en het beoogde gevolg verschillen. Een lezer kan een liefde gedenken zonder voor de ziel van de geliefden een mis te laten opdragen.<a class="ref" href="#noot-25" id="ref-25" aria-label="noot 25"><sup>25</sup></a></p>
+
+<aside class="kant" id="noot-25"><a class="nr" href="#ref-25" aria-label="terug naar de tekst">25</a> Gottfried, <em>Tristan</em>, proloog, vss. 1–244. Voor de sociale en liturgische betekenis van <em>memoria</em> zie Oexle, ‘Die Gegenwart der Toten’.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">6. Mystiek sterven en sterven in liefde</h2>
+<p>Haas stelt bij Gottfrieds <em>Tristan</em> een precieze vraag. Verheft het mystieke idioom de liefde van Tristan en Isolde boven haar aardse karakter, of maakt de roman dat idioom juist dienstbaar aan een liefde die in deze wereld haar hele geldigheid opeist? Victoria Cirlot haalt die vraag aan om te laten zien waarom verwantschap in taal niet hetzelfde is als overeenkomst in functie. Wanneer de geliefden hun onderlinge betrekking hoger achten dan hun afzonderlijke voortbestaan, is dat nog geen aanwijzing dat de roman hun vereniging buiten het aardse bestaan situeert. Omgekeerd kan mystieke taal het ‘sterven’ aanduiden van iemand die nog leeft en zijn verhouding tot zichzelf verandert. De toets voor de vergelijking is dan niet of beide teksten hetzelfde woord gebruiken, maar welke betrekking zij na het verlies laten voortbestaan.<a class="ref" href="#noot-26" id="ref-26" aria-label="noot 26"><sup>26</sup></a></p>
+
+<aside class="kant" id="noot-26"><a class="nr" href="#ref-26" aria-label="terug naar de tekst">26</a> Haas, ‘Mystik oder Erotik? Dialektik von Tod und Leben in Gottfrieds “Tristan”’, in <em>Todesbilder im Mittelalter</em>, pp. 148–168, in het bijzonder p. 148, aangehaald in Victoria Cirlot, ‘El amor de lejos y el valor de la imagen’, p. 284, n. 8. Zie ook Alois M. Haas, <em>Gottleiden – Gottlieben. Studien zur volkssprachlichen Mystik des Mittelalters</em> (Frankfurt am Main: Insel, 1989).</aside>
+<p>Een scherp voorbeeld levert preek 52 van Meister Eckhart. De armen van geest worden daar onder meer omschreven als mensen die niets willen, niets weten en niets hebben. Die woorden zijn radicaler dan een raad om minder te bezitten. Ze ondervragen het ik dat zijn verhouding tot God zelf zou willen beheersen en zelfs zijn geestelijke armoede als bezit kan opvatten. De preek beschrijft geen sterfbed en geeft geen topografie van het hiernamaals. Zij is hier van belang als vergelijkingsgeval. Wanneer de mystieke traditie van sterven aan zichzelf spreekt, kan daarmee een oefening worden aangeduid die zich tijdens het leven voltrekt. Een tekst die zo over verlies spreekt, hoeft de lichamelijke dood niet te idealiseren.<a class="ref" href="#noot-27" id="ref-27" aria-label="noot 27"><sup>27</sup></a></p>
+
+<aside class="kant" id="noot-27"><a class="nr" href="#ref-27" aria-label="terug naar de tekst">27</a> Meister Eckhart, preek 52, ‘Beati pauperes spiritu’, in <em>Die deutschen Werke</em>, dl. II, uitg. Josef Quint (Stuttgart: Kohlhammer, 1971), pp. 486–506.</aside>
+<p>Het Bijbelse beeld van de graankorrel biedt een andere verbinding tussen dood en leven. In Johannes 12 kan de korrel alleen vrucht dragen wanneer hij in de aarde valt en sterft. In de context van het evangelie is dat beeld verbonden met de naderende dood van Jezus en krijgt het tevens betekenis voor wie hem wil volgen. De toepassing op een mystieke omvorming vraagt opnieuw onderscheid. Waar de graankorrel verwijst naar de geschiedenis van Christus, spreekt een mystieke uitleg ook tot iemand die nog leeft en een verandering in zijn handelen of verlangen kan ondergaan. Het ene niveau heft het andere niet op. Het is juist doordat het woord ‘sterven’ op beide niveaus werkt, dat de overgang van verhaal naar oefening mogelijk wordt.<a class="ref" href="#noot-28" id="ref-28" aria-label="noot 28"><sup>28</sup></a></p>
+
+<aside class="kant" id="noot-28"><a class="nr" href="#ref-28" aria-label="terug naar de tekst">28</a> Johannes 12:23–26. Vgl. Romeinen 6:3–11, over de verbinding tussen de dood van Christus en een nieuw leven van de gedoopte.</aside>
+<p>Het verschil met de liefdesdood wordt het duidelijkst wanneer men vraagt welke betrekking na het verlies overblijft. Tristan en Isolde kunnen elkaar niet meer bereiken binnen de gewone maatschappelijke orde. De vertelling kan hun trouw bewaren zonder die orde te herstellen. Mystieke overgave daarentegen wordt aan een levende toehoorder voorgesteld als een andere manier om zich tot God te verhouden. De vraag is dan niet hoe een gestorven ander terug te winnen, maar hoe een verhouding kan veranderen wanneer de toehoorder ophoudt haar als bezit te behandelen. De analogie tussen beide registers laat daardoor ook hun grens zien. Liefde levert een taal om het verlies van het zelf te beschrijven. Zij maakt niet elk menselijk verlies tot een voorbeeld van geestelijke winst.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">7. De kunst van het sterven</h2>
+<h3>7.1. Een handleiding voor een einde dat zich niet laat plannen</h3>
+<p>De vijftiende-eeuwse <em>Ars moriendi</em> presenteert het sterven als iets waarop men zich kan voorbereiden zonder de omstandigheden van zijn dood te kennen. In de langere Latijnse teksttraditie staan onder meer vragen voor de stervende, raad voor de omgeving en gebeden. De korte geïllustreerde traditie legt de nadruk op vijf beproevingen en hun antwoorden. In verschillende versies gaat het om ongeloof, wanhoop, ongeduld, geestelijke hoogmoed en gehechtheid aan aardse goederen of betrekkingen. ‘Kunst’ betekent hier aangeleerde bekwaamheid en geen esthetisch vermogen. De stervende kan niets doen tegen het feit dat hij moet sterven, maar de tekst schrijft hem nog wel een antwoord toe op wat hem overkomt.<a class="ref" href="#noot-29" id="ref-29" aria-label="noot 29"><sup>29</sup></a></p>
+
+<aside class="kant" id="noot-29"><a class="nr" href="#ref-29" aria-label="terug naar de tekst">29</a> Nigel F. Palmer, ‘Ars moriendi und Totentanz. Zur Verbildlichung des Todes im Spätmittelalter’, in Borst e.a. (red.), <em>Tod im Mittelalter</em>, pp. 313–334. Beaty, <em>The Craft of Dying</em>. Voor de lange en korte teksttradities en de Cambridge-druk zie ‘The Art of Dying’, Cambridge University Library.</aside>
+<p>De rangschikking van de beproevingen laat zien dat het gevaar niet alleen uit zwakheid bestaat. Wie niet meer op vergeving durft te hopen, is niet in dezelfde positie als wie het sterfbed gebruikt om de eigen deugd te bewonderen. Toch kan de een de ander niet simpelweg vervangen door meer zelfvertrouwen. De twee beproevingen vragen verschillende antwoorden. De goede dood wordt daardoor niet voorgesteld als het eindpunt van een uniforme geestestoestand. De tekst geeft verschillende lezers woorden voor een onderzoek dat zij op zichzelf moeten toepassen. Hij stelt daarbij geen onbevreesdheid als eis. Hij probeert onderscheid te maken tussen vrees voor het einde en de wanhoop dat verzoening niet meer mogelijk is.</p>
+
+<p>Gehechtheid aan aardse zaken is een bijzonder geval. De stervende kan omgeven zijn door mensen die hij liefheeft en aan wie hij nog verplichtingen heeft. In de langere tekst hebben naasten een positieve taak. In de korte reeks kan wat iemand achterlaat juist de aandacht van het sterven afleiden. Het verschil maakt duidelijk dat de omgeving niet zonder meer goed of slecht is. Naasten kunnen het sterven begeleiden en kunnen tegelijk een reden zijn waarom iemand zich niet kan losmaken. Het sterfboek wil in die situatie de aandacht ordenen. Het vraagt niet dat vroegere betrekkingen onbelangrijk worden verklaard, maar dat zij de laatste beslissing niet geheel in beslag nemen.</p>
+
+<h3>7.2. Het bed als plaats van een onzichtbaar conflict</h3>
+<p>De korte beeldreeks organiseert de gebeurtenissen rondom een herkenbaar bed. In een prent kunnen duivels de aandacht opeisen, terwijl in een andere een engel met zijn woorden of gebaar het antwoord op de beproeving aangeeft. Het is niet nodig om uit de prent af te leiden wat aanwezigen meenden werkelijk te kunnen zien. De houtsnede geeft juist gelijktijdig weer wat in de alledaagse situatie niet voor iedere aanwezige waarneembaar is. Zij zet zichtbare personen, onzichtbare tegenstanders en innerlijke aanvechtingen in dezelfde ruimte. Het bed vormt daarbij een vast oriëntatiepunt. De toeschouwer kan de wisselende figuren en gebaren volgen doordat de beslissende plaats dezelfde blijft.<a class="ref" href="#noot-30" id="ref-30" aria-label="noot 30"><sup>30</sup></a></p>
+
+<aside class="kant" id="noot-30"><a class="nr" href="#ref-30" aria-label="terug naar de tekst">30</a> Palmer, ‘Ars moriendi und Totentanz’, pp. 313–334. Zie voor het slotbeeld <em>Ars moriendi</em>, Cambridge University Library, Inc.3[4246], sig. 11v.</aside>
+<p>Op het slotblad van de Cambridge-druk ontvangt een groep engelen de ziel boven het bed. Een geestelijke staat bij de stervende, terwijl onderaan duivels bijeen zijn. De verschillende hoogtes ordenen de uitkomst zonder het gestorven lichaam te laten verdwijnen. Het kleine mensfiguurtje maakt iets zichtbaar waarvoor geen alledaags voorbeeld bestaat. Het laat een herkenbare persoon voortbestaan zonder opnieuw hetzelfde lichaam te tonen. Dat beeld moet niet worden verward met een afbeelding van de algemene verrijzenis. De prent betreft het onmiddellijke lot van deze stervende en laat het verdere lot van het lichaam buiten het afgebeelde moment.</p>
+
+<p>Als het boek vooraf werd gelezen, kon het een voorstelling bieden van een crisis die de lezer nog niet kende. Als een ander het bij het bed gebruikte, kon het woorden leveren wanneer de stervende zelf niet meer kon lezen. Uit het bestaan van een druk volgt niet dat die tweede situatie altijd de gebruikelijke was. Beide mogelijke lezingen tonen wel waarom beeld en tekst op verschillende manieren bijdragen. De prent laat de samenhang van actoren tegelijk zien. De uitleg noemt de beproeving en geeft een reden voor het antwoord. Een houtsnede vervangt de tekst dus niet voor een vermeend ongeletterd publiek. Ook een geoefende lezer kon aan de prent iets ontlenen wat een opeenvolging van gebeden anders levert.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">8. De doden tegenover de levenden</h2>
+<h3>8.1. Drie levenden en drie doden</h3>
+<p>Het <em>Psalter and Hours of Bonne of Luxembourg</em> biedt een vergelijkingsgeval buiten de Duitstalige literatuur. Op de tegenoverliggende folia 321v en 322r staan drie levenden en drie doden. De groep aan de ene kant kan niet worden gelezen zonder de groep aan de andere kant. Waar een losstaand skelet voornamelijk het verval toont, ontstaat in deze dubbelpagina een ontmoeting. De lezer kan de afstand tussen beide groepen zien en haar met zijn blik overbruggen. De doden wijzen op een toekomst die de levenden nog niet aan hun eigen lichaam herkennen.<a class="ref" href="#noot-31" id="ref-31" aria-label="noot 31"><sup>31</sup></a></p>
+
+<aside class="kant" id="noot-31"><a class="nr" href="#ref-31" aria-label="terug naar de tekst">31</a> <em>Psalter and Hours of Bonne of Luxembourg</em>, vóór 1349, toegeschreven aan Jean Le Noir, Bourgot en atelier, New York, Metropolitan Museum of Art, The Cloisters Collection, inv. 69.86, fols. 321v–322r. Voor de beeldlocatie zie ook de objectregistratie van Penn State University Libraries, ‘The Three Dead (folio 322r)’.</aside>
+<p>Een kostbaar gebedenboek brengt die waarschuwing in een particuliere omgeving. De toeschouwer keert het blad om, komt later op dezelfde plaats terug of houdt de twee pagina’s een tijdlang open. Anders dan bij het kerkportaal is het beeld niet voorgoed verbonden met één plaats waar een wisselende menigte passeert. Het behoorde bij een voorwerp waarvan de vervaardiging zelf getuigt van middelen en status. Dat maakt de waarschuwing niet ongeloofwaardig. Het toont juist aan dat elitecultuur vormen kon voortbrengen waarin de eigen voorrechten ter discussie werden gesteld zonder dat het materiële verschil tussen de lezer en anderen verdween.</p>
+
+<p>De terugkerende doden in dit motief zijn niet uitwisselbaar met de doden die in een verschijningsverhaal om een mis verzoeken. Zij waarschuwen de levenden allereerst door zich als hun mogelijke toekomst te tonen. Een verschijning kan om een specifieke handeling voor een bepaalde dode vragen. Het beeld in het getijdenboek vraagt in de eerste plaats wat een levende met zijn nog beschikbare tijd doet. In beide gevallen krijgt de dode invloed op de levende, maar het soort verplichting is niet hetzelfde. De verschillen verdwijnen als elke aanwezigheid van een lijk eenvoudigweg als <em>memento mori</em> wordt benoemd.<a class="ref" href="#noot-32" id="ref-32" aria-label="noot 32"><sup>32</sup></a></p>
+
+<aside class="kant" id="noot-32"><a class="nr" href="#ref-32" aria-label="terug naar de tekst">32</a> Voor het onderscheid tussen ontmoetingen die tot boete manen en verhalen over terugkerende doden zie Binski, <em>Medieval Death</em>, en Schmitt, <em>Ghosts in the Middle Ages</em>.</aside>
+<h3>8.2. De dodendans laat de standen niet verdwijnen</h3>
+<p>In <em>Des dodes dantz</em>, in 1489 in Lübeck gedrukt, worden de levenden in een reeks aangesproken en met de Dood geconfronteerd. Het Middelnederduits is van belang, maar even belangrijk is de gedrukte ordening. De ene oproep volgt op de andere en het antwoord van een stand kan worden gelezen in het licht van het voorafgaande. De houtblokken leveren verschillende, deels herhaalde typen van de Dood, onder meer met zeis, speer of spade. Niet ieder tafereel verbeeldt een ander soort sterven. Herhaling maakt een patroon herkenbaar, terwijl verschillen in woord en gebaar laten zien welk bezwaar of welk zelfbeeld aan de volgende aangesprokene wordt toegeschreven.<a class="ref" href="#noot-33" id="ref-33" aria-label="noot 33"><sup>33</sup></a></p>
+
+<aside class="kant" id="noot-33"><a class="nr" href="#ref-33" aria-label="terug naar de tekst">33</a> <em>Des dodes dantz</em> (Lübeck, 1489), exemplaar Nürnberg, Germanisches Nationalmuseum, Inc. 8° 28260. Gisela Fischer-Heetfeld, ‘Ars moriendi/Memento mori. Totentanz’, nr. 9.2.a, <em>Katalog der deutschsprachigen illustrierten Handschriften des Mittelalters</em>. Palmer, ‘Ars moriendi und Totentanz’, pp. 313–334.</aside>
+<p>De dodendans maakt aanspraak op universaliteit door de standen niet onherkenbaar te maken. Juist doordat een paus, vorst of andere vertegenwoordiger van zijn stand herkenbaar blijft, kan zichtbaar worden dat geen titel bescherming biedt. De rangorde krijgt dus twee functies. Zij vormt het schema waarin de levenden worden opgeroepen en levert het materiaal voor de omkering die de Dood uitvoert. Hieruit volgt geen programma van maatschappelijke gelijkheid. De reeks kan een hoger geplaatste man aan zijn verantwoordelijkheid herinneren zonder de orde van de standen als zodanig op te heffen. Gelijkheid voor de dood en kritiek op het handelen van afzonderlijke standen zijn te onderscheiden van een voorstel om de samenleving anders in te richten.</p>
+
+<p>Een gedrukte dodendans is bovendien niet hetzelfde als een aan de muur aangebrachte cyclus. Voor een wandvoorstelling kiest een bezoeker hoe ver hij loopt en hoe lang hij stilstaat. De eigenaar van een druk kan terugbladeren, een antwoord met een ander vergelijken en de reeks voorlezen. Het Lübeckse stadsgeheugen kende ook een dodendans uit 1463 in de Marienkirche. De druk van 1489 moet niet zonder nader bewijs als facsimile van die wandcyclus worden behandeld. Overeenkomst in motief zegt nog niet dat de gebruikte teksten, de volgorde van figuren en het bereik van het publiek identiek waren. Het verschil is juist een manier om te zien hoe dezelfde confrontatie in meer dan één gebruiksomgeving kon werken.<a class="ref" href="#noot-34" id="ref-34" aria-label="noot 34"><sup>34</sup></a></p>
+
+<aside class="kant" id="noot-34"><a class="nr" href="#ref-34" aria-label="terug naar de tekst">34</a> Fischer-Heetfeld, ‘Totentanz’, nr. 9.2.a. Zie ook Max J. Friedländer (uitg.), <em>Des Dodes Dantz. Lübeck 1489</em> (Berlin: Graphische Gesellschaft, 1910), en Palmer, ‘Ars moriendi und Totentanz’.</aside>
+<h3>8.3. Het graf van Henry Chichele</h3>
+<p>In de kathedraal van Canterbury toont het vijftiende-eeuwse grafmonument van aartsbisschop Henry Chichele bovenaan een beeltenis in ambtsgewaad. Onder die figuur ligt een uitgemergeld lichaam. De onderste figuur draagt niet op dezelfde wijze de tekenen van rang, maar blijft door haar plaats herkenbaar als het lichaam van de man die boven haar wordt geëerd. Het monument vraagt de bezoeker beide figuren met elkaar te verbinden. De bovenste figuur kan de onderste niet verklaren als een lichaam dat uitsluitend aan een onbekende ander toebehoort. De onderste figuur verhindert dat het ambtsportret als de gehele waarheid over de gestorvene wordt gezien.<a class="ref" href="#noot-35" id="ref-35" aria-label="noot 35"><sup>35</sup></a></p>
+
+<aside class="kant" id="noot-35"><a class="nr" href="#ref-35" aria-label="terug naar de tekst">35</a> Canterbury Cathedral, grafmonument van Henry Chichele (gest. 1443), noordelijke kooromgang. Canterbury Historical and Archaeological Society, ‘Chichele, Archbishop’. Binski, <em>Medieval Death</em>, in het bijzonder p. 139. Christina Welch, ‘For Prayers and Pedagogy’, <em>Fieldwork in Religion</em> 8, nr. 2 (2013), pp. 133–155.</aside>
+<p>Dergelijke grafbeelden worden vaak <em>transi</em> genoemd. De nadruk op het lichaam in verval hoeft niet als afwijzing van de lichamelijkheid te worden uitgelegd. Een grafmonument dat zo veel aandacht voor het gestorven lichaam opeist, doet moeilijk recht aan de stelling dat het lichaam eenvoudig niets meer waard was. Het toont wat een bepaald lichaam is geworden en geeft daardoor aanleiding tot een gebed dat op het lot van een persoon betrokken blijft. Welch verbindt Engelse voorbeelden zowel met onderricht als met een verzoek om voorbede. Haar verdergaande opvatting over de lichamelijke dimensie van het lijden in het vagevuur is een interpretatie, geen voorwaarde om de samenhang van de twee figuren bij Chichele te begrijpen.<a class="ref" href="#noot-36" id="ref-36" aria-label="noot 36"><sup>36</sup></a></p>
+
+<aside class="kant" id="noot-36"><a class="nr" href="#ref-36" aria-label="terug naar de tekst">36</a> Welch, ‘For Prayers and Pedagogy’, pp. 133–155. Voor de institutionele achtergrond van gebed voor de doden zie Oexle, ‘Die Gegenwart der Toten’, pp. 19–77.</aside>
+<p>Het monument maakt bovendien zichtbaar wat de dodendans gemakkelijk aan het oog onttrekt. Een hooggeplaatste dode kan juist door zijn graf zijn sterfelijkheid op een duurzame en opvallende manier laten verkondigen. Dat privilege staat niet buiten de boodschap van het beeld. Het bepaalt wie de gelegenheid had haar aan opeenvolgende generaties mee te geven. De uitgemergelde figuur voert de rang van de aartsbisschop niet op, maar wordt voor de bezoeker behouden door een monument dat zonder die rang moeilijk denkbaar is. Wie uitsluitend van een gelijkmakende dood spreekt, verklaart de onderste figuur, maar nog niet het bestaan van het hele graf.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">9. Pest en laatmiddeleeuwse doodsverbeelding</h2>
+<p>De Zwarte Dood van de veertiende eeuw kon de voorwaarden van het goede sterven aantasten. Wanneer in korte tijd veel mensen ziek werden, konden familieleden, geestelijken en buren niet overal de gebruikelijke bijstand verlenen. Boccaccio beschrijft in de inleiding tot de eerste dag van het <em>Decameron</em> de ontwrichting van Florence in 1348. In zijn voorstelling verliezen begrafenissen hun vertrouwde vorm en liggen doden soms onopgemerkt in hun huis. Die passages zijn niet alleen van belang als getuigenis over wat in de stad gebeurde. Zij bereiden ook de beslissing voor van een gezelschap dat de stad verlaat en zijn dagen met vertellen ordent. De beschrijving van verstoorde begrafenisgebruiken verleent zo betekenis aan een nieuwe, tijdelijke ordening onder de levenden.<a class="ref" href="#noot-37" id="ref-37" aria-label="noot 37"><sup>37</sup></a></p>
+
+<aside class="kant" id="noot-37"><a class="nr" href="#ref-37" aria-label="terug naar de tekst">37</a> Giovanni Boccaccio, <em>Decameron</em>, inleiding tot de eerste dag, in het bijzonder de passages over het wegvallen van bijstand en begrafenisgebruiken. Digitale tekst en Engelse vertaling bij het <em>Decameron Web</em>, Brown University.</aside>
+<p>Dat een epidemie dit effect had op het dagelijks handelen, maakt haar nog niet tot voldoende verklaring voor alle macabere kunst. De vergelijking met het <em>Muspilli</em> laat zien dat dreiging en vergankelijkheid al lang vóór de Zwarte Dood in krachtige beelden konden worden uitgedrukt. Voor een oorzakelijk verband tussen een bepaalde pestgolf en een bepaalde dodendans zijn ten minste de datering, de lokale situatie en gegevens over productie of opdrachtgeverschap nodig. Waar zulke schakels ontbreken, blijft ‘door de pest’ een mogelijke achtergrond en geen bewezen verklaring. Boccaccio’s beschrijving laat bovendien zien dat dezelfde ramp tot heel andere literaire vormen kon leiden dan een optocht van doden.</p>
+
+<p>Huizinga biedt in het hoofdstuk ‘Het beeld van den dood’ van <em>Herfsttij der Middeleeuwen</em> een verklaring voor de nadruk op ontbinding en vergankelijkheid in de laatmiddeleeuwse verbeelding. Hij brengt de roep om het einde te bedenken in verband met de aantrekkingskracht van wat men verliezen zal. Zijn lezing helpt begrijpen waarom een mooie of indrukwekkende wereld een drager van doodsbesef kan worden. Zij kan echter te weinig gewicht geven aan de specifieke taken die een beeld vervulde. Een graf vraagt om gebed voor een bepaalde persoon. Een dodendans verdeelt de waarschuwing over verschillende standen. Geen van beide hoeft uitsluitend de verheviging van een algemeen gevoel van vergankelijkheid te tonen.<a class="ref" href="#noot-38" id="ref-38" aria-label="noot 38"><sup>38</sup></a></p>
+
+<aside class="kant" id="noot-38"><a class="nr" href="#ref-38" aria-label="terug naar de tekst">38</a> Johan Huizinga, <em>Herfsttij der Middeleeuwen</em> (1919), hfdst. XI, ‘Het beeld van den dood’, in de digitale editie van <em>Verzamelde werken</em>, dl. 3, DBNL. Vgl. Binski, <em>Medieval Death</em>, en Palmer, ‘Ars moriendi und Totentanz’.</aside>
+<p>Philippe Ariès’ begrip ‘getemde dood’ heeft de verdienste dat het vraagt naar historisch veranderlijke vormen van nabijheid. Het is minder bruikbaar wanneer vertrouwdheid met een ritueel als bewijs van weinig angst geldt. Men kan goed weten wat bij een sterfbed behoort te gebeuren en desondanks iemands verlies als ondraaglijk ervaren. Ook Norbert Elias’ aandacht voor de maatschappelijke omstandigheden waarin stervenden worden omringd of alleen gelaten, mag niet in de omgekeerde bewering omslaan dat iedere middeleeuwse stervende door een hechte gemeenschap werd opgevangen. Tussen een bekend ritueel en de werkelijke beschikbaarheid van hulp ligt de historische vraag die Boccaccio’s beschrijving zo scherp stelt.<a class="ref" href="#noot-39" id="ref-39" aria-label="noot 39"><sup>39</sup></a></p>
+
+<aside class="kant" id="noot-39"><a class="nr" href="#ref-39" aria-label="terug naar de tekst">39</a> Philippe Ariès, <em>L’homme devant la mort</em> (Paris: Seuil, 1977). Norbert Elias, <em>Über die Einsamkeit der Sterbenden in unseren Tagen</em> (Frankfurt am Main: Suhrkamp, 1982). Voor kritiek op een ongedifferentieerde toepassing van Ariès zie Patschovsky, ‘Tod im Mittelalter’, en Albert, <em>Der Tod in Worten</em>, pp. 9–11.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">10. De Dood voor het gerecht en de mens voor zijn rekening</h2>
+<h3>10.1. De klacht van de Ackermann</h3>
+<p>In <em>Der Ackermann aus Böhmen</em>, gewoonlijk rond 1400 geplaatst, beschuldigt de Ackermann de Dood omdat deze hem zijn vrouw heeft ontnomen. Dat een nabestaande spreekt, verandert de aard van de vraag. De stervende in een sterfboek kan hulp krijgen bij het aanvaarden van zijn eigen einde. De Ackermann moet verder leven nadat een ander gestorven is. Algemene verklaringen over menselijke sterfelijkheid zijn voor hem onvoldoende, want zij beantwoorden niet waarom juist deze persoon hem op dit moment ontvallen is. De tekst kan zijn verlies concreet maken zonder dat de overledene als zelfstandig personage terugkeert. Zij krijgt gestalte in wat de man over haar naar voren brengt en in de plaats die haar afwezigheid in zijn verdere leven inneemt.<a class="ref" href="#noot-40" id="ref-40" aria-label="noot 40"><sup>40</sup></a></p>
+
+<aside class="kant" id="noot-40"><a class="nr" href="#ref-40" aria-label="terug naar de tekst">40</a> Johannes von Tepl, <em>Der Ackermann aus Böhmen</em>, hoofdstukken 1–4 en 33–34. Zie ook Universitätsbibliothek Heidelberg, ‘Johannes von Tepl – Der Ackermann aus Böhmen’, bij Cod. Pal. germ. 76. De mate waarin de tekst autobiografisch is, blijft omstreden.</aside>
+<p>Het geschil is niet te beslissen door te kiezen tussen een verstandige Dood en een onredelijke rouwende. De Dood spreekt in naam van een algemene orde en kan betogen dat de wereld zonder de dood niet bewoonbaar zou blijven. De Ackermann spreekt vanuit een betrekking die voor de Dood niet afzonderlijk hoeft te tellen. Elk heeft daardoor toegang tot iets wat de ander niet kan zeggen. In hoofdstuk 33 wijst God de mens op zijn sterfelijkheid en herinnert hij de Dood eraan dat zijn macht hem is verleend. De afloop verwerpt de rouw niet eenvoudig en maakt de Dood evenmin tot hoogste instantie. Op het oordeel volgt in hoofdstuk 34 een voorbede. Die laatste stap is beslissend. Het argument kan de vrouw niet teruggeven, maar de nabestaande kan nog tot God spreken voor haar.<a class="ref" href="#noot-41" id="ref-41" aria-label="noot 41"><sup>41</sup></a></p>
+
+<aside class="kant" id="noot-41"><a class="nr" href="#ref-41" aria-label="terug naar de tekst">41</a> Johannes von Tepl, <em>Der Ackermann</em>, hfdst. 33–34. Voor het slotgebed zie ook de transcriptie van Cod. Pal. germ. 76, fol. 30v.</aside>
+<p>Het Heidelbergse handschrift versterkt de wisselwerking tussen de posities. De tekeningen herhalen de ontmoeting van beide figuren terwijl de plaats van de sprekers verandert. Het geraamte uit de dodendans hoeft doorgaans slechts de volgende mens te ontbieden. Hier moet het geregeld blijven staan om het antwoord van de nabestaande te horen. Dat maakt de personificatie geschikt voor een tegenspraak die aan het sterfbed zelf niet mogelijk is. De Dood krijgt een stem en wordt daardoor aanspreekbaar, maar die verbeeldingsgreep verandert niets aan zijn macht om een leven te beëindigen. Het verhaal geeft dus geen schijnoplossing voor het verlies. Het geeft de rouw een vorm waarin zij haar eigen aanspraak kan laten horen.<a class="ref" href="#noot-42" id="ref-42" aria-label="noot 42"><sup>42</sup></a></p>
+
+<aside class="kant" id="noot-42"><a class="nr" href="#ref-42" aria-label="terug naar de tekst">42</a> Universitätsbibliothek Heidelberg, beschrijving van Cod. Pal. germ. 76, onderdeel ‘Die Bilder von Ackermann und Tod’.</aside>
+<h3>10.2. De rekening van Elckerlijc</h3>
+<p>In het Middelnederlandse <em>Elckerlijc</em> wordt de hoofdpersoon niet aangesproken omdat een ander is gestorven. Hij krijgt zelf het bevel rekenschap af te leggen. De Dood meldt zich als gezant van God en ontneemt hem de verwachting dat het tijdstip van die verantwoording te regelen valt. De allegorische vorm maakt een reeks proeven mogelijk. Gezelschap, verwanten en bezit blijken niet te kunnen meegaan. De zwakke <em>Duecht</em> kan pas na de ommekeer van Elckerlijc daadwerkelijk hulp bieden. De ontwikkeling van die figuur verhindert dat het stuk alleen als een opsomming van gebrekkige vrienden wordt gelezen. Het maakt verschil wat Elckerlijc doet nadat hij de oproep heeft ontvangen.<a class="ref" href="#noot-43" id="ref-43" aria-label="noot 43"><sup>43</sup></a></p>
+
+<aside class="kant" id="noot-43"><a class="nr" href="#ref-43" aria-label="terug naar de tekst">43</a> <em>Elckerlijc</em>, uitg. A. van Elslander (1985), tekst en inleiding in DBNL, met name de eerste oproep van de Dood en de scènes met <em>Duecht</em> en <em>Biechte</em>.</aside>
+<p>De rekening is een metafoor voor een leven dat nog eens beoordeeld moet worden. Zij werkt omdat een rekening verschillende tijden bij elkaar brengt. Handelingen die op het moment zelf onbelangrijk leken, kunnen bij de afrekening opnieuw meetellen. Tegelijk heeft de hoofdpersoon niet de beschikking over een neutraal kasboek waarmee hij zijn eigen onschuld kan aantonen. Het drama voert hem van de verwachting dat hij een gunstige regeling kan treffen naar de vraag wat en wie er werkelijk met hem meegaat. In het theater kan het publiek dat verloop volgen terwijl de spelers telkens tijdelijk aan- of afwezig zijn. Het vertrek van een personage maakt de vermindering van steun zichtbaar. Zo draagt de vorm van het spel aan de gedachtegang bij.</p>
+
+<p>Dat in <em>Elckerlijc</em> veel gezelschap wegvalt, rechtvaardigt niet de conclusie dat de mens geheel alleen sterft. De allegorie onderscheidt steun die ophoudt van steun die een mens verder helpt. <em>Duecht</em> kan meegaan waar lichamelijke en maatschappelijke vermogens dat niet kunnen. Het stuk laat dus zien dat afhankelijkheid en persoonlijke verantwoording elkaar niet uitsluiten. De mens kan niet een ander in zijn plaats laten sterven, maar hij bereikt het punt van rekenschap evenmin zonder betrekkingen die tijdens het leven zijn gevormd. Daarmee staat het spel dichter bij het sterfboek dan de aanvankelijke weigeringen van zijn gezelschap doen vermoeden.</p>
+
+<p>De vergelijking met de Ackermann maakt tenslotte duidelijk waarom ‘personificatie’ alleen geen verklaring is. In beide teksten verschijnt de Dood als iemand tot wie men kan spreken. In het Duitse geschil is hij de beklaagde en betreft de inzet een reeds geleden verlies. In het Nederlandse spel is hij de gezant en betreft de inzet het naderende oordeel over de aangesprokene. Dezelfde verteltechniek geeft achtereenvolgens een achterblijver gelegenheid zijn bezwaar te uiten en een toekomstige dode gelegenheid zijn leven opnieuw te bezien. Het verschil ligt in de verdeling van gezag en tijd, niet in de keuze om wel of geen skelet af te beelden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">11. Conclusie</h2>
+<p>Het vruchtbaarste uitgangspunt van Haas is de verbinding tussen literaire voorstelling en sterfpraktijk. Daardoor kan men in een heldenverhaal een gebaar herkennen dat aan gebed of belijdenis doet denken zonder het verhaal als verslag van een werkelijke dood te behandelen. De vergelijking met sculptuur, druk en liturgie scherpt dat uitgangspunt aan. Het <em>Muspilli</em> voert de toehoorder van de ziel van één mens naar de verwoesting van de wereld. Het portaal van Conques verdeelt die wereld ruimtelijk in het zicht van iemand die de kerk betreedt. Het sterfboek organiseert het antwoord van de stervende rondom één bed. Het graf van Chichele plaatst twee voorstellingen van hetzelfde lichaam boven elkaar en maakt de bezoeker verantwoordelijk voor hun samenlezing. Het medium bepaalt telkens mede hoe de toeschouwer in het gebeuren wordt betrokken.</p>
+
+<p>De bronnen laten zien dat de gemeenschappelijke sterfelijkheid verschillen niet opheft. In de dodendans moet de stand van de aangesprokene herkenbaar blijven om te kunnen tonen wat zijn titel niet vermag. Een graf kan hetzelfde inzicht verkondigen en tegelijk getuigen van ongelijke toegang tot een blijvende gedachtenis. Ook in de literatuur volgt uit één oordeel niet dat alle verliezen op dezelfde wijze beschreven kunnen worden. De Ackermann verlangt een verklaring voor het verlies van iemand die niet kan worden vervangen. De algemene orde antwoordt daarop zonder het verlies ongedaan te maken. Het slotgebed is dan geen herhaling van die orde, maar de handeling die voor de rouwende nog mogelijk is.</p>
+
+<p>In dit licht staat het onderscheiden van doodsbeelden tegenover een algemene uitspraak over de gevoelswereld van de middeleeuwen. De zichtbaarheid van een geraamte is geen meting van angst. Een kerkelijk sterfritueel bewijst evenmin dat het einde werd aanvaard. Wat de bronnen wél tonen, is welke handelingen en woorden beschikbaar waren om het einde van betekenis te voorzien, en waar die middelen tekortschoten. Dat biedt ook een vergelijkingspunt met R. F. Beerlings <em>Moderne doodsproblematiek</em>. Het bestaan van een gemeenschappelijke taal voor de dood neemt niet weg dat niemand het sterven van een ander kan overnemen. De middeleeuwse bronnen laten zien hoe men die onoverdraagbaarheid kon voorstellen zonder de stervende buiten zijn gemeenschap te plaatsen. Dat is een historische vergelijking, geen bewering dat Beerling zijn analyse aan Haas heeft ontleend.<a class="ref" href="#noot-44" id="ref-44" aria-label="noot 44"><sup>44</sup></a></p>
+
+<aside class="kant" id="noot-44"><a class="nr" href="#ref-44" aria-label="terug naar de tekst">44</a> R. F. Beerling, <em>Moderne doodsproblematiek. Een vergelijkende studie over Simmel, Heidegger en Jaspers</em> (Delft: Delftsche Uitgeversmaatschappij, 1945). Voor een andere, sociologische vraagstelling zie Alois Hahn, ‘Tod und Sterben in soziologischer Sicht’, in Jan Assmann en Rolf Trauzettel (red.), <em>Tod, Jenseits und Identität</em> (Freiburg im Breisgau: Alber, 2002), pp. 55–89.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">Bibliografie</h2>
+<h3>Primaire bronnen en objecten</h3>
+<p>Augustinus. <em>De civitate Dei</em>. Uitg. Bernhard Dombart en Alfons Kalb. CCSL 47–48. Turnhout: Brepols, 1955.</p>
+
+<p><em>Ars moriendi</em>. Omstreeks 1470, mogelijk Augsburg. Cambridge University Library, Inc.3[4246]. <a href="https://exhibitions.lib.cam.ac.uk/reformation/artifacts/the-art-of-dying/">Catalogus en slotprent</a>.</p>
+
+<p>Benedictus XII. <em>Benedictus Deus</em> (1336). In Heinrich Denzinger en Peter Hünermann (red.), <em>Enchiridion symbolorum</em>, nrs. 1000–1002.</p>
+
+<p>Boccaccio, Giovanni. <em>Decameron</em>. Eerste dag, inleiding. <a href="https://cds.library.brown.edu/projects/Decameron/texts/DecShowText.php?expand=day01&amp;lang=eng&amp;myID=d01intro">Decameron Web, Brown University</a>.</p>
+
+<p><em>La Chanson de Roland</em>. Oxfordse versie. Uitg. Ian Short. Paris: Librairie Générale Française, 1990.</p>
+
+<p><em>Des dodes dantz</em>. Lübeck, 1489. Nürnberg, Germanisches Nationalmuseum, Inc. 8° 28260. <a href="https://kdih.badw.de/datenbank/druck/9/2/a">KdiH 9.2.a</a>. Facsimile, uitg. Max J. Friedländer. Berlin: Graphische Gesellschaft, 1910.</p>
+
+<p>Eckhart, Meister. <em>Die deutschen Werke</em>. Dl. II, <em>Predigten</em>. Uitg. Josef Quint. Stuttgart: Kohlhammer, 1971.</p>
+
+<p><em>Den spyeghel der salicheyt van Elckerlijc</em>. Uitg. A. van Elslander. 8e druk. Antwerpen: De Nederlandsche Boekhandel, 1985. <a href="https://www.dbnl.org/tekst/_elc001elck01_01/">Digitale editie, DBNL</a>.</p>
+
+<p>Gottfried von Straßburg. <em>Tristan</em>. Uitg. Rüdiger Krohn. 3 dln. Stuttgart: Reclam, 1980.</p>
+
+<p>Grafmonument van Henry Chichele. Vijftiende eeuw. Canterbury Cathedral, noordelijke kooromgang. <a href="https://www.canterbury-archaeology.org.uk/chichele-archbishop-via-memorial-stones-index">Objectbeschrijving, Canterbury Historical and Archaeological Society</a>.</p>
+
+<p>Johannes von Tepl. <em>Der Ackermann aus Böhmen</em>. Omstreeks 1400. Heidelberg, Universitätsbibliothek, Cod. Pal. germ. 76, omstreeks 1470. <a href="https://digi.ub.uni-heidelberg.de/de/bpd/glanzlichter/oberdeutsche/henfflin/cpg76.html">Digitale presentatie</a>.</p>
+
+<p><em>Muspilli</em>. München, Bayerische Staatsbibliothek, Clm 14098. <a href="https://mdz-nbn-resolving.de/urn:nbn:de:bvb:12-bsb00033085-3">Digitaal facsimile</a>. <a href="https://www.hs-augsburg.de/~harsch/germanica/Chronologie/09Jh/Muspilli/mus_frag.html">Leeseditie, Bibliotheca Augustana</a>.</p>
+
+<p><em>Das Nibelungenlied</em>. Uitg. Karl Bartsch en Helmut de Boor, herzien door Roswitha Wisniewski. 22e druk. Mannheim: Brockhaus, 1988.</p>
+
+<p>Pfaffe Konrad. <em>Das Rolandslied</em>. Uitg. Dieter Kartschoke. Stuttgart: Reclam, 1993.</p>
+
+<p><em>Psalter and Hours of Bonne of Luxembourg</em>. Vóór 1349. Toegeschreven aan Jean Le Noir, Bourgot en atelier. New York, The Metropolitan Museum of Art, The Cloisters Collection, 69.86. <a href="https://digital.libraries.psu.edu/digital/collection/arthist2/id/132408/">Objectregistratie van fol. 322r</a>.</p>
+
+<p>Thomas. <em>Les fragments du Roman de Tristan</em>. Uitg. Bartina H. Wind. Genève: Droz, 1960.</p>
+
+<p>Timpaan van het Laatste Oordeel. Eerste helft twaalfde eeuw. Conques, abdijkerk Sainte-Foy, westportaal. <a href="https://www.tourisme-conques.fr/en/en-conques/the-tympanum">Objectbeschrijving, Office de tourisme Conques-Marcillac</a>.</p>
+
+<h3>Secundaire literatuur</h3>
+<p>Albert, Bettina. <em>Der Tod in Worten. Todesdarstellungen in der Literatur des frühen Mittelalters</em>. Marburg: Tectum, 2014.</p>
+
+<p>Ariès, Philippe. <em>L’homme devant la mort</em>. Paris: Seuil, 1977.</p>
+
+<p>Beaty, Nancy Lee. <em>The Craft of Dying. A Study of the Literary Traditions of the Ars Moriendi in England</em>. New Haven: Yale University Press, 1970.</p>
+
+<p>Beerling, R. F. <em>Moderne doodsproblematiek. Een vergelijkende studie over Simmel, Heidegger en Jaspers</em>. Delft: Delftsche Uitgeversmaatschappij, 1945.</p>
+
+<p>Binski, Paul. <em>Medieval Death. Ritual and Representation</em>. London: British Museum Press, 1996.</p>
+
+<p>Borst, Arno, Gerhart von Graevenitz, Alexander Patschovsky en Karlheinz Stierle (red.). <em>Tod im Mittelalter</em>. Konstanz: Universitätsverlag Konstanz, 1993.</p>
+
+<p>Cirlot, Victoria. ‘El amor de lejos y el valor de la imagen. Elaboración y negación del mito del amor en la Europa medieval’. In <em>Memoria, mito y realidad en la historia medieval</em>, pp. 281–310. Logroño: Instituto de Estudios Riojanos, 2003. <a href="https://dialnet.unirioja.es/descarga/articulo/814542.pdf">Digitale tekst</a>.</p>
+
+<p>D’Avray, D. L. <em>Death and the Prince. Memorial Preaching before 1350</em>. Oxford: Clarendon Press, 1994.</p>
+
+<p>Elias, Norbert. <em>Über die Einsamkeit der Sterbenden in unseren Tagen</em>. Frankfurt am Main: Suhrkamp, 1982.</p>
+
+<p>Haas, Alois M. <em>Gottleiden – Gottlieben. Studien zur volkssprachlichen Mystik des Mittelalters</em>. Frankfurt am Main: Insel, 1989.</p>
+
+<p>Haas, Alois M. <em>Todesbilder im Mittelalter. Fakten und Hinweise in der deutschen Literatur</em>. Darmstadt: Wissenschaftliche Buchgesellschaft, 1989. <a href="https://katalog.bibliothek.kit.edu/bib/202403">Catalogusrecord</a>. <a href="https://books.google.com/books?id=e_8ZAAAAYAAJ">Beperkte digitale inzage</a>.</p>
+
+<p>Hahn, Alois. ‘Tod und Sterben in soziologischer Sicht’. In Jan Assmann en Rolf Trauzettel (red.), <em>Tod, Jenseits und Identität. Perspektiven einer kulturwissenschaftlichen Thanatologie</em>, pp. 55–89. Freiburg im Breisgau: Alber, 2002.</p>
+
+<p>Huizinga, Johan. <em>Herfsttij der Middeleeuwen</em>. 1919. In <em>Verzamelde werken</em>, dl. 3, <em>Cultuurgeschiedenis I</em>. Haarlem: Tjeenk Willink, 1949. <a href="https://www.dbnl.org/tekst/huiz003verz04_01/">Digitale editie, DBNL</a>.</p>
+
+<p>Kamenzin, Manuel. <em>Die Tode der römisch-deutschen Könige und Kaiser (1150–1349)</em>. Ostfildern: Thorbecke, 2020.</p>
+
+<p>Knaeble, Susanne, Silvan Wagner en Viola Wittmann (red.). <em>Gott und Tod. Tod und Sterben in der höfischen Kultur des Mittelalters</em>. Berlin: LIT, 2011.</p>
+
+<p>Knaeble, Susanne, Silvan Wagner en Viola Wittmann. ‘Gott und Tod in der höfischen Kultur des Mittelalters. Einleitung’. In <em>Gott und Tod</em>, pp. 9–32.</p>
+
+<p>Le Goff, Jacques. <em>La naissance du Purgatoire</em>. Paris: Gallimard, 1981.</p>
+
+<p>Moreira, Isabel. <em>Heaven’s Purge. Purgatory in Late Antiquity</em>. Oxford: Oxford University Press, 2010.</p>
+
+<p>Oexle, Otto Gerhard. ‘Die Gegenwart der Toten’. In Herman Braet en Werner Verbeke (red.), <em>Death in the Middle Ages</em>, pp. 19–77. Leuven: Leuven University Press, 1983.</p>
+
+<p>Oexle, Otto Gerhard. ‘Mahl und Spende im mittelalterlichen Totenkult’. <em>Frühmittelalterliche Studien</em> 18 (1984), pp. 401–415.</p>
+
+<p>Ohler, Norbert. <em>Sterben und Tod im Mittelalter</em>. München: Artemis, 1990.</p>
+
+<p>Palmer, Nigel F. ‘Ars moriendi und Totentanz. Zur Verbildlichung des Todes im Spätmittelalter. Mit einer Bibliographie zur Ars moriendi’. In Borst e.a. (red.), <em>Tod im Mittelalter</em>, pp. 313–334.</p>
+
+<p>Patschovsky, Alexander. ‘Tod im Mittelalter. Eine Einführung’. In Borst e.a. (red.), <em>Tod im Mittelalter</em>, pp. 9–24.</p>
+
+<p>Paxton, Frederick S. <em>Christianizing Death. The Creation of a Ritual Process in Early Medieval Europe</em>. Ithaca: Cornell University Press, 1990.</p>
+
+<p>Schlechtweg-Jahn, Ralf. ‘Zwischen Todesangst und Gottvertrauen. Angst als “dritter Raum” im Rolandslied’. In Knaeble, Wagner en Wittmann (red.), <em>Gott und Tod</em>, vanaf p. 193.</p>
+
+<p>Schmitt, Jean-Claude. <em>Ghosts in the Middle Ages. The Living and the Dead in Medieval Society</em>. Vert. Teresa Lavender Fagan. Chicago: University of Chicago Press, 1998.</p>
+
+<p>Watkins, C. S. ‘Sin, Penance and Purgatory in the Anglo-Norman Realm. The Evidence of Visions and Ghost Stories’. <em>Past &amp; Present</em> 175 (2002), pp. 3–33.</p>
+
+<p>Welch, Christina. ‘For Prayers and Pedagogy. Contextualizing English Carved Cadaver Monuments of the Late-Medieval Social and Religious Elite’. <em>Fieldwork in Religion</em> 8, nr. 2 (2013), pp. 133–155. <a href="https://doi.org/10.1558/fiel.v8i2.133">DOI</a>.</p>
+
+<p>Wittmann, Viola. ‘Gottes Werk und Teufels Beitrag. Höfische Identitätskonstruktion zwischen Tod und Sterben im Nibelungenlied’. In Knaeble, Wagner en Wittmann (red.), <em>Gott und Tod</em>, vanaf p. 169.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="groethuysen-en-beerling.html">Bernard Groethuysen en de dood van de burger</a> · <a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 44 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

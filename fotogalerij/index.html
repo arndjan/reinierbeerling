@@ -141,10 +141,23 @@ h1{font-weight:500;font-size:2.5rem;line-height:1.1;margin:0 0 1.1rem}
 .foto.staand img{width:auto;max-width:100%;max-height:78vh;margin:0 auto}
 .foto figcaption{margin-top:.7rem;font-size:.84em;line-height:1.4;color:var(--inkt-licht);text-align:center}
 .foto figcaption .nr{color:var(--rood);margin-right:.35em;font-feature-settings:"lnum" 1}
+.netwerkkop{font-weight:500;font-size:1.6rem;margin:4.5rem 0 2rem;padding-top:1.6rem;border-top:1px solid var(--lijn-zacht)}
+.netwerk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.6rem 2rem;align-items:end}
+.foto.klein{margin:0}
+.foto.klein img{width:auto;max-width:100%;max-height:22rem;margin:0 auto}
+.foto.klein figcaption{hyphens:manual;-webkit-hyphens:manual}
+@media (max-width:480px){.netwerk{gap:2rem 1.2rem}}
 .slotteken{text-align:center}
 .slotteken .labyrint{width:1.15rem;height:1.15rem;display:inline-block}
 @media print{:root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--rood:#000}.terug{display:none}.foto{break-inside:avoid}.foto img{max-height:20cm;width:auto;max-width:100%;margin:0 auto}}
 </style>
+
+
+
+
+
+
+
 
 
 
@@ -186,7 +199,7 @@ details.inhoud a{border:none}
 <body>
 <div class="blad">
   <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a class="actief" aria-current="page" href="../fotogalerij/">Foto’s</a></nav>
-  <p class="rubriek">Beelden <span class="nr">·</span> negen foto's</p>
+  <p class="rubriek">Beelden <span class="nr">·</span> tien foto's en portretten uit zijn netwerk</p>
   <h1>Fotogalerij</h1>
   <p class="auteur">Verzameling Jan Gulmans</p>
   <figure class="foto staand" id="foto-1">
@@ -194,12 +207,12 @@ details.inhoud a{border:none}
     <figcaption><span class="nr">1</span> Reinier Franciscus Beerling <span style="white-space:nowrap">(7-4-1905</span> – <span style="white-space:nowrap">29-11-1979)</span></figcaption>
   </figure>
   <figure class="foto" id="foto-2">
-    <a href="foto/2.jpg"><img src="foto/2-klein.jpg" width="800" height="543" alt="Familie Beerling (Reinier Beerling staande, in het midden)" loading="eager"></a>
-    <figcaption><span class="nr">2</span> Familie Beerling (Reinier Beerling staande, in het midden)</figcaption>
+    <a href="foto/2.jpg"><img src="foto/2-klein.jpg" width="800" height="543" alt="Familie Beerling (R.F. Beerling staande, in het midden)" loading="eager"></a>
+    <figcaption><span class="nr">2</span> Familie Beerling (R.F. Beerling staande, in het midden)</figcaption>
   </figure>
   <figure class="foto staand" id="foto-3">
-    <a href="foto/3.jpg"><img src="foto/3-klein.jpg" width="590" height="800" alt="Amelia Maria Wilhelmina Beerling-Lysen (1915-27-11-1999)" loading="lazy"></a>
-    <figcaption><span class="nr">3</span> Amelia Maria Wilhelmina Beerling-Lysen <span style="white-space:nowrap">(1915</span>-<span style="white-space:nowrap">27-11-1999)</span></figcaption>
+    <a href="foto/3.jpg"><img src="foto/3-klein.jpg" width="590" height="800" alt="Amelia Maria Wilhelmina Beerling-Lijsen (1915-27-11-1999)" loading="lazy"></a>
+    <figcaption><span class="nr">3</span> Amelia Maria Wilhelmina Beerling-Lijsen <span style="white-space:nowrap">(1915</span>-<span style="white-space:nowrap">27-11-1999)</span></figcaption>
   </figure>
   <figure class="foto staand" id="foto-4">
     <a href="foto/4.jpg"><img src="foto/4-klein.jpg" width="550" height="800" alt="R. F. Beerling" loading="lazy"></a>
@@ -210,23 +223,90 @@ details.inhoud a{border:none}
     <figcaption><span class="nr">5</span> Promotieplechtigheid Universiteit Amsterdam, <span style="white-space:nowrap">1945</span></figcaption>
   </figure>
   <figure class="foto staand" id="foto-6">
-    <a href="foto/6.jpg"><img src="foto/6-klein.jpg" width="515" height="800" alt="Reinier Beerling" loading="lazy"></a>
-    <figcaption><span class="nr">6</span> Reinier Beerling</figcaption>
+    <a href="foto/6.jpg"><img src="foto/6-klein.jpg" width="515" height="800" alt="R. F. Beerling" loading="lazy"></a>
+    <figcaption><span class="nr">6</span> R. F. Beerling</figcaption>
   </figure>
   <figure class="foto" id="foto-7">
-    <a href="foto/7.jpg"><img src="foto/7-klein.jpg" width="800" height="578" alt="Beerling tijdens de verdediging van zijn dissertatie" loading="lazy"></a>
-    <figcaption><span class="nr">7</span> Beerling tijdens de verdediging van zijn dissertatie</figcaption>
+    <a href="foto/7.jpg"><img src="foto/7-klein.jpg" width="800" height="578" alt="Beerling tijdens de verdediging van zijn proefschrift, 1945" loading="lazy"></a>
+    <figcaption><span class="nr">7</span> Beerling tijdens de verdediging van zijn proefschrift, <span style="white-space:nowrap">1945</span></figcaption>
   </figure>
   <figure class="foto staand" id="foto-8">
-    <a href="foto/8.jpg"><img src="foto/8-klein.jpg" width="542" height="800" alt="Beerling op afscheidsreceptie" loading="lazy"></a>
-    <figcaption><span class="nr">8</span> Beerling op afscheidsreceptie</figcaption>
+    <a href="foto/8.jpg"><img src="foto/8-klein.jpg" width="542" height="800" alt="Beerling tijdens de afscheidsreceptie, 1973" loading="lazy"></a>
+    <figcaption><span class="nr">8</span> Beerling tijdens de afscheidsreceptie, <span style="white-space:nowrap">1973</span></figcaption>
   </figure>
   <figure class="foto staand" id="foto-9">
-    <a href="foto/9.jpg"><img src="foto/9-klein.jpg" width="533" height="800" alt="Beerling" loading="lazy"></a>
-    <figcaption><span class="nr">9</span> Beerling</figcaption>
+    <a href="foto/9.jpg"><img src="foto/9-klein.jpg" width="533" height="800" alt="R. F. Beerling" loading="lazy"></a>
+    <figcaption><span class="nr">9</span> R. F. Beerling</figcaption>
   </figure>
+  <figure class="foto staand" id="foto-10">
+    <a href="foto/10.jpg"><img src="foto/10-klein.jpg" width="520" height="800" alt="R. F. Beerling" loading="lazy"></a>
+    <figcaption><span class="nr">10</span> R. F. Beerling</figcaption>
+  </figure>
+  <h2 class="netwerkkop" id="netwerk">Uit het netwerk van Beerling</h2>
+  <div class="netwerk">
+    <figure class="foto klein" id="netwerk-1">
+      <a href="foto/netwerk-1.jpg"><img src="foto/netwerk-1-klein.jpg" width="260" height="331" alt="Bergson" loading="lazy"></a>
+      <figcaption>Bergson</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-2">
+      <a href="foto/netwerk-2.jpg"><img src="foto/netwerk-2-klein.jpg" width="180" height="222" alt="Arthur Schopenhauer" loading="lazy"></a>
+      <figcaption>Arthur Schopenhauer</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-3">
+      <a href="foto/netwerk-3.jpg"><img src="foto/netwerk-3-klein.jpg" width="180" height="270" alt="Friedrich Nietzsche" loading="lazy"></a>
+      <figcaption>Friedrich Nietzsche</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-4">
+      <a href="foto/netwerk-4.jpg"><img src="foto/netwerk-4-klein.jpg" width="180" height="262" alt="Wilhelm Dilthey" loading="lazy"></a>
+      <figcaption>Wilhelm Dilthey</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-5">
+      <a href="foto/netwerk-5.jpg"><img src="foto/netwerk-5-klein.jpg" width="264" height="191" alt="Helmuth Plessner" loading="lazy"></a>
+      <figcaption>Helmuth Plessner</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-6">
+      <a href="foto/netwerk-6.jpg"><img src="foto/netwerk-6-klein.jpg" width="180" height="240" alt="Georg Simmel" loading="lazy"></a>
+      <figcaption>Georg Simmel</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-7">
+      <a href="foto/netwerk-7.jpg"><img src="foto/netwerk-7-klein.jpg" width="188" height="259" alt="Henri Bergson" loading="lazy"></a>
+      <figcaption>Henri Bergson</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-8">
+      <a href="foto/netwerk-8.jpg"><img src="foto/netwerk-8-klein.jpg" width="560" height="800" alt="Simon Vestdijk aan het eind van zijn studententijd. Bron: Hans Visser, Simon Vestdijk. Een schrijversleven, Utrecht: Kwadraat, 1987." loading="lazy"></a>
+      <figcaption>Simon Vestdijk aan het eind van zijn studententijd. Bron: Hans Visser, <em>Simon Vestdijk. Een schrijversleven,</em> Utrecht: Kwadraat, <span style="white-space:nowrap">1987</span>.</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-9">
+      <a href="foto/netwerk-9.jpg"><img src="foto/netwerk-9-klein.jpg" width="240" height="348" alt="Simon Vestdijk" loading="lazy"></a>
+      <figcaption>Simon Vestdijk</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-10">
+      <a href="foto/netwerk-10.jpg"><img src="foto/netwerk-10-klein.jpg" width="287" height="273" alt="Simon Vestdijk" loading="lazy"></a>
+      <figcaption>Simon Vestdijk</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-11">
+      <a href="foto/netwerk-11.jpg"><img src="foto/netwerk-11-klein.jpg" width="175" height="233" alt="Menno Ter Braak" loading="lazy"></a>
+      <figcaption>Menno Ter Braak</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-12">
+      <a href="foto/netwerk-12.jpg"><img src="foto/netwerk-12-klein.jpg" width="400" height="300" alt="Jean-Paul Sartre" loading="lazy"></a>
+      <figcaption>Jean-Paul Sartre</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-13">
+      <a href="foto/netwerk-13.jpg"><img src="foto/netwerk-13-klein.jpg" width="200" height="283" alt="L’être et le néant, het eerste hoofdwerk van Sartre" loading="lazy"></a>
+      <figcaption>L’être et le néant, het eerste hoofdwerk van Sartre</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-14">
+      <a href="foto/netwerk-14.jpg"><img src="foto/netwerk-14-klein.jpg" width="221" height="349" alt="Existentialisme" loading="lazy"></a>
+      <figcaption>Existentialisme</figcaption>
+    </figure>
+    <figure class="foto klein" id="netwerk-15">
+      <a href="foto/netwerk-15.jpg"><img src="foto/netwerk-15-klein.jpg" width="434" height="326" alt="Sartre" loading="lazy"></a>
+      <figcaption>Sartre</figcaption>
+    </figure>
+  </div>
   <p class="slotteken"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
-  <p class="colofon">Proefversie van de galerij. Foto's en onderschriften zoals aangeleverd door Jan Gulmans, oktober 2026; bij foto 1 is de geboortedatum aangevuld uit het manuscript. Klik op een foto voor een grotere versie.</p>
+  <p class="colofon">Proefversie van de galerij. Foto's en onderschriften zoals aangeleverd door Jan Gulmans, oktober en december 2026; bij foto 1 is de geboortedatum aangevuld uit het manuscript. Klik op een foto voor een grotere versie.</p>
 </div>
 </body>
 </html>

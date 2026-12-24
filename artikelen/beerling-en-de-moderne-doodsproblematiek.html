@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moderne doodsproblematiek — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst p,.tekst li{overflow-wrap:break-word}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">15</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">18</span></li><li><a class="actief" href="./#d">Leven en dood</a> <span class="n">5</span><ul><li><a href="dood-en-moderniteit.html">Dood en moderniteit</a></li><li><a class="actief" aria-current="page" href="beerling-en-de-moderne-doodsproblematiek.html">Moderne doodsproblematiek</a></li><li><a href="groethuysen-en-beerling.html">Bernard Groethuysen en de dood van de burger</a></li><li><a href="beelden-van-de-dood-in-de-middeleeuwen.html">Beelden van de dood in de middeleeuwen</a></li><li><a href="simmel-metaphysik-des-todes-vertaling.html">Georg Simmel, Metafysica van de dood</a></li></ul></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#d">Leven en dood</a></p>
+    <h1>Moderne doodsproblematiek<span class="ondertitel">R.F. Beerling, de grenzen van de existentie en de metafysica van de dood</span></h1>
+    <details class="inhoud"><summary>Inhoud · 41 secties</summary><ol><li><a href="#s1">Samenvatting</a></li><li><a href="#s2">1. Inleiding: de dood als toetssteen van het mensbeeld</a></li><li><a href="#s3">2. De intellectuele situatie van 1945</a></li><li><a href="#s4">3. De status van de bronnen en het probleem van toeschrijving</a></li><li><a href="#s5">4. Waarom de dood geen gewoon kennisobject is</a></li><li><a href="#s6">5. Eindigheid en het begrip grens</a></li><li><a href="#s7">6. Begrenzing en ontgrenzing als dialectiek</a></li><li><a href="#s8">7. Simmel: leven, vorm en meer-dan-leven</a></li><li><a href="#s9">8. Van levensfilosofie naar existentie</a></li><li><a href="#s10">9. Heidegger: het zijn-ten-dode</a></li><li><a href="#s11">10. Eigenlijkheid en het gevaar van isolering</a></li><li><a href="#s12">11. Jaspers: grenssituatie en transcendentie</a></li><li><a href="#s13">12. De driehoek Simmel–Heidegger–Jaspers</a></li><li><a href="#s14">13. Sartres tegenwerping aan Heidegger</a></li><li><a href="#s15">14. Epicurus en de verleiding van de onverschilligheid</a></li><li><a href="#s16">15. Religieuze beelden: einde, voortzetting, omzetting</a></li><li><a href="#s17">16. Van Plato tot christelijke eschatologie</a></li><li><a href="#s18">17. Theologie van de dood: Rahner, Jüngel en Pannenberg</a></li><li><a href="#s19">18. Sterben van Schnitzler: literatuur als kennislaboratorium</a></li><li><a href="#s20">19. Vestdijk als eerste kritische lezer</a></li><li><a href="#s21">20. Paradoxale verenkeling: een vruchtbare maar gevaarlijke brug</a></li><li><a href="#s22">21. De dood als antisociaal feit</a></li><li><a href="#s23">22. Commercialisering, techniek en de verheimelijking van het sterven</a></li><li><a href="#s24">23. De medische grens: uitstellen is niet uitbannen</a></li><li><a href="#s25">24. De moderne doodservaring en historische verandering</a></li><li><a href="#s26">25. Transcendentie zonder gemakkelijke metafysica</a></li><li><a href="#s27">26. Vrijheid, verantwoordelijkheid en vergankelijkheid</a></li><li><a href="#s28">27. De verwantschap met wijsgerige sociologie</a></li><li><a href="#s29">28. Kritische balans: sterke punten en zwakke plekken</a></li><li><a href="#s30">29. Betekenis voor de intellectuele biografie</a></li><li><a href="#s31">30. Conclusie: de onophefbare grens en de open menselijke wereld</a></li><li><a href="#s32">De analytische wending: wat vraagt Fischer anders dan Beerling?</a></li><li><a href="#s33">Deprivationisme: de dood als verlies van een mogelijke toekomst</a></li><li><a href="#s34">Epicurus, het symmetrieargument en het tijdstip van schade</a></li><li><a href="#s35">De Makropulos-casus: heeft oneindigheid een prijs?</a></li><li><a href="#s36">Persoonlijke identiteit: lichaam, geheugen en voortbestaan</a></li><li><a href="#s37">Rouw en de dood van de ander: tegenwicht tegen de eigen dood</a></li><li><a href="#s38">De morele begrenzing van metafysica</a></li><li><a href="#s39">Naar een gecontroleerde synthese: Beerling en Fischer</a></li><li><a href="#s40">Conclusie voor de biografie</a></li><li><a href="#s41">Bibliografie</a></li></ol></details>
+
+<h2 id="s1">Samenvatting</h2>
+<p>Deze studie<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a> behandelt <span class="naam">Beerlings</span> <em>Moderne doodsproblematiek</em> (1945) als een vergelijkend onderzoek naar <span class="naam">Simmel</span>, <span class="naam">Heidegger</span> en <span class="naam">Jaspers</span> en stelt de vraag welke betekenis dit vroege werk heeft voor zijn wijsgerige antropologie en sociologie. Het onderzoek onderscheidt strikt een historische reconstructie van Beerlings positie, <span class="naam">Vestdijks</span> expliciete tegenspraak en een hedendaagse systematische vergelijking met analytische doodsfilosofie. Fischers bundel<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a> uit 1993 is geen bron van Beerling, maar een later perspectief waarmee de begrippen sterfelijkheid, kwaad, ontbering, identiteit en onsterfelijkheid nader kunnen worden geëxpliciteerd. De centrale these luidt dat de dood bij Beerling minder als afzonderlijk feit dan als grensprobleem naar voren treedt: het menselijk bestaan kan zijn grens begrijpen, zonder zich er als subject buiten te plaatsen.</p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Prof. Dr. R.F. Beerling -van 1958 tot 1973 hoogleraar in de wijsgerige sociologie te Leiden- promoveerde in 1945 bij Prof. Dr. H. Pos op het thema <em>Modern Doodsproblematiek, een vergelijkende studie over Simmel, Heidegger en Jaspers.</em> Het thema moderne doodsproblematiek heeft hem zijn gehele levensloop bezig gehouden. In dit artikel – op basis van uitgebreide aantekeningen mijnerzijds door CHATGPT geredigeerd—wordt een poging gedaan zijn geschriften over de dood samen te vatten, te analyseren en te interpreteren. Dit tegen de achtergrond van een door mij te schrijven intellectuele biografie van Reinier Franciscus Beerling.</aside>
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> J. M. Fischer (ed.), <em>The Metaphysics of Death</em>, Deze door Fischer geredigeerde bundel verscheen in 1993 bij Stanford University Press en bevat zeventien essays over primair metafysische vragen rond de dood.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">1. Inleiding: de dood als toetssteen van het mensbeeld</h2>
+<p>Het centrale argument van dit artikel luidt dat de dood bij Beerling niet een speciaal geval van angstpsychologie is, maar de scherpste proef op zijn filosofische antropologie. Het gaat om de vraag hoe een eindig wezen tegelijk op zijn eindigheid vooruitloopt en er in symbolen, instituties en kennisvormen afstand van neemt. Zijn denken laat zich niet herleiden tot een keuze tussen levensbevestiging en doodsgerichtheid. Het is een onderzoek naar hun onderlinge afhankelijkheid.</p>
+
+<p>De dissertatie uit 1945 en het essay<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a> uit 1966 vormen twee onderscheiden momenten. De eerste tekst construeert een vergelijkend gesprek met Simmel, Heidegger en Jaspers; de tweede verbreedt de horizon naar religieuze voorstellingen, literatuur, de sociale omgang met sterven en de empirische grenzen van de wetenschap. De basis van dit artikel, dat wil zeggen de aantekeningen van Gulmans, voegen het vroege essay over grenzen, de receptie door Simon Vestdijk en latere commentaren toe. Dit geheel biedt geen homogeen bronnencorpus: waar Gulmans samenvat, citeert of polemiseert, wordt dat telkens onderscheiden van een directe uitspraak van Beerling.</p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> R. F. Beerling, <em>Denken over de dood</em>, De Gids 129 (1966).</aside>
+<p>De biografische betekenis is groot. Een promovendus die in het naoorlogse jaar 1945 de dood als filosofisch vraagstuk onderzocht, maakte van de meest onontkoombare grenservaring het vertrekpunt voor een levenslange vraag naar menselijk bestaan, verantwoordelijkheid en transcendentie. Dat is een interpretatieve hypothese, geen claim dat al zijn latere werk uitsluitend uit de dissertatie voortvloeit.</p>
+
+<p>De centrale vraag moet worden gespecificeerd. Dat ieder mens sterft, is een biologische generalisatie; dat juist mijn leven eindig is, verandert de structuur van verwachtingen en verplichtingen. Een derde vraag betreft de status van de dood zelf: kan de dood, die geen voorwerp van toekomstige persoonlijke ervaring is, toch in het huidige leven betekenis hebben? Een adequaat antwoord kan deze drie niveaus niet door elkaar schuiven.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">2. De intellectuele situatie van 1945</h2>
+<p>Beerlings dissertatie ontstond in een intellectueel klimaat waarin de negentiende-eeuwse levensfilosofie en de nieuwe existentie-ontologie elkaar zowel aantrokken als bestreden. De catastrofen van de twintigste eeuw maakten vragen naar geschiedenis, persoon en sterfelijkheid onvermijdelijk urgent, maar een oorzakelijk verband tussen oorlogservaring en elk argument van de dissertatie mag niet zonder archiefbewijs worden aangenomen.</p>
+
+<p>De keuze voor Simmel<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a>, Heidegger<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a> en Jaspers<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a> is programmatisch. Simmel denkt het leven vanuit zijn eigen vormen en grenzen; Heidegger onderzoekt de dood als mogelijkheid van het Dasein; Jaspers situeert sterfelijkheid onder de grenssituaties die objectiverende kennis aan haar limiet brengen. De vergelijkende opzet laat zien dat Beerling niet één schools vocabulaire aanhangt, maar concurrerende concepties tegen elkaar uitspeelt.</p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> G. Simmel,</aside>
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> M. Heidegger, <em>Sein und Zeit</em></aside>
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> K. Jaspers,</aside>
+<p>De promotie onder H. J. Pos maakt een wetenschapstheoretische lezing vruchtbaar. De vraag is niet alleen wat de dood betekent, maar ook welk type geldigheid filosofische uitspraken over de dood kunnen opeisen. Historische situering verlangt hier precisie: een filosofische vergelijking is geen biografie van een generatie en een filosoof wordt niet door politieke etiketten afdoende verklaard.</p>
+
+<p>De naoorlogse datering verleent de dissertatie een belangrijke historische situering, maar zij garandeert geen directe verklaring van haar inhoud. Het is vruchtbaarder de tekst binnen de debatten over Lebensphilosophie, existentiefilosofie en kennistheorie te plaatsen. De dood verschijnt dan als grensbegrip in een conflict over de vraag wat wetenschap kan objectiveren en wat slechts vanuit betrokken bestaan kan worden begrepen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">3. De status van de bronnen en het probleem van toeschrijving</h2>
+<p>Het aangeleverde manuscript combineert een eigen studie van Gulmans<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a>, langere overgenomen passages uit Beerling, een bespreking van <span class="naam">Gerard Visser</span><a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a> en Duitstalige theologische notities. Deze heterogeniteit is op zichzelf waardevol. Zij laat de doodsproblematiek zien als een kruispunt van wijsbegeerte, godsdienst, literatuur, geneeskunde en sociale geschiedenis. Maar filologische zorgvuldigheid vereist een strikte scheiding tussen eerstehands getuigenis, secundaire uitleg en werkhypothese.</p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> J. Gulmans, ‘<em>Reinier-Frank Beerling en de moderne doodsproblematiek</em>’ en ‘<em>Denken over de dood als stoorfactor</em>’, in aangeleverd werkdocument Moderne doodsproblematiek-JG.docx (ongedateerde aantekeningen).</aside>
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> G. Visser, <em>De bezinning op de dood in de moderne filosofie</em>, Wapenveld, Jrg. 50, nr. 6, december 2000.</aside>
+<p>Zo levert het essay uit <em>De Gids</em> een gedocumenteerd voorbeeld van Beerlings latere eigen stem, terwijl het gedeelte over Simmel, Heidegger en Jaspers in de bijlage grotendeels door Gulmans wordt ingeleid en door andere auteurs wordt toegelicht. De volledige tekst van de dissertatie is niet als afzonderlijke facsimile meegeleverd. Daarom worden geen pagina-preciese uitspraken over de hoofdstukindeling of citaten uit het proefschrift verzonnen. Waar nodig wordt de oorspronkelijke uitgave als te controleren primaire bron genoemd.</p>
+
+<p>Een wetenschappelijk artikel moet bovendien onderscheid maken tussen wat een auteur beweert en wat uit zijn tekst kan worden afgeleid. De interpretatie dat Beerlings doodsfilosofie een dialectische antropologie voorbereidt is sterk, maar vraagt argumentatie. De volgende paragrafen werken die argumentatie uit zonder de bron en haar latere ontvangst in elkaar te schuiven.</p>
+
+<p>Bronkritisch zijn ten minste vier stemmen te onderscheiden: Beerlings eigen gedrukte werk, zijn besproken auteurs, Vestdijks polemiek en de interpretatie van de biograaf. Wie Vestdijks begrip “paradoxale verenkeling” zonder toelichting bij Beerling onderbrengt, verliest een belangrijk verschil tussen receptie en auteurschap. De biografie dient die overgang telkens zichtbaar te markeren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">4. Waarom de dood geen gewoon kennisobject is</h2>
+<p>De dood<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a> kent een dubbel epistemisch profiel. Het sterven van anderen is observeerbaar; het eigen dood-zijn ontsnapt principieel aan een verslag in de eerste persoon. Metingen van biologische processen, tijdstippen en oorzaken zijn daarom niet hetzelfde als kennis van wat het betekent dat de wereld voor iemand ophoudt. Beerling gebruikt het verschil om de pretentie van volledige objectivering te begrenzen, niet om de medische wetenschap haar geldigheid te ontzeggen.</p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Nassehi , A . &amp; G. Weber , 1989, <em>Tod. Modernität und Gesellschaft,</em> Opladen : Westdeutscher Verlag.</aside>
+<p>Het onderscheid tussen sterven en dood-zijn voorkomt een categorie-fout. Men kan een proces beschrijven en toch niet weten hoe een toestand die elk ervaren uitsluit, ervaren zou worden. Het is zelfs incoherent om van het dood-zijn zonder voorbehoud als een toekomstige ervaring te spreken. Daarom zijn beelden van voortbestaan, ontbinding en overgang manieren waarop levende mensen de grens denken; zij kunnen niet door hetzelfde verificatieprotocol worden bevestigd als biologische hypothesen.</p>
+
+<p>Deze beperking schept ruimte voor een filosofische vraag die niet met een empirische lacune samenvalt: hoe beïnvloedt de zekerheid van de eigen sterfelijkheid de waarde van keuzes en relaties? Niet een tekort aan data, maar de structuur van een betrokken subject staat centraal. Wetenschap kan oorzaken achterhalen en sterven uitstellen; daarmee verdwijnt de vraag naar de zin van een leven met einde niet.</p>
+
+<p>Een empirische overlijdensverklaring beantwoordt de vraag wanneer vitale functies definitief zijn geëindigd; zij beantwoordt niet wat het betekent dat niemand zijn eigen niet-bestaan als ervaring kan rapporteren. Het grensbegrip drukt precies deze asymmetrie uit. De wetenschappelijke beschrijving kan op objectiviteit aanspraak maken zonder de existentiële vraag te ontkrachten.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">5. Eindigheid en het begrip grens</h2>
+<p>In het vroege denken van Beerling is de grens geen muur zonder opening. Zij is tegelijk scheiding en overgang, weerstand en uitnodiging. De mens ondervindt beperkingen in natuur, maatschappij, kennis en religieuze ervaring, maar kan zich juist tot die beperkingen verhouden. Eindigheid is hier niet slechts een gebrek: zij vormt de concrete speelruimte waarin handelen, beoordelen en betekenis verlenen mogelijk worden.</p>
+
+<p>Geboorte en dood leveren de twee radicale indices van die situatie. Niemand maakt zijn eigen aanvang ongedaan en niemand kan de onontkoombaarheid van de dood eenvoudig door een besluit afschaffen. Toch hebben beide grenzen verschillende existentiële tijden: van de geboorte weten wij achteraf, terwijl de dood vooruit wordt geweten. Tussen beide heeft het leven een richting, maar niet noodzakelijk een vooraf gegeven programma.</p>
+
+<p>De relevantie voor het latere sociologische werk ligt in de idee dat een mens nooit samenvalt met een afgebakende rol of feitelijke toestand. Hij kan zijn omstandigheden interpreteren, bekritiseren en veranderen. De analogie tussen doodsgrens en sociale grens is geen identiteitsstelling; juist het verschil tussen de onherroepelijkheid van sterfelijkheid en de veranderbaarheid van instituties beschermt Beerlings denken tegen fatalisme.</p>
+
+<p>De grens is geen louter negatieve barrière. Elke concrete handeling krijgt mede haar profiel door de aanwezigheid van alternatieven die niet gekozen worden en mogelijkheden die onbereikbaar zijn. De dood radicaliseert dit patroon omdat hij niet slechts één mogelijkheid afsluit, maar de drager van mogelijke keuzes zelf raakt. Dat is een antropologische en geen louter medische formulering.</p>
+
+<p>De grens is wel het zegel, maar niet de bezegeling van de menselijke eindigheid. Een grensoverschrijding is geen overmoed, zolang zij geleid wordt door de gedachte dat het hoogste Zijn de mens niet als buit, maar als geschenk ten deel kan vallen. Aldus Beerling.</p>
+
+<p>Als je, zoals <span class="naam">Huub Mous</span> dat (verheugenderwijs) beoogt, een karakteristiek wilt geven van Beerling’s dissertatie in relatie tot het oeuvre van Vestdijk, dan moet je bij de weergave van Beerling’s strijd met de moderne doodsproblematiek, ook dit (de grens-problematiek) verdisconteren. Net zoals het door Vestdijk gemunte begrip ‘pardoxale verenkeling’. Simon Vestdijk, wel genoemd de <span class="naam">Augustinus</span> van de 20<sup>e</sup> eeuw, is de auctor intellectualis van de term ‘de paradoxale verenkeling’. Omdat die term een conditio qua non is voor een goed begrip van Vestdijk’s oeuvre, is het van belang dit concept te expliciteren. Ik doe daartoe een beroep op een studie van de psychiater <span class="naam">A. van Dantzig</span><a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a>, die daar licht op werpt. De paradoxale verenkeling, aldus van Dantzig, ‘komt voort uit de onmogelijkheid ons verlangen naar complete eenwording waar te maken. Die eenwording is wel het <em>streven </em>van de seksualiteit, of de erotiek, of de liefde, waar Vestdijk geen principieel verschil tussen ziet, maar die eenwording is nooit geheel te bereiken. En als hij even bereikt zou worden, is hij nooit veilig, en die onveiligheid betekent angst. Want de eenwording is altijd de eenwording met iemand anders, en we kunnen nooit het blijvende en gewaarborgde bezit van een ander hebben, omdat we met een ander nooit geheel kunnen samenvallen. Dit thema, het onontkoombare conflict tussen het streven naar het absolute – in dit geval naar de absolute vereniging – en ons menselijk tekort waardoor dit streven altijd zal moeten mislukken, al kunnen wij niet ophouden te streven, acht ik (von Dantzig, JG) het meest fundamentele thema van Vestdijk’s overwegingen, zowel in <em>Het Wezen van de Angst</em>, als in <em>De Toekomst der Religie</em>.</p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> A. van Dantzig.‘<em>Vestdijk en de psychiatrie</em>’, <em>Tirade</em> (Jaargang 43. G.A. van Oorschot, Amsterdam, 1999).</aside>
+<p>Dat verlangen angst opwekt, komt, zegt Vestdijk, omdat het verlangen ons weerloos maakt. De seksuele lust, meent hij, die vrede en veiligheid belooft, maakt alles tot vijand wat niet lust is – een werkelijke vijand, die zich van dezelfde middelen bedient als gewone vijanden, waarvan de vijandschap niet langs deze weg tot stand is gekomen. Conclusie van Vestdijk: in de seksuele angst wordt de onlust ‘logisch’ door de lust verklaard. Of, in mijn woorden – maar niet naar mijn mening – angst hoort volgens Vestdijk tot het wezen van het seksuele verlangen, of van de liefde dus, want het absolute is onbereikbaar. Eenwording met een ander kan niet, maar we kunnen ook niet ophouden niet het verlangen naar de absolute eenheid. En hoe meer wij verlangen, des te meer beleven wij de onmacht tot samenvallen, komen wij terecht in angstige paradoxale verenkeling. Ik hoop dat u met mij eens kunt zijn, na deze beschrijving van de paradoxale verenkeling, dat een ander woord is voor eenzaamheid.</p>
+
+<p>Uit deze stelling zou volgen dat iedereen altijd angstig zou moeten zijn, want iedereen verlangt altijd. Maar dat is niet zo. Dat zou dus Vestdijk’s stelling over de onvermijdelijkheid van angst kunnen weerleggen, maar Vestdijk geeft zich niet gewonnen. Hij maakt een merkwaardige tournure. Angst, zegt hij, is altijd angst voor een gevaar. Hij analyseert dan de verschillende vormen van angst met de bedoeling een gemeenschappelijk gevaar te vinden, dat in alle angstsituaties aan de orde zou zijn. En hij komt tot de conclusie dat angst altijd angst is voor vernietiging van het Ik. Dat komt dus in de buurt van doodsangst. Maar, zegt Vestdijk, we kunnen ons de dood niet volledig voorstellen, want om dat te kunnen zouden we dood moeten zijn. U ziet, ook hier weer de aanname dat kennen betekent samenvallen, één worden, dat is een centraal en op vele plaatsen terugkerend thema. En omdat we ons de totale vernietiging niet kunnen voorstellen, moet er in de beleving van de angst altijd ook een angstvrije beleving zijn, die als het ware zegt: ik kan niet vernietigd worden, dus ik hoef niet bang te zijn.</p>
+
+<p>Vestdijk drukt deze gang van zaken uit door te zeggen dat angst altijd anti-angst oproept, of misschien beter, dat bij het wezen van de angst hoort dat hij altijd vergezeld gaat van anti-angst. Anti-angst is natuurlijk een heel algemene term, en Vestdijk geeft een aantal mogelijkheden aan waarin de anti-angst zich kan manifesteren: zelfmedelijden, liefde voor degene die de angst veroorzaakt, en vooral, moed. Vestdijk gebruikt voor deze, zoals hij zegt logisch noodzakelijke begeleiding van angst door anti-angst het woord polarisatie. Dus, voor alle duidelijkheid: angst is altijd angst voor vernietiging van het Ik, vernietiging van het ik is voor ons onvoorstelbaar, dus angst gaat ook altijd gepaard met polarisatie door anti-angst, die kan leiden tot zelfmedelijden, vlucht of moed. Dat zijn dus allemaal reacties die voortvloeien uit de onmogelijkheid zich de vernietiging van het eigen ik voor te stellen.</p>
+
+<p>En verder, heel belangrijk: eigenlijk leidt in Vestdijk’s visie iedere binding, ieder bezit, iedere liefde vooral, tot angst, omdat het natuurlijk verlangen naar absoluut bezit altijd bedreigd wordt door de fundamentele onbetrouwbaarheid van mens en ding. Liefde, de paradoxale verenkeling (dat is de onvermijdelijke angst en eenzaamheid die door liefhebben wordt opgewekt) en de polarisatie (dat is de omzetting van angst in anti-angst) zijn dus wezenlijk verbonden. Of, hopelijk nog duidelijker, we kunnen het niet laten lief te hebben, dat is voor Vestdijk samenvallen, geheel bezitten, en roepen daardoor onvermijdelijk de angst op die gewekt wordt door het besef dat wij nooit met de ander kunnen samenvallen. Nooit met zekerheid kunnen beschikken over iets of iemand anders: ons ‘bezit’ is altijd bedreigd, en daardoor ligt de angst altijd op de achtergrond van ons bestaan. Maar ook altijd is er de anti-angst, die ons naar andere gevoelens leidt: zelfmedelijden, liefde voor de angstaanjager, vlucht, of de angst moedig te lijf gaan. En die anti-angst komt voort, niet zomaar uit lijfsbehoud, maar uit de onvoorstelbaarheid van de vernietiging van ons Ik’.</p>
+
+<p>Aldus de samenvatting van van Dantzig betreffende de visie van Vestdijk op de paradoxale verenkeling. Beerling, om daarmee af te sluiten, zou de term in een andere betekenis gebruiken, namelijk als verwijzend naar de dialectische relatie tussen mens en samenleving. Een dialectische antropologie dus. Door het stellen en beantwoorden van de zinvraag komt de mens onder de druk van de fenomenale wereld uit. Hij kan bij contingente feiten niet blijven staan en gaat op zoek naar gronden en verbanden. Blote feiten slaan dood. Door de blote feiten middels de verbeelding te transcenderen, kan het subject zijn leven ontwerpend vorm geven. Subject en transcendentie zijn, zo gezien, de springveren van de menselijke existentie, aldus de Leidse hoogleraar wijsgerige sociologie Reinier Frank Beerling (1905 – 1974).</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">6. Begrenzing en ontgrenzing als dialectiek</h2>
+<p>Het dialectische karakter van Beerlings mensbeeld<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a> wordt zichtbaar wanneer eindigheid en transcendentie niet worden gescheiden. Een mens die geen grenzen kent, kan niets overschrijden; een mens die uitsluitend in grenzen opgesloten is, zou nooit een mogelijkheid kunnen ontwerpen. De beweging ontstaat juist uit hun spanningsverhouding. Beerlings figuur van de begrensde ontgrenzer benoemt deze structurele dubbelzinnigheid.</p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> R. F. Beerling, <em>De mens en zijn grenzen</em>, Het Kouter (1938). Geciteerd en besproken in Gulmans’ aantekeningen.</aside>
+<p>Een dergelijke dialectiek hoeft niet te betekenen dat tegenspraken in een harmonische synthese verdwijnen. De dood wordt niet opgeheven door erover te denken. Wat verandert, is de houding van de levende: de uiterste grens kan deel gaan uitmaken van een zelfinterpretatie, een morele rangorde, een kunstwerk of een religieuze verwachting. Daardoor ontstaat zin zonder dat de biologische feitelijkheid wordt ontkend.</p>
+
+<p>Hier is een kritische correctie nodig. Wie elke menselijke grensoverschrijding als transcendentie prijst, kan ook politieke of culturele grenzeloosheid legitimeren. Beerling onderscheidt daarom de vruchtbare overschrijding van de hybris die het eindige verabsoluteert. Zijn kritiek op ideologie en totaliteitsclaims is vanuit deze vroege antropologie te begrijpen.</p>
+
+<p>Een dialectische behandeling van eindigheid is geen bewijs voor een boventijdelijk voortbestaan. Zij laat veeleer zien waarom het denken zijn eigen onmacht om de dood op te heffen productief kan maken: het onderzoekt tegenstellingen tussen weten en beleven, individu en gemeenschap, duur en gebeurtenis. Zonder deze precisering dreigt “dialectiek” een retorische formule te worden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">7. Simmel: leven, vorm en meer-dan-leven</h2>
+<p>Georg Simmel is voor Beerling onmisbaar omdat hij de dood niet louter behandelt als een extern incident dat een verder onbegrensd levensproces onderbreekt. Sterfelijkheid behoort tot de wijze waarop een individueel leven vorm krijgt. Tijdelijke bestaansduur, individualiteit en betekenis verschijnen daardoor in één samenhang. Simmels denken over leven en vorm levert een toegang tot de spanning tussen levensstroom en gestalte.</p>
+
+<p>De dood lijkt het meest radicale voorbeeld van een vormgevende grens: een biografie is niet eindeloos uitbreidbaar. Dat betekent niet dat het einde de waarde van alle voorafgaande gebeurtenissen vastlegt. Het betekent dat betekenissen onder tijdsdruk ontstaan en daardoor selectief zijn. De keuze om iemand lief te hebben, een werk te voltooien of een overtuiging te verdedigen behoort tot een eindig veld van mogelijkheden.</p>
+
+<p>Voor Beerling biedt Simmel een tegenwicht tegen zowel naturalistische versmalling als een zuiver individualistische existentiefilosofie. Het leven is niet eenvoudig een biologisch feit; het objectiveert zich in vormen die het individu kunnen overleven. Tegelijk worden deze vormen nooit volledig losgemaakt van de levende scheppingsdaad. Dat maakt Simmel later ook sociologisch relevant.</p>
+
+<p>Bij Simmel is de spanning tussen leven en vorm belangrijk: het leven schept vormen waarin het zich uitdrukt, maar die het levende tevens begrenzen. Sterfelijkheid kan in dat perspectief worden opgevat als een interne bepaling van een levensloop en niet uitsluitend als een uitwendig ongeluk. Een mogelijk probleem is of deze voorstelling ruimte laat voor de radicaliteit van het individuele verlies.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">8. Van levensfilosofie naar existentie</h2>
+<p>Het zou verleidelijk zijn levensfilosofie en existentialisme als één doorgaande beweging te presenteren. Hun affiniteit is echter niet hun gelijkheid. De levensfilosofie onderzoekt de beweeglijkheid van leven tegenover gestolde vormen; existentie-denkers richten zich nadrukkelijk op zelfverhouding, mogelijkheid, angst en beslissing. Beerling benut overeenkomsten om de historische continuïteit van problemen zichtbaar te maken, maar hun ontologische uitgangspunten blijven uiteenlopen.</p>
+
+<p>Deze precisering is ook nodig bij de politieke waardering van <span class="naam">Nietzsche</span> en Heidegger. De aanwezigheid van een intellectuele invloed bewijst geen logische of historische noodzakelijkheid van een bepaalde politieke ideologie. In de aangeleverde notities wijst Gulmans er terecht op dat een proefschriftstelling die nader onderzoek naar Nietzsche en nationaalsocialisme verlangt niet mag worden gelezen als een afgeronde causale conclusie.</p>
+
+<p>De vraag naar verantwoordelijkheid blijft evenwel bestaan. Filosofische categorieën kunnen historisch worden ingezet voor emancipatoire en voor autoritaire doeleinden. Een intellectuele biografie dient daarom drie registers apart te houden: tekstinterpretatie, feitelijke politieke betrokkenheid en latere receptie. Geen van deze niveaus mag de andere zonder argument vervangen.</p>
+
+<p>De overgang van levensfilosofie naar existentiedenken is niet eenvoudig de vervanging van het algemene leven door het geïsoleerde ik. Het gaat om verschillende manieren om onherhaalbaarheid te thematiseren. Bij een biografische reconstructie moet daarom per auteur worden nagegaan welk begrip van individualiteit wordt verondersteld en hoe dit de interpretatie van angst en sterven beïnvloedt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">9. Heidegger: het zijn-ten-dode</h2>
+<p>In <em>Sein und Zeit</em> maakt Heidegger de dood tot een bijzondere mogelijkheid van het menselijk bestaan. Zij is eigen, niet door een ander over te nemen en in de relevante zin niet te overschrijden. Het vooruitlopen op deze mogelijkheid haalt de mens uit de vanzelfsprekendheden van het anonieme men. Daarmee krijgt de dood niet alleen een chronologische, maar een existentiële betekenis: hij raakt de wijze waarop iemand zijn mogelijkheden als de zijne begrijpt.</p>
+
+<p>Een hoofdprobleem is het woord mogelijkheid. Gewoonlijk betekent datgene wat mogelijk is iets dat gerealiseerd kan worden. De dood is anders: zodra hij als eigen einde werkelijk intreedt, kan het subject hem niet als gerealiseerd project beleven. Het vooruitlopen is daarom geen voorstelling van een postmortale toestand, maar een anticiperende zelfverhouding in het leven. Deze paradox maakt Heideggers analyse tegelijk vruchtbaar en kwetsbaar.</p>
+
+<p>Beerling benadert Heidegger niet als onfeilbare meester. Vestdijk heeft in zijn bespreking van Beerlings proefschrift uit1946 deze combinatie van erkenning en kritiek expliciet gesignaleerd. Juist doordat Heideggers tekst diepe inzichten verbindt aan zeer sterke ontologische aanspraken, vraagt zij een kritische lezing die de existentieel verhelderende kracht onderscheidt van het bewijs voor een algemene zijnsstructuur.</p>
+
+<p>Heideggers analytiek van het zijn-ten-dode ziet de dood als de uiterste eigen mogelijkheid van het Dasein. Dat is iets anders dan een voorspelling van de omstandigheden van overlijden. De gedachte is dat het vooruitlopen op die mogelijkheid het bestaan uit de vanzelfsprekendheid van anonieme verwachtingen kan terughalen. Het bezwaar is dat de sociale en lichamelijke dimensie van sterven daarmee niet volledig zichtbaar wordt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">10. Eigenlijkheid en het gevaar van isolering</h2>
+<p>Heideggers nadruk op de eigen dood kan de indruk wekken dat de stervende uiteindelijk alleen staat en dat de sociale wereld slechts afleiding biedt. Dat is een te snelle conclusie. De dood is onoverdraagbaar, maar de omgang ermee bestaat uit taal, zorg, verlies, rituelen en relaties. De onoverdraagbaarheid van het sterven heft deze maatschappelijke dimensies niet op. Integendeel: juist bij het sterven blijkt hoe sterk het individuele bestaan door anderen gedragen wordt.</p>
+
+<p>Voor Beerlings wijsgerige sociologie is dit onderscheid beslissend. Een subject wordt niet authentiek door alle verbindingen te verbreken. Authenticiteit kan ook blijken uit de manier waarop men verantwoordelijkheid voor anderen op zich neemt terwijl men de eindigheid van die verantwoordelijkheid erkent. Een filosoof die de dood als individuele mogelijkheid analyseert, heeft daarmee nog geen volledige theorie van rouw, zorg of solidariteit geleverd.</p>
+
+<p>Een noodzakelijke kritiek op de existentie-ontologie is daarom dat zij het sociale niet als een optionele aanvulling mag behandelen. Iedere sterfelijke existentie is historisch, talig en institutioneel bemiddeld. De beweging van filosofische antropologie naar wijsgerige sociologie ligt in het uitwerken van deze bemiddeling, niet in een eenvoudige weerlegging van Heidegger.</p>
+
+<p>Het verwijt van individualisme moet precies worden geformuleerd. Heidegger ontkent het mede-zijn niet; de vraag is of zijn analyse van het eigenlijke zijn-ten-dode voldoende verklaart waarom de dood van anderen ons eigen bestaan verandert. Rouw, zorg en afhankelijkheid zijn geen bijkomstige ervaringen, maar beproevingen van een theorie die authenticiteit primair vanuit de enkeling beschrijft.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">11. Jaspers: grenssituatie en transcendentie</h2>
+<p>Bij Karl Jaspers behoort de dood tot de grenssituaties. Zulke situaties kunnen niet door technische doelmatigheid uit de wereld worden geholpen. Zij tonen dat ons bestaan nooit geheel in beheersbare objecten opgaat. Het begrip grenservaring is daarom meer dan een extreme emotie: het beschrijft hoe een mens met de onmogelijkheid wordt geconfronteerd zijn bestaan definitief veilig te stellen.</p>
+
+<p>Jaspers heeft het voordeel dat hij de verheldering van existentie niet identificeert met een empirisch-wetenschappelijke beschrijving. Waar objectiverende kennis ophoudt, begint geen willekeur maar een andere soort verantwoordelijkheid: de mens moet zich tot zijn situatie verhouden zonder een sluitend bewijs van de uiteindelijke zin te bezitten. In het spreken over transcendentie wordt bovendien zichtbaar dat deze verhouding niet eenvoudig in zelfbevestiging opgaat.</p>
+
+<p>Beerling kan aan Jaspers de gedachte ontlenen dat het overschrijden van grenzen geen definitief bezit van het grenzeloze oplevert. Dat sluit nauw aan bij zijn kritiek op de verabsolutering van tijdelijke ordeningen. De grens blijft een toets op menselijke bescheidenheid. Tegelijk vraagt men zich af of de taal van transcendentie voldoende houvast biedt om verschillende religieuze en niet-religieuze levensvormen recht te doen.</p>
+
+<p>Bij Jaspers heeft een grenssituatie niet de vorm van een oplosbare puzzel. De mens kan een situatie technisch veranderen, maar niet uitwissen dat hij kwetsbaar, schuldig en sterfelijk is. Het denken wordt daardoor van een ideaal van totale beheersing weggeleid. De aanvaarding van grenzen betekent hier geenszins berusting in iedere concrete maatschappelijke omstandigheid.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">12. De driehoek Simmel–Heidegger–Jaspers</h2>
+<p>De vergelijkende studie ontleent haar kracht niet aan een rangschikking van drie concurrerende doodsdefinities, maar aan het onderscheiden van drie filosofische perspectieven. Bij Simmel verschijnt de dood binnen het vormprobleem van het leven; bij Heidegger vanuit de eigenlijke mogelijkheid van het Dasein; bij Jaspers als grenssituatie die zelfverheldering en transcendentie oproept. Geen perspectief absorbeert de andere volledig.</p>
+
+<p>De toetsvraag is telkens of de dood een uitwendig feit, een interne structuur of een relationeel grenservaren is. Dit drietal maakt de analyses vergelijkbaar zonder hun eigensoortige uitgangspunten te verdoezelen. Beerlings dialectische aanleg komt daarin tot uiting dat hij de tegengestelde accenten productief maakt: een uiterlijke gebeurtenis heeft innerlijke betekenis; een persoonlijke grenservaring wordt in gemeenschappelijke vormen verwoord.</p>
+
+<p>Het comparatieve onderzoek is aldus ook een methodologische oefening. Filosofische auteurs mogen niet uitsluitend op trefwoorden worden vergeleken. Het gewicht van een begrip hangt af van zijn plaats in een groter netwerk: leven, vorm, vrijheid, mogelijkheid, wereld en waarheid. Een adequate reconstructie van Beerling vergt daarom meer dan losse citaten over de dood.</p>
+
+<p>De drie posities mogen niet tot één existentialistisch vocabulaire worden versmolten. Voor Simmel is de verhouding van leven tot vorm richtinggevend; voor Heidegger de ontologische structuur van het Dasein; voor Jaspers de verheldering van existentie in de grenssituatie. Hun overeenkomst ligt in de weigering de dood uitsluitend als een van buiten bekeken biologisch eindpunt te behandelen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">13. Sartres tegenwerping aan Heidegger</h2>
+<p><span class="naam">Sartre</span> stelt de dood sterker voor als contingente gebeurtenis die de vrijheid van buitenaf afbreekt. Een project kan mislukken doordat iemand sterft, maar de dood zelf is geen door die persoon te realiseren project. Sartres onderscheid tussen vrijheid, eindigheid en biologische dood is een belangrijke tegenwerping aan Heideggers conceptie van het zijn-ten-dode.</p>
+
+<p>In het essay van 1966 legt Beerling de spanning in Sartres positie bloot. Als de dood werkelijk de permanente grens van alle projecten is en als die grens aanvaard moet worden, hoe kan hij dan volledig buiten de structuur van het leven blijven? Men hoeft niet te beweren dat dood en eindigheid logisch identiek zijn om te erkennen dat de verwachte dood de horizon van ons handelen verandert.</p>
+
+<p>De scherpte van Beerlings kritiek is dialectisch: de vrijheid bestaat niet naast een wereld van externe feiten alsof die haar niet raken. Zij neemt feiten op in een ontwerp, zonder ze te kunnen annuleren. Daarmee is het debat meer dan een woordenstrijd. Het gaat over de mogelijkheid om ontologische en biografische tijd met elkaar te verbinden.</p>
+
+<p>Sartres kritiek op een constitutieve doodsmogelijkheid verdient aandacht omdat zij het onverwachte en absurde karakter van feitelijk overlijden benadrukt. Een mens kan zijn projecten ordenen onder het besef dat hij zal sterven, maar kan zijn eigen dood niet als voltooid project uitvoeren. Een reconstructie van Beerling moet dit verschil tussen anticipatie en realisatie vasthouden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">14. Epicurus en de verleiding van de onverschilligheid</h2>
+<p>Het Epicurische argument dat de dood ons niet aangaat omdat wij er nooit tegelijk mee aanwezig zijn, ontmaskert een reeks onzinnige voorstellingen. Het dood-zijn is geen beleefbare toestand. Maar als argument tegen elke bezorgdheid schiet het tekort. De angst kan de pijn van het stervensproces, het afscheid van geliefden of de vernietiging van toekomstige mogelijkheden betreffen. Deze zaken zijn juist wel binnen het levende bestaan aanwezig.</p>
+
+<p>Beerling keert de tegenstelling daarom om: de dood is als ervaring afwezig en als gedachte tegelijk werkzaam. Wie zijn sterfelijkheid vreest, hoeft geen verborgen kennis van een hiernamaals te bezitten; het kan genoeg zijn te begrijpen dat de eigen wereld zal verdwijnen. De wijsgerige fout ontstaat pas wanneer deze anticipatie wordt voorgesteld als zintuiglijke kennis van een toestand die niemand kan rapporteren.</p>
+
+<p>Een waardevolle aanvulling is de notie dat de dood niet uitsluitend een private aangelegenheid is. Mensen sterven in zorgrelaties en binnen juridische, religieuze en economische kaders. Zelfs de Epicurische oefening van onbevreesdheid is een culturele techniek. Een theorie van de dood moet daarom existentieel en sociaal tegelijk zijn.</p>
+
+<p>De epicuristische redenering bevat een scherp tijdsargument: zolang het subject bestaat, is het niet dood; zodra de dood er is, ontbreekt het subject dat schade kan ervaren. De vraag is echter of schade altijd een gelijktijdig ervaren kwaad moet zijn. Een gemiste toekomst, verijdelde plannen of verloren relaties bieden tegenvoorbeelden. Juist dit punt vormt een brug naar latere analytische filosofie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">15. Religieuze beelden: einde, voortzetting, omzetting</h2>
+<p>Beerling onderscheidt in zijn latere essay drie algemene mogelijkheden waarin mensen over de dood spreken: definitief einde, voortzetting van het bestaande leven of radicale omzetting. Dit schema is analytisch sterker dan het eenvoudige alternatief tussen geloof en ongeloof. Religieuze en filosofische voorstellingen verbinden vaak meerdere mogelijkheden, terwijl hun empirische toetsbaarheid beperkt blijft.</p>
+
+<p>Het begrip overgang is bijzonder dubbelzinnig. Het kan duiden op voortzetting van persoonlijke identiteit, maar ook op een transformatie waarin het huidige ik niet herkenbaar behouden blijft. De voorstellingen van Sheol, opstanding, reïncarnatie en verlossing verschillen onderling zó sterk dat zij niet zonder verlies tot één onsterfelijkheidsgeloof kunnen worden herleid. Beerlings schema ordent de variatie maar vervangt de religiehistorische detailstudie niet.</p>
+
+<p>Voor een biografie is vooral relevant hoe de filosoof zich tot zulke claims verhoudt. Hij onderzoekt hun functie en interne logica zonder een sluitende empirische uitspraak over een hiernamaals te pretenderen. Dat is geen gemakzuchtige neutraliteit: het is een erkenning dat verbeelding, hoop en bewijs verschillende waarheidsregimes volgen.</p>
+
+<p>Religieuze tradities maken een onderscheid tussen lichamelijke dood en mogelijke voortzetting van de persoon, maar zij geven daaraan verschillende betekenissen. Verrijzenis, wedergeboorte en onsterfelijke ziel zijn geen verwisselbare begrippen. Een zorgvuldige vergelijking vereist daarom helderheid over wat behouden blijft: lichaam, herinnering, persoonlijke verantwoordelijkheid of een onpersoonlijk levensbeginsel.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s17">16. Van Plato tot christelijke eschatologie</h2>
+<p>De klassieke traditie heeft de dood dikwijls verstaan als scheiding van lichaam en ziel. Daardoor kon de dood naast bedreiging ook bevrijding betekenen. Het christendom ontwikkelde echter geen eenvoudige kopie van een platonisch onsterfelijkheidsmodel: de nadruk op opstanding, oordeel, verlossing en de verhouding tussen persoon en lichaam geeft het debat een eigen profiel.</p>
+
+<p>De aantekeningen over Oud en Nieuw Testament onderstrepen dat ook binnen canonieke teksten verschillende accenten voorkomen. Het schaduwbestaan in Sheol kan niet zonder verdere toelichting gelijkgesteld worden aan een latere uitgewerkte leer van hemel en hel. Evenmin is de opstandingstaal van <span class="naam">Paulus</span> identiek aan de eenvoudige gedachte dat een lichaam in onveranderde vorm terugkeert.</p>
+
+<p>De filosofische inzet ligt bij de vraag hoe eindigheid en hoop zich tot elkaar verhouden. Een voorstelling van voortbestaan kan leven en solidariteit bevestigen, maar ook gebruikt worden om onrecht in het heden te legitimeren. De ambivalentie vraagt om een dubbele lezing: existentiële betekenis en maatschappelijke werking.</p>
+
+<p>De <em>Phaedo</em> van <span class="naam">Plato</span> biedt een klassiek argumentatief model waarin de ziel niet met de sterfelijkheid van het lichaam samenvalt. Dat model kan niet eenvoudig als empirische these worden bevestigd of weerlegd. De moderne identiteitsproblematiek stelt een scherpere vervolgvraag: wat maakt een toekomstige drager van bewustzijn werkelijk tot dezelfde persoon, en niet enkel tot een gelijkende opvolger?</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s18">17. Theologie van de dood: Rahner, Jüngel en Pannenberg</h2>
+<p>In het Oude Testament overheerst de gedachte, dat de ziel na de dood in het onderaardse schaduwrijk Sheol blijft vertoeven, 'het land van donkerheid en diepe duisternis', waar zij heengaat 'zonder terug te komen'. Maar dezelfde Job die dit zegt (10,11), verzekert tegelijk, dat hij 'uit zijn vlees' God zal aanschouwen (19,16), en in Daniël (11,1-3) staat te lezen, dat velen van hen, die slapen in het stof der aarde zullen ontwaken, 'dezen tot eeuwig leven en genen tot versmading, tot eeuwig afgrijzen'. <span class="naam">Jezus</span> gaat er wel van uit, dat er voor wie aan het Koninkrijk Gods deel zullen hebben een eeuwig leven is weggelegd, maar van de Jongste Dag zegt hij (Marcus, 13, 32) dat niemand, ook, Gods Zoon niet, daarvan weet dan de Vader. Dat voor de herrijzing of wederopstanding de vereniging of hereniging van lichaam en ziel vereist of ondersteld zou zijn spreekt hij nergens uit, in tegenstelling tot Paulus (1, CoL, 15), die de aan de Corinthiërs toegeschreven leer bestrijdt, dat de ziel in het toekomstige leven lichaamloos zou zijn. Maar hij brengt een ander, hoger, geestelijk of 'pneumatisch' lichaam in het geding, dat van het natuurlijke, aardse en vergankelijke moet worden onderscheiden (heropstanding des lichaams <em>-resurrectio corporis</em> -is niet hetzelfde als heropstanding van het vlees, <em>resurrectio carnis).</em> Ook de evangelist Johannes gewaagt van een 'opstanding ten leven' met een veranderd lichaam, maar hij drukt eveneens de minder primitief-apocalyptische gedachte uit, dat de opstanding door het geloof in Christus als zodanig wordt teweeggebracht (Joh. II, <em>24-16).</em></p>
+
+<p><span class="naam">Karl Rahner</span> onderzoekt de dood in relatie tot de gehele levensdaad en de mogelijkheid van overgave; <span class="naam">Eberhard Jüngel</span> legt een ander accent op de radicaliteit van het einde; <span class="naam">Wolfhart Pannenberg</span> denkt over tijd, identiteit en de voltooiing van het leven. Deze auteurs zijn hier gesprekspartners, geen ongedocumenteerde invloeden op Beerlings dissertatie.</p>
+
+<p>De theologische discussie laat zien hoe verschillend de term voltooiing kan functioneren. Voltooiing kan een narratieve afronding betekenen, maar ook een eschatologische verwachting die niet in het menselijk vermogen ligt. In het eerste geval is het levensverhaal achteraf interpreteerbaar; in het tweede wordt de mens betrokken op een transcendent handelen. Die betekenissen moeten zorgvuldig onderscheiden blijven.</p>
+
+<p>Een kritische vraag betreft de spanning tussen een positieve waardering van eindigheid en het geloof dat de dood overwonnen zal worden. Wanneer de dood deel uitmaakt van de geschapen conditie, waarin ligt dan zijn vijandigheid? De notities verwijzen bij Pannenberg naar de verdringing van eindigheid als mogelijke bron van de negatieve doodservaring. Dat is een vruchtbaar vergelijkingspunt met Beerlings grenstheorie, zonder dat beide denkwegen samenvallen.</p>
+
+<p>Theologische interpretaties worden relevant waar dood niet enkel ontologisch maar ook relationeel wordt verstaan. Toch moet de vergelijking met Beerling terughoudend blijven. De vraag of openheid voor transcendentie reeds religieus geloof impliceert, moet negatief worden beantwoord: een filosofisch grensbegrip is nog geen leer van openbaring, verlossing of opstanding.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s19">18. Sterben van Schnitzler: literatuur als kennislaboratorium</h2>
+<p>De novelle <em>Sterben</em> van <span class="naam">Arthur Schnitzler</span> speelt een opvallende rol in Gulmans’ herinnering aan Beerlings intellectuele vorming. De tekst verbeeldt niet de dood als abstract begrip, maar de veranderende verhoudingen tussen een stervende en een geliefde. Verwachting, belofte, angst en zelfbehoud zetten het ideaal van volledige verbondenheid onder druk. Juist zulke literaire scènes maken zichtbaar wat ontologische begrippen kunnen verhullen.</p>
+
+<p>Literatuur verleent geen directe toegang tot het dood-zijn, maar zij toont de sociale dynamiek van het sterven. De stervende voelt de eigen wereld smaller worden; de achterblijvende moet tegelijk deelnemen aan het verlies en in het leven doorgaan. Daarmee verschilt het perspectief van de eerste persoon fundamenteel van dat van de tweede persoon. Die asymmetrie is geen bijkomstige emotie, maar onderdeel van de situatie.</p>
+
+<p>Schnitzler wordt zo een nuttige spiegel voor Simmel en Heidegger. Het einde individualiseert, maar liefde doet die individualisering nooit in een sociaal vacuüm plaatsvinden. Voor een intellectuele biografie, zoals Gulmans die beoogt, is het van belang de herinnerde invloed als biografische aanwijzing te gebruiken en haar niet zonder aanvullend bewijs om te zetten in een specifieke tekstafhankelijkheid.</p>
+
+<p>Schnitzlers <em>Sterben</em> kan een fenomenologie van afhankelijkheid tonen die abstracte sterfelijkheidstheorieën missen. De ervaring van de stervende is verweven met verwachtingen van de naaste, wisselingen van hoop en zorg, en de onmogelijkheid elkaars positie werkelijk over te nemen. Literatuur levert hier geen statistisch bewijs, maar maakt begripsmatige vooronderstellingen zichtbaar.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s20">19. Vestdijk als eerste kritische lezer</h2>
+<p>Vestdijks <em>Existentie en Eros</em> is een bijzondere receptiebron omdat zij binnen een jaar na het verschijnen van het proefschrift reageert op Beerlings behandeling van Heidegger. Vestdijk erkent de originaliteit van Heideggers filosofie en tegelijk de aanvechtbaarheid van haar pretenties. Zijn kritiek is niet uitsluitend een beoordeling van een boek, maar ook een eigen bijdrage aan de spanning tussen individualiteit, eros en existentie.</p>
+
+<p>Waar Heidegger de eigen dood centraal stelt, vestigt Vestdijk de aandacht op de eros als gerichtheid op de ander. Het verlangen naar vereniging kan het eigen ik sterker op zichzelf terugwerpen wanneer volledige samensmelting onmogelijk blijkt. De gedachtegang kan de ontologie van de dood aanvullen met een fenomenologie van liefde, afhankelijkheid en verlies.</p>
+
+<p>De getrooste dood<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Geplaatst augustus 2005 na het overlijden van Marten Toonder, oorspronkelijk verschenen in <em>Thanatos aan banden</em>, een sonettencyclus, januari 1945.</aside>
+<p><em>De Dood, die onbekend en onbemind,<br>
+Zo uit het oog, zo uit het hart vandaan,<br>
+De weg vervolgt die hij vanouds moet gaan,<br>
+Weg waarop niets hem aan zijn offers bindt,</em></p>
+
+<p><em>Vindt soms op stille ziekbedden, waaraan<br>
+De laatste hand hij leggen zal, een kind<br>
+Dat hem herkent en glimlachend bemint<br>
+En hem verzoent met heel zijn doodsbestaan.</em></p>
+
+<p><em>Hij neemt het kind, en 't kind hangt aan zijn lippen.<br>
+Ziet dan de glimlach dralend ingetekend<br>
+Rond de eigen lippen als hij verder schrijdt.</em></p>
+
+<p><em>Zo wordt zijn baan naar kinderen berekend:<br>
+Zachte oasen tussen zand en klippen<br>
+Der menselijke onverschilligheid.</em></p>
+
+<p>Simon Vestdijk</p>
+
+<p>Gulmans’ notitie over een te psychologiserende voorstelling van Beerlings dissertatie is hier belangrijk. Men moet niet uit het feit dat angst, liefde en dood bij Vestdijk bijeenkomen besluiten dat de oorspronkelijke dissertatie hoofdzakelijk een psychologisch onderzoek naar doodsangst is. De zelfstandigheid van de filosofisch-antropologische vraagstelling verdient bescherming.</p>
+
+<p>Vestdijks tekst <em>Existentie en Eros</em> (1946) is een primaire receptiebron. Hij betwist dat angst in eerste instantie aan de dood moet worden verbonden en plaatst de paradoxale verenkeling in het centrum van zijn tegenargument. Daarmee gaat het meningsverschil niet uitsluitend over Heidegger, maar over de grondstructuur van menselijk verlangen en angst. De recensie getuigt tegelijk van waardering voor Beerling.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s21">20. Paradoxale verenkeling: een vruchtbare maar gevaarlijke brug</h2>
+<p>Het begrip paradoxale verenkeling benoemt de ervaring dat het verlangen naar eenheid juist het bewustzijn van niet-samenvallen verscherpt. In de door Gulmans aangehaalde interpretatie van Van Dantzig is dit vooral verbonden met liefde, angst en de kwetsbaarheid van bezit. De ander kan bemind, maar nooit gegarandeerd toegeëigend worden. Liefde is daarom niet simpelweg de opheffing van afzonderlijkheid.</p>
+
+<p>De verleiding is groot om dit begrip rechtstreeks tot kernterm van Beerling te maken. Dat vraagt een voorbehoud. In de bijlage wordt expliciet aangegeven dat de term bij Beerling een andere interpretatieve toepassing zou kunnen krijgen, namelijk de dialectische verhouding van individu en samenleving. Dat is een voorstel tot vergelijking en geen zonder meer gedocumenteerde terminologische identiteit.</p>
+
+<p>Als werkhypothese voor de biografie is de verbinding wel rijk. De mens wil grenzen overschrijden, maar kan de afzonderlijkheid van zichzelf en de ander niet definitief uitwissen. Zowel liefde als samenleving bestaan uit pogingen tot verbinding onder voorwaarden van verschil. De dood geeft aan deze spanning haar meest onomkeerbare gestalte.</p>
+
+<p>De paradoxale verenkeling<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a> duidt bij Vestdijk op een dubbele verhouding tot het angstobject: tegelijk vertrouwd en vreemd, verbonden en afgescheiden. In de liefde verschijnt dit als verlangen naar een volledige eenheid die juist door de zelfstandigheid van de ander niet kan worden gerealiseerd. De toepassing op doodsangst vergt een afzonderlijke argumentatie: ook de dood is tegelijk vreemd en door verschijnselen van vergankelijkheid vertrouwd.</p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Simon Vestdijk, <em>Existentie en Eros</em>, De Nieuwe Stem 1 (1946), in het bijzonder zijn kritiek op de interpretatie van Heidegger en zijn verwijzing naar paradoxale verenkeling.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s22">21. De dood als antisociaal feit</h2>
+<p>De titel uit Gulmans’ materiaal over de dood als stoorfactor en als antisociaal feit bij uitstek opent een belangrijke sociologische vraag. Het sterven onderbreekt rollen, verwachtingen en instituties. Een samenleving kan haar continuïteit slechts bewaren door dit onherstelbare individuele verlies in collectieve handelingen op te nemen: rituelen, herinneringen, opvolging, erfrecht, archieven en zorg.</p>
+
+<p>Daarom is de dood tegelijk antisociaal en sociaal productief. Zij vernietigt een concreet netwerk van relaties terwijl zij procedures oproept die het voortbestaan van de groep garanderen. De tegenstelling is niet ironisch, maar dialectisch. De sociale orde doet alsof zij duurzaam is, maar moet telkens met sterfelijkheid rekenen. Het begrafenisritueel vertegenwoordigt die dubbele beweging: iemand wordt onherroepelijk uitgezonderd en opnieuw symbolisch ingeschreven.</p>
+
+<p>Beerlings denken over eindigheid krijgt op dit punt een politieke dimensie. Instituties kunnen steun en oriëntatie bieden, maar ook de afzonderlijke persoon verbergen achter officiële betekenissen. Een kritische sociologie onderzoekt dus wie de dood mag interpreteren, welke verhalen publiek gezag krijgen en welke ervaringen worden gemarginaliseerd.</p>
+
+<p>Een sociologische benadering toont hoe overlijden persoonlijke relaties afbreekt maar collectieve praktijken activeert. Vererving, opvolging, ritueel en publieke herinnering vormen geen opheffing van verlies; ze zijn manieren om met discontinuïteit te handelen. De persoon is vervangbaar in sommige rollen, maar niet in de onherhaalbare geschiedenis van wederzijdse erkenning.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s23">22. Commercialisering, techniek en de verheimelijking van het sterven</h2>
+<p>In <em>Denken over de dood</em> verbindt Beerling het Amerikaanse uitvaartbedrijf met de ironische observaties van Jessica Mitford en Evelyn Waugh. De zogenaamde mortuary sciences staan dan niet voor de wetenschappelijke oplossing van de dood, maar voor een systeem van praktische en talige omgang met stoffelijke overschotten. Hier verschijnt de markt als middel om het oncontroleerbare in beheersbare dienstverlening te vertalen.</p>
+
+<p>De strekking mag niet worden versimpeld tot kritiek op alle professionalisering. Professionele zorg en uitvaartpraktijken kunnen nabestaanden werkelijk helpen. Problematisch wordt de situatie wanneer zakelijke, technische of cosmetische taal de confrontatie met eindigheid structureel verdringt. Dan presenteert men de grens als organisatorisch probleem met een definitieve oplossing.</p>
+
+<p>De sociologische les reikt verder dan de Verenigde Staten. Elke samenleving heeft een bepaalde wijze van leven en daarom ook een bepaalde wijze van sterven. Wie begrafeniscultuur onderzoekt, onderzoekt tevens opvattingen over lichaam, persoon, familie, gelijkheid, religie en markt. De dood is zo een scherpe lens op de verborgen vooronderstellingen van een tijdperk.</p>
+
+<p>Medische techniek en commerciële organisatie veranderen de omstandigheden waaronder sterven zichtbaar wordt. Een sociologische these over moderniteit moet evenwel ruimte houden voor historische en sociale verschillen. Niet ieder sterven is geïsoleerd, niet ieder ritueel is betekenisvol, en technische beheersing kan zowel ontlasten als vervreemden. Generalisatie zonder casuïstiek is hier riskant.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s24">23. De medische grens: uitstellen is niet uitbannen</h2>
+<p>De moderne geneeskunde heeft de levensverwachting sterk veranderd, doodsoorzaken nauwkeuriger onderscheiden en veel vormen van lijden kunnen verzachten. Dat alles maakt Beerlings scheiding tussen wetenschappelijke vooruitgang en existentiële eindigheid niet achterhaald. Het uitstellen van de dood, zelfs zeer ingrijpend, is nog niet hetzelfde als het opheffen van sterfelijkheid.</p>
+
+<p>Hier is nauwkeurigheid geboden. Het is onjuist te beweren dat de dood in geen enkel opzicht een object van wetenschap kan zijn; pathologie, palliatieve geneeskunde en biologie van veroudering doen dat dagelijks. De filosofische grens ligt in de onmogelijkheid van wetenschappelijke kennis om vanzelf een antwoord te leveren op het normatieve probleem van betekenis, waardigheid en verlies.</p>
+
+<p>Ook de discussie over ervaringen nabij de dood moet vanuit deze onderscheiding worden gevoerd. Zulke ervaringen kunnen onderwerp van serieus empirisch onderzoek zijn; hun inhoud levert op zichzelf geen eenduidig bewijs voor bewustzijn na onomkeerbare dood. Het bijlagemateriaal onderstreept terecht het verschil tussen een ervaring aan de uiterste rand van het leven en een ervaring na een definitief einde.</p>
+
+<p>Het onderscheid tussen een behandeling die leven kan verlengen en een keuze die het leven goed maakt, is essentieel. De vooruitgang van medische mogelijkheden verlegt grenzen zonder de sterfelijkheid op te heffen. Daardoor worden praktische vragen naar proportionaliteit, autonomie en zorg pregnanter, maar zij vloeien niet rechtstreeks voort uit een theorie over de metafysische aard van de dood.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s25">24. De moderne doodservaring en historische verandering</h2>
+<p>Een filosofie van de dood mag het historische verschil tussen epidemieën, oorlog, huiselijk sterven en geïnstitutionaliseerde zorg niet negeren. Verschillende samenlevingen brengen het einde op uiteenlopende manieren in de publieke zichtbaarheid. Toch volgt daaruit niet dat moderne mensen geen werkelijk doodsbesef meer zouden hebben. Verdringing en intensivering kunnen tegelijk optreden.</p>
+
+<p>In het gesprek met Johan Huizinga en latere cultuurhistorici krijgt de middeleeuwse dodendans de functie van memento mori: maatschappelijke rang en prestige worden tijdelijk gerelativeerd door de gelijkheid van sterfelijkheid. De symboliek onthult iets wat sociale hiërarchieën gewoonlijk verbergen. Tegelijk kunnen religieuze vertellingen over beloning en straf bijdragen aan stabilisering van precies die hiërarchieën.</p>
+
+<p>De sociologische betekenis van doodsculturen kan daarom niet in één enkel verhaal van secularisering worden samengevat. Religieus geloof, individualisering, medische techniek en commerciële vormgeving zijn variabelen die onderlinge spanningen oproepen. Beerlings werk stimuleert een kritisch onderzoek naar die spanningen, niet een nostalgische terugkeer naar een vermeend homogeen verleden.</p>
+
+<p>Het cultuurhistorische contrast tussen zichtbare en verborgen dood kan gemakkelijk tot mythe worden. De dood was in vroegere samenlevingen niet eenvoudig gemeenschappelijk en vertrouwd; ziekte, uitsluiting en angst waren evenzeer aanwezig. Een overtuigende sociologische beschrijving vergelijkt instituties, demografie, religieuze symboliek en concrete praktijken, niet idealiserende tijdperken.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s26">25. Transcendentie zonder gemakkelijke metafysica</h2>
+<p>Beerling laat zien dat mensen hun huidige situatie kunnen overschrijden in denken, verbeelding en handelen. Dat betekent niet dat een filosofische theorie daarmee het bestaan van een bovennatuurlijke werkelijkheid heeft bewezen. Transcenderen kan methodologisch worden begrepen als afstand nemen van het gegevene en zinvolle alternatieven ontwerpen. Voor theologisch spreken heeft hetzelfde woord een grotere metafysische reikwijdte.</p>
+
+<p>Juist deze meerduidigheid maakt Beerlings dissertatie relevant voor zijn latere werk. Een mens die zichzelf tot het geheel verklaart, vernietigt de ruimte voor kritiek; een mens die aan het feitelijke geen andere dimensie toekent, dreigt gevangen te raken in positivistische zelfgenoegzaamheid. Het grensbegrip beschermt zowel tegen een grenzeloos subject als tegen een gereduceerd subject.</p>
+
+<p>De onoplosbaarheid van het doodsraadsel moet hier niet geromantiseerd worden. Zij is voor stervenden en nabestaanden dikwijls hard en onrechtvaardig. Een verantwoord begrip van transcendentie laat die kwetsbaarheid staan en maakt van het uiterste verlies geen didactisch middel dat achteraf gemakkelijk zin krijgt.</p>
+
+<p>Transcendentie kan in een niet-dogmatische lezing betekenen dat de mens zich steeds tot meer verhoudt dan hij feitelijk bezit of beheerst. Daarmee is een zekere openheid beschreven, niet het voortbestaan van de ziel bewezen. Een intellectuele biografie moet in Beerlings teksten onderzoeken wanneer transcendentie methodisch, antropologisch of expliciet religieus wordt gebruikt.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s27">26. Vrijheid, verantwoordelijkheid en vergankelijkheid</h2>
+<p>Eindige vrijheid is concreet omdat niet alle mogelijkheden tegelijk gerealiseerd kunnen worden. Elk besluit sluit andere wegen uit. De dood geeft aan dit selectieve karakter van de existentie een onherroepelijke horizon. Toch volgt uit de sterfelijkheid niet dat één bepaalde keuze moreel geboden is. Er bestaat geen simpele ethiek die rechtstreeks uit het feit van de dood afgeleid kan worden.</p>
+
+<p>De vraag is eerder hoe de wetenschap van de grens verantwoordelijkheid verdiept. Een mens kan beseffen dat zijn handelingen gevolgen hebben die door anderen worden gedragen nadat zijn eigen leven is geëindigd. Daarmee wordt vrijheid niet beperkt tot autonome zelfschepping; zij krijgt ook een intergenerationele en institutionele dimensie. Het menselijke project eindigt biologisch, maar de geobjectiveerde betekenis kan blijven circuleren.</p>
+
+<p>Hier ontmoet de doodsproblematiek de geschiedfilosofie. De mens is tegelijk actor en erfgenaam; hij schept zonder alle gevolgen te overzien. De grens van het leven verhindert dat hij de totale uitkomst van zijn handelen zelf kan vaststellen. In die zin is sterfelijkheid een correctief op historische almachtsfantasieën.</p>
+
+<p>De vrijheid om te kiezen ontstaat niet buiten eindigheid, maar onder onzekerheid en een onherroepelijke horizon. Het besef van sterfelijkheid kan verantwoordelijkheid verdiepen, maar garandeert geen morele authenticiteit. Iemand kan even goed cynisch, angstig of impulsief reageren. Het is daarom onjuist de menselijke dood zonder nadere argumenten tot morele opvoeder te verklaren.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s28">27. De verwantschap met wijsgerige sociologie</h2>
+<p>Het is aannemelijk de doodsproblematiek als een vroege antropologische grondlaag van Beerlings wijsgerige sociologie te lezen. De vragen naar individu en gemeenschap, subject en objectivering, vrijheid en dwang worden in de dood concreet. De mens is nooit een volledig afgesloten eenheid en ook nooit geheel op te lossen in de maatschappij. Hij is verbonden en onderscheiden tegelijk.</p>
+
+<p>Die samenhang betekent niet dat elke latere sociologische stelling uit één filosofisch principe kan worden afgeleid. De overgang van existentiële grens naar sociale institutie vereist bemiddelende begrippen: rol, macht, norm, geschiedenis en wederkerigheid. Een biografie moet laten zien waar Beerling die verbindingen daadwerkelijk tot stand brengt en waar de auteur van de biografie ze als systematische hypothese voorstelt.</p>
+
+<p>De eindigheidsfilosofie kan zo worden verbonden met kritiek op mensbeelden die één dimensie tot norm verheffen. Het sociale individu is geen volledig manipuleerbaar object en het autonome subject geen zelfgenoegzame oorsprong. De dood maakt elke totaliserende theorie voorlopig, ook een theorie die deze voorlopigheid zelf verdedigt.</p>
+
+<p>De overgang van doodsfilosofie naar wijsgerige sociologie is een thematische mogelijkheid, geen vanzelfsprekend historisch causale lijn. Zij kan worden beargumenteerd via de verhouding individu–institutie: mensen objectiveren hun leven in duurzame vormen die henzelf overleven. Juist het contrast tussen individuele vergankelijkheid en maatschappelijke continuïteit maakt deze verbinding theoretisch vruchtbaar.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s29">28. Kritische balans: sterke punten en zwakke plekken</h2>
+<p>Een blijvende verdienste van Beerling is dat hij de dood niet laat samenvallen met een angsttoestand of een biologisch mechanisme. Zijn vergelijkende methode brengt ontologie, levensfilosofie, wetenschapstheorie en antropologie met elkaar in gesprek. Door sterfelijkheid als grenservaring op te vatten kan hij de feitelijkheid van het einde verbinden met het menselijke vermogen tot betekenisgeving.</p>
+
+<p>Tegelijk zijn er spanningen. Het spreken over de mens als wezen dat zich als enige op zijn dood kan bezinnen berust op een sterk antropocentrisch contrast dat hedendaagse diercognitie nuanceert. Ook de grens tussen de wetenschappelijke dood en de existentiële dood kan te absoluut worden geformuleerd wanneer medische ervaringen en sociale praktijken onvoldoende aandacht krijgen. Verder vergt de waarde van transcendentie een criterium dat niet elke grensoverschrijding vanzelf rechtvaardigt.</p>
+
+<p>De conclusie is niet dat zijn project door deze vragen weerlegd wordt. Juist de openheid voor tegenspraak maakt een dialectische lezing passend. Beerlings denken is het productiefst waar het de grens benoemt zonder het onderzoek te staken en waar het vrijheid verdedigt zonder de menselijke eindigheid te ontkennen.</p>
+
+<p>De sterke kant van de vergelijkende opzet is haar kritische pluraliteit. Geen van de drie hoofdtheorieën bezit een monopolie op de beschrijving van eindigheid. Een zwakte zou ontstaan wanneer “grens” te elastisch wordt en tegelijk biologische dood, logisch onkenbare toestand en culturele ervaring moet betekenen. Het is de taak van interpretatie die niveaus in plaats van hun verschillen weg te poetsen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s30">29. Betekenis voor de intellectuele biografie</h2>
+<p>In een intellectuele biografie moet de dissertatie van 1945 geen geïsoleerd jeugddocument worden. Zij laat zien hoe Beerling een methode van denken ontwikkelt die ook buiten de doodsproblematiek toepasselijk is: vergelijkende reconstructie, kritiek op eenzijdigheden, belangstelling voor existentie en wantrouwen tegenover verabsolutering. Deze continuïteit verdient echter per latere publicatie nader bewijs.</p>
+
+<p>Het latere essay van 1966 vormt een belangrijk ijkpunt. Hier keert de dood terug als onderwerp dat tegelijk epistemologisch, existentieel en maatschappelijk is. De beweging van de drie filosofen naar uitvaartcultuur, religieuze verbeelding en de positie van nabestaanden illustreert een verbreding van perspectief. Men kan dit lezen als een ontwikkeling van wijsgerige antropologie naar cultuurkritische en sociologische analyse.</p>
+
+<p>De herinnering dat Schnitzlers novelle <em>Sterben</em> Beerling in zijn jeugd sterk aangreep, verdient in een biografie een bijzondere plaats, mits als getuigenis herkenbaar geformuleerd. Literatuur en filosofie raken elkaar hier niet als illustratie en theorie, maar als twee verschillende manieren om de ervaring van eindigheid te verhelderen.</p>
+
+<p>Voor de biografie is het productief drie onderzoekslijnen uiteen te houden: de ontwikkeling van Beerlings begrippen, de institutionele context van zijn werk en de receptie door tijdgenoten. Een latere vergelijking met Fischer kan het begrippenapparaat aanscherpen, maar hoort niet in de reconstructie van Beerlings eigen intellectuele bronnen thuis. Zo blijft zowel historische afstand als filosofische actualiteit bewaard.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s31">30. Conclusie: de onophefbare grens en de open menselijke wereld</h2>
+<p>Het probleem van de moderne dood is bij Beerling de vraag hoe een wezen dat weet dat het zal eindigen, niettemin een wereld van betekenis, solidariteit en toekomst schept. De dood sluit het biologische leven; hij sluit niet bij voorbaat de filosofische vraag naar de betekenis van dit leven. Beerlings dissertatie is daarom geen psychologische studie over angst alleen, maar een onderzoek naar de verhouding tussen leven, grens en existentie.</p>
+
+<p>Simmel, Heidegger en Jaspers leveren elk een onmisbare invalshoek, maar geen volledige oplossing. Het latere gesprek met Sartre, Epicurus, religieuze tradities en de kritiek van Vestdijk laat zien waarom de vraag open moet blijven. Beerlings inzicht is vooral negatief en productief: de onophefbare grens verhindert alomvattende zekerheid en maakt tegelijkertijd menselijk zelfonderzoek mogelijk.</p>
+
+<p>Voor de biografie komt daaruit een karakteristiek naar voren van Beerling als denker van de tussenpositie: tussen leven en dood, subject en samenleving, autonomie en afhankelijkheid, eindigheid en transcendentie. Niet de overwinning op de dood, maar het leren denken en handelen onder zijn horizon vormt de duurzame kern van deze filosofische onderneming.</p>
+
+<p>Een grensfilosofie van de dood is waardevol als zij onze neiging corrigeert om het einde tot louter object, louter ervaring of louter leerstelling terug te brengen. De winst van Beerlings comparatieve methode is dat hij verschillende gezichtspunten naast en tegenover elkaar zet. Haar hedendaagse toets is of die verschillen zich ook in ontmoeting met analytische argumentatie laten verdedigen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s32">De analytische wending: wat vraagt Fischer anders dan Beerling?</h2>
+<p>Het verschil tussen de filosofische constellatie van 1945 en die van Fischers bundel uit 1993 is methodisch veelzeggend. Waar Beerling via levensfilosofie en existentiedenken de dood als grens van een in de wereld betrokken bestaan onderzoekt, formuleren veel analytische discussies een scherp afgebakend probleem: onder welke voorwaarden is het overlijden van een persoon slecht voor die persoon? Dat klinkt smaller, maar maakt verborgen aannames toetsbaar. Het dwingt onderscheid te maken tussen ervaringen van sterven, de toestand dood te zijn en de verloren mogelijkheden die bij het leven hoorden.</p>
+
+<p>Het eerste probleem is semantisch. Het werkwoord “sterven” benoemt een proces of gebeurtenis; “dood zijn” een toestand. Wie zegt dat dood zijn niet ervaren kan worden, heeft daarmee niets aangetoond over de pijn van een stervensproces of over het verdriet van nabestaanden. Omgekeerd is het feit dat sterven pijnlijk kan zijn geen bewijs dat dood zijn een toestand van pijn is. De precisie van dat onderscheid kan een Beerling-interpretatie beschermen tegen het verwisselen van fenomenologie en ontologie.</p>
+
+<p>Daarbij dient de historische richting nadrukkelijk te worden gerespecteerd: Fischer kan geen bron van Beerling zijn geweest. De bundel functioneert als systematische tegenlezer. Zijn vragen stellen scherp wat bij een existentiële behandeling van eindigheid vaak meerduidig blijft, maar de existentiefilosofie herinnert op haar beurt eraan dat mensen niet eerst abstracte argumenten wegen en vervolgens pas sterfelijk zijn. De structurele betrokkenheid op het einde gaat aan iedere afzonderlijke theoretische keuze vooraf.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s33">Deprivationisme: de dood als verlies van een mogelijke toekomst</h2>
+<p>Een invloedrijke tegenpositie tegenover Epicurus stelt dat de dood slecht kan zijn zonder dat het dood-zijn als onaangenaam wordt ervaren. Het kwaad bestaat dan niet uit een ervaring na overlijden, maar uit het gemis aan goederen die iemand anders had kunnen ontvangen. Een vroegtijdige dood kan de mogelijkheid van vriendschap, denken, liefhebben en het voltooien van werk ontnemen. De schade wordt tegenfeitelijk bepaald: men vergelijkt het werkelijke leven met een mogelijke langere levensloop. Deze benadering wordt vaak verbonden met Thomas Nagels essay over de dood.</p>
+
+<p>Die redenering heeft een voordeel: zij verklaart waarom het levenseinde als verlies wordt beschouwd zelfs wanneer de betrokkene geen toekomstig bewustzijn heeft. Er schuilt echter een probleem in de keuze van het vergelijkingsleven. Men kan niet zonder meer stellen dat elk extra levensjaar een goed zou zijn. Gezondheid, afhankelijkheid, relaties en verlangens beïnvloeden de waardering. Een kwantitatieve maat van verloren tijd mist dan juist wat de existentiële benadering benadrukt: de betekenis van een specifiek, onherhaalbaar levensverhaal.</p>
+
+<p>Het analytische debat scherpt de Beerling-vraag aan. Waar een grensfilosofie vraagt hoe eindigheid onze bestaanswijze bepaalt, vraagt de ontberingsthese wat het individu door overlijden verliest. Het zijn verschillende vragen. Men kan het eerste bevestigen en het tweede ontkennen, of andersom. De dood kan een constitutieve horizon van het bestaan zijn zonder dat ieder concreet overlijden in gelijke mate slecht is.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s34">Epicurus, het symmetrieargument en het tijdstip van schade</h2>
+<p>Epicurus beoogt de angst voor het niets te temperen. Zijn argument berust op de afwezigheid van een subject dat na de dood iets kan ondervinden. Lucretius voegt daaraan een bekende vergelijking toe: waarom zou de oneindige tijd na het leven zozeer gevreesd worden, terwijl wij de tijd vóór de geboorte doorgaans zonder angst beschouwen? Het symmetrieargument kan psychologisch geruststellen, maar de logische vraag is of verleden en toekomst inderdaad op dezelfde wijze relevant zijn voor een handelend wezen.</p>
+
+<p>Wij staan prospectief tegenover onze mogelijkheden. Een nog te schrijven boek, een gepland gesprek en een toekomstig verzoeningsgebaar behoren tot onze verwachtingen; de niet-geleefde eeuwen vóór de geboorte doen dat normaliter niet. Dit verschil hoeft geen bewijs van een objectieve schade te zijn, maar het laat zien waarom symmetrie van niet-bestaan nog geen symmetrie van waardering impliceert. De analytische discussie identificeert hier een temporele asymmetrie van belangen.</p>
+
+<p>Een additionele moeilijkheid betreft het moment waarop iemand schade lijdt. Vóór het overlijden bestaat men nog, erna bestaat men volgens het materialistische uitgangspunt niet meer. Als iedere schade exact gedateerd moet zijn op een ogenblik waarop het slachtoffer bestaat, lijkt ontbering onmogelijk. De tegenwerping luidt dat sommige relevante eigenschappen van een leven — bijvoorbeeld of een ambitie ooit is verwezenlijkt — over de gehele levensloop worden beoordeeld. Het zijn niet altijd lokale ervaringen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s35">De Makropulos-casus: heeft oneindigheid een prijs?</h2>
+<p>Bernard Williams stelt de vraag naar onsterfelijkheid niet primair biologisch, maar praktisch: zou een leven zonder eindpunt nog een leven zijn dat dezelfde persoon redelijkerwijs blijft wensen? De Makropulos-casus illustreert dat eindeloze herhaling en uitgeputte verlangens kunnen leiden tot een bestaan dat zijn aantrekkingskracht verliest. Een belangrijk element is de persistentie van karakter en verlangens: iemand wil niet slechts dat er een bewustzijn blijft bestaan, maar dat zijn toekomst nog de zijne is.</p>
+
+<p>Een sterk bezwaar tegen een simpele vervelingsthese is dat de menselijke wereld niet statisch is. Nieuwe relaties, ontdekkingen en projecten kunnen perspectieven openen die op een bepaald moment onvoorstelbaar zijn. De onwenselijkheid van eindeloos leven volgt dus niet logisch uit zijn duur alleen. De vraag wordt welke psychologische en sociale voorwaarden een oneindige levensloop begrijpelijk en waardevol zouden houden.</p>
+
+<p>Voor Beerling biedt deze discussie een scherp contrast. De existentiefilosofische stelling dat eindigheid keuzes urgent maakt, hoeft niet te betekenen dat een langer leven per definitie betekenisloos is. Er is verschil tussen de gedachte dat eindigheid feitelijk de horizon van menselijk leven bepaalt en de sterkere normatieve uitspraak dat sterfelijkheid als zodanig wenselijk is. De tweede volgt niet zonder meer uit de eerste.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s36">Persoonlijke identiteit: lichaam, geheugen en voortbestaan</h2>
+<p>Een leer van onsterfelijkheid is pas helder als wordt aangegeven wat voortbestaat. Is het de levende persoon met zijn lichamelijke geschiedenis, een stroom van bewustzijn, een immateriële ziel of een geheel nieuw wezen dat herinneringen deelt met zijn voorganger? Het antwoord bepaalt of men werkelijk over persoonlijke onsterfelijkheid kan spreken. De samenvatting van Fischer legt terecht het verschil bloot tussen lichamelijke en psychologische continuïteit; dat is een vertrekpunt en geen oplossing.</p>
+
+<p>Geheugen is een bijzonder problematisch criterium. Herinneringen kunnen worden vergeten, misvormd of door externe techniek worden gereproduceerd. Wie persoonlijke identiteit uitsluitend van expliciete herinnering afhankelijk maakt, zal ook binnen een gewoon menselijk leven lastige grensgevallen tegenkomen. Een beroep op psychologische continuïteit is ruimer: het omvat karakter, intenties, relaties en de causale verbondenheid van opeenvolgende mentale toestanden. Maar ook dan blijft de vraag waarom overeenstemming identiteit en niet slechts gelijkenis oplevert.</p>
+
+<p>Derek Parfits werk heeft juist deze vanzelfsprekendheid ter discussie gesteld. De praktische betekenis van overleving kan samenhangen met continuïteit en verbondenheid zonder dat een eenvoudige, ondeelbare identiteitskern nodig is. Daarmee verandert de discussie over de ziel: een metafysisch beginsel dat persoonlijke gelijkheid garandeert, is slechts één van verschillende verklaringen voor wat mensen in voortbestaan belangrijk vinden.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s37">Rouw en de dood van de ander: tegenwicht tegen de eigen dood</h2>
+<p>De eigen dood is voor het subject geen toekomstige belevenis als iedere belevenis eindigt; de dood van een ander is daarentegen een reële gebeurtenis in het eigen leven. Zij verandert de wereld van handelingen, aanspreekbaarheid en gedeelde herinnering. Het is daarom onjuist uit de epistemische ontoegankelijkheid van het eigen dood-zijn af te leiden dat de dood filosofisch geheel buiten ervaring valt. De overlevende ervaart verlies, afwezigheid en de onmogelijkheid de relatie in haar eerdere vorm voort te zetten.</p>
+
+<p>Dit laat een spanning zien tussen Heideggers nadruk op de eigen dood en een relationele antropologie. De ander kan niet voor mij sterven, maar de dood van die ander kan wel diep ingrijpen in wie ik ben. Rouw is dan niet een bijkomende emotie rondom een op zichzelf afgesloten metafysisch feit; zij vormt een toets voor theorieën over het sociale bestaan van personen.</p>
+
+<p>Voor Beerlings latere wijsgerige sociologie ligt hier een vruchtbaar aanknopingspunt. Instituties dragen herinnering, maar bewaren haar nooit volledig. Een naam op een monument, een wetenschappelijke nalatenschap of een familiearchief continueren bepaalde relaties, terwijl de onherroepelijkheid van het overlijden intact blijft. Hier wordt de spanning tussen individualiteit en maatschappelijke duur concreet.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s38">De morele begrenzing van metafysica</h2>
+<p>Fischers bundel concentreert zich blijkens de beschrijving van de uitgever vooral op metafysische vragen; euthanasie, suïcide en vergelijkbare kwesties worden genoemd als ethische toepassingsgebieden waarmee deze vragen samenhangen. Dit nuanceert de meegestuurde samenvatting, die de ethiek van het levenseinde relatief prominent presenteert. De onderscheidingslijn is wezenlijk: vaststellen wanneer de dood slecht is, beslist niet onmiddellijk onder welke omstandigheden levensbeëindiging ethisch toelaatbaar is.</p>
+
+<p>Een ethisch oordeel vergt aanvullende begrippen: vrijwilligheid, zorgvuldigheid, lijden, verantwoordelijkheid voor derden en de sociale omstandigheden van een keuze. Wie een metafysisch argument rechtstreeks omzet in beleid, slaat meerdere normatieve stappen over. Andersom kan men over de voorwaarden van goede palliatieve zorg redelijkerwijs overeenstemming bereiken zonder gezamenlijk antwoord op de vraag of een ziel bestaat.</p>
+
+<p>De verbinding met Beerling ligt daarom niet in een anachronistische identificatie van zijn werk met actuele medische ethiek. Zij ligt in de erkenning dat de mens zijn begrenzing interpreteert binnen instituties en relaties. De filosofische antropologie kan begripsmatige helderheid verschaffen, maar vervangt noch klinisch oordeel noch publieke democratische afweging.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s39">Naar een gecontroleerde synthese: Beerling en Fischer</h2>
+<p>Een vruchtbare synthese begint met onderscheid, niet met verzoening. De existentiefilosofie analyseert hoe het besef van sterfelijkheid de verhouding van de mens tot zijn eigen mogelijkheden vormt. De analytische metafysica vraagt of de dood schade kan zijn, welk temporeel subject die schade raakt en wat persoonlijke voortzetting zou moeten betekenen. Sociale filosofie onderzoekt tenslotte de instituties die met de dood omgaan. Geen van deze perspectieven kan zonder begripsverlies eenvoudig tot de andere worden gereduceerd.</p>
+
+<p>Het probleem van de paradoxale verenkeling wordt scherper door dit onderscheid. Bij Vestdijk verwijst het naar de ambivalente verhouding tot het angstobject en naar een niet volledig te overbruggen afzonderlijkheid. Het is niet identiek aan het ontberingsbegrip van Nagel of de existentiële eigenheid van Heidegger. Hun onderlinge vergelijking kan echter laten zien waarom menselijke sterfelijkheid zowel een individueel als een relationeel probleem blijft.</p>
+
+<p>De biografie van Beerling wint aan overtuigingskracht wanneer zij historische reconstructie, interpretatieve hypothese en actuele filosofische herlezing typografisch en argumentatief afzondert. Beerlings dissertatie uit 1945 moet in haar eigen debat worden begrepen. Het latere analytische materiaal mag toetsen of begrippen als grens, dood en eindigheid voldoende nauwkeurig worden gehanteerd. Pas dan is de verbinding werkelijk kritisch en niet slechts associatief.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s40">Conclusie voor de biografie</h2>
+<p>Beerlings proefschrift verdient een plaats in de intellectuele biografie die verder gaat dan een episode uit zijn academische vorming. Zijn vergelijking van Simmel, Heidegger en Jaspers stelt een fundamentele vraag naar de menselijke verhouding tot grenzen. Vestdijks polemiek maakt zichtbaar waar deze opzet tegenspraak uitlokte; de hedendaagse analytische discussie preciseert welke vragen zij openlaat. De biografische conclusie moet evenwel voorlopig blijven waar de tekst van de dissertatie en de oorspronkelijke aantekeningen niet opnieuw zijn gecollationeerd. De waarde van deze herwerking ligt daarom in de samenhang van onderscheiden argumenten en het expliciet maken van onderzoeksvragen, niet in een claim van uitputtende bronkritiek.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s41">Bibliografie</h2>
+<p>Beerling, R. F. <em>Moderne doodsproblematiek: een vergelijkende studie over Simmel, Heidegger en Jaspers.</em> Delft: Waltman, 1945.</p>
+
+<p>Beets, N. “<em>Vestdijk en Beerling</em> (Een verkenning).” Vestdijkkroniek, 1976. https://www.dbnl.org/tekst/_ves001197601_01/_ves001197601_01_0008.php.</p>
+
+<p>Epicurus. <em>Brief aan Menoikeus</em>. Diverse edities.</p>
+
+<p>Fischer, John Martin, red. <em>The Metaphysics of Death</em>. Stanford: Stanford University Press, 1993.</p>
+
+<p>Glas, Gerrit. “Over <em>Het wezen van de angst: Simon Vestdijk als psycholoog</em>.” Vestdijkkroniek, 1999. https://www.dbnl.org/tekst/_ves001199901_01/_ves001199901_01_0007.php.</p>
+
+<p>Heidegger, Martin. <em>Sein und Zeit</em>. Halle: Niemeyer, 1927.</p>
+
+<p>Jaspers, Karl. Philosophie. 3 delen. Berlijn: Springer, 1932.</p>
+
+<p>Lucretius. <em>De rerum natura</em>, boek III. Diverse edities.</p>
+
+<p>Marres, R. “<em>Het wezen van de angst volgens Vestdijk</em>.” Vestdijkkroniek, 1987. https://www.dbnl.org/tekst/_ves001198701_01/_ves001198701_01_0003.php.</p>
+
+<p>Nagel, Thomas. “<em>Death.” In Mortal Questions</em>. Cambridge: Cambridge University Press, 1979.</p>
+
+<p>Parfit, Derek. <em>Reasons and Persons</em>. Oxford: Clarendon Press, 1984.</p>
+
+<p>Plato. <em>Phaed</em>o. Diverse edities.</p>
+
+<p>Sartre, Jean-Paul. <em>L’Être et le Néant</em>. Parijs: Gallimard, 1943.</p>
+
+<p>Simmel, Georg. <em>Lebensanschauung: Vier metaphysische Kapite</em>l. München: Duncker &amp; Humblot, 1918.</p>
+
+<p>Vestdijk, Simon. “<em>Existentie en Eros</em>.” De Nieuwe Stem 1 (1946). https://www.dbnl.org/tekst/_nie017194601_01/_nie017194601_01_0058.php.</p>
+
+<p>Vestdijk, Simon. <em>Het wezen van de angst</em>. Amsterdam: De Bezige Bij, 1968.</p>
+
+<p>Williams, Bernard. “<em>The Makropulos Case: Reflections on the Tedium of Immortality</em>.” In Problems of the Self. Cambridge: Cambridge University Press, 1973.</p>
+
+<p>Gulmans, Jan. “Samenvatting van <em>The Metaphysics of Death</em>.” Aangeleverd werkdocument, z.j.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="dood-en-moderniteit.html">Dood en moderniteit</a> · <a href="groethuysen-en-beerling.html">Bernard Groethuysen en de dood van de burger</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 13 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>

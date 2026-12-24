@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ernst Cassirer versus Helmuth Plessner: een vergelijking — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:34rem;          /* tekstkolom */
+  --kantlijn:13rem;      /* kolom voor kanttekeningen */
+  --tussen:3rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:20px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.5rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.22rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:821px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.74em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:18px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+h3{font-weight:500;font-style:italic;font-size:1.05rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst p,.tekst li{overflow-wrap:break-word}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+.zijnav{font-size:.74em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1440px){
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 26rem) - 15.5rem));width:13.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.7em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:26.4rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">15</span></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a class="actief" href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">18</span><ul><li><a href="schets-van-de-wijsgerige-sociologie.html">Schets van de wijsgerige sociologie</a></li><li><a href="sociale-filosofie-als-normatieve-zelfinterpretatie-van-samenlevingen.html">Sociale filosofie als normatieve zelfinterpretatie van samenlevingen</a></li><li><a href="de-systeemtheorie-van-niklas-luhmann-als-voorbeeld-van-wijsgerige-soci.html">De systeemtheorie van Niklas Luhmann</a></li><li><a href="de-filosofische-antropologie-van-plessner.html">De filosofische antropologie van Plessner</a></li><li><a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a></li><li><a class="actief" aria-current="page" href="cassirer-versus-plessner.html">Ernst Cassirer versus Helmuth Plessner: een vergelijking</a></li><li><a href="radcliffe-richards-human-nature-after-darwin.html">De menselijke natuur na Darwin</a></li><li><a href="peter-gay-hobsbawm-historiografie.html">De psychologie van de moderniteit</a></li><li><a href="soziologie-der-wederkerigheid.html">Soziologie van de wederkerigheid</a></li><li><a href="wereldbeeld-weltbild-worldview-academisch-artikel.html">Wereldbeeld, Weltbild, worldview</a></li><li><a href="over-ideologie.html">Over ideologie</a></li><li><a href="on-ideology.html">On ideology</a></li><li><a href="wetenschap-en-waarde.html">Wetenschap en waarde</a></li><li><a href="wetenschap-en-wereldbeschouwing.html">Wetenschap en wereldbeschouwing</a></li><li><a href="max-webers-die-protestantische-ethik-und-der-geist-des-kapitalismus.html">Max Webers Die protestantische Ethik und der Geist des Kapitalismus</a></li><li><a href="lumieres-et-tenebres-rousseau-et-voltaire.html">Lumières et ténèbres</a></li><li><a href="beerling-en-van-der-pot-s-sinndeutung-en-periodiserung.html">Sinndeutung en periodisering</a></li><li><a href="de-maakbaarheid-en-haar-grenzen.html">De maakbaarheid en haar grenzen</a></li></ul></li><li><a href="./#d">Leven en dood</a> <span class="n">5</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#c">Schets van de wijsgerige sociologie</a></p>
+    <h1>Ernst Cassirer versus Helmuth Plessner: een vergelijking<span class="ondertitel">Antropologische filosofie, wijsgerige antropologie en de zelfreflexiviteit van het filosofische denken</span></h1>
+    <details class="inhoud"><summary>Inhoud · 24 secties</summary><ol><li><a href="#s1">Samenvatting</a></li><li><a href="#s2">1. Inleiding: twee wijzen om naar de mens te vragen</a></li><li><a href="#s3">2. Historische situering en intellectuele verwantschap</a></li><li><a href="#s4">3. Een terminologische ontdekking: antropologische filosofie</a></li><li><a href="#s5">4. De symbolische constitutie van de wereld</a></li><li><a href="#s6">5. Plessners filosofische biologie: grens en positionaliteit</a></li><li><a href="#s7">6. Lichaam, lijf en de dubbelaspectiviteit van het bestaan</a></li><li><a href="#s8">7. Groethuysen als schakel tussen beide programma’s</a></li><li><a href="#s9">8. De vroege receptie van Plessner door Cassirer</a></li><li><a href="#s10">9. De kritiek van Plessner op de filosofie van de cultuur</a></li><li><a href="#s11">10. De esthesiologie van de geest</a></li><li><a href="#s12">11. De drie antropologische grondwetten</a></li><li><a href="#s13">12. Een nieuwe schepping van de filosofie</a></li><li><a href="#s14">13. Zelfreflexiviteit als methodologisch criterium</a></li><li><a href="#s15">14. Cassirers filosofische zelfkennis: de ontbrekende reflectie</a></li><li><a href="#s16">15. Josef König en de afwijzing van een filosofische koningsweg</a></li><li><a href="#s17">16. Macht, historiciteit en de ondoorgrondelijkheid van de mens</a></li><li><a href="#s18">17. Cassirer, Kant en Hegel: zelfreflexiviteit in de geschiedenis</a></li><li><a href="#s19">18. Drie vormen van zelfreflexiviteit: een systematische balans</a></li><li><a href="#s20">19. Kritische discussie: is Cassirer werkelijk eenzijdig?</a></li><li><a href="#s21">20. Politiek en cultuur: vrijheid, macht en mythe</a></li><li><a href="#s22">21. Mogelijkheden en grenzen van een complementaire interpretatie</a></li><li><a href="#s23">22. Besluit</a></li><li><a href="#s24">Bibliografie</a></li></ol></details>
+
+<h2 id="s1">Samenvatting</h2>
+<p><span class="naam">Ernst Cassirer</span> (1874–1945) en <span class="naam">Helmuth Plessner</span> (1892–1985) hebben in de jaren twintig van de twintigste eeuw twee invloedrijke, maar principieel verschillende antwoorden gegeven op de vraag naar de mens. Terwijl Cassirer de mens vanuit zijn symbolische wereldvorming tracht te begrijpen, ontwikkelt Plessner een wijsgerige antropologie waarin de lichamelijke en geestelijke bestaanswijze vanuit één structurele grondpositie worden gedacht. Dit artikel reconstrueert hun verhouding aan de hand van <span class="naam">Matthias Wunschs</span> studie <em>Philosophiekonzeption und Selbstreflexivität</em> (2020). Centraal staat niet alleen de inhoud van beide mensbeelden, maar ook de vraag hoe een filosofie die de mens tot onderwerp maakt, rekenschap aflegt van haar eigen menselijke bestaansvoorwaarden. Wunschs onderscheid tussen ongereflecteerde, gereflecteerde en concrete zelfreflexiviteit maakt het mogelijk de asymmetrie tussen beide projecten te preciseren. De vergelijking leidt tot de conclusie dat de filosofie van de symbolische vormen en de theorie van de excentrische positionaliteit elkaar kunnen corrigeren, maar niet zonder meer als complementaire delen van één stelsel kunnen worden beschouwd. Het verschil betreft de status van de cultuurfilosofie, de plaats van het organische leven en de mogelijkheid van een geprivilegieerde toegang tot het geheel van de filosofie.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s2">1. Inleiding: twee wijzen om naar de mens te vragen</h2>
+<p>De wijsgerige antropologie van de twintigste eeuw ontstond niet eenvoudig doordat filosofen een nieuw object van onderzoek ontdekten. De mens was reeds lang onderwerp van metafysische, ethische en kennistheoretische beschouwingen. Nieuw was veeleer de urgentie waarmee de eenheid van het menselijk bestaan ter discussie kwam te staan. De uitbreiding van de biologische en psychologische wetenschappen, de groeiende kennis van historisch uiteenlopende cultuurvormen en de politieke ontwrichting van Europa maakten het steeds moeilijker een overgeleverde definitie van de mens als vanzelfsprekend te beschouwen. De vraag naar de mens werd tegelijkertijd een vraag naar de competentie van de filosofie zelf. Wat kan zij nog bijdragen wanneer de afzonderlijke wetenschappen zoveel gespecialiseerde kennis hebben voortgebracht?</p>
+
+<p>Cassirer en Plessner delen de overtuiging dat de mens niet door de optelsom van dergelijke kennis kan worden begrepen. Zij verdedigen echter verschillende interpretaties van de eenheid waarnaar de filosofie behoort te zoeken. Cassirer onderzoekt de vormen waarin mensen een betekenisvolle werkelijkheid constitueren. Plessner vraagt naar de levensvorm waardoor een organisme een lichamelijk bestaan kan leiden dat tegelijk een geestelijke en historische existentie is. De tegenstelling is niet die tussen een filosoof van de geest en een bioloog die ook filosofeert. Beide ontwerpen zijn filosofisch, beide maken gebruik van empirische inzichten en beide verzetten zich tegen reductionisme. Hun verschil ligt in de wijze waarop zij de relatie tussen cultuur, natuur en filosofische methode structureren.</p>
+
+<p>De hoofdbron van dit onderzoek is de vergelijkende studie van Matthias Wunsch. Zijn betoog is bijzonder relevant omdat hij de gebruikelijke thematische juxtapositie van <em>animal symbolicum</em> en excentrische positionaliteit overstijgt. Hij vraagt naar de consequenties van deze begrippen voor het filosofische kennen. Het navolgende artikel is een zelfstandige Nederlandstalige reconstructie en kritische uitbreiding van zijn argumentatie, geen integrale vertaling. De geraadpleegde bijlage draagt de aanduiding dat zij een niet voor citatie bestemde preprint is. Daarom worden haar secties en manuscriptpagina’s alleen als vindplaatsen voor de reconstructie vermeld; de bibliografie geeft ook de definitieve publicatie. Verwijzingen naar primaire teksten met specifieke pagina’s zijn, tenzij anders aangegeven, ontleend aan Wunschs notenapparaat en niet onafhankelijk aan de gedrukte edities gecontroleerd.<a class="ref" href="#noot-1" id="ref-1" aria-label="noot 1"><sup>1</sup></a></p>
+
+<aside class="kant" id="noot-1"><a class="nr" href="#ref-1" aria-label="terug naar de tekst">1</a> Matthias Wunsch, ‘Philosophiekonzeption und Selbstreflexivität. Ein Vergleich zwischen Ernst Cassirer und Helmuth Plessner’, Archiv für Begriffsgeschichte 60/61 (2018/2019, verschenen 2020), 321–344; geraadpleegd: bijgevoegde preprint, inleiding en §§ I–X.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s3">2. Historische situering en intellectuele verwantschap</h2>
+<p>Cassirer behoort tot de Marburgse neokantiaanse traditie. Zijn belangstelling voor de geschiedenis van de kennis en de mathematische natuurwetenschap voert hem reeds vroeg naar een functionele interpretatie van begrippen. In <em>Substanzbegriff und Funktionsbegriff</em> (1910) ontwikkelt hij de gedachte dat wetenschappelijke objectiviteit niet afhankelijk hoeft te zijn van een vooraf gegeven substantie, maar kan berusten op de samenhang van betrekkingen. De overgang naar zijn cultuurfilosofie is geen eenvoudig afscheid van dit programma. Het gaat om een verbreding: ook buiten de mathematische natuurwetenschap ontstaan objectieve, intersubjectief toegankelijke betekenissamenhangen. Zijn driedelige <em>Philosophie der symbolischen Formen</em> behandelt achtereenvolgens taal (1923), mythisch denken (1925) en de fenomenologie van de kennis (1929).</p>
+
+<p>Plessner komt vanuit een andere intellectuele constellatie. Zijn biologische scholing en belangstelling voor de fenomenologie en de levensfilosofie hebben hem gevoelig gemaakt voor de vraag hoe het levende zich onderscheidt van het levenloze. In <em>Die Einheit der Sinne</em> (1923) onderzoekt hij de relatie tussen zintuiglijke organisatie en geestelijke betekenis. <em>Die Stufen des Organischen und der Mensch</em> (1928) geeft deze problematiek een natuurfilosofische grondslag. <em>Macht und menschliche Natur</em> (1931) voegt daar een uitdrukkelijk historische en politieke dimensie aan toe. De menselijke bestaanswijze kan volgens Plessner niet worden afgesloten in een definitie die alle toekomstige mogelijkheden bij voorbaat vastlegt.</p>
+
+<p>Het gegeven dat hun hoofdwerken nagenoeg gelijktijdig verschijnen, maakt een vergelijking historisch gerechtvaardigd. Toch wijst Wunsch terecht op een methodische moeilijkheid: er bestaat geen uitvoerig rechtstreeks debat tussen hen. De onderzoeker mag de systematische tegenstelling daarom niet presenteren als een persoonlijke polemiek. Cassirers opmerkingen over Plessner bevinden zich onder meer in nagelaten manuscripten die pas lang na hun ontstaan toegankelijk werden. Plessners expliciete bespreking in 1963 betreft een veel later stadium. Wie beide denkers tegenover elkaar plaatst, brengt verspreide teksten uit verschillende perioden in een denkbeeldige, analytisch geconstrueerde dialoog.<a class="ref" href="#noot-2" id="ref-2" aria-label="noot 2"><sup>2</sup></a></p>
+
+<aside class="kant" id="noot-2"><a class="nr" href="#ref-2" aria-label="terug naar de tekst">2</a> Wunsch, preprint, pp. 1–3, 9; Ernst Cassirer, Zur Metaphysik der symbolischen Formen, red. John Michael Krois (Hamburg: Meiner, 1995), 32–36.</aside>
+<p>Hun gemeenschappelijke achtergrond is <span class="naam">Kant</span>. Voor beiden is filosofie niet beperkt tot het registreren van feiten: zij onderzoekt de voorwaarden waaronder bepaalde ervaringen en prestaties mogelijk worden. Bovendien willen beiden de mens in zijn verhouding tot de wereld begrijpen. Hun politieke engagement tegen intellectuele onverschilligheid in de Weimarperiode onderstreept dat hun reflecties geen louter academische bezigheid waren. Niettemin is historische verwantschap geen bewijs van systematische identiteit. Juist de verschillende wijze waarop zij het kritische erfgoed transformeren, maakt hun vergelijking vruchtbaar.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s4">3. Een terminologische ontdekking: antropologische filosofie</h2>
+<p>Het vertrekpunt van Wunschs onderzoek is Plessners artikel <em>Immer noch Philosophische Anthropologie?</em> uit 1963. Daar onderscheidt Plessner zijn eigen wijsgerige antropologie van de antropologische filosofie die hij bij Cassirer aantreft. De omkering van substantief en adjectief lijkt aanvankelijk stilistisch. In werkelijkheid betreft zij de architectuur van het denken. In het ene geval is antropologie de naam van een filosofisch onderzoek dat niet het alleenrecht op de fundering van alle filosofie claimt; in het andere geval geeft het antropologische perspectief een richting aan het filosofische geheel.</p>
+
+<p>De terminologische geschiedenis is ingewikkelder dan deze eerste karakterisering suggereert. Wunsch constateert dat de Duitse vertaling van Cassirers <em>An Essay on Man</em> de Engelse uitdrukking <em>anthropological philosophy</em> weergeeft als <em>philosophische Anthropologie</em>. Daardoor wordt een onderscheid uitgewist dat in het Engelse origineel juist opvalt. De oorspronkelijke tekst gebruikt de eerste formulering consequent. Voor een Nederlandse interpretatie is dit een waarschuwing: men moet niet iedere filosofische vraag naar de mens automatisch tot de wijsgerige antropologie in de specifieke betekenis van Plessner rekenen.</p>
+
+<p>Cassirer gebruikt de term op twee niveaus. In een algemene, disciplinaire betekenis duidt hij op de filosofische bestudering van de menselijke natuur. In een sterkere betekenis verwijst hij naar het project waarin de voorwaarden en samenhang van de verschillende culturele activiteiten worden onderzocht vanuit de symbolische wereldvorming van de mens. De eerste betekenis kan probleemloos naast logica, metafysica of natuurfilosofie worden geplaatst. De tweede heeft een systematisch integrerende pretentie. De mens is niet uitsluitend een object binnen een bepaald kennisgebied, maar het knooppunt waar de verschillende filosofieën van taal, kunst, religie en wetenschap elkaar ontmoeten.<a class="ref" href="#noot-3" id="ref-3" aria-label="noot 3"><sup>3</sup></a></p>
+
+<aside class="kant" id="noot-3"><a class="nr" href="#ref-3" aria-label="terug naar de tekst">3</a> Wunsch, preprint, § I, pp. 3–5; Ernst Cassirer, An Essay on Man, Gesammelte Werke 23 (Hamburg: Meiner, 2006), 13, 21, 23, 75–76.</aside>
+<p>Het belang van deze ontdekking is ook negatief: zij voorkomt dat de titel van dit artikel een keuze tussen twee gelijksoortige antropologische definities suggereert. Het gaat om de vraag of de filosofie als geheel vanuit de menselijke cultuurproductie kan worden gedacht. Plessners bezwaar treft precies deze uitbreiding van een vruchtbare benaderingswijze tot een overkoepelend filosofisch beginsel.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s5">4. De symbolische constitutie van de wereld</h2>
+<p>Cassirers definitie van de mens als <em>animal symbolicum</em> dient te worden begrepen als een functionele definitie. Zij zoekt niet naar een onveranderlijke substantie die achter menselijke prestaties verborgen ligt. De mens wordt toegankelijk in de activiteiten waardoor hij een wereld van betekenissen tot stand brengt. Taal, mythe, kunst, religie, geschiedenis en wetenschap vormen uiteenlopende articulaties van deze activiteit. De menselijke wereld is niet eenvoudig de fysische omgeving vermeerderd met subjectieve voorstellingen. Zij is een geordende betekeniswereld waarin het onmiddellijk gegevene telkens op een bepaalde wijze wordt gevormd.</p>
+
+<p>Een woord is daarvan een elementair voorbeeld. De akoestische gebeurtenis die de toehoorder bereikt, heeft als fysisch proces een bepaalde duur en frequentie. Als woord bezit zij echter een betekenis die niet uit deze meetbare eigenschappen kan worden afgeleid. Die betekenis is evenmin een losstaand geestelijk ding dat zich toevallig aan de klank hecht. Zij wordt werkzaam in een samenhang van gebruik, onderscheid, verwijzing en communicatie. Zo kan een mens spreken over iets dat niet aanwezig is, een toekomstige mogelijkheid voorstellen of een verleden gebeurtenis opnieuw interpreteren.</p>
+
+<p>Het model van de taal mag echter niet worden verabsoluteerd tot de gedachte dat iedere symbolische vorm op dezelfde wijze functioneert als een woord. Een schilderij organiseert de zichtbare wereld anders dan een wetenschappelijke theorie; een ritueel geeft een andere gestalte aan de menselijke ervaring dan een historisch onderzoek. Het probleem van Cassirers cultuurfilosofie bestaat er juist in de eenheid van deze prestaties te begrijpen zonder hun eigen aard op te heffen. Zij zijn verwant doordat zij gestaltevormende menselijke activiteiten zijn, maar niet doordat zij allemaal zouden voldoen aan één wetenschappelijk criterium.</p>
+
+<p>Wunsch wijst naast de gemeenschappelijke symboliserende oorsprong op twee andere momenten van samenhang: de wereldvormende werkzaamheid van de verschillende cultuurgebieden en hun relatie tot de regulatieve idee van vrijheid. Deze meervoudige fundering is belangrijk. Zij maakt duidelijk dat het begrip <em>animal symbolicum</em> niet op zichzelf de volledige systematiek van Cassirers denken draagt. De eenheid van de cultuur is niet alleen een classificatorische eenheid, maar ook een opgave: de mens kan zich door het vormen en hervormen van betekenissen tot zijn gegeven omstandigheden verhouden.<a class="ref" href="#noot-4" id="ref-4" aria-label="noot 4"><sup>4</sup></a></p>
+
+<aside class="kant" id="noot-4"><a class="nr" href="#ref-4" aria-label="terug naar de tekst">4</a> Wunsch, preprint, § I, p. 5, in het bijzonder noot 13; Cassirer, An Essay on Man, 75–76.</aside>
+<p>Toch ontstaat hier het probleem dat Plessner zal aansnijden. Wanneer het subject slechts vanuit zijn symbolische prestaties wordt bepaald, hoe kan dan worden verantwoord dat deze prestaties toebehoren aan een levend, kwetsbaar en lichamelijk wezen? Cassirers functionalisme is ontworpen om substantiedenken te vermijden. Het is niet vanzelfsprekend dat deze vermijding ook een bevredigende theorie van de drager van symbolische functies oplevert.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s6">5. Plessners filosofische biologie: grens en positionaliteit</h2>
+<p>Plessner begint niet bij een inventaris van geestelijke verworvenheden, maar bij de organisatie van het levende. Het begrip grens is daarbij essentieel. Een steen heeft een omtrek die door zijn ruimtelijke uitgebreidheid wordt bepaald. Bij een organisme heeft de grens een andere structurele betekenis: het levende onderhoudt een verhouding tot zichzelf en tot hetgeen daarbuiten ligt. Het is niet eenvoudig een object dat op een bepaalde plaats wordt aangetroffen, maar een wezen dat zich in verhouding tot zijn omgeving handhaaft. Positionaliteit benoemt deze bijzondere verhouding van het levende tot zijn plaats en zijn grens.</p>
+
+<p>De stufentheorie is geen chronologische geschiedenis van de biologische evolutie en evenmin een ranglijst van empirische soorten. Zij onderzoekt structurele mogelijkheden van levende organisatie. De plant wordt gekarakteriseerd door een open organisatievorm, het dier door een gesloten organisatievorm die een centrum van gedrag mogelijk maakt. Het dier leeft vanuit een centrum waarin zijn betrekkingen tot de omgeving worden gecoördineerd. In het menselijke bestaan komt daarbij een excentrische verhouding tot dit centrum. Het menselijk wezen kan zijn eigen centrische gesitueerdheid ervaren en tot object van reflectie maken, zonder deze gesitueerdheid op te heffen.</p>
+
+<p>Excentriciteit betekent derhalve niet dat de mens letterlijk buiten zijn organisme staat. De mens blijft aangewezen op een lichaam, op zintuigen, op een omgeving en op anderen. Zijn afstand tot zichzelf is een afstand die door een levend wezen wordt gerealiseerd. Wie zich schaamt, kan bijvoorbeeld zijn eigen verschijning ervaren vanuit het mogelijke perspectief van anderen; tegelijkertijd blijft hij degene die de schaamte lichamelijk ondergaat. Een zuiver uitwendige beschrijving van blozen en een zuiver innerlijke beschrijving van de schaamte missen ieder voor zich het verband tussen beide aspecten.</p>
+
+<p>De inzet van Plessners project is een begrip te ontwikkelen dat de dubbele bestaanswijze van de mens niet in twee afzonderlijke substanties uiteenlegt. De eenheid die hij zoekt is geen eenheid zonder spanning. Integendeel, het conflict tussen onmiddellijk leven en afstand tot dit leven behoort tot de menselijke structuur. Het gaat er niet om de mens alsnog een harmonisch centrum te verschaffen, maar te begrijpen waarom hij nooit uitsluitend met zijn eigen centrum samenvalt.<a class="ref" href="#noot-5" id="ref-5" aria-label="noot 5"><sup>5</sup></a></p>
+
+<aside class="kant" id="noot-5"><a class="nr" href="#ref-5" aria-label="terug naar de tekst">5</a> Helmuth Plessner, Die Stufen des Organischen und der Mensch. Einleitung in die philosophische Anthropologie, 3e ongewijzigde druk (Berlin: de Gruyter, 1975), met name de inleiding en het slothoofdstuk; Wunsch, preprint, §§ IV–VII.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s7">6. Lichaam, lijf en de dubbelaspectiviteit van het bestaan</h2>
+<p>Het Nederlandse onderscheid tussen lichaam en lijf biedt een benadering van Plessners onderscheid tussen <em>Körper</em> en <em>Leib</em>. Als lichaam is de mens een voor anderen waarneembaar en onderzoekbaar organisme. Als lijf is hij degene die vanuit zijn lichamelijke bestaan waarneemt, beweegt, handelt en lijdt. Deze dimensies kunnen niet onafhankelijk van elkaar worden gerealiseerd. Het lijf is niet de geest die een lichaam bezit, en het lichaam is niet een mechanisch omhulsel van een subject dat ook zonder dit omhulsel zou kunnen bestaan.</p>
+
+<p>Een eenvoudig medisch voorbeeld verduidelijkt het verschil. Een arts kan een pijnlijke knie onderzoeken, de toestand van het gewricht vaststellen en de bewegingsmogelijkheden meten. Voor de patiënt is dezelfde knie niet primair een anatomisch object, maar een deel van het lijf waardoor zijn praktische wereld verandert. De trap wordt moeilijk begaanbaar, een wandeling krijgt een andere betekenis en een voorheen vanzelfsprekende beweging verlangt aandacht. De objectivering van het lichaam kan voor de behandeling onmisbaar zijn, zonder de geleefde ervaring volledig te vervangen.</p>
+
+<p>Deze dubbelaspectiviteit werkt ook door in de culturele sfeer. Het bespelen van een muziekinstrument vergt zowel een fysieke coördinatie als een zinvolle verhouding tot de muzikale vorm. De pianist hoeft niet steeds een uitwendige observator van zijn vingers te zijn. Juist in het geoefende handelen is de lichamelijke beweging een medium van geestelijke expressie. Een verstoring van de beweging kan daarentegen het instrumentele karakter van het lichaam weer op de voorgrond brengen. De mens kan zijn lijf als lichaam behandelen en wordt tegelijk door dit lijf gedragen.</p>
+
+<p>Cassirer kan dergelijke situaties analyseren in het kader van de relatie tussen zintuiglijk teken en betekenisvolle vorm. Plessners specifieke bijdrage is echter dat hij de dubbelheid van het bestaan zelf aan de orde stelt. De vraag is niet alleen hoe het zintuiglijke betekenis krijgt, maar hoe het mogelijk is dat de drager van betekenis tegelijk een van buitenaf toegankelijk organisme is. Volgens Wunsch is dit de kernvraag die Cassirer in zijn vroege interpretatie van Plessner niet voldoende onderkent.<a class="ref" href="#noot-6" id="ref-6" aria-label="noot 6"><sup>6</sup></a></p>
+
+<aside class="kant" id="noot-6"><a class="nr" href="#ref-6" aria-label="terug naar de tekst">6</a> Wunsch, preprint, §§ IV–V, pp. 9–12; Plessner, Stufen, 32–34.</aside>
+<p>Daarom zou het misleidend zijn Plessners grondpositie te verstaan als een voorlopige theorie waarop Cassirers culturele analyses zonder verandering kunnen worden gebouwd. De lichamelijke verankering beïnvloedt niet alleen de ontstaansvoorwaarden van culturele prestaties, maar ook hun betekenis voor het wezen dat ze verricht.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s8">7. Groethuysen als schakel tussen beide programma’s</h2>
+<p>Een van de meest originele aspecten van Wunschs onderzoek is zijn aandacht voor <span class="naam">Bernhard Groethuysen</span>. In de in 1936 verschenen feestbundel <em>Philosophy and History</em> ter ere van Cassirer publiceerde Groethuysen een bijdrage onder de titel <em>Towards an Anthropological Philosophy</em>. Deze tekst biedt een mogelijke verklaring voor de geschiedenis van de terminologie. Zij maakt tevens duidelijk waarom antropologische filosofie méér kan zijn dan een afzonderlijke discipline.</p>
+
+<p>Groethuysen vertrekt vanuit het gegeven dat de mens zich op verschillende manieren tot zichzelf verhoudt. Filosofische kennis is één vorm van zelfinterpretatie, maar niet de enige. Religieuze en artistieke activiteiten openen andere perspectieven. Een religieuze voorstelling van het bestaan kan bijvoorbeeld vragen naar schuld, bestemming en eindigheid thematiseren die zich niet op dezelfde wijze in een wetenschappelijke beschrijving voordoen. Artistieke expressie kan dimensies van de ervaring ontsluiten die zich niet adequaat laten vervangen door een theoretisch oordeel. Het gaat bij deze verschillen niet uitsluitend om de inhoud, maar om de wijze waarop een mens zichzelf begrijpt en vormt.</p>
+
+<p>Vervolgens stelt Groethuysen een vraag van hogere orde: hoe verhoudt de filosofie zich tot deze verschillende vormen van zelfreflectie? Zij behoort immers zelf tot het geheel dat zij onderzoekt. De antropologische filosofie krijgt daardoor een kritische en een reflectieve taak. Kritisch is zij voor zover zij de ontoereikendheid van ieder afzonderlijk perspectief zichtbaar maakt, inclusief het kennende perspectief van de filosofie. Reflectief is zij voor zover zij probeert de verscheidenheid van menselijke zelfinterpretaties in hun samenhang te begrijpen. Omdat deze vormen historisch veranderen, is de gezochte totaliteit nooit voltooid.</p>
+
+<p>Wunsch beschouwt Groethuysens bijdrage als een antropologische explicitering van mogelijkheden die reeds in Cassirers cultuurfilosofie besloten lagen. Omgekeerd kan zij Cassirer hebben geholpen de antropologische strekking van zijn eigen project scherper te formuleren. Dit is een plausibele intellectuele genealogie, geen sluitend bewijs van een specifieke ontlening door beide auteurs. Juist dat onderscheid tussen verwantschap en aantoonbare beïnvloeding is noodzakelijk bij een vergelijking waarvoor relatief weinig directe correspondentie beschikbaar is.<a class="ref" href="#noot-7" id="ref-7" aria-label="noot 7"><sup>7</sup></a></p>
+
+<aside class="kant" id="noot-7"><a class="nr" href="#ref-7" aria-label="terug naar de tekst">7</a> Bernhard Groethuysen, ‘Towards an Anthropological Philosophy’, in Philosophy and History: Essays Presented to Ernst Cassirer, red. Raymond Klibansky en H. J. Paton (1936), 77–89, vooral 81–87; Wunsch, preprint, § III.</aside>
+<p>Groethuysen introduceert daarmee het probleem waarop het latere verschil tussen Cassirer en Plessner kan worden toegespitst. Dat de filosofie zichzelf als een menselijke activiteit moet erkennen, is één zaak. Dat zij deze erkenning tot een constitutief moment van haar methode maakt, is een verdere en moeilijkere stap.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s9">8. De vroege receptie van Plessner door Cassirer</h2>
+<p>In de voorbereiding van het derde deel van zijn filosofie van de symbolische vormen werkte Cassirer aan een metafysisch slotgedeelte dat niet in de definitieve publicatie werd opgenomen. De tekst is in 1995 in de uitgave van zijn nagelaten manuscripten gepubliceerd. Daarin staat een uitvoeriger beschouwing over de filosofische antropologie. Cassirer betrekt de recente werken van <span class="naam">Scheler</span> en Plessner bij zijn eigen probleemstelling en herkent in Plessners formulering van de dubbele menselijke bestaanswijze een vraag die verwant lijkt aan zijn eigen onderzoek.</p>
+
+<p>De beslissende overgang in zijn redenering is volgens Wunsch dat Cassirer na het vaststellen van deze verwantschap de oplossing van Plessners vraag toewijst aan de filosofie van de symbolische vormen. Het argument luidt, samengevat, dat de symbolische vormen de sfeer van het geestelijke handelen karakteriseren en daarom de gezochte wezenlijke bepaling van de mens kunnen leveren. Wunsch analyseert deze passage als een verschuiving in de probleemstelling. Plessner had niet uitsluitend gevraagd naar de structuur van het geestelijke handelen. Hij had gevraagd naar de kruising van dat handelen met het lichamelijke bestaan. De argumentatie van Cassirer bestrijkt dus slechts één van de twee dimensies waarvan de verbinding juist het probleem vormt.</p>
+
+<p>Men kan de kritiek als een logisch bezwaar formuleren. Uit het feit dat theorie A een verfijnde verklaring biedt van dimensie X, volgt niet dat zij ook de relatie tussen X en Y verklaart. Daarvoor moet zij Y kunnen karakteriseren en de aard van de verhouding tussen beide dimensies onderzoeken. Cassirers analyse van symbolische functies kan noodzakelijk zijn voor het begrijpen van het geestelijke bestaan zonder voldoende te zijn voor een theorie van de dubbele bestaanswijze.</p>
+
+<p>Wunsch gebruikt in dit verband een scherpe kwalificatie: Cassirer zou zich hier als toe-eigenaar van Plessners probleem gedragen. De kwalificatie wordt begrijpelijk wanneer men bedenkt dat Cassirer zelf tegen <span class="naam">Heideggers</span> Kantinterpretatie had ingebracht dat een interpretator het onderzochte denken niet louter aan zijn eigen filosofische doelstellingen dienstbaar mag maken. Dezelfde hermeneutische maatstaf wordt nu op Cassirer toegepast.<a class="ref" href="#noot-8" id="ref-8" aria-label="noot 8"><sup>8</sup></a></p>
+
+<aside class="kant" id="noot-8"><a class="nr" href="#ref-8" aria-label="terug naar de tekst">8</a> Cassirer, Zur Metaphysik der symbolischen Formen, 35–36; Wunsch, preprint, § IV, pp. 9–10; Cassirer, ‘Kant und das Problem der Metaphysik’ (1931), Gesammelte Werke 17 (Hamburg: Meiner, 2004), 240.</aside>
+<p>Het is niet nodig deze kritiek als een oordeel over Cassirers intenties te lezen. Systematische toe-eigening kan voortkomen uit een oprechte overtuiging dat het eigen instrumentarium een ander probleem oplost. De vraag is uitsluitend of het argument de aanspraak draagt. Op het punt van de dubbelaspectiviteit lijkt Wunschs bezwaar overtuigend.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s10">9. De kritiek van Plessner op de filosofie van de cultuur</h2>
+<p>Plessners latere kritiek op Cassirer treft in het bijzonder de wijze waarop de drager van de symbolische vormen wordt bepaald. Wanneer de mens in de samenhang van zijn culturele uitingen wordt onderzocht, bestaat het gevaar dat hij geheel in deze uitingen opgaat. De analyse kan dan wel aangeven wat een symbolische vorm doet en hoe zij zich tot andere vormen verhoudt, maar niet voldoende verhelderen voor welk soort wezen de vorm functioneert. Het onderscheid tussen functionele samenhang en functionele zin is voor Plessner beslissend.</p>
+
+<p>Een kaart en een kompas illustreren de problematiek. Vanuit Cassirers standpunt kunnen zij worden geanalyseerd als symbolische middelen waarmee een ruimtelijke werkelijkheid wordt geordend. Een kaart vormt afstanden, richtingen en plaatsen om tot een stelsel van zichtbare betrekkingen. De gebruiker kan daardoor een route plannen die hij nog nooit heeft afgelegd. Vanuit Plessners standpunt moet tevens worden begrepen wat deze vorm van oriëntatie betekent voor een wezen dat zich zelf op een bepaalde plaats bevindt, zich daarvan bewust kan worden en een perspectief kan innemen dat zijn directe plaats overstijgt. De kaart is niet alleen een objectivering van ruimte, maar ook een middel waardoor een ruimtelijk gesitueerd wezen zijn eigen gesitueerdheid kan hanteren.</p>
+
+<p>De voorbeelden van culturele objectivering maken duidelijk waarom Plessner de relatie tussen geestelijke prestaties en organische organisatie niet als een bijkomstige empirische kwestie kan behandelen. De mogelijkheid zich in de ruimte symbolisch te oriënteren is geen mechanische consequentie van een anatomisch bouwplan. Maar evenmin is zij begrijpelijk los van het feit dat de gebruiker een bewegend, waarnemend en ruimtelijk gebonden organisme is. Een filosofische theorie van deze verbinding vraagt naar structurele voorwaarden van de betekenisvolle ervaring.</p>
+
+<p>Het meest bekende bezwaar dat Plessner tegen Cassirer formuleert, is dat deze wel weet dat de mens een levend wezen is, maar van dat gegeven volgens Plessner filosofisch geen gebruik maakt. De uitspraak moet in haar polemische context worden gelezen. Zij betekent niet dat Cassirer iedere biologische kennis afwijst. Zij betreft de status van deze kennis in het filosofische programma. Plessner wil de koppeling van menselijke prestaties aan de levende organisatie tot een constitutieve vraag van de filosofie maken.<a class="ref" href="#noot-9" id="ref-9" aria-label="noot 9"><sup>9</sup></a></p>
+
+<aside class="kant" id="noot-9"><a class="nr" href="#ref-9" aria-label="terug naar de tekst">9</a> Helmuth Plessner, ‘Immer noch Philosophische Anthropologie?’ (1963), Gesammelte Schriften VIII: Conditio humana (Frankfurt am Main: Suhrkamp, 1983), 235–246, in het bijzonder 243; Wunsch, preprint, § V, pp. 11–12.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s11">10. De esthesiologie van de geest</h2>
+<p>In de vergelijking wordt dikwijls uitgegaan van Plessners <em>Stufen</em> en Cassirers <em>Philosophie der symbolischen Formen</em>. Daarmee kan echter gemakkelijk worden vergeten dat Plessner in hetzelfde jaar als Cassirers eerste deel een omvangrijke studie over de eenheid van de zintuigen publiceerde. De esthesiologie onderzoekt niet de afzonderlijke zintuigen als fysiologische receptoren, maar de verhouding tussen de modaliteiten van het zintuiglijke en de mogelijkheden van geestelijke uitdrukking. Zij is daardoor rechtstreeks relevant voor een vergelijking met Cassirers theorie van de symbolische vormen.</p>
+
+<p>De verscheidenheid van de zintuigen is filosofisch gezien geen toevallige veelheid van kanalen waardoor een in zichzelf reeds voltooide geest informatie ontvangt. De eigenschappen van een expressiemedium stellen voorwaarden aan de vormen van betekenis die daarin kunnen worden gerealiseerd. Muziek is bijvoorbeeld niet een reeds bestaande boodschap die even goed zonder verlies via ieder ander medium kan worden overgebracht. De temporele ordening van klank, de mogelijkheid van ritmische herhaling en de spanning tussen verwachting en vervulling dragen bij aan haar specifieke zeggingskracht. Evenmin is het kijken naar een beeld identiek aan het lezen van een beschrijving ervan.</p>
+
+<p>Cassirers begrip symbolische pregnantie biedt hier een vruchtbaar aanknopingspunt. Zintuiglijke ervaring verschijnt niet eerst als een geheel van betekenisloze gegevens waaraan de geest achteraf een interpretatie toevoegt. In de concrete waarneming kan het zintuiglijke reeds als betekenisvol worden ervaren. De zichtbare gelaatsuitdrukking van een ander wordt bijvoorbeeld niet noodzakelijk eerst als een geometrische configuratie geregistreerd en daarna door een intellectuele redenering in een uitdrukking van verdriet veranderd.</p>
+
+<p>De overeenkomst is aanzienlijk: beide denkers verwerpen een mechanische opeenvolging van prikkel, voorstelling en geestelijke toevoeging. Het verschil betreft de vraag waarop de analyse uitloopt. Bij Cassirer ligt het accent op de symbolische organisatie van de ervaringswereld; bij Plessner op de structurele verbondenheid tussen de zintuiglijke organisatie van het levende wezen en de vormen waarin geestelijke zin gestalte kan krijgen. Die tweede vraag maakt het mogelijk te onderzoeken waarom verschillende expressiemedia een eigen karakter bezitten en waarom de ene vorm niet volledig in een andere kan worden vertaald.</p>
+
+<p>In de vergelijkende literatuur heeft <span class="naam">Heike Delitz</span> expliciet aandacht besteed aan deze relatie tussen esthesiologie en symbolische vormen. <span class="naam">Richard Breun</span> brengt de problematiek van symbolische pregnantie in verband met de vervlechting van lichaam en lijf. Deze onderzoekslijnen bieden een correctie op een al te scherpe tegenstelling tussen natuur- en cultuurfilosofie, zonder Wunschs methodologische kritiek noodzakelijk te weerleggen.<a class="ref" href="#noot-10" id="ref-10" aria-label="noot 10"><sup>10</sup></a></p>
+
+<aside class="kant" id="noot-10"><a class="nr" href="#ref-10" aria-label="terug naar de tekst">10</a> Plessner, Die Einheit der Sinne (1923), Gesammelte Schriften III (Frankfurt am Main: Suhrkamp, 1980), 7–315; Heike Delitz, ‘Spannweiten des Symbolischen’, Deutsche Zeitschrift für Philosophie 53 (2005), 917–937; Richard Breun, ‘Symbolische Prägnanz und Körper-Leib-Verschränkung’, Zeitschrift für Kulturphilosophie 6 (2012), 161–178. Literatuurgegevens via Wunsch, preprint, noten 2 en 46.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s12">11. De drie antropologische grondwetten</h2>
+<p>Een inhoudelijke uitbreiding van Wunschs methodologische vergelijking wordt mogelijk wanneer wij Plessners drie antropologische grondwetten in de discussie betrekken. De natuurlijke kunstmatigheid, de bemiddelde onmiddellijkheid en de utopische standplaats zijn geen uitwendige toevoegingen aan de excentrische positionaliteit. Zij expliciteren verschillende consequenties ervan voor de culturele bestaanswijze.</p>
+
+<p>De natuurlijke kunstmatigheid houdt in dat de mens uit hoofde van zijn natuurlijke bestaansstructuur aangewezen is op het maken van vormen waarin hij kan leven. De tegenstelling tussen natuurlijkheid en kunstmatigheid kan daarom niet worden begrepen als die tussen een oorspronkelijke menselijke essentie en een later verworven culturele verminking. Kleding, gereedschap en instituties zijn geen louter bijkomstige versieringen van een reeds voltooide bestaanswijze. In deze vormen krijgt het menselijke bestaan mede zijn stabiliteit. De mens is op culturele inrichting aangewezen, maar de concrete inhoud van die inrichting is niet in zijn biologische organisatie vastgelegd.</p>
+
+<p>De bemiddelde onmiddellijkheid betreft de paradox dat de mens juist via bemiddelingen een directe verhouding tot zijn wereld kan ervaren. In vertrouwde taal behoeft de spreker niet eerst een stelsel van grammaticale regels te doorlopen alvorens hij iemand kan aanspreken. De taalkundige bemiddeling wordt in het gebruik doorzichtig. Zij stelt hem in staat onmiddellijk op een situatie te reageren. De onmiddellijkheid is reëel als ervaring, maar niet de afwezigheid van structuur of bemiddeling.</p>
+
+<p>De utopische standplaats geeft uitdrukking aan het feit dat de mens niet voorgoed in een bepaalde historische of natuurlijke positie kan rusten. Hij kan de orde waarin hij leeft ter discussie stellen en zich een andere wereld voorstellen. Deze mogelijkheid levert geen garantie van vooruitgang of geluk. Zij maakt zowel de kritiek op bestaande instituties als het verlangen naar een definitieve, wellicht onbereikbare zekerheid begrijpelijk.</p>
+
+<p>Alle drie de grondwetten kunnen in verband worden gebracht met Cassirers cultuurfilosofie. Symbolische vormen zijn middelen van kunstmatige wereldinrichting; zij bemiddelen de ervaring en openen mogelijkheden om het gegevene te transcenderen. Toch zijn de wetten niet eenvoudig uit Cassirers symbolenbegrip af te leiden. Bij Plessner volgen zij uit de structuur van een wezen dat tegelijk natuurlijk gebonden en tot zelfdistantiëring in staat is. Het symbolische handelen krijgt zijn betekenis tegen de achtergrond van deze spanning. De richting van de fundering is daarmee anders dan bij een cultuurfilosofie die de mens door de samenhang van zijn prestaties definieert.<a class="ref" href="#noot-11" id="ref-11" aria-label="noot 11"><sup>11</sup></a></p>
+
+<aside class="kant" id="noot-11"><a class="nr" href="#ref-11" aria-label="terug naar de tekst">11</a> Plessner, Stufen, slothoofdstuk (de antropologische grondwetten); Wunsch, preprint, §§ V–VI. De uitwerking aan de hand van voorbeelden is een zelfstandige aanvulling op Wunsch.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s13">12. Een nieuwe schepping van de filosofie</h2>
+<p>Wunsch benadrukt dat de natuurfilosofische aanzet van Plessner niet het volledige doel van zijn hoofdwerk vormt. In de programmatische inleiding van <em>Die Stufen des Organischen und der Mensch</em> formuleert Plessner een aanzienlijk ambitieuzere onderneming: een <em>Neuschöpfung der Philosophie</em>. De analyse van deze formulering vereist onderscheid tussen het doel, het gezichtspunt en de weg waarlangs het doel wordt nagestreefd.</p>
+
+<p>Het doel is de vernieuwing van de filosofie. De weg omvat een fundering van de geesteswetenschappen door de hermeneutiek, een ontwikkeling van de hermeneutiek tot wijsgerige antropologie en een uitwerking van deze antropologie vanuit een filosofie van het levende bestaan en zijn natuurlijke horizonten. Het gezichtspunt waaronder deze weg wordt gevolgd, betreft de levenservaring van de mens in cultuurwetenschap en wereldgeschiedenis. Deze drie momenten mogen niet samenvallen. Wie de antropologie tot het uiteindelijke doel maakt, miskent de filosofische strekking van het project. Wie de natuurfilosofische weg als de enig denkbare grondslag behandelt, verwart een uitgewerkt programma met het gezichtspunt waaronder het wordt gevolgd.</p>
+
+<p>Wunsch verduidelijkt het onderscheid met Plessners verwijzing naar Kant. In Kants kritische onderneming is de natuurwetenschappelijke ervaring niet het definitieve doel van de filosofie, maar een perspectief waaronder de kritiek wordt ontwikkeld. Evenzo is Plessners mens niet een object dat uitsluitend door een afzonderlijke wetenschap wordt onderzocht, noch uitsluitend het subject van een kennend bewustzijn. Hij is het levende wezen dat zichzelf tegelijkertijd tot object en tot centrum heeft.</p>
+
+<p>Uit de passages waarin Plessner deze structuur uiteenzet, concludeert Wunsch dat de excentriciteit het eigenlijke gezichtspunt van de vernieuwing vormt. Dit is een interpretatieve reconstructie: in de desbetreffende inleidende passages wordt de term nog niet steeds gebruikt, omdat het begrip in de loop van het boek ontwikkeld wordt. De karakterisering van de mens als tegelijkertijd natuurgebonden en vrij, gegroeid en gemaakt, ondersteunt echter de interpretatie.</p>
+
+<p>De consequentie is verstrekkend. De uitkomst van het onderzoek kan niet worden opgevat als een resultaat dat de onderzoeker achteraf aan zijn verzameling kennis toevoegt. Wanneer de excentrische positie de menselijke levensvorm uitmaakt, heeft de filosoof zelf vanuit die positie gedacht. De filosofie ondergaat daarom een verandering in haar zelfbegrip. Zij kan de dubbelaspectiviteit niet uitsluitend bij anderen constateren, maar moet erkennen dat haar eigen kennen van dezelfde structuur doortrokken is.<a class="ref" href="#noot-12" id="ref-12" aria-label="noot 12"><sup>12</sup></a></p>
+
+<aside class="kant" id="noot-12"><a class="nr" href="#ref-12" aria-label="terug naar de tekst">12</a> Plessner, Stufen, 30–32; Wunsch, preprint, § VI, pp. 13–14.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s14">13. Zelfreflexiviteit als methodologisch criterium</h2>
+<p>Zelfreflexiviteit betekent in deze context meer dan het vermogen van een filosoof om over zijn eigen gedachten na te denken. Zij houdt in dat de wijze waarop een filosofische uitspraak wordt verkregen verenigbaar moet zijn met hetgeen die uitspraak over de menselijke bestaanswijze inhoudt. Een filosofie die haar eigen positie uitzondert van de structuur die zij aan het menselijke bestaan toeschrijft, roept een methodologisch probleem op.</p>
+
+<p>Een voorbeeld kan dit verduidelijken. Een onderzoeker verdedigt de stelling dat menselijke kennis alleen vanuit een historisch en lichamelijk gesitueerd perspectief mogelijk is. Wanneer hij vervolgens zijn eigen stelling presenteert als het resultaat van een volkomen ongesitueerd inzicht, ontstaat een spanning tussen inhoud en methode. Die spanning bewijst nog niet dat de oorspronkelijke uitspraak onwaar is. Zij maakt wel duidelijk dat de wijze waarop de onderzoeker haar legitimeert niet zonder nadere toelichting houdbaar is.</p>
+
+<p>Wunsch betrekt dit criterium op Plessners natuurfilosofisch-antropologische methode. De dubbele bestaanswijze verlangt een wijze van kennen die haar niet door reductie opheft. De filosoof moet tegelijk de mogelijkheid van objectivering en de eigen betrokkenheid in aanmerking nemen. Dit maakt ook begrijpelijk waarom Plessner de betekenis van <span class="naam">Josef Königs</span> <em>Der Begriff der Intuition</em> voor zijn eigen project erkent. De excentriciteit is niet slechts een onderwerp waarover filosofie uitspraken doet; zij is de bestaanssituatie waarin filosofische reflectie plaatsvindt.</p>
+
+<p>Het criterium is eveneens van betekenis voor de verhouding tot de empirische wetenschappen. Wanneer een onderzoeker menselijke beslissingen uitsluitend als effecten van neurale processen beschrijft, kan de beschrijving wetenschappelijk waardevol zijn. Een filosofische conclusie dat argumentatie, rechtvaardiging en onderzoek geen zelfstandige betekenis bezitten, verlangt echter een nadere verantwoording. Het onderzoek zelf doet immers een beroep op argumentatieve en normatieve praktijken: het onderscheidt betere van slechtere verklaringen en veronderstelt dat conclusies op grond van gegevens kunnen worden bijgesteld. Daarmee is het determinisme niet zonder meer weerlegd. Wel wordt zichtbaar dat de filosofische interpretatie van een wetenschappelijk resultaat méér omvat dan de registratie van causale betrekkingen.</p>
+
+<p>Zelfreflexiviteit beschermt de filosofie op deze wijze tegen een ongecontroleerde uitbreiding van een regionaal verklaringsmodel. Zij is geen methode die de uitkomst van empirisch onderzoek bepaalt, maar een maatstaf voor de consistentie van de filosofische aanspraken die aan dat onderzoek worden verbonden.<a class="ref" href="#noot-13" id="ref-13" aria-label="noot 13"><sup>13</sup></a></p>
+
+<aside class="kant" id="noot-13"><a class="nr" href="#ref-13" aria-label="terug naar de tekst">13</a> Wunsch, preprint, § VII, pp. 15–16; Plessner, Stufen, VI en 32; Hans-Peter Krüger, Gehirn, Verhalten und Zeit. Philosophische Anthropologie als Forschungsrahmen (Berlin: Akademie Verlag, 2010), via Wunschs noot 55.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s15">14. Cassirers filosofische zelfkennis: de ontbrekende reflectie</h2>
+<p>Het zou onjuist zijn uit het voorgaande af te leiden dat Cassirers filosofie iedere zelfreflexiviteit ontbeert. Zijn onderneming is juist gericht op het begrijpen van de menselijke zelfinterpretaties in hun veelheid. De filosoof onderscheidt de perspectieven van taal, mythe, kunst en wetenschap en onderzoekt hun onderlinge samenhang. Daarmee wordt de geest zich bewust van zijn eigen constitutieve werkzaamheid. Het probleem dat Wunsch aanwijst, ligt op een ander niveau.</p>
+
+<p>In nagelaten manuscripten verklaart Cassirer dat filosofische kennis geen principieel nieuwe symbolische vorm schept. Zij begrijpt de reeds bestaande modaliteiten in hun hoedanigheid van symbolische vormen. Zij heeft daarmee een bijzondere status als zelfkennis van de rede. Dat lijkt een aantrekkelijke oplossing voor de vraag naar de integratie van de cultuurgebieden. De filosofie stelt zich niet gelijk aan de wetenschap, de mythe of de kunst, maar onderzoekt de wijze waarop deze vormen betekenisvolle werkelijkheden constitueren.</p>
+
+<p>De oplossing roept evenwel een volgende vraag op. Wanneer het filosofische kennen geen eigen symbolische vorm is, op grond van welke categorieën en procedures kan het de andere vormen dan als zodanig begrijpen? De filosoof die de wereldvormende functie van taal onderzoekt, formuleert zijn inzichten zelf in taal. Degene die de verschillende ordeningen van betekenis onderscheidt, gebruikt daarbij begrippen, historische voorbeelden en argumentatieve procedures. Waarop berust de geldigheid van deze activiteit, en waarin verschilt zij principieel van de activiteiten die zij bestudeert?</p>
+
+<p>Wunsch acht Cassirers antwoord op deze vragen fragmentarisch. Hij noemt diens zelfreflexiviteit in dit opzicht ongereflecteerd. Dit predicaat vereist nauwkeurigheid: het betekent niet dat Cassirer zijn filosofische onderneming zonder enige kritische reflectie ontwikkelt. Het betekent dat het bijzondere statuut van het filosofische begrijpen in de systematische architectuur van de symbolenfilosofie niet in dezelfde mate wordt uitgewerkt als het statuut van de overige geestelijke vormen.</p>
+
+<p>De kritiek is te begrijpen als een probleem van niveaus. Een theorie kan op een eerste metaniveau de voorwaarden en beperkingen van verscheidene praktijken analyseren. Daarmee is nog geen theorie gegeven van de voorwaarden van dat metaniveau zelf. Een dergelijke theorie hoeft niet te leiden tot een eindeloze opeenvolging van nieuwe metatheorieën. Zij moet wel aangeven op welke wijze het eigen kennen in de door haar beschreven werkelijkheid ingebed is. Plessners antropologie levert een model van zulke inbedding, maar daarmee nog geen directe oplossing van Cassirers specifieke kennistheoretische vraag.<a class="ref" href="#noot-14" id="ref-14" aria-label="noot 14"><sup>14</sup></a></p>
+
+<aside class="kant" id="noot-14"><a class="nr" href="#ref-14" aria-label="terug naar de tekst">14</a> Cassirer, Zur Metaphysik der symbolischen Formen, 264–265; Wunsch, preprint, §§ VII–VIII, pp. 16–17.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s16">15. Josef König en de afwijzing van een filosofische koningsweg</h2>
+<p>Een belangrijke precisering van Plessners positie wordt mogelijk door zijn briefwisseling met Josef König. In een brief van 21 februari 1928 bespreekt Plessner het statuut van zijn natuurfilosofische methode kort na de voltooiing van zijn hoofdwerk. Het interessante is dat hij de bijzondere betekenis van de natuurfilosofie bevestigt zonder haar tot een universeel bevoorrechte procedure te verheffen. De schijnbare tegenspraak verdwijnt wanneer men onderscheid maakt tussen een methode die aan de excentrische levensvorm recht wil doen en de aanspraak dat alleen deze methode alle filosofische vragen kan oplossen.</p>
+
+<p>Wanneer de wijsgerige antropologie zichzelf als een laatste fundament beschouwt dat van de excentrische positie is vrijgesteld, wordt zij ontrouw aan haar eigen inzicht. Ook de antropoloog is immers betrokken in het bestaan dat hij onderzoekt. Hij kan niet definitief buiten de pluraliteit van menselijke zelfinterpretaties treden en van daaruit bepalen welke daarvan de authentieke mens vertegenwoordigt. De filosofische antropologie kan een onderzoek naar structurele voorwaarden zijn, maar zij kan niet zonder meer de inhoudelijke maatstaf voor alle filosofische disciplines leveren.</p>
+
+<p>Wunsch brengt deze gedachte in verband met twee mogelijke primatuitspraken. Tegen Heidegger zou Plessner niet eenvoudig het ontische boven het ontologische stellen. Tegen Cassirer zou hij niet eenvoudig het organische leven boven het geestelijk-symbolische leven verheffen. De kritiek op een primatumkering is essentieel. Als de cultuurfilosofie tekortschiet doordat zij een dimensie van het menselijke bestaan verabsoluteert, kan het probleem niet worden opgelost door een andere dimensie op dezelfde wijze te verabsoluteren.</p>
+
+<p>De term natuurfilosofie heeft daarom een ruimere betekenis dan een filosofische interpretatie van de resultaten van de biologie. De mens behoort tot de natuur en neemt daarin een bijzondere positie in. Beide uitspraken moeten in hun samenhang worden gehandhaafd. De bijzondere positie legitimeert geen metafysisch privilege waarbij de natuur uitsluitend vanuit het menselijke perspectief betekenis krijgt; de gelijkwaardigheid binnen de natuur verhindert niet dat de structuur van het menselijk bestaan specifieke vragen oproept.<a class="ref" href="#noot-15" id="ref-15" aria-label="noot 15"><sup>15</sup></a></p>
+
+<aside class="kant" id="noot-15"><a class="nr" href="#ref-15" aria-label="terug naar de tekst">15</a> Josef König en Helmuth Plessner, Briefwechsel 1923–1933, red. Hans-Ulrich Lessing en Almut Mutzenbecher (Freiburg/München: Alber, 1994), 175–177; Wunsch, preprint, § VIII, pp. 18–19.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s17">16. Macht, historiciteit en de ondoorgrondelijkheid van de mens</h2>
+<p>De publicatie van <em>Macht und menschliche Natur</em> in 1931 biedt een belangrijke bevestiging van het feit dat Plessners antropologische methode niet samenvalt met één natuurfilosofisch vertrekpunt. De historiciteit van het menselijke bestaan wordt in dit werk een gelijkwaardige toegang tot de antropologische problematiek. Het gaat niet om een toevoeging van historische voorbeelden aan een eerder voltooide theorie, maar om de vraag hoe de mens zichzelf in historisch wisselende verhoudingen kan bepalen.</p>
+
+<p>Het motief van de ondoorgrondelijkheid, dat ook wordt aangeduid met <em>homo absconditus</em>, krijgt hier een bijzondere betekenis. Een mens kan niet volledig worden vastgelegd in de eigenschappen die op een bepaald moment aan hem worden toegeschreven. De wijze waarop mensen zichzelf definiëren is zelf een historisch werkzaam moment van hun bestaan. Een definitie kan instituties legitimeren, mogelijkheden uitsluiten en gedrag beïnvloeden. De onderzoeker staat dus niet tegenover een object waarvan de aard onafhankelijk blijft van alle interpretaties die erover in omloop zijn.</p>
+
+<p>Deze gedachte geeft de antropologie een politieke dimensie. Wie een historisch bepaalde vorm van menselijk samenleven als de uitputtende uitdrukking van de menselijke natuur presenteert, loopt het risico andere bestaansmogelijkheden bij voorbaat onmogelijk of onlegitiem te verklaren. Openheid betekent hier echter niet dat iedere opvatting van de mens even plausibel is. Zij vereist een kritische houding tegenover definitieve aanspraken en een onderzoek naar de historische voorwaarden waaronder zulke aanspraken worden geformuleerd.</p>
+
+<p>Cassirers filosofie kent eveneens een sterke historische dimensie. De mens wordt in de culturele objectiveringen niet voorgesteld als een statisch gegeven. Zijn ontwikkeling van taal, wetenschap en kunst toont de veranderlijkheid van de wijzen waarop hij zijn wereld begrijpt. Het verschil ligt in het feit dat Plessner de onvoltooibaarheid van het mensbeeld expliciet betrekt op de voorwaarden van de antropologie zelf. Cassirers functionele mensdefinitie is niet noodzakelijk strijdig met een dergelijke openheid, maar zij organiseert deze vanuit de menselijke symboliserende werkzaamheid.</p>
+
+<p>Wunsch laat zien dat het historische uitgangspunt van <em>Macht und menschliche Natur</em> naast de natuurfilosofische benadering uit de <em>Stufen</em> kan worden geplaatst. De mogelijkheid van meerdere toegangen is niet een zwakte die door een latere systematisering moet worden weggenomen. Zij volgt uit de afwijzing van één absoluut filosofisch uitgangspunt.<a class="ref" href="#noot-16" id="ref-16" aria-label="noot 16"><sup>16</sup></a></p>
+
+<aside class="kant" id="noot-16"><a class="nr" href="#ref-16" aria-label="terug naar de tekst">16</a> Helmuth Plessner, Macht und menschliche Natur. Ein Versuch zur Anthropologie der geschichtlichen Weltansicht (1931), Gesammelte Schriften V (Frankfurt am Main: Suhrkamp, 1981); Wunsch, preprint, §§ VII–VIII, pp. 18–19.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s18">17. Cassirer, Kant en Hegel: zelfreflexiviteit in de geschiedenis</h2>
+<p>Na zijn kritiek op de ongereflecteerde zelfreflexiviteit van Cassirers filosofische kennis brengt Wunsch een wezenlijke nuancering aan. Het is niet voldoende te zoeken naar wat na de voltooiing van de drie delen van de <em>Philosophie der symbolischen Formen</em> in systematisch opzicht onuitgewerkt bleef. Men moet ook onderzoeken hoe het project zelf tot stand kwam. Dan blijkt dat Cassirer zijn filosofische programma voortdurend ontwikkelt in de confrontatie met de geschiedenis van de filosofie.</p>
+
+<p>Kant levert het uitgangspunt voor de vraag naar de voorwaarden van objectiviteit. Cassirers overgang van de kritiek van de rede naar de kritiek van de cultuur is een uitbreiding van de transcendentale vraagstelling. De aandacht wordt niet beperkt tot de wijze waarop de natuurwetenschap haar objecten constitueert. De voorwaarden waaronder taal, mythe en kunst een betekenisvolle wereld vormen, behoren eveneens tot het domein van kritisch onderzoek. Het transcendentalisme verandert daarmee van karakter: de verscheidenheid van culturele vormen wordt niet tot één type objectivering herleid.</p>
+
+<p><span class="naam">Hegel</span> is voor Cassirer van belang doordat hij het filosofische onderzoek naar de geest niet laat eindigen bij een abstract begrip van de geest. De geest moet worden gedacht in de rijkdom van zijn manifestaties. Deze gedachte maakt begrijpelijk waarom Cassirer een studie van taal of mythe niet beschouwt als een uitweiding buiten de filosofie in engere zin. Juist het onderzoek naar concrete gestalten is noodzakelijk om het geheel te begrijpen. Cassirer neemt dit motief van Hegel over, maar verzet zich tegen een afsluiting van de dynamiek van de geest in een definitief systeem.</p>
+
+<p>In zijn reflecties op de verhouding van filosofie en filosofiegeschiedenis verdedigt Cassirer Hegel tegen het verwijt dat hij zijn systeem eenvoudig van buitenaf aan de geschiedenis zou hebben opgelegd. De systematiek is mede in confrontatie met de geschiedenis ontstaan en daaraan getoetst. Tegelijkertijd verwijt hij Hegel dat deze de dialectiek niet consequent op zijn eigen systeem toepast. Indien het eigen systeem als eindpunt van de dialectische beweging wordt beschouwd, wordt het niet langer als een historisch moment van die beweging begrepen. Cassirer ziet het geheel van de filosofie daarentegen als een geheel in wording.</p>
+
+<p>Deze gedachte heeft een consequentie voor de beoefening van de filosofiegeschiedenis. De vragen van het heden en de verwachte problemen van de toekomst bepalen mede welke mogelijkheden in het verleden worden herkend. Omgekeerd kan de confrontatie met vroegere denkbeelden de systematische vragen van het heden wijzigen. De filosoof gebruikt de geschiedenis niet slechts ter illustratie van reeds vaststaande standpunten, maar stelt zijn eigen programma bloot aan een confrontatie die het kan transformeren. Wunsch noemt deze wijze van filosofisch werken concrete zelfreflexiviteit.<a class="ref" href="#noot-17" id="ref-17" aria-label="noot 17"><sup>17</sup></a></p>
+
+<aside class="kant" id="noot-17"><a class="nr" href="#ref-17" aria-label="terug naar de tekst">17</a> Ernst Cassirer, Philosophie der symbolischen Formen I: Die Sprache, Gesammelte Werke 11 (Hamburg: Meiner, 2001), 8–13; Cassirer, Geschichte. Mythos, Nachgelassene Manuskripte und Texte 3 (Hamburg: Meiner, 2002), 95–102; Wunsch, preprint, § IX, pp. 19–22.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s19">18. Drie vormen van zelfreflexiviteit: een systematische balans</h2>
+<p>Wunschs onderscheid kan worden gereconstrueerd aan de hand van drie vragen. Ten eerste: begrijpt de filosofie zichzelf als een moment van de menselijke zelfinterpretatie? Ten tweede: werkt zij systematisch uit wat de voorwaarden zijn waaronder zij zelf filosofeert? Ten derde: ontwikkelt en herziet zij haar eigen uitgangspunten in de confrontatie met andere historische posities? De vragen betreffen verwante maar niet identieke dimensies van zelfreflexiviteit.</p>
+
+<p>De eerste vraag kan bij Cassirer positief worden beantwoord. Filosofische kennis heeft tot taak het verband van geestelijke grondvormen te begrijpen, en is daarin zelfkennis van de geest. De tweede vraag brengt de moeilijkheid aan het licht: de eigen categorieën en structuur van dit filosofische kennen worden niet uitvoerig verantwoord. De derde vraag laat zien dat Cassirers filosofie niettemin een belangrijke vorm van zelfverantwoording bezit. Zij ontwikkelt zich door een voortdurende verwerking van filosofische tradities.</p>
+
+<p>Bij Plessner ligt de zaak anders. De excentriciteit wordt uitdrukkelijk als constitutieve voorwaarde van de methode opgenomen. In zoverre beschikt zijn wijsgerige antropologie over gereflecteerde zelfreflexiviteit. Bovendien ontwikkelt hij zijn natuurfilosofische project in confrontatie met levensfilosofische posities, onder andere die van <span class="naam">Bergson</span>, <span class="naam">Spengler</span> en <span class="naam">Dilthey</span>. Ook zijn filosofie bezit dus een concrete historische zelfreflexiviteit. Dat laatste is geen toevallige bijkomstigheid: de bepaling van het eigen uitgangspunt vindt plaats door het verschil met concurrerende uitgangspunten te articuleren.</p>
+
+<p>Het zou evenwel een misvatting zijn hieruit af te leiden dat Plessner de ontbrekende kennistheoretische fundering van Cassirers cultuurfilosofie zonder meer kan leveren. De vraag naar de eigen symbolische en categoriale structuur van filosofische kennis is niet identiek aan de vraag naar de excentrische bestaanswijze van het filosoferende wezen. Het antwoord op de ene vraag vormt hoogstens een voorwaarde voor een adequater antwoord op de andere. Wunschs vergelijking eindigt dan ook niet met de eenvoudige vaststelling van Plessners superioriteit, maar met een differentiatie van de soorten filosofische zelfreflectie.<a class="ref" href="#noot-18" id="ref-18" aria-label="noot 18"><sup>18</sup></a></p>
+
+<aside class="kant" id="noot-18"><a class="nr" href="#ref-18" aria-label="terug naar de tekst">18</a> Wunsch, preprint, §§ VIII–X, pp. 17–23; voor de alternatieve benaderingen van Cassirers filosofiebegrip verwijst Wunsch onder meer naar Detlev Pätzold en Reinhard Mehring.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s20">19. Kritische discussie: is Cassirer werkelijk eenzijdig?</h2>
+<p>Wunschs interpretatie bezit grote overtuigingskracht waar zij de specifieke vraagstelling van Plessner onderscheidt van Cassirers analyse van symbolische functies. Zij roept echter ook de vraag op of de kwalificatie van Cassirers cultuurfilosofie als een filosofische koningsweg recht doet aan het pluralistische karakter van het project. De volgende overwegingen zijn een zelfstandige kritische uitbreiding van de in de bijlage ontwikkelde vergelijking.</p>
+
+<p>In de eerste plaats kan Cassirers functionele mensbegrip worden verdedigd als een methodische keuze die niet noodzakelijk een ontkenning van lichamelijkheid impliceert. De cultuurfilosoof hoeft niet alle voorwaarden van de mogelijkheid van cultuur in één theorie te integreren om een valide beschrijving van symbolische vormen te leveren. Een analyse van de mathematische structuur van een wetenschappelijke theorie is bijvoorbeeld niet gebrekkig doordat zij niet tegelijk de neurobiologische voorwaarden van het mathematische denken verklaart. Het tekort ontstaat pas wanneer de regionale analyse als een volledige bepaling van de mens wordt gepresenteerd. Wunschs bezwaar is dus sterker tegen de universele funderingsaanspraak dan tegen de afzonderlijke analyses van Cassirer.</p>
+
+<p>In de tweede plaats kan men vragen of Cassirers begrip van symbolische pregnantie en zijn analyse van expressieve waarneming ruimte bieden voor een rijkere opvatting van de lichamelijke ervaring dan de polemiek van Plessner suggereert. Het onderscheid tussen lichamelijke gebeurtenis en geestelijke betekenis wordt daar niet als een uitwendige relatie voorgesteld. De symbolische vorm werkt in de concrete zintuiglijke ervaring. Daarmee is nog geen filosofische biologie gegeven, maar het verhindert dat Cassirer eenvoudig als een vertegenwoordiger van een abstract intellectualisme wordt afgeschilderd.</p>
+
+<p>In de derde plaats moet men dezelfde kritische toets op Plessner toepassen. De stelling dat de excentriciteit als structurele voorwaarde van filosofie geldt, is zelf een filosofische aanspraak die om verantwoording vraagt. Op grond waarvan kan een bepaalde structurele beschrijving van het levende algemene geldigheid bezitten? Wanneer zij historisch gesitueerd is, moet worden uitgelegd hoe haar geldigheid zich tot die gesitueerdheid verhoudt. Zelfreflexiviteit is niet hetzelfde als het bewijs van een theorie. Zij formuleert een eis waaraan het bewijs behoort te voldoen.</p>
+
+<p>Deze kritische vragen relativeren niet het belang van Wunschs onderscheid. Zij maken duidelijk waar een verdere dialoog kan beginnen: niet bij de keuze tussen natuur en cultuur, maar bij de vraag welke verklaringsaanspraken een bepaalde filosofische methode gerechtvaardigd kan maken. Een vruchtbare vergelijking erkent de begrensdheid van de eigen onderzoeksinstrumenten, zonder uit die begrensdheid te concluderen dat systematische filosofie onmogelijk zou zijn.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s21">20. Politiek en cultuur: vrijheid, macht en mythe</h2>
+<p>Hoewel Wunschs studie primair methodologisch is, kunnen beide programma’s ook worden vergeleken vanuit hun politieke filosofie. Deze uitbreiding is van belang omdat de vraag naar de mens in de Weimarperiode werd gesteld onder omstandigheden waarin de legitimiteit van politieke instituties en de betekenis van vrijheid bijzonder omstreden waren. Cassirer en Plessner hebben elk laten zien dat de analyse van menselijke cultuur geen waardevrij inventariseren van historische vormen hoeft te blijven.</p>
+
+<p>Cassirers postuum verschenen <em>The Myth of the State</em> (1946) biedt een aanknopingspunt voor het begrijpen van de ambivalentie van de symbolische werkzaamheid. De mens kan met symbolische middelen een rationele orde van recht en politiek articuleren, maar dezelfde symbolische capaciteit kan ten dienste worden gesteld van politieke mythevorming. Een mythe is vanuit Cassirers perspectief niet eenvoudig een onjuiste propositie die door een betere propositie kan worden vervangen. Zij kan de ervaring van een gemeenschap structureren, gevoelens organiseren en gebeurtenissen in een geladen samenhang plaatsen. Het politieke gevaar ligt mede in de wijze waarop dergelijke vormen doelbewust kunnen worden ingezet.</p>
+
+<p>Plessners <em>Grenzen der Gemeinschaft</em> (1924) richt de aandacht op een ander probleem: het verlangen naar een samenleving waarin alle afstand tussen personen wordt opgeheven. Zijn verdediging van maatschappelijke afstand, tact en rolgedrag berust op het inzicht dat de mens niet volledig transparant voor zichzelf en anderen is. De maatschappelijke rol is vanuit die benadering niet zonder meer een vervreemding van een authentiek zelf. Zij kan de persoon beschermen tegen de eis zich geheel prijs te geven aan een gemeenschap. Het vermogen om verschillende rollen op zich te nemen is zelf verbonden met de mogelijkheid zich tot de eigen positie te verhouden.</p>
+
+<p>Daarmee ontstaat een interessante parallel. Cassirer kan verduidelijken hoe collectieve symbolische vormen politieke ervaringen ordenen en hoe de vrijheid wordt bedreigd wanneer één vorm van betekenisgeving andere verdringt. Plessner kan verduidelijken waarom het behoud van afstand en onbepaaldheid tot de voorwaarden van een menselijke publieke orde behoort. In beide gevallen wordt vrijheid niet begrepen als een volkomen afwezigheid van bemiddeling. Zij vereist juist vormen waarin mensen zich tot hun gegeven omstandigheden en tot elkaar kunnen verhouden. Toch is de grondslag verschillend: bij Cassirer ligt het accent op symbolische vormgeving, bij Plessner op de open en niet definitief toe-eigenbare structuur van het menselijk bestaan.<a class="ref" href="#noot-19" id="ref-19" aria-label="noot 19"><sup>19</sup></a></p>
+
+<aside class="kant" id="noot-19"><a class="nr" href="#ref-19" aria-label="terug naar de tekst">19</a> Ernst Cassirer, The Myth of the State (New Haven: Yale University Press, 1946); Helmuth Plessner, Grenzen der Gemeinschaft. Eine Kritik des sozialen Radikalismus (1924). Deze vergelijking gaat verder dan de hoofdargumentatie van Wunsch.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s22">21. Mogelijkheden en grenzen van een complementaire interpretatie</h2>
+<p>Een complementaire lezing ligt voor de hand. Men zou Cassirer kunnen beschouwen als de filosoof die de rijkdom van de symbolische vormen analyseert en Plessner als de filosoof die de organische en existentiële voorwaarden van die rijkdom onderzoekt. Die taakverdeling heeft een aanzienlijk heuristisch voordeel. Zij voorkomt dat cultureel onderzoek de belichaming van betekenis vergeet en dat natuurfilosofisch onderzoek de eigen structuur van culturele prestaties onderschat.</p>
+
+<p>Toch zijn twee soorten complementariteit te onderscheiden. Een zwakke complementariteit betekent dat de inzichten van beide denkers in een bepaald onderzoek kunnen worden gecombineerd zonder dat hun filosofische uitgangspunten samenvallen. Een analyse van taal kan bijvoorbeeld aandacht besteden aan de interne structuur van taal als symbolische vorm en tegelijkertijd aan de lichamelijke en interpersoonlijke voorwaarden van het spreken. Een dergelijke combinatie is niet alleen mogelijk, maar in veel gevallen wenselijk.</p>
+
+<p>Een sterke complementariteit zou daarentegen betekenen dat Plessners natuurfilosofie en Cassirers cultuurfilosofie zonder ingrijpende wijziging als opeenvolgende onderdelen van één funderingsprogramma kunnen worden opgevat. Precies deze gedachte bestrijdt Wunsch. Als de excentrische positionaliteit ook het gezichtspunt is waaronder de filosofie zelf moet worden vernieuwd, dan kan zij niet slechts de voorfase van een reeds vaststaande cultuurfilosofie zijn. De theorie verandert de wijze waarop het vervolg van de filosofische onderneming moet worden begrepen.</p>
+
+<p>De consequenties worden zichtbaar wanneer een cultureel fenomeen zoals rouw wordt onderzocht. Cassirer kan de taal, rituelen, beelden en verhalen analyseren waarin een gemeenschap het verlies van een mens articuleert. Plessner maakt begrijpelijk waarom rouw niet uitsluitend een samenhang van symbolische uitingen is: zij is een geleefde ervaring van een lichamelijk, kwetsbaar en relationeel wezen voor wie het ontbreken van de ander de structuur van de wereld verandert. De symbolische uitdrukking van rouw kan deze ervaring vormgeven, maar het bestaan van de rouwende wordt niet uitgeput door de beschrijving van de vorm. In een gezamenlijk onderzoeksprogramma moet daarom niet alleen een tweede objectgebied worden toegevoegd; ook de verhouding tussen de verschillende beschrijvingen moet worden opgehelderd.</p>
+
+<p>De vergelijking leidt aldus tot een genuanceerde positie: de twee theorieën zijn wederzijds vruchtbaar op het niveau van concrete onderzoeksproblemen, terwijl hun aanspraken op het geheel van de filosofie kritisch tegenover elkaar blijven staan. Het is deze onderscheiding die een simplistische verzoening verhindert en tegelijk een verdere dialoog mogelijk maakt.<a class="ref" href="#noot-20" id="ref-20" aria-label="noot 20"><sup>20</sup></a></p>
+
+<aside class="kant" id="noot-20"><a class="nr" href="#ref-20" aria-label="terug naar de tekst">20</a> Wunsch, preprint, §§ V–VI en X, pp. 11–14, 22–23; de onderscheiding tussen zwakke en sterke complementariteit is een eigen voorstel.</aside>
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s23">22. Besluit</h2>
+<p>De vergelijking tussen Ernst Cassirer en Helmuth Plessner blijkt méér te omvatten dan de tegenstelling tussen het <em>animal symbolicum</em> en het <em>homo absconditus</em>. Zij betreft twee manieren om het filosofische onderzoek naar de mens in het geheel van de filosofie te situeren. Bij Cassirer vormen de culturele prestaties van de mens het uitgangspunt voor een filosofisch onderzoek dat de eenheid en verscheidenheid van menselijke wereldvorming begrijpelijk wil maken. Bij Plessner vereist het verstaan van zulke prestaties een filosofische analyse van de dubbele, lichamelijk-geestelijke bestaanswijze van het levende wezen dat ze verricht.</p>
+
+<p>Wunsch heeft aangetoond dat de tegenstelling tussen antropologische filosofie en wijsgerige antropologie een eigen begrips- en receptiegeschiedenis bezit. Via Groethuysen, Cassirers vroegere antropologische manuscripten en Plessners latere kritiek wordt duidelijk dat beide projecten niet in dezelfde zin antropologisch zijn. Cassirer maakt de vraag naar het symboliserende wezen tot een systematisch centrum van de cultuurfilosofie. Plessner wil vermijden dat de wijsgerige antropologie tot een onvoorwaardelijk fundament of een bevoorrechte toegang tot alle filosofie wordt verheven.</p>
+
+<p>De meest ingrijpende consequentie betreft de zelfreflexiviteit. Indien de mens excentrisch gepositioneerd is, geldt deze structuur ook voor de filosoof. Het filosofische denken moet zich daarom bewust blijven van zijn eigen bestaansvoorwaarden. Cassirers filosofie kent eveneens zelfreflexiviteit, in het bijzonder in de concrete historische ontwikkeling en toetsing van het eigen programma. Het verschil is dat hij de bijzondere voorwaarden van zijn filosofische metaperspectief minder systematisch expliciteert. Dat verschil rechtvaardigt kritiek, maar geen verwerping van zijn cultuurfilosofische analyses.</p>
+
+<p>Het resultaat van deze vergelijking kan worden samengevat in twee complementaire eisen. Een filosofie van de mens mag de culturele veelheid niet reduceren tot biologische causaliteit. Zij mag evenmin de menselijke bestaanswijze oplossen in de culturele prestaties waarin zij zich manifesteert. Cassirer biedt krachtige middelen voor het eerste, Plessner voor het tweede. De filosofische vruchtbaarheid van de confrontatie ligt niet in het afschaffen van hun verschil, maar in het vasthouden aan beide eisen bij een kritisch onderzoek van de voorwaarden waaronder mensen zichzelf en hun wereld begrijpen.</p>
+
+<div class="scheiding"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></div>
+<h2 id="s24">Bibliografie</h2>
+<h3>Primaire literatuur</h3>
+<p>Cassirer, Ernst. <em>Substanzbegriff und Funktionsbegriff</em>. Berlin: Bruno Cassirer, 1910.</p>
+
+<p>———. <em>Kants Leben und Lehre</em>. Berlin: Bruno Cassirer, 1918.</p>
+
+<p>———. <em>Philosophie der symbolischen Formen</em>. 3 delen: <em>Die Sprache</em> (1923), <em>Das mythische Denken</em> (1925), <em>Phänomenologie der Erkenntnis</em> (1929). Berlin: Bruno Cassirer.</p>
+
+<p>———. ‘Kant und das Problem der Metaphysik. Bemerkungen zu Martin Heideggers Kant-Interpretation’ (1931). In <em>Gesammelte Werke</em>, deel 17, 221–250. Hamburg: Meiner, 2004.</p>
+
+<p>———. <em>An Essay on Man: An Introduction to a Philosophy of Human Culture</em>. New Haven: Yale University Press, 1944. Tevens <em>Gesammelte Werke</em>, deel 23. Hamburg: Meiner, 2006.</p>
+
+<p>———. <em>The Myth of the State</em>. New Haven: Yale University Press, 1946.</p>
+
+<p>———. <em>Zur Metaphysik der symbolischen Formen</em>. Red. John Michael Krois. Nachgelassene Manuskripte und Texte 1. Hamburg: Meiner, 1995.</p>
+
+<p>———. <em>Geschichte. Mythos</em>. Red. Klaus-Christian Köhnke, Herbert Kopp-Oberstebrink en Rüdiger Kramme. Nachgelassene Manuskripte und Texte 3. Hamburg: Meiner, 2002.</p>
+
+<p>———. <em>Vorlesungen und Studien zur philosophischen Anthropologie</em>. Red. Gerald Hartung en Herbert Kopp-Oberstebrink. Nachgelassene Manuskripte und Texte 6. Hamburg: Meiner, 2005.</p>
+
+<p>Groethuysen, Bernhard. ‘Towards an Anthropological Philosophy’. In <em>Philosophy and History: Essays Presented to Ernst Cassirer</em>, red. Raymond Klibansky en H. J. Paton, 77–89. 1936.</p>
+
+<p>König, Josef, en Helmuth Plessner. <em>Briefwechsel 1923–1933</em>. Red. Hans-Ulrich Lessing en Almut Mutzenbecher. Freiburg/München: Alber, 1994.</p>
+
+<p>Plessner, Helmuth. <em>Die Einheit der Sinne. Grundlinien einer Ästhesiologie des Geistes</em> (1923). In <em>Gesammelte Schriften</em>, III, 7–315. Frankfurt am Main: Suhrkamp, 1980.</p>
+
+<p>———. <em>Grenzen der Gemeinschaft. Eine Kritik des sozialen Radikalismus</em>. Bonn: Friedrich Cohen, 1924.</p>
+
+<p>———. <em>Die Stufen des Organischen und der Mensch. Einleitung in die philosophische Anthropologie</em>. 1928. 3e ongewijzigde druk. Berlin: de Gruyter, 1975.</p>
+
+<p>———. <em>Macht und menschliche Natur. Ein Versuch zur Anthropologie der geschichtlichen Weltansicht</em> (1931). In <em>Gesammelte Schriften</em>, V. Frankfurt am Main: Suhrkamp, 1981.</p>
+
+<p>———. ‘Die Aufgabe der Philosophischen Anthropologie’ (1937). In <em>Gesammelte Schriften</em>, VIII: <em>Conditio humana</em>, 33–51. Frankfurt am Main: Suhrkamp, 1983.</p>
+
+<p>———. ‘Immer noch Philosophische Anthropologie?’ (1963). In <em>Gesammelte Schriften</em>, VIII: <em>Conditio humana</em>, 235–246. Frankfurt am Main: Suhrkamp, 1983.</p>
+
+<h3>Secundaire literatuur en verdere lectuur</h3>
+<p>Breun, Richard. ‘Symbolische Prägnanz und Körper-Leib-Verschränkung. Ein Beitrag zur philosophischen Anthropologie zwischen Cassirer und Plessner’. <em>Zeitschrift für Kulturphilosophie</em> 6 (2012): 161–178.</p>
+
+<p>Delitz, Heike. ‘Spannweiten des Symbolischen. Helmuth Plessners Ästhesiologie des Geistes und Ernst Cassirers Philosophie der symbolischen Formen’. <em>Deutsche Zeitschrift für Philosophie</em> 53 (2005): 917–937.</p>
+
+<p>Fischer, Joachim. <em>Philosophische Anthropologie. Eine Denkrichtung des 20. Jahrhunderts</em>. Freiburg/München: Alber, 2008.</p>
+
+<p>Hartung, Gerald. <em>Das Maß des Menschen. Aporien der philosophischen Anthropologie und ihre Auflösung in der Kulturphilosophie Ernst Cassirers</em>. Weilerswist: Velbrück Wissenschaft, 2003.</p>
+
+<p>Kreis, Guido. <em>Cassirer und die Formen des Geistes</em>. Berlin: Suhrkamp, 2010.</p>
+
+<p>Krüger, Hans-Peter. ‘Animal symbolicum und homo absconditus. Die Philosophischen Anthropologien von Ernst Cassirer und Helmuth Plessner im Vergleich’. In <em>Philosophische Anthropologie als Lebenspolitik</em>, 208–239. Berlin: Akademie Verlag, 2009.</p>
+
+<p>———. <em>Gehirn, Verhalten und Zeit. Philosophische Anthropologie als Forschungsrahmen</em>. Berlin: Akademie Verlag, 2010.</p>
+
+<p>Lerch, Henrike. ‘Die Grundlegung der Kulturphilosophie im Menschen’. In <em>Von Hegel zur philosophischen Anthropologie</em>, red. Matthias Wunsch, 201–216. Würzburg: Königshausen &amp; Neumann, 2012.</p>
+
+<p>Mehring, Reinhard. ‘Pathos der „Zusammenschau“. Annäherungen an Cassirers Philosophiebegriff’. In <em>Cassirers Weg zur Philosophie der Politik</em>, red. Enno Rudolph, 63–78. Hamburg: Meiner, 1999.</p>
+
+<p>Orth, Ernst Wolfgang. ‘Philosophische Anthropologie als Erste Philosophie. Ein Vergleich zwischen Ernst Cassirer und Helmuth Plessner’. In <em>Von der Erkenntnistheorie zur Kulturphilosophie</em>, 2e uitgebreide druk, 225–252. Würzburg: Königshausen &amp; Neumann, 2004.</p>
+
+<p>Pätzold, Detlev. ‘Ernst Cassirers Philosophiebegriff’. In <em>Kultur und Symbol</em>, red. Hans-Jörg Sandkühler en Detlev Pätzold, 45–69. Stuttgart: Metzler, 2003.</p>
+
+<p>Schubbach, Arno. <em>Die Genese des Symbolischen. Zu den Anfängen von Ernst Cassirers Kulturphilosophie</em>. Hamburg: Meiner, 2016.</p>
+
+<p>Schürmann, Volker. ‘Anthropologie als Naturphilosophie. Ein Vergleich zwischen Helmuth Plessner und Ernst Cassirer’. In <em>Von der Philosophie zur Wissenschaft</em>, red. Enno Rudolph en Ion O. Stamatescu, 133–170. Hamburg: Meiner, 1997.</p>
+
+<p>———. ‘Natur als Fremdes’. In <em>Zwischen Anthropologie und Gesellschaftstheorie</em>, red. Gerhard Gamm, Mathias Gutmann en Alexandra Manzei, 33–52. Bielefeld: transcript, 2005.</p>
+
+<p>Vogl, Sebastian. <em>Symbolische Beziehung und sinnlich-reflexives Erleben</em>. München, 2010.</p>
+
+<p>Wunsch, Matthias. <em>Fragen nach dem Menschen. Philosophische Anthropologie, Daseinsontologie und Kulturphilosophie</em>. Frankfurt am Main: Klostermann, 2014.</p>
+
+<p>———. ‘Philosophiekonzeption und Selbstreflexivität. Ein Vergleich zwischen Ernst Cassirer und Helmuth Plessner’. <em>Archiv für Begriffsgeschichte</em> 60/61 (2018/2019, verschenen 2020): 321–344. Hoofdbron: de door de opdrachtgever verstrekte preprint, 23 pp. Definitieve publicatie: https://meiner-elibrary.de/article/375/philosophiekonzeption-und-selbstrefl-exivitaumlt.</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende">← <a href="schets-van-helmuth-plessners-dialectische-antropologie.html">Schets van Helmuth Plessners dialectische antropologie</a> · <a href="radcliffe-richards-human-nature-after-darwin.html">De menselijke natuur na Darwin</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. De 20 noten staan op brede schermen in de kantlijn, op smalle schermen onder de alinea. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 821px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+</body>
+</html>
