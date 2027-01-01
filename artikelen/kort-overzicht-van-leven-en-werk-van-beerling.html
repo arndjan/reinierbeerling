@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Kort overzicht van leven en werk van Beerling — R.F. Beerling</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papier:#FAF8F3;
+  --inkt:#221F1C;
+  --inkt-licht:#5E5952;
+  --lijn:#DBD4C7;
+  --lijn-zacht:#EBE6DB;
+  --rood:#8A2B20;
+  --maat:39rem;          /* tekstkolom */
+  --kantlijn:16rem;      /* kolom voor kanttekeningen */
+  --tussen:4.5rem;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --papier:#15140F;
+    --inkt:#E4DFD3;
+    --inkt-licht:#9A9488;
+    --lijn:#33302A;
+    --lijn-zacht:#242219;
+    --rood:#C4705F;
+  }
+}
+:root[data-theme="dark"]{
+  --papier:#15140F;
+  --inkt:#E4DFD3;
+  --inkt-licht:#9A9488;
+  --lijn:#33302A;
+  --lijn-zacht:#242219;
+  --rood:#C4705F;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--papier);
+  color:var(--inkt);
+  font-family:'EB Garamond', 'Spectral', Georgia, serif;
+  font-size:23px;
+  line-height:1.62;
+  font-feature-settings:"onum" 1, "kern" 1, "liga" 1;
+  hyphens:auto;
+  -webkit-hyphens:auto;
+}
+
+/* ---------- raster: tekst + kantlijn ---------- */
+.blad{
+  max-width:calc(var(--maat) + var(--kantlijn) + var(--tussen) + 2.8rem);
+  margin:0 auto;
+  padding:3.5rem 1.4rem 6rem;
+}
+.tekst{position:relative;max-width:var(--maat)}
+
+/* ---------- kop ---------- */
+.terug{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.72em;margin:0 0 2.2rem;
+}
+.terug a{border:none;color:var(--inkt-licht)}
+.terug a:hover{color:var(--rood)}
+.rubriek{
+  font-variant:small-caps;
+  letter-spacing:.09em;
+  font-size:.72em;
+  color:var(--inkt-licht);
+  margin:0 0 1.6rem;
+}
+.rubriek .nr{color:var(--rood)}
+h1{
+  font-weight:500;
+  font-size:2.8rem;
+  line-height:1.1;
+  letter-spacing:-.005em;
+  margin:0 0 1.1rem;
+  hyphens:manual;
+}
+h1 .ondertitel{
+  display:block;
+  font-size:.5em;
+  line-height:1.3;
+  font-style:italic;
+  font-weight:400;
+  color:var(--inkt-licht);
+  margin-top:.55rem;
+  letter-spacing:0;
+}
+.auteur{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-size:.78em;
+  color:var(--inkt-licht);
+  margin:0 0 2.4rem;
+}
+h2{
+  font-weight:500;
+  font-size:1.45rem;
+  line-height:1.3;
+  margin:0 0 1rem;
+  hyphens:manual;
+}
+p{margin:0}
+p + p{text-indent:1.4em}
+/* een noot tussen twee alinea's onderbreekt de inspringing niet */
+.kant + p{text-indent:1.4em}
+h2 + p, .scheiding + p, .auteur + p{text-indent:0}
+
+/* kleinkapitaal voor namen */
+.naam{font-variant:small-caps;letter-spacing:.03em}
+
+/* ---------- labyrint ---------- */
+.labyrint{display:block;margin:0 auto;color:var(--rood)}
+.scheiding{margin:2.4rem 0 1.6rem;text-align:center}
+.scheiding .labyrint{width:2.1rem;height:2.1rem;opacity:.85}
+.slotteken{margin-top:1.4rem;text-indent:0 !important}
+.slotteken .labyrint{width:1.15rem;height:1.15rem;margin:0;display:inline-block;vertical-align:-.1em}
+
+/* ---------- verwijzingen ---------- */
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rood);padding-bottom:1px}
+a:hover{color:var(--rood)}
+a.ref{border:none;padding:0;color:var(--rood);text-indent:0}
+a.ref sup{
+  font-size:.62em;line-height:0;vertical-align:.55em;
+  font-feature-settings:"lnum" 1;
+  padding:0 .08em 0 .12em;
+}
+a.ref:hover sup, a.ref.actief sup{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- kanttekeningen (basis = smal scherm en zonder script) ---------- */
+.kant{
+  display:block;
+  margin:.7rem 0 1rem;
+  padding:.55rem 0 .55rem 1rem;
+  border-left:2px solid var(--lijn);
+  font-size:.8em;
+  line-height:1.45;
+  color:var(--inkt-licht);
+  hyphens:auto;
+  text-indent:0;
+}
+.kant .nr{
+  border:none;padding:0;color:var(--rood);margin-right:.3em;
+  font-feature-settings:"lnum" 1;
+}
+.kant .nr:hover{text-decoration:underline}
+.kant em{font-style:italic}
+.kant + .kant{margin-top:-1rem;padding-top:.35rem}
+.kant.actief{color:var(--inkt)}
+.kant:target{border-left-color:var(--rood)}
+
+/* ---------- brede schermen: kantlijn, door het script gezet ---------- */
+@media (min-width:1010px){
+  .kantlijn .kant{
+    position:absolute;
+    left:calc(100% + var(--tussen));
+    width:var(--kantlijn);
+    margin:0;
+    padding:0;
+    border:none;
+    font-size:.78em;
+    transition:color .15s;
+  }
+  .kantlijn .kant:target{border:none}
+  .kantlijn .kant + .kant{margin-top:0}
+  .kantlijn .kant.verschoven::before{
+    /* noot die naar beneden is geschoven: dun lijntje als aanwijzing */
+    content:"";position:absolute;left:-.9rem;top:.35em;width:.45rem;border-top:1px solid var(--lijn);
+  }
+}
+
+/* ---------- literatuur ---------- */
+.literatuur{margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--lijn)}
+.bibkop{
+  font-variant:small-caps;letter-spacing:.09em;font-size:.78em;font-weight:400;
+  color:var(--inkt-licht);margin:0 0 1rem;
+}
+p.bib{
+  font-size:.82em;line-height:1.45;text-indent:-1.4em !important;padding-left:1.4em;margin:0 0 .45em;
+}
+
+/* ---------- colofon ---------- */
+.colofon{
+  margin-top:3.5rem;
+  padding-top:1rem;
+  border-top:1px solid var(--lijn-zacht);
+  font-size:.74em;
+  color:var(--inkt-licht);
+  text-indent:0 !important;
+}
+
+/* ---------- te smal voor een kantlijn: noten onder de alinea ---------- */
+@media (max-width:1009px){.blad{max-width:calc(var(--maat) + 2.8rem)}}
+
+/* ---------- smal scherm ---------- */
+@media (max-width:820px){
+  body{font-size:20px}
+  .blad{padding:2.5rem 1.2rem 4rem;max-width:36rem}
+  h1{font-size:2rem}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--papier:#fff;--inkt:#000;--inkt-licht:#444;--lijn:#bbb;--rood:#000}
+  @page{margin:2cm 2cm 2.2cm}
+  body{font-size:11pt;line-height:1.45}
+  .blad{max-width:none;padding:0}
+  .tekst{max-width:none;padding-right:5.4cm}
+  .terug{display:none}
+  .kant, .kantlijn .kant{
+    position:static;
+    float:right;clear:right;width:4.8cm;
+    margin:.1cm -5.4cm .3cm 0;padding:0 0 0 .3cm;
+    font-size:8.5pt;line-height:1.35;
+    border-left:.5pt solid #999;
+    break-inside:avoid;page-break-inside:avoid;
+  }
+  .kant.verschoven::before{display:none}
+  a, a.ref{border:none}
+  h2{break-after:avoid;page-break-after:avoid}
+  .scheiding{break-after:avoid;page-break-after:avoid}
+  .literatuur{clear:both}
+}
+
+.tabel{overflow-x:auto;margin:1.2rem 0}
+.tabel table{border-collapse:collapse;font-size:.82em;line-height:1.4}
+.tabel th,.tabel td{border-top:1px solid var(--lijn);padding:.35rem .6rem .35rem 0;vertical-align:top;text-align:left}
+.tabel p{text-indent:0 !important}
+.tekst pre{overflow-x:auto;margin:1.4rem 0;font:.47em/1.25 Menlo,"DejaVu Sans Mono",Consolas,"Courier New",monospace;hyphens:none}
+@media (max-width:820px){.tekst pre{font-size:.6em}}
+@media (min-width:1360px){.tekst pre{font-size:.63em;margin-right:-13rem}}
+h3{font-weight:500;font-style:italic;font-size:1.3rem;margin:1.6rem 0 .6rem;hyphens:manual}
+h4{font-weight:500;font-size:1.2rem;margin:1.2rem 0 .4rem}
+h3 + p, h4 + p{text-indent:0}
+blockquote{margin:1rem 0 1rem 1.4em;font-size:.94em}
+.tekst p,.tekst li{overflow-wrap:break-word}
+.tekst a{overflow-wrap:anywhere}
+.tekst a.uri{word-break:break-all}
+.kant{overflow-wrap:anywhere;min-width:0}
+.kant a{word-break:break-all}
+.tekst img{max-width:100%;height:auto !important;width:auto !important;display:block;margin:1.2rem auto}
+.volgende{margin-top:2.4rem;font-size:.86em;color:var(--inkt-licht)}
+.volgende a{color:var(--inkt)}
+</style>
+<style id="sitenav-css">
+.sitenav{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1.5rem;font-variant:small-caps;letter-spacing:.09em;
+  font-size:.74em;margin:0 0 2.8rem;padding-bottom:.9rem;border-bottom:1px solid var(--lijn-zacht)}
+.sitenav a{border:none;color:var(--inkt-licht);padding:0}
+.sitenav a:hover{color:var(--rood)}
+.sitenav a.actief{color:var(--rood)}
+.sitenav a.thuis{color:var(--inkt);margin-right:auto;letter-spacing:.06em;font-size:1.08em}
+.kruimel{font-variant:small-caps;letter-spacing:.09em;font-size:.72em;color:var(--inkt-licht);margin:0 0 1.6rem}
+.kruimel a{border:none;color:var(--inkt-licht)}
+.kruimel a:hover{color:var(--rood)}
+.kruimel .nr{color:var(--rood)}
+details.inhoud{margin:0 0 2.4rem;font-size:.86em;border-top:1px solid var(--lijn-zacht);border-bottom:1px solid var(--lijn-zacht);padding:.6rem 0}
+details.inhoud summary{cursor:pointer;font-variant:small-caps;letter-spacing:.09em;font-size:.85em;color:var(--inkt-licht)}
+details.inhoud ol{margin:.6rem 0 .2rem;padding-left:1.2rem}
+details.inhoud li{margin:.15rem 0}
+details.inhoud ol.eigen-nummers{list-style:none;padding-left:0}
+details.inhoud ol.eigen-nummers li{padding-left:1.6em;text-indent:-1.6em}
+details.inhoud a{border:none}
+@media (max-width:820px){.sitenav{gap:.3rem 1.1rem}.sitenav a.thuis{flex-basis:100%}}
+@media print{.sitenav,details.inhoud{display:none}}
+</style>
+<style id="zijnav-css">
+:root{--zij-offset:31.2rem}
+.zijnav{font-size:.78em;line-height:1.45;margin:-1.8rem 0 2.6rem}
+.zijnav ul{list-style:none;margin:0;padding:0}
+.zijnav > ul{display:flex;flex-wrap:wrap;gap:.2rem 0}
+.zijnav > ul > li{white-space:nowrap;font-variant:small-caps;letter-spacing:.07em}
+.zijnav > ul > li + li::before{content:"·";color:var(--rood);margin:0 .7rem}
+.zijnav a{border:none;color:var(--inkt-licht)}
+.zijnav a:hover{color:var(--rood)}
+.zijnav a.actief{color:var(--rood)}
+.zijnav .n{font-variant:normal;letter-spacing:0;font-size:.9em;color:var(--inkt-licht)}
+.zijnav ul ul{display:none}
+.zijnav .kop{display:none}
+@media (min-width:1360px){
+  .blad{margin-left:max(calc(50% - var(--zij-offset, 31.2rem)), 21.5rem)}
+  .zijnav{position:fixed;top:7.5rem;left:max(1.2rem, calc(50% - var(--zij-offset, 31.2rem) - 20.3rem));width:16.5rem;
+    max-height:calc(100vh - 9rem);overflow-y:auto;margin:0;font-size:.76em;padding-right:.4rem}
+  .zijnav .kop{display:block;font-variant:small-caps;letter-spacing:.09em;color:var(--inkt-licht);margin:0 0 .8rem;
+    padding-bottom:.5rem;border-bottom:1px solid var(--lijn-zacht)}
+  .zijnav > ul{display:block}
+  .zijnav > ul > li{white-space:normal;margin:0 0 .55rem}
+  .zijnav > ul > li + li::before{content:none}
+  .zijnav ul ul{display:block;margin:.4rem 0 .8rem .1rem;font-variant:normal;letter-spacing:0;font-size:1.04em}
+  .zijnav ul ul li{margin:0 0 .45rem;padding-left:.7rem;border-left:1px solid var(--lijn-zacht)}
+  .zijnav ul ul a.actief{color:var(--rood);border-left:1px solid var(--rood);margin-left:-.75rem;padding-left:.7rem}
+}
+@media (max-width:820px){.zijnav > ul{gap:.2rem 1.1rem}.zijnav > ul > li + li::before{content:none}}
+@media print{.zijnav{display:none}}
+</style>
+</head>
+<body>
+<div class="blad">
+  <nav class="sitenav" aria-label="Hoofdmenu"><a class="thuis" href="../">R.F. Beerling</a><a href="../hoofdstukken/05-beerling-en-romein.html">Biografie</a><a class="actief" aria-current="page" href="../artikelen/">Artikelen</a><a href="../register.html">Register</a><a href="../fotogalerij/">Foto’s</a></nav>
+  <aside class="zijnav" aria-label="Rubrieken" style="--zij-offset:31.2rem"><p class="kop"><a href="./">Artikelen</a></p><ul><li><a class="actief" href="./#a">Over leven en oeuvre van Beerling</a> <span class="n">16</span><ul><li><a class="actief" aria-current="page" href="kort-overzicht-van-leven-en-werk-van-beerling.html">Kort overzicht van leven en werk van Beerling</a></li><li><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a></li><li><a href="beerling-als-dialecticus.html">Reinier Frank Beerling als dialecticus</a></li><li><a href="beerling-wijsheid-en-wijsbegeerte-bij-r-f-beerling.html">Wijsheid en wijsbegeerte bij R.F. Beerling</a></li><li><a href="beerling-vrijheid-in-clair-obscur.html">Vrijheid in clair-obscur</a></li><li><a href="beerling-over-vrijheid-tussen-lichamelijkheid-cultuur-causaliteit-en-h.html">Beerling over vrijheid tussen lichamelijkheid, cultuur, causaliteit en handelen</a></li><li><a href="verbeelding-als-vrijheid-vrijheid-als-verbeelding.html">Verbeelding als vrijheid, vrijheid als verbeelding</a></li><li><a href="subjectiviteit-en-transcendentie.html">Subjectiviteit en transcendentie</a></li><li><a href="tussen-grens-en-overschrijding.html">Tussen grens en overschrijding</a></li><li><a href="beerling-instituties-wijsgerige-sociologie.html">De mens als spoorzoeker en institutieschepper</a></li><li><a href="afrekening-met-kant-beerling.html">Afrekening met Kant</a></li><li><a href="simmel-beerling-levensfilosofie.html">Simmel, Beerling en de levensfilosofie</a></li><li><a href="natuur-beschaving-en-vervreemding-in-de-interpretatie-van-r-f-beerling.html">Natuur, beschaving en vervreemding</a></li><li><a href="beerling-rousseau-interpretatie.html">Beerlings Rousseau-interpretatie</a></li><li><a href="beerling-het-wankelende-westen.html">Het wankelende Westen</a></li><li><a href="beerling-en-de-antropologisering-van-de-godsdienst.html">Beerling en de antropologisering van de godsdienst</a></li></ul></li><li><a href="./#b">Wijsgerige teksten van Beerling</a> <span class="n">8</span></li><li><a href="./#c">Schets van de wijsgerige sociologie</a> <span class="n">18</span></li><li><a href="./#d">Leven en dood</a> <span class="n">5</span></li><li><a href="./#e">Kunst</a> <span class="n">1</span></li><li><a href="./#f">Bibliografie</a> <span class="n">1</span></li></ul></aside>
+
+  <article class="tekst" id="tekst">
+    <p class="kruimel"><a href="./">Artikelen</a> <span class="nr">·</span> <a href="./#a">Over leven en oeuvre van Beerling</a></p>
+    <h1>Kort overzicht van leven en werk van Beerling</h1>
+    <p class="auteur">Jan Gulmans</p>
+
+<p data-blok="1" data-vinger="e0f54a4b0d261742">Reinier Franciscus (R.F.) <span class="naam">Beerling</span> (1905–1979) was één van de belangrijkste en meest productieve Nederlandse filosofen van de twintigste eeuw. Hij doceerde onder andere sociale filosofie en hield zich intensief bezig met cultuurkritiek, geschiedenisfilosofie en de sociologie. Hij werd geboren op 7 april 1905 in Gorinchem en is overleden op 29 november 1979 in Leiden. Hij werd in 1946 benoemd tot tijdelijk hoogleraar in de wijsbegeerte aan de Nooduniversiteit van Batavia. Later was hij jarenlang hoogleraar in de sociale filosofie in Leiden. Beerling schreef scherpe analyses over de moderne cultuur, maatschappelijke crises en de invloed van grote denkers. Hij liet een omvangrijk oeuvre achter van boeken en essays in literaire tijdschriften zoals <em>De Gids</em>. Een selectie uit zijn bekende boeken ziet er als volgt uit:<em>Uren met <span class="naam">Sjestow</span></em> (1950), <em>De list der rede in de geschiedenisfilosofie van <span class="naam">Hegel</span></em> (1959), <em>Sociologie en wetenschapscrisis</em> (1972), <em>Het cultuurprotest van <span class="naam">Jean-Jacques Rousseau</span></em> (1977) en <em><span class="naam">Wittgenstein</span> geeft te denken</em> (1974). </p>
+
+<p data-blok="2" data-vinger="34ee00d4640868a0">In het volgende ga ik in op de academische loopbaan, de filosofische methodologie en de essayistische stijl van Beerling. Als één van de meest productieve Nederlandse denkers van de twintigste eeuw overbrugde hij op unieke wijze de kloof tussen de continentale filosofie, de geschiedenisfilosofie en de kritische sociologie. Aan de hand van zijn academische vuurdoop in Batavia en zijn latere hoogleraarschap in Leiden wordt zijn intellectuele evolutie geanalyseerd. De focus ligt op zijn thematische fixaties—de dialectiek van Hegel, het existentialisme, de crisis van de moderniteit en de taalfilosofie van Wittgenstein. Tot slot onderzoek ik zijn specifieke 'apollinisch-distantiërende' doch rusteloze schrijfstijl, die het essay verhief tot een academisch instrument.</p>
+
+<p data-blok="3" data-vinger="4684e2e2e4ed566b">Binnen de geschiedschrijving van de twintigste-eeuwse Nederlandse wijsbegeerte neemt Beerling een even unieke als paradoxale positie in. Hoewel hij door tijdgenoten zoals <span class="naam">C.A. van Peursen</span> werd omschreven als één van de meest productieve en scherpzinnige filosofen van zijn generatie, is zijn systematische invloed in de eenentwintigste eeuw naar de achtergrond verschoven. Beerling was geen bouwer van monumentale, dogmatische systemen. Zijn denkkracht lag in de kritische deconstructie, de cultuurfilosofische diagnose en de voortdurende confrontatie met de grote denkers van de Europese traditie. Zijn werk beweegt zich op het snijvlak van de wijsgerige sociologie, de existentiefilosofie en de geschiedtheorie. In een tijd waarin de Nederlandse filosofie sterk verzuild en theologisch georiënteerd was, bracht Beerling een kosmopolitische, seculiere en crisisbewuste dynamiek in het debat. In het volgende doe ik een poging zijn academische traject te reconstrueren, zijn kernachtige filosofische doctrines te ontleden en de symbiose tussen zijn theoretische inzichten en zijn unieke stilistische esthetiek bloot te leggen.</p>
+
+<p data-blok="4" data-vinger="fa1bbbc0675cf694">Beerling begon zijn intellectuele reis met de studies filosofie, sociologie en geschiedenis aan de Universiteit van Amsterdam en de Rijksuniversiteit Groningen. Deze multidisciplinaire basis zou zijn latere werk blijvend stempelen. Op 27 november 1945, vlak na het einde van de Tweede Wereldoorlog, promoveerde Beerling bij <span class="naam">professor H. Pos</span> aan de Universiteit van Amsterdam. Zijn proefschrift droeg de titel <em>De moderne doodsproblematiek</em>. Dit werk gold als de formele introductie en tevens de eerste diepgaande kritische evaluatie van het oeuvre van <span class="naam">Martin Heidegger</span>, <span class="naam">Georg Simmel</span> en <span class="naam">Karl Jaspers</span>. Beerling analyseerde hoe de moderne mens, losgezongen van traditionele religieuze metafysica, geconfronteerd werd met de eindigheid en de radicale contingentie van het bestaan. Direct na zijn promotie vertrok Beerling naar het toenmalige Nederlands-Indië (later Indonesië). Vanaf 1946 tot 1958 was hij als hoogleraar filosofie verbonden aan de Nooduniversiteit (later de Universiteit van Indonesië) in Batavia/Jakarta. Deze periode was formatief; de politieke dekolonisatie en de maatschappelijke transitie die hij van dichtbij meemaakte, verscherpten zijn blik voor de sociologische dynamiek van macht en ideologie. In 1958 keerde Beerling terug naar Nederland om – als opvolger van <span class="naam">Banning</span> - de leerstoel Wijsgerige Sociologie aan de Universiteit Leiden te bekleden. In Leiden groeide hij uit tot een gerespecteerd en productief academicus. Zijn colleges stonden bekend om hun intellectuele rigor en brede reikwijdte. Hij bleef in deze actieve functie tot aan zijn emeritaat in 1973, waarna hij zich tot zijn overlijden in 1979 bleef wijden aan publicaties.</p>
+
+<p data-blok="5" data-vinger="268a303a938ef7dd">De filosofische positie van Beerling laat zich niet vangen onder één enkele noemer. Zijn denkkracht was fundamenteel dialogisch en kritisch. Drie grote pijlers kunnen in zijn epistemologische en sociologische denkwijze worden onderscheiden:</p>
+
+<pre><code>                  ┌─────────────────────────────────────────┐
+                  │      R.F. Beerlings denksysteem         │
+                  └────────────────────┬────────────────────┘
+                                       │
+         ┌─────────────────────────────┼─────────────────────────────┐
+         ▼                             ▼                             ▼
+┌──────────────────┐          ┌──────────────────┐          ┌──────────────────┐
+│ Geschiedenis &amp;   │          │  Ideologie &amp;     │          │ Taal &amp;           │
+│ Dialectiek       │          │  Machtskritiek   │          │ Paradox          │
+│ (Hegel &amp; [Marx]{.naam})   │          │  (Kratos-concept)│          │ (Wittgenstein)   │
+└──────────────────┘          └──────────────────┘          └──────────────────┘</code></pre>
+
+<p data-blok="7" data-vinger="4b75aa5da01f77ca">Beerling was gefascineerd door de objectieve geest en de historische dialectiek van G.W.F. Hegel. In zijn <em>De list der rede in de geschiedenisfilosofie van Hegel</em> (1959) ontleedde hij hoe individuele menselijke passies en intenties, vaak onbewust, bijdragen aan de realisatie van de universele Rede in de geschiedenis. Beerling waarschuwde echter voor een blind historisch determinisme. Geïnspireerd door Karl Marx en latere existentialisten zocht hij telkens naar de spanning tussen historische structuren en de individuele menselijke vrijheid.</p>
+
+<p data-blok="8" data-vinger="a0220d26145c5934">Als hoogleraar in Leiden conceptualiseerde Beerling de sociologie niet als een louter empirische, kwantitatieve wetenschap, maar als een verlengstuk van de filosofische antropologie. In werken zoals <em>Kratos: studies over macht</em> (1956) en <em>Sociologie en wetenschapscrisis</em> (1972) fileerde hij moderne instituties.Volgens Beerling opereren ideologieën in de schemerzone ‘tussen mythe en kennis, tussen geloof en waarheid’ (Zie <em>NRC Handelsblad</em>, 3 december 1979). Ideologieën maskeren machtsstructuren. Het is de plicht van de denker om deze maatschappelijke symbolen en mythen onbarmhartig te demystificeren. In zijn latere jaren verschoof Beerlings aandacht naar de analytische taalfilosofie, met name naar Ludwig Wittgenstein (<em>Wittgenstein geeft te denken</em>, 1974). Waar de Angelsaksische traditie Wittgenstein vaak puur technisch las, benaderde Beerling hem existentialistisch. Hij zag in Wittgensteins taalgrenzen de ultieme tragiek van het menselijk onvermogen om de diepste existentiële raadsels volledig rationeel uit te drukken. Dit resoneerde met zijn eerdere fascinatie voor de radicale, anti-rationele Russische denker Lev Sjestow (<em>Uren met Sjestow</em>, 1950). De vorm waarin Beerling zijn filosofie goot, was onlosmakelijk verbonden met de inhoud. Critici en biografen wijzen op een intrigerende spanning in zijn stilistische nalatenschap. Op het eerste gezicht vertoont het proza van Beerling een ‘superieure beheersing, een zekere koele objectiviteit of apollinische distantie’. Hij schreef met een chirurgische precisie, vermeed goedkoop sentiment en hanteerde een rijke, academische doch heldere Nederlandse zinsbouw. Hij structureerde zijn argumenten rigoureus en introduceerde een nuchtere, analytische distantie ten opzichte van de emotionele waan van de dag. Achter deze koele façade ging echter een diepe, intellectuele bewogenheid schuil. Zijn verzamelde essays tonen een ‘bijkans cinematografische onrust vol dramatische contrastwerkingen’. Beerling schreef bij voorkeur in de vorm van het essay. Het essay was voor hem geen vrijblijvend opstel, maar een intellectueel laboratorium: een actieve oefening in het denken waarin stellingen werden uitgezet, getoetst en vaak geparadoxeerd. Zijn pen was die van een <em>filosofus militans</em>—een strijdbaar denker die de confrontatie met conceptuele inconsistenties niet schuwde. Om de evolutie van zijn thematische zwaartepunten gedurende zijn academische loopbaan inzichtelijk te maken, biedt onderstaande tabel een schematisch overzicht:</p>
+
+<div class="tabel"><table style="width:99%;">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 23%">
+<col style="width: 28%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><strong>Periode</strong></th>
+<th style="text-align: left;"><strong>Focusgebied</strong></th>
+<th style="text-align: left;"><strong>Kernpublicatie</strong></th>
+<th style="text-align: left;"><strong>Filosofische dialoogpartner</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>1945–1950</strong></td>
+<td style="text-align: left;">Existentiefilosofie &amp; Dood</td>
+<td style="text-align: left;"><em>De moderne doodsproblematiek</em></td>
+<td style="text-align: left;"><span class="naam">Jean-Paul Sartre</span>, Martin Heidegger, Lev Sjestow</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>1950–1965</strong></td>
+<td style="text-align: left;">Geschiedenisfilosofie &amp; Macht</td>
+<td style="text-align: left;"><em>De list der rede</em> (1959)</td>
+<td style="text-align: left;">G.W.F. Hegel, Karl Marx</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>1965–1979</strong></td>
+<td style="text-align: left;">Wijsgerige Sociologie &amp; Taal</td>
+<td style="text-align: left;"><em>Wittgenstein geeft te denken</em>(1974)</td>
+<td style="text-align: left;">Ludwig Wittgenstein, Jean-Jacques Rousseau</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-blok="12" data-vinger="0d00a60f88c5760b">Beerling belichaamde de overgang van een traditionele, historiserende filosofiebeoefening naar een geëngageerde, cultuurkritische en interdisciplinaire wijsbegeerte in Nederland. Door sociologie, geschiedenis en filosofie met elkaar te verknopen, bood hij instrumenten om de ideologische verschuivingen van de twintigste eeuw te begrijpen. Zijn unieke essayistische stijl bewees dat academische diepgang en literaire esthetiek elkaar niet uitsluiten, maar juist kunnen versterken. Hoewel de uil van Minerva bij Beerling vaak in de schemering van de twintigste-eeuwse crises vloog, laat zijn oeuvre een helder baken achter voor de hedendaagse cultuurfilosofie. Beerlings academische loopbaan en zijn unieke, rusteloze doch beheerste essayistische schrijfstijl droeg fundamenteel bij aan de demystificatie van moderne maatschappelijke ideologieën en taalparadoxen.</p>
+
+<p data-blok="13" data-vinger="206abcf98d850570">In zijn proefschrift <em>De moderne doodsproblematiek</em> (1945) introduceerde Beerling het continentale existentialisme in de Nederlandse academie. Dit deed hij niet als een passieve verslaggever, maar als een kritische poolzoeker. Zijn confrontatie met Jean-Paul Sartre (<em>L'Être et le Néant</em>, 1943) en Martin Heidegger (<em>Sein und Zeit</em>, 1927) legt drie exacte filosofische breuklijnen bloot.</p>
+
+<p data-blok="14" data-vinger="592859bf72b244dd">De eerste fundamentele breuklijn betreft de status van de dood binnen de menselijke subjectiviteit. Sartre reduceerde de dood tot een contingent, absurd feit dat van buitenaf komt. Voor Sartre heft de dood mijn projecten op. Hij stelde dat de dood geen wezenlijk onderdeel is van de menselijke vrijheid, omdat het de intentionaliteit simpelweg vernietigt. Beerling achtte deze visie filosofisch oppervlakkig. Hij argumenteerde dat Sartre de dood ten onrechte externaliseert. Geïnspireerd door Heideggers concept van het <em>Sein-zum-Tode</em> (zijn-tot-de-dood) stelde Beerling dat de dood geen extern eindpunt is, maar een immanente structuur van het menselijk bewustzijn.</p>
+
+<pre><code>                    ┌────────────────────────────────────────┐
+                    │      Breuklijnen met Existentialisme   │
+                    └───────────────────┬────────────────────
+                                        │
+         ┌──────────────────────────────┼──────────────────────────────┐
+         ▼                              ▼                              ▼
+┌───────────────────┐          ┌───────────────────┐          ┌───────────────────┐
+│ Ontologische      │          │ De Solipsistische │          │ De Absolutisering │
+│ Reductie van      │          │ Paradox van de    │          │ van de            │
+│ de Dood           │          │ Vrijheid          │          │ Contingentie      │
+└───────────────────┘          └───────────────────┘          └───────────────────┘</code></pre>
+
+<p data-blok="16" data-vinger="7457af2754670ddc">De dood is de constante aanwezigheid van de nietigheid binnen het <em>pour-soi</em> (het voor-zichzelf). Door de dood buiten de intentionaliteit te plaatsen, ontneemt Sartre de mens volgens Beerling de diepste drijfveer tot existentiële authenticiteit.</p>
+
+<p data-blok="17" data-vinger="3a4d58d4b14c6877">De tweede breuklijn ligt in Sartres radicale conceptie van de menselijke vrijheid (‘de mens is gedoemd vrij te zijn’). De menselijke vrijheid is absoluut en gaat vooraf aan de essentie. De Ander (<em>l'Autre</em>) vormt primair een bedreiging voor deze vrijheid (‘de hel, dat zijn de anderen’). Beerling ontmaskerde Sartres vrijheidsbegrip als een solipsistische abstractie. Hij betoogde dat absolute vrijheid in een sociologisch vacuüm ontaardt in pure willekeur (<em>arbitrair</em>). De menselijke vrijheid is bij Beerling altijd een <em>gesitueerde</em> vrijheid. Zij kan niet losgezien worden van de historische en intersubjectieve structuren waarin zij zich manifesteert. Sartres onvermogen om een constructieve ethiek van de intersubjectiviteit te formuleren, was volgens Beerling het directe gevolg van een defecte antropologie die de menselijke sociale natuur negeert. Sartre en Beerling verschilden zo gezien fundamenteel van mening over de betekenis van de radicale contingentie van het bestaan. Sartres positie: de wereld is <em>de trop</em> (te veel), zonder enige inherente zin of structuur. De mens moet via zijn radicale keuzes zelf ex nihilo (uit het niets) zin scheppen. Beerling waarschuwde dat deze totale absolutisering van de contingentie leidt tot een intellectueel nihilisme. Hoewel Beerling de rationalistische pretenties van de traditionele metafysica verwierp, zocht hij naar een modus waarin de mens betekenis ontleent aan de dialectische wisselwerking met de traditie en de cultuurhistorie. Zin wordt niet ex nihilo geschapen, maar historisch bevochten en gereconstrueerd.</p>
+
+<p data-blok="18" data-vinger="4697f5ba5300c996">In zijn magnum opus <em>De list der rede in de geschiedenisfilosofie van Hegel</em> (1959) richtte Beerling zijn analytische pijlen op de monumentale architectuur van het Duits idealisme. Een micro-tekstanalyse van zijn centrale argumentatie legt bloot hoe hij Hegels teleologie deconstrueert. Hegels concept van de <em>List der Vernunft</em> houdt in dat de Wereldgeest (<em>Weltgeist</em>) de particuliere passies en egoïstische belangen van historische actoren (zoals <span class="naam">Julius Caesar</span> of Napoleon) gebruikt als instrumenten. Hiermee realiseert de Wereldgeest zijn eigen universele doel: de zelfontplooiing van de Vrijheid. Beerling analyseert deze Hegeliaanse doctrine aan de hand van een nauwgezette deconstructie van de tekstuele mechanica. Hij legt de nadruk op de semantische spanning in de term 'List'. Een list veronderstelt een subject dat intentioneel handelt ten koste van een ander. Beerling stelt de radicale vraag: <em>Wie bedriegt wie in de Hegeliaanse geschiedfilosofie?</em></p>
+
+<pre><code>                     ┌──────────────────────────────────────┐
+                     │    De Hegeliaanse Dialectiek volgens │
+                     │              Beerling                │
+                     └──────────────────┬───────────────────┘
+                                        │
+                                        ▼
+                           ┌──────────────────────────┐
+                           │    De Universele Rede    │
+                           │       (Weltgeist)        │
+                           └────────────┬─────────────┘
+                                        │
+                           (Hanteert een 'List' / Bedrog)
+                                        │
+                                        ▼
+                           ┌──────────────────────────┐
+                           │   Particuliere Passies   │
+                           │   (Historische Actoren)  │
+                           └────────────┬─────────────┘
+                                        │
+                        (Veroorzaakt Onbedoelde Effecten)
+                                        │
+                                        ▼
+                           ┌──────────────────────────┐
+                           │   Tragische Realiteit    │
+                           │  (Het "Slachthuis" van   │
+                           │     de Geschiedenis)     │
+                           └──────────────────────────┘</code></pre>
+
+<p data-blok="20" data-vinger="636f5e59dfbe18a3">Beerlings tekstanalyse richt zich op de breuklijnen binnen Hegels dialectische triade (<em>These-Antithese-Synthese</em>). Hij betoogt dat Hegels poging om het historische lijden te rationaliseren via de uiteindelijke synthese (<em>Aufhebung</em>) rust op een illegitieme metafysische sprong. Hij toont aan dat in Hegels tekst het concrete, lijdende individu gereduceerd wordt tot een abstract 'moment' in de zelfontplooiing van de Geest. Hegel erkende dat de geschiedenis het "slachthuis" (<em>Schlachthaus</em>) is waarin het geluk van volkeren wordt geofferd. Beerling laat via een scherpe tekstanalyse zien dat Hegels concept van de <em>List der Rede</em> fungeert als een theodicee: een poging om het historische kwaad filosofisch te rechtvaardigen. Het centrale filosofische argument dat Beerling in zijn boek ontwikkelt, is de epistemologische paradox van de retrospectieve blik. Hegel stelde dat de filosofie pas optreedt wanneer een historische gestalte volgroeid is (‘de uil van Minerva begint pas met haar vlucht bij het invallen van de avondschemering’). Beerling grijpt hierop in met een vlijmscherpe conclusie: als de List der Rede werkelijk effectief is, dan zijn ook de huidige filosoof en zijn filosofische systeem onderworpen aan dit bedrog. De filosoof kan nooit met absolute zekerheid beweren dat hij het eindpunt van de geschiedenis heeft bereikt. Het Hegeliaanse systeem claimt een goddelijk vogelperspectief (<em>absolute Wissen</em>), maar is volgens Beerling zelf een product van een specifieke historische crisis. Daarmee trekt Beerling de universaliteit van Hegels claims van binnenuit in twijfel.</p>
+
+<p data-blok="21" data-vinger="10765f4f66f0d71b">Door de breuklijnen met Sartre te combineren met zijn deconstructie van Hegel, wordt de unieke filosofische methodologie van Beerling zichtbaar. Hij weigerde te kiezen tussen het radicale, structuurloze subjectivisme van het existentialisme en het verstikkende, alomvattende objectivisme van het Hegeliaanse systeem. Zijn methodologie laat zich het best omschrijven als een kritische, open dialectiek. Hierin blijft de spanning tussen het individuele bestaan en de historische structuren bewust onopgelost. Het is deze bewuste weigering om tot een definitieve, harmonieuze synthese te komen die zijn werk zijn karakteristieke intellectuele spanning en dynamiek geeft.</p>
+
+<p data-blok="22" data-vinger="105c473789667bb1">Samenvattend kunnen we zeggen, dat de exacte filosofische breuklijnen tussen Beerling en Sartre liggen in Beerlings afwijzing van Sartres externalisering van de dood en diens solipsistische vrijheidsbegrip. In zijn gedetailleerde tekstanalyse van Hegel deconstrueert Beerling het concept van de <em>List der Rede</em>. Hij ontmaskert dit als een illegitieme theodicee die het concrete menselijke lijden opoffert aan een abstracte teleologie. Beerling positioneert zichzelf hiermee tussen de klippen van het radicale existentialisme en het absolute idealisme.</p>
+
+<p data-blok="23" data-vinger="138ac9c171509119">In zijn latere werk <em>Wittgenstein geeft te denken</em> (1974) voltrok Beerling een opmerkelijke hermeneutische operatie. Waar de Angelsaksische analytische traditie Ludwig Wittgenstein (<em>Tractatus Logico-Philosophicus</em>, 1921; <em>Philosophische Untersuchungen</em>, 1953) primair las als een technische taalanalyticus die de filosofie moest zuiveren van pseudo-problemen, las Beerling hem door een existentiële en cultuurkritische bril.</p>
+
+<pre><code>                ┌──────────────────────────────────────────────┐
+                │ Beerlings Tweeledige Wittgenstein-Lezing    │
+                └──────────────────────┬───────────────────────┘
+                                       │
+         ┌─────────────────────────────┴─────────────────────────────┐
+         ▼                                                           ▼
+┌──────────────────────────────────┐        ┌──────────────────────────────────┐
+│  De Vroegere Wittgenstein        │        │  De Latere Wittgenstein          │
+│  (Tractatus-tijdperk)            │        │  (Untersuchungen-tijdperk)       │
+├──────────────────────────────────┤        ├──────────────────────────────────┤
+│  De tragische grens: het         │        │  Taalspelen als collectieve      │
+│  onvermogen om het mystieke,     │        │  illusies; de opsluiting van het │
+│  ethische en existentiële te     │        │  denken in historisch-sociale    │
+│  articuleren binnen de logica.   │        │  taalvormen en dogma's.          │
+└──────────────────────────────────┘        └──────────────────────────────────┘</code></pre>
+
+<p data-blok="25" data-vinger="76d9e6752bf01281">Beerling concentreerde zich op Wittgensteins beroemde slotstelling uit de <em>Tractatus</em>: <em>‘Wovon man nicht sprechen kann, darüber muss man schweigen.’</em> Logisch-positivisten interpreteerden dit als een eliminatie van de metafysica; wat niet empirisch of logisch verifieerbaar is, is betekenisloos. Beerling keerde deze stelling om. Het zwijgen is bij Wittgenstein geen diskwalificatie van het ethische, esthetische of existentiële, maar juist de erkenning van de absolute waarde daarvan. Beerling argumenteerde dat de grens van de taal de grens van de menselijke existentie markeert. De tragiek van de moderne mens is dat datgene wat er werkelijk toe doet—de zin van het leven, de angst voor de dood, het mystieke—zich buiten de grenzen van de logische taal bevindt. Wittgenstein geeft te denken, omdat hij de filosofie confronteert met haar fundamentele onvermogen om het existentiële wezen van de mens te verbaliseren. In zijn analyse van de latere Wittgenstein (<em>Philosophische Untersuchungen</em>) richtte Beerling zich op het concept van de 'taalspelen' (<em>Sprachspiele</em>) en 'levensvormen' (<em>Lebensformen</em>). Beerling, met zijn sociologische achtergrond, zag hierin een direct gevaar voor intellectuele verstarring. Als betekenis louter afhankelijk is van het gebruik binnen een specifieke sociale context (het taalspel), dan dreigt elk taalspel een gesloten immunisatiesysteem te worden. Beerling waarschuwde dat filosofie hierdoor gereduceerd kan worden tot een berustende beschrijving van bestaande praktijken (‘de filosofie laat alles zoals het is’), in plaats van te fungeren als een kritische, emanciperende kracht.</p>
+
+<p data-blok="26" data-vinger="fec0ef1852045e38">Naast zijn taalfilosofische bespiegelingen was Beerling als Leids hoogleraar Wijsgerige Sociologie diep geëngageerd in de maatschappijkritiek. In zijn theoretisch fundament <em>Kratos: studies over macht</em> (1956) en latere essays legde hij de mechanismen van ideologische machtsuitoefening bloot. Voor Beerling was een ideologie geen onschuldig stelsel van ideeën, maar een instrumenteel machtsinstrument. Een ideologie opereert in de schemerzone tussen rationele claims en irrationele affecten. Haar primaire functie is het legitimeren en consolideren van bestaande machtsverhoudingen (<em>Kratos</em>) door deze voor te stellen als natuurlijk, onvermijdelijk of goddelijk gesanctioneerd.</p>
+
+<p data-blok="27" data-vinger="4814f70163283b67">Beerling paste deze ideologiekritiek rechtstreeks toe op de Nederlandse naoorlogse samenleving, die tot ver in de jaren zestig werd gedomineerd door de verzuiling (katholiek, protestants-christelijk, socialistisch en liberaal).</p>
+
+<pre><code>                       ┌──────────────────────────────┐
+                       │   De Ideologische Werking    │
+                       │       van de Zuil            │
+                       └──────────────┬───────────────┘
+                                      │
+               ┌──────────────────────┴──────────────────────┐
+               ▼                                             ▼
+┌──────────────────────────────┐              ┌──────────────────────────────┐
+│     Buitenzijde (Schijn)     │              │    Binnenzijde (Essentie)    │
+├──────────────────────────────┤              ├──────────────────────────────┤
+│  • Theologische dogma's      │              │  • Behoud van eliteposities  │
+│  • Morele waardenstelsels    │              │  • Sociale controlecoërcie   │
+│  • Spirituele gemeenschap    │              │  • Pacificatie van kritiek   │
+└──────────────────────────────┘              └──────────────────────────────┘</code></pre>
+
+<p data-blok="29" data-vinger="3edc00035a6b20cc">Via een scherpe macrosociologische tekstanalyse legde Beerling de paradoxen van dit maatschappelijke model bloot:Terwijl de zuilen aan de basis kunstmatig gescheiden werden gehouden op basis van transcendente of ideologische waarheidsclaims, werkten de elites aan de top pragmatisch samen om de status quo te handhaven (de pacificatiedemocratie). Beerling toonde aan dat de theologische en ideologische argumenten van de zuilen fungeerden als een intellectuele maskerade. Ze dienden niet om de transcendentie te benaderen, maar om de concrete, aardse belangen van de institutionele apparaten (scholen, vakbonden, omroepen) te beschermen. De zuil bood de burger een schijnveiligheid, maar ontnam hem tegelijkertijd zijn kritische zelfstandigheid door elk non-conformistisch denken te brandmerken als subversief of immoreel.</p>
+
+<p data-blok="30" data-vinger="d36c8f43f304fdf2">In zijn latere werk <em>Sociologie en wetenschapscrisis</em> (1972) trok Beerling deze lijn door naar de opkomende technocratie en de bureaucratisering van de universiteiten. Met de ontzuiling in de jaren zestig en zeventig verdwenen weliswaar de traditionele confessionele dogma's, maar Beerling observeerde dat er een nieuwe, wellicht gevaarlijkere ideologie voor in de plaats kwam: het technocratische positivisme<em>.</em> De wetenschap dreigde haar reflectieve, filosofische oriëntatie te verliezen en te muteren in een louter functioneel instrument ten dienste van economische groei en staatsbeheersing.</p>
+
+<p data-blok="31" data-vinger="7c9888bdd45318ad">De intellectuele synthese tussen Beerlings Wittgenstein-lezing en zijn sociologische ideologiekritiek openbaart de totale architectuur van zijn denken. Voor Beerling waren taal en macht onlosmakelijk met elkaar verbonden. Macht consolideert zich door het controleren van de taalspelen van een samenleving; ideologie is immers niets anders dan een dwingend taalspel dat de grenzen van het denkbare en bespreekbare afbakent. De taak van de filosoof is derhalve permanent subversief: het boren van gaten in de gesloten taalspelen van de macht, het demystificeren van de maskers van de instituties, en het openhouden van de ruimte voor de existentiële onrust van het menselijke bestaan. Daarmee bleef Beerling tot zijn dood trouw aan zijn status als <em>filosofus militans</em>—een denker die de rust van het systeem weigerde te accepteren.</p>
+
+<p data-blok="32" data-vinger="fe940ed5fe993df2">Beerlings latere oeuvre centreert zich rond de symbiose van taalscepticisme en ideologiekritiek. Hij herinterpreteerde Wittgenstein existentieel door de grenzen van de taal te zien als de tragische onmogelijkheid om de diepste menselijke vragen rationeel te vatten. Deze inzichten paste hij sociologisch toe op zijn machtstheorie (<em>Kratos</em>), waarmee hij de Nederlandse verzuiling deconstrueerde: hij ontmaskerde de confessionele zuilen en latere technocratische instituties als ideologische machtsapparaten die via dwingende taalspelen de individuele kritische vrijheid onderdrukten.</p>
+
+<p data-blok="33" data-vinger="9594a48542a07969">R.F. Beerling gebruikte <em>De Gids</em> als een intellectueel laboratorium om via essays existentiële dogma's te deconstrueren en filosofische confrontaties tussen denkers als Hegel en <span class="naam">Nietzsche</span> aan te gaan. Zijn relatie met C.A. van Peursen kenmerkte zich door productieve frictie, waarbij Van Peursens constructieve cultuurfilosofie contrasteerde met Beerlings deconstructieve en post-theïstische scepticisme. Tussen 1933 en zijn overlijden in 1979 was Beerling een regelmatige en gezaghebbende stem in <em>De Gids</em>. Alleen al in zijn latere Leidse periode schreef hij elf diepgaande verhandelingen voor het tijdschrift. Voor Beerling was het literaire essay geen popularisering van academische kennis, maar de puurste vorm van filosoferen: een dynamisch, onrustig medium waarin systemen werden getest en dogma’s ontleed. </p>
+
+<pre><code>                     ┌────────────────────────────────────────┐
+                     │   Thematische Zwaartepunten Gids       │
+                     └───────────────────┬────────────────────┘
+                                         │
+         ┌───────────────────────────────┼───────────────────────────────┐
+         ▼                               ▼                               ▼
+┌───────────────────┐           ┌───────────────────┐           ┌───────────────────┐
+│ Het Epidemische   │           │ Het Tragische     │           │ De Onmogelijke    │
+│ Concept           │           │ Eindpunt          │           │ Synthese          │
+│ "Vervreemding"    │           │ "Denken over Dood"│           │ "Marx &amp; [Husserl]{.naam}"  │
+└───────────────────┘           └───────────────────┘           └───────────────────┘</code></pre>
+
+<p data-blok="35" data-vinger="bc9355f5b2a75280">In zijn essay <a href="https://www.dbnl.org/tekst/_gid001196101_01/_gid001196101_01_0066.php"><em>Vervreemding</em></a> leverde Beerling een vlijmscherpe cultuurkritische analyse van het intellectuele jargon van zijn tijd. Hij merkte op dat filosofische concepten vaak ‘epidemisch om zich heen grijpen’ en aan inflatie onderhevig zijn zodra ze in de mode raken. Na begrippen als 'ontmoeting' en 'existentie' was 'vervreemding' (<em>Entfremding</em>) het nieuwe modewoord geworden. Beerling ontleedde de genealogie van het begrip van Hegel en Marx tot de moderne sociologie. Zijn kritiek was dat door het begrip te pas en te onpas te gebruiken, de radicale, politieke angel eruit werd getrokken. De term fungeerde paradoxaal genoeg zélf als een vorm van vervreemding: door maatschappelijk onbehagen te labelen, neutraliseerde men de noodzaak tot werkelijke verandering. Ruim twintig jaar na zijn proefschrift keerde Beerling in <a href="https://www.dbnl.org/tekst/_gid001196601_01/_gid001196601_01_0051.php"><em>De Gids</em><u> (1966)</u></a> terug naar zijn intellectuele fundament met het essay <em>Denken over de dood</em>. Hierin verfijnde hij zijn kritiek op het seculiere existentialisme. Hij betoogde dat de moderne cultuur de dood ofwel commercialiseert en banaliseert, ofwel wegdrukt in klinische instituties. Het essay fungeerde als een apollinische herinnering aan de eindigheid als de enige horizon waarbinnen betekenisvol menselijk handelen mogelijk is. In één van zijn laatste bijdragen, <a href="https://www.dbnl.org/tekst/_gid001197901_01/_gid001197901_01_0077.php"><em>Marx en Husserl</em> (<em>De Gids</em>, 1979)</a>, bracht Beerling de historische materialist Karl Marx en de vader van de fenomenologie, Edmund Husserl, met elkaar in een virtuele dialoog. Hij analyseerde de ‘oneindigheidsstructuur der ervaringsintentionaliteit’. Beerling toonde aan dat beide denkers, ondanks hun radicaal verschillende uitgangspunten (de sociaaleconomische praxis versus het zuivere bewustzijn), stuitten op dezelfde grens: het onvermogen van de mens om zijn eigen historische gesitueerdheid volledig te transcenderen. </p>
+
+<p data-blok="36" data-vinger="c9935b2c24d746e5">Toen Beerling in 1958 aantrad in Leiden als hoogleraar Wijsgerige Sociologie, trof hij daar de jonge, briljante <a href="https://nl.wikipedia.org/wiki/Kees_van_Peursen">Cornelis Anthonie (Cees) van Peursen</a>, die de leerstoel algemene wijsbegeerte bezette. Hun relatie gedurende anderhalf decennium was niet die van bittere vijanden, maar van intellectuele tegenpolen die elkaar scherpten door frictie. Dit kwam tot uiting in gezamenlijke projecten zoals de redactie van de gerenommeerde reeks <em>Inleiding tot de wetenschapsleer</em> (1970). </p>
+
+<pre><code>                  ┌────────────────────────────────────────┐
+                  │      Het Leidse Filosofische Conflict  │
+                  └────────────────────┬───────────────────┘
+                                       │
+         ┌─────────────────────────────┴─────────────────────────────┐
+         ▼                                                           ▼
+┌──────────────────────────────────┐        ┌──────────────────────────────────┐
+│ Prof. dr. R.F. Beerling          │        │ Prof. dr. C.A. van Peursen       │
+├──────────────────────────────────┤        ├──────────────────────────────────┤
+│ • Post-theïstisch scepticisme    │        │ • Post-confessionele dynamiek    │
+│ • Deconstructieve methode        │        │ • Constructieve cultuuropbouw    │
+│ • De filosoof als ontmaskerder   │        │ • De filosoof als gids/navigator │
+│ • Focus op tragiek en limieten   │        │ • Focus op operationele openheid │
+└──────────────────────────────────┘        └──────────────────────────────────┘</code></pre>
+
+<p data-blok="38" data-vinger="3a9fcb52c00b4920">De diepste filosofische breuklijn tussen de twee Leidse grootheden lag in hun benadering van de crisis van de moderniteit. Van Peursen was de denker van de openheid en de transformatie. In zijn invloedrijke werk <em>Strategie van de cultuur</em> (1970) schetste hij een optimistisch, dynamisch model waarin de mens via operationeel denken mythische en substantiële denkvormen overwint. Wijsbegeerte moest de cultuur gidsen en richting geven. Beerling stond fundamenteel argwanend tegenover dergelijke 'strategieën'. Waar Van Peursen kansen zag voor betekenisgeving, zag Beerling het gevaar van nieuwe, subtiele technocratische ideologieën. Beerlings methode was onbarmhartig deconstructief; hij zag de filosoof niet als een gids die de weg wijst, maar als een intellectuele sloper die de maskers van valse harmonie en institutionele claims aftrekt. Zowel Beerling als Van Peursen hielden zich intensief bezig met de taalfilosofie en de fenomenologie. Maar hun interpretaties botsten fundamenteel. </p>
+
+<p data-blok="39" data-vinger="1167a4e0372debe9">In zijn Gids-essay <a href="https://www.dbnl.org/tekst/_gid001197401_01/_gid001197401_01_0004.php"><em>Oefeningen in Wittgenstein</em> (1974)</a> verwees Beerling expliciet (en enigszins ironisch) naar Van Peursens boek <em>Wetenschappen en werkelijkheid</em> (1969). Terwijl Van Peursen Wittgensteins propositielogica en taalspelen functioneel toepaste op informatietheorie en de structuur van wetenschappen, interpreteerde Beerling Wittgenstein juist als een bewijs van de existentiële onmacht van de logica. Voor Beerling toonde Wittgenstein aan dat de werkelijkheid zich juist <em>onttrekt</em> aan onze operationele systemen—een direct contrast met Van Peursens functionele optimisme. Achter hun academische debatten ging een existentiële levenskwestie schuil: de religie. Van Peursen, hoewel wars van dogmatische verzuiling, behield altijd een wijsgerige openheid voor het transcendente en het christelijk perspectief. Beerling daarentegen opereerde vanuit een rigoureus, post-theïstisch scepticisme. Voor hem was elke filosofische poging om de transcendentie te redden een vorm van intellectuele regressie. Bij het overlijden van Beerling in 1979 schreef Van Peursen een indrukwekkend in memoriam in het <a href="https://www.nrc.nl/nieuws/1979/12/03/in-beerling-verliest-ons-land-produktieve-filosoof-kb_000027217-a3368153"><em>NRC Handelsblad</em></a>, waarin hij Beerling prees als éen van de belangrijkste en meest produktieve filosofen’ van Nederland. Deze necrologie markeerde het einde van een tijdperk. De dynamiek tussen Beerling en Van Peursen belichaamde de interne worsteling van de naoorlogse Nederlandse filosofie: de spanning tussen de noodzaak om na de catastrofe van de Tweede Wereldoorlog en de dekolonisatie een nieuwe, betekenisvolle cultuur op te bouwen (Van Peursen) en de even dwingende intellectuele plicht om elk nieuw optimisme direct te onderwerpen aan een radicale, sceptische deconstructie (Beerling). Zonder Beerlings Gids-essays en zijn kritische frictie met Van Peursen zou het intellectuele landschap van de Leidse universiteit in de jaren zestig en zeventig aanzienlijk eendimensionaler zijn geweest.</p>
+
+<p data-blok="40" data-vinger="eb880305d0f76a62">Beerling (1905–1979) was, zoals gezegd, een Nederlandse filosoof en hoogleraar wijsgerige sociologie (later ook korte tijd geschiedenisfilosofie) aan de Universiteit Leiden van 1958 tot 1973. Zijn intellectuele reis begon met studies in filosofie, sociologie en geschiedenis aan de universiteiten van Amsterdam en Groningen. Na de Tweede Wereldoorlog, waarin hij moest onderduiken vanwege zijn journalistieke werk bij de Delftsche Courant, promoveerde hij in 1945 op het proefschrift <em>Moderne doodsproblematiek, een studie over Simmel, Heidegger en Jaspers</em>. Beerling doceerde eerst aan de Universiteit van Indonesië in Batavia (1946–1958), waar hij filosofie, rechtsfilosofie en cultuurgeschiedenis onderwees. Daarna keerde hij terug naar Nederland om in Leiden zijn academische carrière voort te zetten. Na het overlijden van collega <span class="naam">Th. J. C. Locher</span> in 1970 nam hij, zoals gezegd, ook de leerstoel wijsbegeerte van de geschiedenis op zich. ‘Beer’ (zoals hij door intimi en vrienden werd genoemd) was een autodidact met een brede culturele en filosofische belangstelling. Zijn werk kenmerkt zich door een diepe betrokkenheid bij de menselijke individualiteit, existentiële vragen en de spanning tussen macht en rede. Hij was één van de eersten in Nederland die het existentialisme introduceerde en kritisch besprak, met name via Martin Heidegger en Karl Jaspers. Zijn benadering was vaak antropologisch en sociaal-filosofisch, waarbij hij filosofie koppelde aan maatschappelijke structuren en historische processen.</p>
+
+<p data-blok="41" data-vinger="c2a231c2fd1f9071">Hij zag Hegels filosofie als een persoonlijke uitdaging en beschouwde deze als één van de krachtigste intellectuele systemen die een denker kon raken. Beerling publiceerde een indrukwekkend aantal werken, die zich uitstrekken over meerdere decennia en thema’s. Enkele hoogtepunten: (a) <em>Antithesen. Vier studies</em> (1935), (b) <em>Crisis van den mens</em> (1938), <em>Moderne doodsproblematiek, Simmel, Heidegger, Jaspers</em> (1945), <em>Kratos. Studies over macht</em> (1956), <em>De list der rede in de geschiedenisfilosofie van Hegel</em> (1959), <em>Heden en verleden. Denken over geschiedenis</em> (1962),<em>Wijsgerig-sociologische verkenningen</em> (1964/65) <em>De transcendentale vreemdeling</em> (1965), <em>Ideeën en idolen</em> (1968) en <em>Niet te geloven</em> (1979). Zijn werk is doordrenkt van kritische reflectie, dialectiek en een zoektocht naar de betekenis van het menszijn in een veranderende wereld. Hij schreef ook over Friedrich Nietzsche, Jean-Jacques Rousseau, Ludwig Wittgenstein, Georg Simmel, <span class="naam">Rudolf Eucken</span> en <span class="naam">Max Weber</span>, waarmee hij zijn veelzijdigheid als denker onderstreepte. Beerling herinner ik mij als een denker die filosofie niet als een abstracte discipline benaderde, maar als een levendige confrontatie met de werkelijkheid. Filosoferen laat zich in met wat de ervaring te denken geeft. Zijn oeuvre blijft relevant voor wie zoekt naar de raakvlakken tussen filosofie, sociologie en geschiedenis. Zijn stijl was erudiet, soms polemisch, maar altijd gericht op het doorgronden van de menselijke conditie. Hij was geen ivoren-toren-filosoof. Hij mengde zich actief in het publieke debat, schreef essays, hield lezingen en publiceerde in kranten en tijdschriften. Zijn stijl was erudiet maar toegankelijk en hij wist filosofische thema’s te verbinden met maatschappelijke ontwikkelingen. Daarmee was hij één van de weinige Nederlandse denkers die de kloof tussen academie en cultuur wist te overbruggen. Hij was een bruggenbouwer tussen disciplines: filosofie, sociologie, geschiedenis, theologie en literatuur kwamen samen in zijn werk. Zijn denken was doordrenkt van Europese cultuurgeschiedenis, maar hij gaf er een eigen Nederlandse stem aan — kritisch, ironisch, en existentieel. Beerling was één van de eersten die het existentialisme van Heidegger, Jaspers en Sartre in Nederland introduceerde. Hij deed dit niet als modefilosoof, maar als iemand die de existentiële vragen — dood, vrijheid, angst, authenticiteit — serieus nam. Zijn dissertatie <em>Moderne doodsproblematiek</em> (1945) was baanbrekend in dit opzicht. In <em>Kratos</em> (1956) en <em>De list der rede</em> (1959) analyseerde hij de rol van macht in de geschiedenis en filosofie. In <em>Kratos</em> stelt hij: ‘Macht is niet slechts een politiek feit, maar een metafysisch probleem. Zij raakt aan de kern van het menselijk bestaan: de verhouding tot de ander.’</p>
+
+<p data-blok="42" data-vinger="aa2cdc2df723a3a2">Hij was kritisch op ideologische systemen, inclusief het marxisme en het technocratisch liberalisme. Zijn Hegel-interpretatie was geen verheerlijking van de staat, maar een waarschuwing voor de dialectiek van macht en rede. Beerling schreef over de rol van kunst, religie en literatuur in de moderne tijd. Hij zag cultuur als een veld van strijd en betekenisgeving.</p>
+
+<p data-blok="43" data-vinger="26bc6b5764f7c5d3">Zijn essays in <em>Ideeën en idolen</em> (1968) zijn scherpzinnige beschouwingen over Nederlandse en Europese cultuur, waarin hij onder meer <span class="naam">Multatuli</span>, Nietzsche en Wittgenstein bespreekt. Hij mengde zich in discussies over secularisatie, democratie en de rol van intellectuelen. Zijn stijl was literair en filosofisch tegelijk, wat hem geliefd maakte bij een breder publiek. Hoewel Beerling na zijn dood in 1979 enigszins in de vergetelheid raakte, is zijn werk naar mijn mening actueler dan ooit. In een tijd van ideologische polarisatie, technocratische politiek en existentiële onzekerheid biedt zijn denken een kritische en humane lens. Zijn pleidooi voor individuele verantwoordelijkheid, historische bewustzijn en filosofische diepgang is een tegenwicht tegen oppervlakkige cultuurkritiek.</p>
+
+<p data-blok="44" data-vinger="dc56c5f005b5c522">Wijsgerig-sociologische teksten zoals Beerling die ettelijke geschreven heeft, lijken op het eerste gezicht een helder object: een reeks zinnen die hij in de periode 1930 tot zijn dood in 1979 heeft geschreven, die we kunnen parafraseren, bekritiseren en eventueel systematiseren. Maar zodra men filosofische teksten werkelijk <em>gaat uitleggen</em>, blijken er meerdere vragen tegelijk te spelen. Wat is de betekenis van een tekst: de bedoeling van de auteur, de betekenis van de woorden in hun tijd, de argumentatieve structuur, de performatieve werking of de historische werking die de tekst later heeft gekregen? En hoe verhoudt uitleg zich tot waarheid: is uitleg een reconstructie van wat er staat of ook een productieve voortzetting van het denken in de tekst? Beerling was de laatste opvatting toegedaan, vandaar zijn adagium ‘uitleggen is inleggen.’ Een treffend voorbeeld daarvan is zijn kritiek op <span class="naam">Lou de Jongs</span> monumentale werk over de Tweede Wereldoorlog; hij vond dat de Jong vanuit een niet goed geëxpliciteerd perspectief schreef en zo niet aan het ideaal van de historische objectiviteit had voldaan. Dat laatste leidt tot wat genoemd wordt een perspectivische opvatting van kennis. Teksten worden geïnterpreteerd vanuit een perspectief; een perspectief is gekoppeld aan wat de kennissociologie noemt een positie of standplaats.</p>
+
+<p data-blok="45" data-vinger="b002b8c1819aebd1">‘In de dissertatie van Beerling, <em>Moderne Doodsproblematiek</em>, <em>een vergelijkende studie over Simmel</em>, <em>Heidegger en Jaspers</em>, is met het leeuwenaandeel van de plaatsruimte niet geheel ten onrechte de existentiefilosoof Martin Heidegger gaan strijken. Het lijdt geen twijfel, dat deze laatste verreweg de diepste en oorspronkelijkste denker is van de drie, terwijl bovendien zijn filosofie de meeste kritiek uitlokt, zoals dit zo vaak met originele scheppingen het geval is. Heideggers filosofie aanvechtbaar, - en tóch belangrijk: het is de grondtoon, die in Beerlings uiteenzettingen voortdurend verneembaar is. In eerste instantie is deze filosofie aanvechtbaar en belangrijk om vrijwel dezelfde redenen: om haar subjectiviteit. Dat hier een diepzinnige geest zich omtrent zijn eigen levenshouding uitspreekt, in welke vorm, in welke vermomming dan ook, is op zichzelf reeds een schouwspel dat niemand zich graag laat ontgaan, en het persoonlijke accent van een die, hoezeer zich aan apodictische vaststellingen en methodische begripsanalysen te buiten gaand, in de grond een moralist is als <span class="naam">Pascal</span> en <span class="naam">Kierkegaard</span>, verklaart voor een gedeelte de ‘populariteit’ van de existentiefilosofie. Beerling wijst hier bij herhaling op, zonder er ons echter over in twijfel te laten, dat deze populariteit hem ietwat verdacht voorkomt. Menig adept van Heidegger verdenkt hij ervan alleen de oppervlakkige kenmerken van diens systeem geadopteerd te hebben, - slagwoorden en slagzinnen, - hij spreekt zelfs van een modestroming, en gebruikt dit, terloops, als een argument tegen Heidegger zelf (pag. 120). Wat is hiervan te onderschrijven? Het imponerende van Heideggers in strenge objectiviteit verkleed subjectivisme, - de overredingskracht van zijn merkwaardig taalfetischisme, dat dat van de fenomenologen nog ver achter zich laat, - zijn invloed op geestdriftige, maar niet steeds even kritisch gestemde theologen en kunstenaars, - de weerklank onder sommige Franse romanciers de frisse wijze waarop het woord ‘existentialiteit’ uit de pen vloeit van lieden die verder niets te vertellen hebben dan dat het leven een zorgwekkende en angstaanjagende aangelegenheid is, - het zijn aantoonbare feiten en verschijnselen, waardoor Heidegger zelf ten dele stellig aansprakelijk moet worden gesteld. Het gaat er alleen maar om hoe ver men zich dit ‘ten dele’ wil laten uitstrekken. Mijns inziens gaat het niet zéér ver. Beerling daarentegen schijnt te willen suggereren, dat het zo ver gaat, dat het ‘ten dele’ nog maar als een beleefdheidsfrase gelden mag, - beleefdheid tegenover de ‘vakman’ Heidegger, die uit zijn aanvechtbaarheden althans een indrukwekkend begripssysteem wist te bouwen’. Heideggers in strenge objectiviteit verkleed subjectivisme, is dat geen perspectivische weergave van wat Heidegger in diens werk <em>Sein und Sein</em> had geschreven?</p>
+
+<p class="slotteken" aria-hidden="true"><svg class="labyrint" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M24 26.5 L24 21 L29.5 21 L29.5 27 L21 27 L21 18 L32.5 18 L32.5 30 L18 30 L18 15 L35.5 15 L35.5 33 L15 33 L15 12 L38.5 12 L38.5 36 L12 36 L12 9 L41.5 9"/></svg></p>
+
+    <p class="volgende"><a href="tussen-toga-en-tropen.html">Tussen toga en tropen</a> →</p><p class="colofon">Werkversie. De tekst is ongewijzigd overgenomen uit het Word-bestand; alleen de opmaak is toegevoegd. Indeling en toeschrijving zijn voorlopig.</p>
+  </article>
+</div>
+
+<script>
+/* Opmaakstap na het renderen: kanttekeningen in de kantlijn.
+   Elke noot komt op de hoogte van de regel met het nootnummer; overlapt hij de vorige noot,
+   dan schuift hij naar beneden. Lopen de noten voorbij het einde van de tekst, dan groeit de kolom mee. */
+(function(){
+  var tekst = document.getElementById('tekst');
+  var noten = Array.prototype.slice.call(tekst.querySelectorAll('.kant'));
+  var breed = window.matchMedia('(min-width: 1010px)');
+  var TUSSENRUIMTE = 10; // px tussen twee noten
+  var printen = false;
+
+  // Bij printen: noot verhuist naar de alinea, direct na het nootnummer, zodat hij daar naar rechts zweeft.
+  var thuis = [];
+  function naarAlinea(){
+    noten.forEach(function(n, i){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      thuis[i] = n.previousElementSibling;
+      var blok = ref.closest('p, blockquote, li') || ref.parentNode;
+      blok.parentNode.insertBefore(n, blok);
+    });
+  }
+  function terug(){
+    noten.forEach(function(n, i){ if (thuis[i]) thuis[i].parentNode.insertBefore(n, thuis[i].nextSibling); });
+  }
+
+  function plaats(){
+    var aan = breed.matches && !printen;
+    tekst.classList.toggle('kantlijn', aan);
+    if (!aan){
+      noten.forEach(function(n){ n.style.top = ''; n.classList.remove('verschoven'); });
+      tekst.style.minHeight = '';
+      return;
+    }
+    var basis = tekst.getBoundingClientRect().top;
+    var ondergrens = -Infinity;
+    noten.forEach(function(n){
+      var ref = document.getElementById('ref-' + n.id.slice(5));
+      // bovenkant van de regel waarin het nootnummer staat
+      var regel = ref.getClientRects()[0] || ref.getBoundingClientRect();
+      var lijnhoogte = parseFloat(getComputedStyle(ref.parentNode).lineHeight) || 30;
+      var gewenst = regel.bottom - basis - lijnhoogte * 0.82;
+      var top = Math.max(gewenst, ondergrens);
+      n.style.top = Math.round(top) + 'px';
+      n.classList.toggle('verschoven', top - gewenst > lijnhoogte * 1.5);
+      ondergrens = top + n.offsetHeight + TUSSENRUIMTE;
+    });
+    tekst.style.minHeight = '';
+    var hoogte = tekst.getBoundingClientRect().height;
+    if (ondergrens > hoogte) tekst.style.minHeight = Math.ceil(ondergrens) + 'px';
+  }
+
+  // Wederzijds oplichten van nootnummer en noot
+  noten.forEach(function(n){
+    var ref = document.getElementById('ref-' + n.id.slice(5));
+    function aan(){ n.classList.add('actief'); ref.classList.add('actief'); }
+    function uit(){ n.classList.remove('actief'); ref.classList.remove('actief'); }
+    [n, ref].forEach(function(el){
+      el.addEventListener('mouseenter', aan); el.addEventListener('mouseleave', uit);
+      el.addEventListener('focus', aan); el.addEventListener('blur', uit);
+    });
+    // In de kantlijn staat de noot al naast de tekst: niet verspringen, alleen in beeld brengen
+    ref.addEventListener('click', function(e){
+      if (!tekst.classList.contains('kantlijn')) return;
+      e.preventDefault();
+      var r = n.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) n.scrollIntoView({block:'center', behavior:'smooth'});
+      aan(); setTimeout(uit, 1600);
+      history.replaceState(null, '', '#noot-' + n.id.slice(5));
+    });
+  });
+
+  var wacht;
+  function later(){ clearTimeout(wacht); wacht = setTimeout(plaats, 60); }
+  window.addEventListener('resize', later);
+  if (breed.addEventListener) breed.addEventListener('change', plaats);
+  window.addEventListener('beforeprint', function(){ printen = true; plaats(); naarAlinea(); });
+  window.addEventListener('afterprint', function(){ printen = false; terug(); plaats(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(plaats);
+  window.addEventListener('load', plaats);
+  plaats();
+})();
+</script>
+<script id="redactie" data-slug="kort-overzicht-van-leven-en-werk-van-beerling">
+if (/(^|; )redactie_aan=1/.test(document.cookie)) ['link', 'script'].forEach(function (t) {
+  var e = document.createElement(t);
+  if (t === 'link') { e.rel = 'stylesheet'; e.href = '/redactie/vast/redactie.css'; } else e.src = '/redactie/vast/redactie.js';
+  document.head.appendChild(e);
+});
+</script>
+</body>
+</html>
